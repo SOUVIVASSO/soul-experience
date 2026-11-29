@@ -172,3 +172,46 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 /* ---------- equipe: tudo centralizado em cada pessoa (foto, nome, funcao e Instagram) ---------- */
 .eq-bolas li{align-items:center;text-align:center;}
 .eq-bolas{justify-content:flex-start;}
+
+/* ---------- 1a edicao: video + celular com o album ---------- */
+.perola-gallery{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:44px;align-items:start;}
+.pg-esq .perola-actions{margin-top:22px;}
+.pg-fone-wrap{display:flex;flex-direction:column;align-items:center;}
+.fone{position:relative;width:300px;height:600px;max-width:100%;padding:10px;border-radius:46px;background:#0d0906;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px #3a2a20;}
+.fone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#0d0906;border-radius:0 0 14px 14px;z-index:4;}
+.fone-tela{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;display:flex;flex-direction:column;}
+.fone-topo{flex:none;display:flex;align-items:center;gap:9px;padding:32px 14px 9px;background:#fff;border-bottom:1px solid #ece7e2;color:#241811;}
+.fone-topo b,.post-head b{display:block;font-size:12.5px;font-weight:800;line-height:1.2;}
+.fone-topo div span,.post-head div span{display:block;font-size:11px;color:#7a6a5e;line-height:1.25;}
+.post-av{flex:none;width:30px;height:30px;border-radius:50%;background:#241811;display:grid;place-items:center;overflow:hidden;}
+.post-av img{width:20px;height:auto;display:block;}
+.fone-feed{flex:1;min-height:0;overflow-y:auto;background:#f4f0ec;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+.post{background:#fff;margin-bottom:8px;}
+.post-head{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#241811;}
+.post-foto{display:block;width:100%;padding:0;border:0;background:#e9dccd;cursor:zoom-in;}
+.post-foto img{display:block;width:100%;height:auto;}
+.post-foot{display:flex;align-items:center;justify-content:space-between;padding:7px 12px 10px;font-size:11.5px;color:#7a6a5e;}
+.post-baixar{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--violet);}
+.post-baixar svg{width:16px;height:16px;}
+.post-baixar:hover{color:#241811;}
+.fone-legenda{margin-top:16px;font-size:13px;color:rgba(250,240,225,.7);text-align:center;}
+.fone-legenda b{color:#fff;}
+@media (max-width:900px){.perola-gallery{grid-template-columns:1fr;gap:34px;}.fone{height:560px;}}
+
+/* ---------- visualizador de foto com download ---------- */
+.fv{position:fixed;inset:0;z-index:2600;background:rgba(10,6,3,.94);display:flex;align-items:center;justify-content:center;}
+.fv[hidden]{display:none;}
+.fv-topo{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:14px 16px;z-index:3;}
+.fv-cont{flex:1;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);}
+.fv-baixar{display:inline-flex;align-items:center;gap:8px;}
+.fv-baixar svg{width:16px;height:16px;}
+.fv-fechar{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;}
+.fv-fechar:hover{border-color:#fff;}
+.fv-palco{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:64px 64px 70px;box-sizing:border-box;}
+.fv-palco img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default;}
+.fv-seta{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;}
+.fv-seta:hover{background:rgba(255,255,255,.2);}
+.fv-ant{left:14px;}
+.fv-prox{right:14px;}
+.fv-dica{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.6);padding:0 70px;}
+@media (max-width:640px){.fv-palco{padding:60px 10px 74px;}.fv-seta{top:auto;bottom:70px;transform:none;width:40px;height:40px;}.fv-ant{left:12px;}.fv-prox{right:12px;}.fv-dica{padding:0 14px;font-size:11px;}}

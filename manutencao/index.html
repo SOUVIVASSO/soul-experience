@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Soul Experience · voltamos em breve</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/logo-anim.css?v=8">
 <style>
   @font-face{font-family:'Unbounded';src:url('assets/fonts/unbounded.woff2') format('woff2');font-weight:200 900;font-display:swap;}
   @font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans.woff2') format('woff2');font-weight:200 800;font-display:swap;}
@@ -18,7 +19,8 @@
   @keyframes morph{50%{border-radius:38% 62% 45% 55%/60% 40% 60% 40%;}}
   @keyframes flut{to{transform:translate(26px,-34px) rotate(10deg);}}
   main{position:relative;z-index:2;max-width:520px;}
-  img.logo{width:min(240px,62vw);height:auto;margin:0 auto;animation:resp 6.5s ease-in-out infinite alternate;}
+  .logo-wrap{width:min(240px,62vw);margin:0 auto;animation:resp 6.5s ease-in-out infinite alternate;}
+  .logo-wrap .logo-anim{width:100%;}
   @keyframes resp{0%{transform:translateY(0) rotate(-1deg);}100%{transform:translateY(-9px) rotate(1.4deg);}}
   h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,5vw,32px);line-height:1.15;margin:34px 0 0;}
   p{margin:16px 0 0;color:rgba(250,240,225,.8);font-size:15.5px;line-height:1.6;}
@@ -32,7 +34,7 @@
   <span class="blob b1" aria-hidden="true"></span>
   <span class="blob b2" aria-hidden="true"></span>
   <main>
-    <img class="logo" src="assets/logo-soul-white.png" alt="Soul Experience">
+    <div class="logo-wrap"><div class="logo-anim"><img src="assets/logo-soul-base.png?v=8" alt="Soul Experience" width="575" height="375"><span class="la-fant"><img src="assets/logo-soul-ghost.png?v=8" alt="" width="575" height="375"></span></div></div>
     <h1>Estamos dando uma cara nova ao site</h1>
     <p>Em breve voltamos com tudo, e com novidades. A 3ª edição do Soul Experience está em construção.</p>
     <div class="links">

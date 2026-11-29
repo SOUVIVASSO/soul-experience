@@ -22,7 +22,7 @@
   D.forEach(function (f, i) {
     html += '<article class="post">' +
       '<div class="post-head"><span class="post-av"><img src="assets/logo-soul-white.png" alt="" width="24" height="16"></span>' +
-      '<div><b>wellnessoulexp</b><span>' + f[1] + ' · foto de Gleysão Fotógrafo</span></div></div>' +
+      '<div><b>wellnessoulexp</b><span>' + 'Foto de Gleysão Fotógrafo</span></div></div>' +
       '<a class="post-foto" href="' + ALBUM + '" target="_blank" rel="noopener" aria-label="Abrir o álbum completo no site do fotógrafo">' +
       '<img src="' + arq(f[0]) + '" width="' + f[2] + '" height="' + f[3] + '" loading="lazy" decoding="async" alt="Foto do Circuito das Estações"></a>' +
       '<div class="post-foot"><span>' + (i + 1) + ' de ' + D.length + '</span>' +

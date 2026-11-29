@@ -3052,10 +3052,21 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   ].filter(function(p){ return p.card && p.painel; });
   function alterna(par){
     var abrir = !par.painel.classList.contains('open');
-    PARES.forEach(function(o){ o.painel.classList.remove('open'); });
+    // fecha os outros na hora (sem animar) para a pagina nao se mexer enquanto rolamos ate o painel clicado
+    PARES.forEach(function(o){
+      if(o === par) return;
+      if(o.painel.classList.contains('open')){
+        o.painel.style.transition = 'none';
+        o.painel.classList.remove('open');
+        void o.painel.offsetHeight;
+        requestAnimationFrame(function(){ o.painel.style.transition = ''; });
+      }
+    });
     if(abrir){
       par.painel.classList.add('open');
-      setTimeout(function(){ par.painel.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+      setTimeout(function(){ par.painel.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
+    } else {
+      par.painel.classList.remove('open');
     }
   }
   PARES.forEach(function(par){

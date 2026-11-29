@@ -168,3 +168,7 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .eq-bola.eq-marca{background:#fff;border:0;}
 .eq-bola.eq-marca img{object-fit:contain;object-position:center;}
 @media (max-width:640px){.eq-bolas{gap:22px 0;}.eq-bolas li{width:50%;}.eq-bolas li a.eq-ig-mini{font-size:10.5px;}}
+
+/* ---------- equipe: tudo centralizado em cada pessoa (foto, nome, funcao e Instagram) ---------- */
+.eq-bolas li{align-items:center;text-align:center;}
+.eq-bolas{justify-content:flex-start;}

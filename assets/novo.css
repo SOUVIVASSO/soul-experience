@@ -126,3 +126,11 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .edicoes-card:hover,.testi-card:hover{transform:translateY(-5px);}
 .view-voltar{display:flex;width:fit-content;align-items:center;gap:8px;margin-bottom:26px;padding:10px 18px 10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s;}
 .view-voltar:hover{border-color:#fff;background:rgba(255,255,255,.14);transform:translateX(-2px);}
+
+/* ---------- equipe compacta: pessoas mais juntas ---------- */
+.eq-mini{margin-top:38px;padding-top:28px;}
+.eq-mini-titulo{margin-bottom:18px;}
+.eq-bolas{gap:20px 16px;}
+.eq-bolas li{width:128px;}
+.eq-bola{width:72px;height:72px;}
+@media (max-width:640px){.eq-bolas{gap:20px 12px;}.eq-bolas li{width:calc(50% - 6px);}}

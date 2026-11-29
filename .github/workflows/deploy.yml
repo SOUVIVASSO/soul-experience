@@ -23,14 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Previa privada do site completo (endereco nao divulgado, sem indexacao)
-        run: |
-          DEST=manutencao/ver-k7q2m9x4
-          mkdir -p "$DEST"
-          rsync -a --exclude manutencao --exclude .git --exclude .github --exclude CNAME ./ "$DEST/"
-          find "$DEST" -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" content="noindex, nofollow">#' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: manutencao
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v4

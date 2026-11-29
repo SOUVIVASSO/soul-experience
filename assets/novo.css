@@ -545,3 +545,9 @@ a.post-foto{display:block;}
   #fotos .fot-leg{font-size:2.9vw;}
   .so-desk{display:none;}
 }
+
+/* ---------- dica: mais respiro ate o celular (mesma distancia do texto de cima) ---------- */
+@media (max-width:1240px){.pg-aparelho{gap:clamp(36px,5vw,56px);}}
+/* 2a edicao: titulo e subtitulo da dica com a cor cheia, sem translucidez */
+#circuito-galeria .pg-dica.feita{opacity:1;}
+#circuito-galeria .dica-titulo,#circuito-galeria .dica-sub{color:#0b2a5b;opacity:1;}

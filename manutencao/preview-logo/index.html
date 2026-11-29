@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prévia da logo animada</title>
+<link rel="stylesheet" href="../assets/logo-anim.css">
+<style>
+  @font-face{font-family:'Plus Jakarta Sans';src:url('../assets/fonts/plus-jakarta-sans.woff2') format('woff2');font-weight:200 800;}
+  body{margin:0;min-height:100vh;background:linear-gradient(160deg,#241811 0%,#4A2C1C 100%);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:28px;}
+  .row{display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center;}
+  .big{width:min(420px,86vw);}
+  .small{width:230px;}
+  p{margin:30px 0 0;color:rgba(250,240,225,.75);font-size:14px;}
+  button{margin-top:18px;font:inherit;font-weight:700;color:#fff;background:#A35B29;border:0;border-radius:999px;padding:12px 24px;cursor:pointer;}
+</style>
+</head>
+<body>
+  <div>
+    <div class="row" id="demo">
+      <div class="logo-anim big"><img src="../assets/logo-soul-base.png" alt="Soul Experience"><span class="la-fant"><img src="../assets/logo-soul-ghost.png" alt=""></span></div>
+      <div class="logo-anim small"><img src="../assets/logo-soul-base.png" alt=""><span class="la-fant"><img src="../assets/logo-soul-ghost.png" alt=""></span></div>
+    </div>
+    <p>Prévia 1: o fantasma sai da ponta do L, balança e volta. Dura 13 segundos e repete.</p>
+    <button id="again">Ver do começo</button>
+  </div>
+<script>
+document.getElementById('again').onclick=function(){var d=document.getElementById('demo');var n=d.cloneNode(true);d.parentNode.replaceChild(n,d);};
+</script>
+</body>
+</html>

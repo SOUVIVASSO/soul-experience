@@ -3258,17 +3258,24 @@ document.addEventListener('DOMContentLoaded', function(){
     if(scroller) scroller.scrollTop = 0;
     if(closeBtn) closeBtn.focus();
     try{ if(window.gtag) gtag('event', 'edicao_aberta', {edicao:'2'}); }catch(e){}
+    // entrada no historico: o botao voltar do navegador fecha a janela e fica no site
+    try{ if(!(history.state && history.state.ed)) history.pushState({ed:2}, '', '#2a-edicao'); }catch(e){}
   }
-  function closeEd(){
+  function closeEd(fromPop){
+    if(modal.hidden) return;
     modal.hidden = true;
     document.body.style.overflow = '';
     circuitoCard.focus && circuitoCard.focus();
+    if(fromPop !== true){
+      try{ if(history.state && history.state.ed) history.back(); }catch(e){}
+    }
   }
+  window.addEventListener('popstate', function(){ if(!modal.hidden) closeEd(true); });
   circuitoCard.setAttribute('tabindex', '0');
   circuitoCard.setAttribute('role', 'button');
   circuitoCard.addEventListener('click', openEd);
   circuitoCard.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEd(); } });
-  if(closeBtn) closeBtn.addEventListener('click', closeEd);
+  if(closeBtn) closeBtn.addEventListener('click', function(){ closeEd(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeEd(); });
   var wl = document.getElementById('ed2Waitlist');
   if(wl) wl.addEventListener('click', function(){
@@ -3276,7 +3283,7 @@ document.addEventListener('DOMContentLoaded', function(){
     setTimeout(function(){
       var t = document.getElementById('terceira-edicao');
       if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
-    }, 60);
+    }, 250);
   });
 });
 </script>

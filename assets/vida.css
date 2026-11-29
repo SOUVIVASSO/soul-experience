@@ -38,7 +38,7 @@
 
 /* ---------- hero respirando ---------- */
 @keyframes vvLogo{0%{transform:translateY(0) rotate(-1deg);}100%{transform:translateY(-9px) rotate(1.4deg);}}
-#heroLogo .logo-anim{animation:vvLogo 6.5s ease-in-out infinite alternate;transform-origin:50% 60%;}
+#heroLogo{animation:vvLogo 6.5s ease-in-out infinite alternate;transform-origin:50% 60%;}
 @keyframes vvPulso{0%,100%{box-shadow:0 0 0 0 rgba(217,164,65,.65),0 10px 26px rgba(10,4,20,.35);}50%{box-shadow:0 0 0 16px rgba(217,164,65,0),0 10px 26px rgba(10,4,20,.35);}}
 #heroCtaBtn{animation:vvPulso 2.6s ease-in-out infinite;}
 .hero-date svg{animation:vvGirar 9s linear infinite;}
@@ -70,7 +70,7 @@ html.js-vida [data-palavras].in .pal{opacity:1;transform:none;}
 
 /* ---------- respeita quem prefere menos movimento ---------- */
 @media (prefers-reduced-motion:reduce){
-  .vv-blob,.vv-trilho,.vv-trilho i,.vv-selo svg,.vv-selo-miolo,#heroLogo .logo-anim,#heroCtaBtn,.hero-date svg,.edicoes-soon-art{animation:none !important;}
+  .vv-blob,.vv-trilho,.vv-trilho i,.vv-selo svg,.vv-selo-miolo,#heroLogo,#heroCtaBtn,.hero-date svg,.edicoes-soon-art{animation:none !important;}
   html.js-vida .rv,html.js-vida [data-palavras] .pal{opacity:1 !important;transform:none !important;transition:none !important;}
   .vv-progress,.vv-letrao{display:none;}
 }

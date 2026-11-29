@@ -479,3 +479,7 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .eq-time p{margin:0;font-size:14px;font-weight:700;color:#fff;}
 .grao .eq-time .btn-ghost{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(255,255,255,.08);}
 .grao .eq-time .btn-ghost:hover{border-color:#fff;}
+
+/* ---------- logo da barra: um tamanho so, antes e depois de rolar ---------- */
+header.nav .nav-brand img,header.nav.solid .nav-brand img{height:42px;transition:none;}
+@media (max-width:900px){header.nav .nav-brand img,header.nav.solid .nav-brand img{height:36px;}}

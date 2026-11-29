@@ -17,10 +17,8 @@
   /* a ondulacao ja esta rodando desde o primeiro instante: nada para e recomeca */
     .logo-anim .la-fant{animation:laOnda 7.3s ease-in-out infinite alternate;}
   .logo-anim .la-fant img{
-    animation:
-      laCresce 2.7s cubic-bezier(.3,.4,.35,1) 0s both,
-      laEscala 2.7s cubic-bezier(.3,1.2,.5,1) 0s both,
-      laRespira 5.1s ease-in-out infinite alternate;
+    /* tamanho unico: o fantasma so aparece (nasce do L), nunca cresce nem encolhe */
+    animation:laCresce 2.7s cubic-bezier(.3,.4,.35,1) 0s both;
   }
 }
 /* um unico trecho por movimento, sem pontos de parada no meio */
@@ -32,17 +30,9 @@
   from{--vv-r:0%;}
   to{--vv-r:115%;}
 }
-@keyframes laEscala{
-  from{transform:scale(.6) rotate(11deg);}
-  to{transform:scale(1) rotate(0deg);}
-}
 /* a cauda balanca em torno do ponto do L, com ritmos diferentes para parecer organico */
 @keyframes laOnda{
   0%{rotate:0deg;transform:skewX(0deg);}
   50%{rotate:1.7deg;transform:skewX(-1.2deg);}
   100%{rotate:-1.3deg;transform:skewX(1deg);}
-}
-@keyframes laRespira{
-  0%{scale:1 1;}
-  100%{scale:1.012 1.03;}
 }

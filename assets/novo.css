@@ -467,3 +467,15 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 @media (max-width:640px){
   .eq-dica{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:rgba(250,240,225,.72);}
 }
+
+/* ---------- equipe: mais espaco do titulo, dica em uma linha e convite para o time ---------- */
+.eq-mini-titulo{margin-bottom:30px;}
+.eq-bolas{padding-bottom:6px;}
+.eq-dica{white-space:nowrap;}
+@media (max-width:640px){
+  .eq-dica{margin-top:20px;font-size:12px;}
+}
+.eq-time{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;}
+.eq-time p{margin:0;font-size:14px;font-weight:700;color:#fff;}
+.grao .eq-time .btn-ghost{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(255,255,255,.08);}
+.grao .eq-time .btn-ghost:hover{border-color:#fff;}

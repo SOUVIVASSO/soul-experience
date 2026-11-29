@@ -125,7 +125,7 @@
     if (Math.abs(dx) > 60) mostra(atual + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
-  /* ---------- tablet (computador): barra do perfil em cima e feed vertical, uma foto por vez (arraste para baixo) ---------- */
+  /* ---------- tablet (computador): barra do perfil em cima e feed vertical, um quadro por vez (arraste para baixo) ---------- */
   var topo = document.getElementById('tabTopo');
   var slides = document.getElementById('tabSlides');
   var VER = '<svg class="ig-ver" viewBox="0 0 24 24" aria-label="Conta verificada"><path fill="#0095f6" d="M12 1.6l2.5 1.7 3-.2 1.2 2.8 2.6 1.5-.5 3 1.2 2.7-1.9 2.4-.3 3-2.9.9-2 2.3L12 21.6l-2.7 1.1-2-2.3-2.9-.9-.3-3L2.2 14l1.2-2.7-.5-3 2.6-1.5 1.2-2.8 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.7 2.7 5.3-5.6"/></svg>';
@@ -138,24 +138,42 @@
       '<p class="tab-bio"><b>Soul Experience</b> <span>Evento</span> · Evento de <a href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></p></div>' +
       '<a class="ig-seguir tab-seguir" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener">Seguir no Instagram</a>';
 
-    var sl = '';
-    VIDEOS.forEach(function (vd, k) {
-      sl += '<div class="tab-slide tab-slide-video" data-k="' + k + '"><img src="' + vd.poster + '" loading="lazy" alt="Capa do vídeo da 1ª edição">' +
-        '<button type="button" class="post-play" data-k="' + k + '" aria-label="Assistir vídeo ' + (k + 1) + '"><span>' + ICON_PLAY + '</span></button></div>';
+    // monta os quadros: horizontal sozinha; verticais de duas em duas, lado a lado, no mesmo tamanho do quadro horizontal
+    var itens = [];
+    VIDEOS.forEach(function (vd, k) { itens.push({ v: true, k: k, port: true }); });
+    D.forEach(function (f, i) { itens.push({ v: false, i: i, port: f[3] > f[2] }); });
+    var quadros = [], pend = null;
+    itens.forEach(function (it) {
+      if (it.port) { if (pend) { quadros.push([pend, it]); pend = null; } else { pend = it; } }
+      else { quadros.push([it]); }
     });
-    D.forEach(function (f, i) {
-      sl += '<button type="button" class="tab-slide tab-slide-foto" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + ' de ' + D.length + '">' +
-        '<img src="' + pequena(f[0]) + '" loading="lazy" alt="Foto da 1ª edição: ' + f[1] + '"></button>';
+    if (pend) quadros.push([pend]);
+
+    var rotulos = [];
+    var sl = '';
+    quadros.forEach(function (q) {
+      var cel = '';
+      var nums = [], eVideo = false;
+      q.forEach(function (it) {
+        if (it.v) {
+          var vd = VIDEOS[it.k]; eVideo = true;
+          cel += '<div class="tab-foto tab-video" data-k="' + it.k + '"><img src="' + vd.poster + '" loading="lazy" alt="Capa do vídeo da 1ª edição">' +
+            '<button type="button" class="post-play" data-k="' + it.k + '" aria-label="Assistir vídeo ' + (it.k + 1) + '"><span>' + ICON_PLAY + '</span></button></div>';
+        } else {
+          nums.push(it.i + 1);
+          cel += '<button type="button" class="tab-foto" data-i="' + it.i + '" aria-label="Ampliar foto ' + (it.i + 1) + ' de ' + D.length + '">' +
+            '<img src="' + pequena(D[it.i][0]) + '" loading="lazy" alt="Foto da 1ª edição: ' + D[it.i][1] + '"></button>';
+        }
+      });
+      rotulos.push(eVideo ? (q.length > 1 ? 'Vídeos 1 e 2' : 'Vídeo ' + (q[0].k + 1)) + ' de ' + VIDEOS.length
+                          : (nums.length > 1 ? 'Fotos ' + nums.join(' e ') : 'Foto ' + nums[0]) + ' de ' + D.length);
+      sl += '<div class="tab-slide"><div class="tab-quadro">' + cel + '</div></div>';
     });
     slides.innerHTML = sl;
 
     var cont = document.getElementById('tabCont');
-    function pos() { var h = slides.clientHeight || 1; return Math.round(slides.scrollTop / h); }
-    function atualizaCont() {
-      var p = pos();
-      var nome = p < VIDEOS.length ? 'Vídeo' : 'Foto';
-      cont.textContent = (p + 1) + ' / ' + TOTAL + ' · ' + nome;
-    }
+    function pos() { var h = slides.clientHeight || 1; return Math.max(0, Math.min(rotulos.length - 1, Math.round(slides.scrollTop / h))); }
+    function atualizaCont() { cont.textContent = rotulos[pos()]; }
     atualizaCont();
     var ticking = false;
     slides.addEventListener('scroll', function () {
@@ -192,14 +210,14 @@
       var pl = e.target.closest('.post-play');
       if (pl) {
         var vd = VIDEOS[+pl.getAttribute('data-k')];
-        var box = pl.closest('.tab-slide');
+        var box = pl.closest('.tab-foto');
         var src = vd.tipo === 'yt'
           ? 'https://www.youtube.com/embed/' + vd.id + '?autoplay=1&playsinline=1&rel=0'
           : 'https://drive.google.com/file/d/' + vd.id + '/preview';
         box.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vídeo da 1ª edição"></iframe>';
         return;
       }
-      var f = e.target.closest('.tab-slide-foto');
+      var f = e.target.closest('.tab-foto[data-i]');
       if (f) abre(+f.getAttribute('data-i'), f);
     }, true);
   }

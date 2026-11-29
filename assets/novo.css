@@ -491,3 +491,36 @@ header.nav .nav-brand img,header.nav.solid .nav-brand img{height:42px;transition
 .tab-foto,.post-foto{text-decoration:none;}
 a.tab-foto{display:block;}
 a.post-foto{display:block;}
+
+/* ---------- titulo das marcas: padronizado e em uma linha ---------- */
+.p1-marcas-titulo{font-size:14px;white-space:nowrap;}
+@media (max-width:640px){.p1-marcas-titulo{font-size:12.5px;}}
+
+/* ---------- trabalhe conosco ---------- */
+.trabalhe{padding-block:clamp(36px,5vw,56px);border-top:1px solid var(--line);}
+.trab-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;}
+.trab-texto{flex:1 1 360px;min-width:0;}
+.trab-texto h2{font-size:clamp(20px,2.6vw,26px);margin-top:8px;color:var(--ink);}
+.trab-texto p{margin-top:8px;font-size:14.5px;color:var(--ink-dim);}
+@media (max-width:640px){.trab-box .btn{width:auto;}}
+
+/* ---------- 1a edicao (Perola Tropical): fundo terracota com folhagem ---------- */
+#perola-galeria.perola{background:linear-gradient(rgba(74,22,22,.28),rgba(74,22,22,.28)),url('edicoes/bg-perola.webp') center/cover no-repeat;border-color:rgba(255,255,255,.12);}
+#perola-galeria .p1-marcas{border-top-color:rgba(255,255,255,.22);}
+
+/* ---------- 2a edicao (Circuito das Estacoes): fundo holografico azul ---------- */
+#circuito-galeria.perola{background:url('edicoes/bg-circuito.webp') center top/cover no-repeat;border-color:rgba(255,255,255,.4);color:#1c2559;}
+#circuito-galeria .eyebrow{color:#4b3fd1;}
+#circuito-galeria .eyebrow::before{background:linear-gradient(135deg,#7a5cff,#2fb4ff);}
+#circuito-galeria .lede{color:rgba(28,37,89,.88);}
+#circuito-galeria .btn-ghost{border-color:rgba(28,37,89,.35);color:#1c2559;background:rgba(255,255,255,.6);}
+#circuito-galeria .btn-ghost:hover{border-color:#1c2559;background:rgba(255,255,255,.85);}
+#circuito-galeria .dica-titulo{color:#1c2559;}
+#circuito-galeria .dica-sub{color:rgba(28,37,89,.8);}
+#circuito-galeria .fone-legenda{color:rgba(28,37,89,.75);}
+#circuito-galeria .fone-legenda b{color:#1c2559;}
+#circuito-galeria .p1-marcas{border-top-color:rgba(28,37,89,.2);}
+#circuito-galeria .p1-marcas-titulo{color:#1c2559;}
+#circuito-galeria .p1-marcas .marquee-track img{filter:brightness(0);opacity:.72;}
+#circuito-galeria .fone,#circuito-galeria .tablet{box-shadow:0 26px 50px rgba(40,50,120,.35),inset 0 0 0 2px #3a2a20;}
+#circuito-galeria .lede,#circuito-galeria .dica-titulo,#circuito-galeria .dica-sub,#circuito-galeria .fone-legenda{text-shadow:0 0 14px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.7);}

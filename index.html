@@ -13,15 +13,15 @@
 <script>(function(){if('scrollRestoration' in history){history.scrollRestoration='manual';}if(location.hash){history.replaceState(null,'',location.pathname+location.search);}window.scrollTo(0,0);function toTop(){window.scrollTo(0,0);}window.addEventListener('load',toTop);window.addEventListener('pageshow',toTop);})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Soul Experience: uma manhã de bem-estar, atividade física e experiências sensoriais em Fortaleza. 2ª edição em 28 de novembro de 2026, no Iguatemi Bosque. Garanta seu ingresso.">
+<meta name="description" content="Soul Experience: experiências de bem-estar, atividade física e conexão em Fortaleza. A 3ª edição está em construção. Entre na lista de espera e saia na frente.">
 <link rel="canonical" href="https://soulexperience.vivasso.com.br/">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
 <title>Soul Experience</title>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soul Experience">
-<meta property="og:title" content="Soul Experience · Segunda edição: Circuito das Estações">
-<meta property="og:description" content="Uma manhã de bem-estar, atividade física e experiências sensoriais em Fortaleza. 2ª edição em 28 de novembro de 2026, no Iguatemi Bosque. Garanta seu ingresso.">
+<meta property="og:title" content="Soul Experience · 3ª edição em breve">
+<meta property="og:description" content="Experiências de bem-estar, atividade física e conexão em Fortaleza. A 3ª edição está em construção. Entre na lista de espera e saia na frente.">
 <meta property="og:image" content="https://soulexperience.vivasso.com.br/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -29,37 +29,20 @@
 <meta property="og:url" content="https://soulexperience.vivasso.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Soul Experience · Segunda edição: Circuito das Estações">
-<meta name="twitter:description" content="Uma manhã de bem-estar, atividade física e experiências sensoriais em Fortaleza. 2ª edição em 28 de novembro de 2026, no Iguatemi Bosque. Garanta seu ingresso.">
+<meta name="twitter:title" content="Soul Experience · 3ª edição em breve">
+<meta name="twitter:description" content="Experiências de bem-estar, atividade física e conexão em Fortaleza. A 3ª edição está em construção. Entre na lista de espera e saia na frente.">
 <meta name="twitter:image" content="https://soulexperience.vivasso.com.br/assets/og-image.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "Soul Experience · Segunda edição: Circuito das Estações",
-  "startDate": "2026-11-28T06:00:00-03:00",
-  "endDate": "2026-11-28T09:30:00-03:00",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place",
-    "name": "Iguatemi Bosque",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Fortaleza",
-      "addressRegion": "CE",
-      "addressCountry": "BR"
-    }
-  },
-  "image": ["https://soulexperience.vivasso.com.br/assets/og-image.png"],
-  "description": "O Soul Experience é um evento de bem-estar da Vivasso: uma manhã com um circuito de estações de atividade física, cada uma com um momento LoveNuts, terminando com uma atividade surpresa e premiação especial. Ingressos limitados.",
-  "organizer": {
-    "@type": "Organization",
-    "name": "Vivasso",
-    "email": "souvivasso@gmail.com",
-    "url": "https://soulexperience.vivasso.com.br/"
-  }
+  "@type": "Organization",
+  "name": "Soul Experience",
+  "url": "https://soulexperience.vivasso.com.br/",
+  "logo": "https://soulexperience.vivasso.com.br/assets/og-image.png",
+  "description": "O Soul Experience é um evento de bem-estar da Vivasso, em Fortaleza. Cada edição tem nome, identidade e experiências próprias. A 3ª edição está em construção.",
+  "email": "souvivasso@gmail.com",
+  "parentOrganization": {"@type": "Organization", "name": "Vivasso", "url": "https://soulexperience.vivasso.com.br/"}
 }
 </script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -221,7 +204,7 @@
 
   /* ---------- NAV ---------- */
   header.nav{
-    position:fixed;top:40px;left:0;right:0;
+    position:fixed;top:0;left:0;right:0;
     z-index:500;
     padding-block: calc(14px + env(safe-area-inset-top,0px)*0) 14px;
     background:rgba(36,24,17,.90);
@@ -619,6 +602,28 @@
   .edicoes-card.expandable{cursor:pointer;transition:border-color .2s,box-shadow .2s;}
   .edicoes-card.expandable:hover{border-color:var(--violet);box-shadow:0 12px 28px rgba(90,55,25,.14);}
   @media (max-width:640px){.edicoes-card{flex-direction:column;align-items:stretch;}.edicoes-card img{width:100%;height:180px;}}
+
+
+  /* ---------- JANELA DA 2a EDICAO ---------- */
+  .ed-modal{position:fixed;inset:0;z-index:3000;background:var(--bg);display:flex;flex-direction:column;}
+  .ed-modal[hidden]{display:none;}
+  .ed-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+  .ed-close{position:fixed;top:14px;right:14px;z-index:3010;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(36,24,17,.82);color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  .ed-close:hover{border-color:#fff;}
+  .ed-top{padding-top:clamp(72px,10vw,110px);}
+  .ed-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;}
+  .ed-top .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.08);}
+  .ed-top .btn-ghost:hover{border-color:#fff;}
+  .ed-soon{margin-top:18px;font-size:13.5px;color:rgba(250,240,225,.62);}
+  .ed-next{margin-top:44px;text-align:center;}
+  .ed-next p{font-family:'Unbounded',sans-serif;font-size:clamp(16px,2.4vw,20px);font-weight:700;color:#fff;margin-bottom:18px;}
+  .ed-sec{border-top:1px solid var(--line);}
+  #terceira-edicao .interesse-contact a{color:var(--ink);}
+  /* cartao da 3a edicao */
+  .edicoes-soon-art{width:160px;height:160px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#241811 0%,#A35B29 100%);color:#F7E3B5;font-family:'Unbounded',sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em;}
+  .edicoes-card.soon{border-style:dashed;border-color:var(--violet);}
+  .edicoes-card .link a{color:inherit;text-decoration:none;}
+  @media (max-width:640px){.edicoes-soon-art{width:100%;height:120px;}}
 
   /* ---------- PEROLA GALLERY ---------- */
   #perola-galeria{max-height:0;opacity:0;overflow:hidden;padding-block:0;transition:max-height .5s ease, opacity .4s ease, padding-block .4s ease;}
@@ -1573,11 +1578,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 <!-- ================= NAV ================= -->
 <div class="sticky-head">
-  <div class="countdown-bar" id="countdownBar">
-    <span>O Soul Experience chega em <span class="countdown-bar-time" id="countdownBarTime">--d --h --m --s</span></span>
-    <span class="countdown-bar-urgency bf-hide"><i class="urg-dot"></i>VAGAS ENCERRADAS! Entre na lista de espera da 3ª edição</span>
-    <span class="countdown-bar-urgency bf-only">BLACK FRIDAY SOUL · R$ 69,99 · só até quinta, 19/11</span>
-  </div>
 <header class="nav" id="siteNav">
   <div class="wrap nav-inner">
     <a href="#top" class="nav-brand"><img src="assets/logo-soul-nav.png" alt="Soul Experience"></a>
@@ -1585,7 +1585,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <a href="#evento">Evento</a>
       <a href="#sobre">Sobre</a>
       <a href="#edicoes">Edições</a>
-      <a href="#cronograma">Cronograma</a>
       <a href="#terceira-edicao">Lista de espera</a>
     </nav>
     <div class="nav-right">
@@ -1600,7 +1599,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <a href="#evento">Evento</a>
     <a href="#sobre">Sobre</a>
     <a href="#edicoes">Edições</a>
-    <a href="#cronograma">Cronograma</a>
     <a href="#terceira-edicao">Lista de espera da 3ª edição</a>
   </div>
 </header>
@@ -1610,41 +1608,16 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <!-- ================= HERO ================= -->
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
-  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
     <span class="logo-mark lg" id="heroLogo"><img src="assets/logo-soul-white.png" alt="Soul Experience"></span>
-    <div class="bf-hero bf-only" aria-label="Black Friday Soul Experience">
-      <span class="bf-hero-kicker">Promoção relâmpago</span>
-      <h2 class="bf-hero-title"><span>Black</span><span class="bf-y">Friday</span></h2>
-      <p class="bf-hero-sub">A Black Friday vai <b>só até 19/11</b>. Garanta seu ingresso do Soul Experience.</p>
-      <div class="bf-hero-price"><small>Ingresso por apenas</small><b>R$ 69,99</b></div>
-      <div class="bf-hero-chips"><span>Só até quinta, 19/11</span></div>
-    </div>
     <span class="hero-date">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-      28 de novembro de 2026 · 06h às 09h30
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      3ª edição · em breve
     </span>
-    <h1 class="hero-tagline">Segunda edição: Circuito das Estações</h1>
-    <p class="hero-sub">Um circuito de 5 estações de <span class="nw">bem-estar</span> e movimento, em Fortaleza. Venha viver essa experiência com a gente.</p>
-    <p class="bf-hide urg-pill"><i class="urg-dot"></i>VAGAS ENCERRADAS</p>
+    <h1 class="hero-tagline">Terceira edição, em breve</h1>
+    <p class="hero-sub">Estamos construindo a próxima experiência de <span class="nw">bem-estar</span> do Soul Experience, em Fortaleza. Entre na lista de espera e saia na frente.</p>
     <div class="hero-cta">
-      <a href="#terceira-edicao" class="btn btn-primary" id="heroCtaBtn">Entrar na lista de espera da 3ª edição</a>
-    </div>
-    <div class="hero-support">
-      <div class="hero-support-group">
-        <span>Com o apoio de</span>
-        <div class="hero-support-logos">
-          <img src="assets/bodytech-logo.svg" alt="Bodytech">
-          <img src="assets/iguatemi-bosque-logo.png" alt="Iguatemi Bosque">
-        </div>
-      </div>
-      <div class="hero-support-group">
-        <span>Assinado por</span>
-        <div class="hero-support-logos">
-          <img src="assets/lovenuts/lovenuts-logo.png" alt="LoveNuts">
-          <img class="hs-rowa" src="assets/brands/rowa-rose.png" alt="Rowa">
-        </div>
-      </div>
+      <a href="#terceira-edicao" class="btn btn-primary" id="heroCtaBtn">Entrar na lista de espera</a>
     </div>
   </div>
 </section>
@@ -1684,78 +1657,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       </div>
     </div>
 
-    <div style="margin-top:56px;">
-      <span class="eyebrow">Segunda edição · com apoio LoveNuts</span>
-      <img src="assets/circuito-logo-white.png" alt="Circuito das Estações" class="circuito-logo">
-      <p class="lede" style="margin-top:14px;"><strong>Cada estação, um momento.</strong> Estruturado como um circuito de estações, cada um com um momento e para cada momento uma LoveNuts, unindo movimento, sabor e descoberta. No fechamento, todo mundo se encontra numa atividade surpresa, com premiação especial.</p>
-    </div>
-
-    <p style="margin-top:32px;font-size:14px;font-weight:700;color:#F3D9B4;text-align:left;">Clique na atividade e veja mais detalhes.</p>
-    <div class="stations">
-      <a class="station station-mix station-dark" href="estacoes.html#bike" data-station="bike" style="background:#f8a76c;">
-        <div class="station-photo" style="background-image:url('assets/stations/bike.jpg');"></div>
-        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M208,116a43.66,43.66,0,0,0-18.62,4.15L159,68h33a12,12,0,0,1,12,12,4,4,0,0,0,8,0,20,20,0,0,0-20-20H152a4,4,0,0,0-3.46,6L163.7,92H97L79.46,62A4,4,0,0,0,76,60H48a4,4,0,0,0,0,8H73.7L89.89,95.76,70.57,122.25A44.21,44.21,0,1,0,77,127L94.29,103.3,128.54,162a4,4,0,0,0,3.46,2,4.11,4.11,0,0,0,2-.54,4,4,0,0,0,1.44-5.48l-33.83-58h66.74l14.11,24.19A44,44,0,1,0,208,116ZM84,160a36,36,0,1,1-18.16-31.25L44.77,157.64a4,4,0,0,0,6.46,4.72l21.07-28.9A35.92,35.92,0,0,1,84,160Zm124,36a36,36,0,0,1-21.47-64.88l18,30.9a4,4,0,0,0,3.46,2,4.11,4.11,0,0,0,2-.54,4,4,0,0,0,1.44-5.48l-18-30.89A36,36,0,1,1,208,196Z"/></svg>
-        <div class="station-tag">Bike</div>
-        <div class="name">Estação Acelera</div>
-        <div class="desc">Pedalada que acorda o corpo e acelera o dia</div>
-      </a>
-      <a class="station station-mix station-dark" href="estacoes.html#wolffit" data-station="wolffit" style="background:#9a8069;">
-        <div class="station-photo" style="background-image:url('assets/stations/wolffit.jpg');"></div>
-        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M248,124H236V88a12,12,0,0,0-12-12H204V64a12,12,0,0,0-12-12H168a12,12,0,0,0-12,12v60H100V64A12,12,0,0,0,88,52H64A12,12,0,0,0,52,64V76H32A12,12,0,0,0,20,88v36H8a4,4,0,0,0,0,8H20v36a12,12,0,0,0,12,12H52v12a12,12,0,0,0,12,12H88a12,12,0,0,0,12-12V132h56v60a12,12,0,0,0,12,12h24a12,12,0,0,0,12-12V180h20a12,12,0,0,0,12-12V132h12a4,4,0,0,0,0-8ZM32,172a4,4,0,0,1-4-4V88a4,4,0,0,1,4-4H52v88Zm60,20a4,4,0,0,1-4,4H64a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4H88a4,4,0,0,1,4,4Zm104,0a4,4,0,0,1-4,4H168a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4h24a4,4,0,0,1,4,4Zm32-24a4,4,0,0,1-4,4H204V84h20a4,4,0,0,1,4,4Z"/></svg>
-        <div class="station-tag">WolfFit</div>
-        <div class="name">Estação Movimento</div>
-        <div class="desc">Treino em grupo que energiza todo mundo</div>
-      </a>
-      <a class="station station-mix station-dark" href="estacoes.html#yoga" data-station="yoga" style="background:#52bc72;">
-        <div class="station-photo" style="background-image:url('assets/stations/yoga.jpg');"></div>
-        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M242.37,123.65a11.54,11.54,0,0,0-7.08-5.46A71.5,71.5,0,0,0,209,116.52c5.48-21.46,2.38-38.36-.75-48a12.16,12.16,0,0,0-14.16-8.19,82.85,82.85,0,0,0-31,14.17,91.06,91.06,0,0,0-27.9-36,11.91,11.91,0,0,0-14.44,0,91.06,91.06,0,0,0-27.9,36,82.92,82.92,0,0,0-31-14.17,12.16,12.16,0,0,0-14.16,8.19c-3.13,9.68-6.23,26.58-.75,48a71.5,71.5,0,0,0-26.26,1.67,11.54,11.54,0,0,0-7.08,5.46,12,12,0,0,0-1.2,9.22c3.24,12,13.2,34.81,43.52,52.92S113.45,204,128,204s41.61,0,72.07-18.21,40.28-40.93,43.52-52.92A12,12,0,0,0,242.37,123.65ZM195.8,68.11A4.2,4.2,0,0,1,200.67,71c4,12.5,8,38.35-10.77,71-10.45,18.19-25.11,32.2-38.11,41.44C162,170,172,149.24,172,119.19a113.35,113.35,0,0,0-5.88-37A75.28,75.28,0,0,1,195.8,68.11ZM55.33,71a4.19,4.19,0,0,1,4.87-2.84A75.28,75.28,0,0,1,89.88,82.19a113.35,113.35,0,0,0-5.88,37c0,30.05,10,50.82,20.21,64.23-13-9.24-27.66-23.25-38.11-41.44C47.32,109.3,51.29,83.45,55.33,71Zm4.72,108c-27.9-16.67-37-37.32-39.9-48.15a4,4,0,0,1,.41-3.13,3.59,3.59,0,0,1,2.21-1.73,64.62,64.62,0,0,1,26.73-1,123.48,123.48,0,0,0,9.66,21c13.28,23.1,32.66,39.67,48.27,49.11A116.34,116.34,0,0,1,60.05,178.93Zm68,16.34a75.75,75.75,0,0,1-17.08-16.4C98.37,162.58,92,142.5,92,119.19c0-44.25,23.49-66.75,33.59-74.36a4,4,0,0,1,4.82,0C140.51,52.44,164,74.94,164,119.19c0,23.31-6.37,43.39-18.92,59.68A75.75,75.75,0,0,1,128,195.27Zm107.85-64.49c-2.92,10.83-12,31.48-39.9,48.15a116.34,116.34,0,0,1-47.38,16.15c15.61-9.44,35-26,48.27-49.11a123.48,123.48,0,0,0,9.66-21,64.45,64.45,0,0,1,26.73,1,3.59,3.59,0,0,1,2.21,1.73A4,4,0,0,1,235.85,130.78Z"/></svg>
-        <div class="station-tag">Yoga</div>
-        <div class="name">Estação Equilíbrio</div>
-        <div class="desc">Uma pausa que acalma corpo e mente</div>
-      </a>
-      <a class="station station-mix station-dark" href="estacoes.html#dance" data-station="dance" style="background:#bccc8b;">
-        <div class="station-photo" style="background-image:url('assets/stations/dance.jpg');"></div>
-        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M128,28A100,100,0,1,0,228,128,100.11,100.11,0,0,0,128,28Zm0,192a92,92,0,1,1,92-92A92.1,92.1,0,0,1,128,220Zm0-152a60.07,60.07,0,0,0-60,60,4,4,0,0,1-8,0,68.07,68.07,0,0,1,68-68,4,4,0,0,1,0,8Zm68,60a68.07,68.07,0,0,1-68,68,4,4,0,0,1,0-8,60.07,60.07,0,0,0,60-60,4,4,0,0,1,8,0Zm-40,0a28,28,0,1,0-28,28A28,28,0,0,0,156,128Zm-48,0a20,20,0,1,1,20,20A20,20,0,0,1,108,128Z"/></svg>
-        <div class="station-tag">Dance Mix</div>
-        <div class="name">Estação Ritmo</div>
-        <div class="desc">Dança que solta o corpo e contagia todo mundo</div>
-      </a>
-      <a class="station station-mix station-dark" href="estacoes.html#aerobox" data-station="aerobox" style="background:#c47a6a;">
-        <div class="station-photo" style="background-image:url('assets/stations/aerobox.jpg');"></div>
-        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M168,20H120A52.06,52.06,0,0,0,68,72v4H56a28,28,0,0,0-28,28v29.19a12,12,0,0,0,2.63,7.5c.1.12.2.24.31.35L68,177.67V216a12,12,0,0,0,12,12H192a12,12,0,0,0,12-12V176.56l15.54-54.38a12.34,12.34,0,0,0,.46-3.3V72A52.06,52.06,0,0,0,168,20Zm44,98.88a4.11,4.11,0,0,1-.15,1.1l-15.7,54.92A4.11,4.11,0,0,0,196,176v40a4,4,0,0,1-4,4H80a4,4,0,0,1-4-4V176a4,4,0,0,0-1.19-2.84L36.76,135.54a4,4,0,0,1-.76-2.35V104A20,20,0,0,1,56,84H68v20a4,4,0,0,0,8,0V72a44.05,44.05,0,0,1,44-44h48a44.05,44.05,0,0,1,44,44Zm-42.21,44.7L145,176l24.84,12.42a4,4,0,0,1-3.58,7.16L136,180.47l-30.21,15.11a4,4,0,1,1-3.58-7.16L127.05,176l-24.84-12.42a4,4,0,1,1,3.58-7.16L136,171.53l30.21-15.11a4,4,0,0,1,3.58,7.16Z"/></svg>
-        <div class="station-tag">Aerobox</div>
-        <div class="name">Estação Força</div>
-        <div class="desc">Boxe funcional que libera energia e tensão</div>
-      </a>
-      <a class="station" href="estacoes.html#corrida" data-station="corrida">
-        <svg width="30" height="30" viewBox="0 0 256 256" fill="#A6683F"><path d="M128,24l20,64l64,20l-64,20l-20,64l-20,-64l-64,-20l64,-20Z"/></svg>
-        <div class="station-tag">Surpresa</div>
-        <div class="name">Atividade Surpresa</div>
-        <div class="desc">Todo mundo participa e ganha um brinde LoveNuts</div>
-      </a>
-    </div>
-    <div class="station-detail" id="stationDetail"></div>
-    <div class="more-bars">
-      <h3 class="more-bars-title">Conheça também outras barras LoveNuts</h3>
-      <div class="more-bars-grid">
-        <div class="more-bar">
-          <img src="assets/lovenuts/barra-banana-canela-h.webp" alt="LoveNuts Banana e Canela" loading="lazy">
-          <div class="more-bar-body">
-            <div class="more-bar-name">Banana e Canela</div>
-            <div class="more-bar-desc">Barra de nuts com banana e canela, sem adição de açúcares.</div>
-            <a class="sd-product-buy" href="https://www.emporiodunorte.com.br/produtos/barra-de-nuts-banana-e-canela-30g-love-nuts-1rof5/" target="_blank" rel="noopener" onclick="if(window.clarity){clarity('event','lovenuts_buy_click');clarity('set','lovenuts_product','LoveNuts Banana e Canela');}">Comprar / saiba mais</a>
-          </div>
-        </div>
-        <div class="more-bar">
-          <img src="assets/lovenuts/barra-cranberry-whey-h.webp" alt="LoveNuts Castanha de Caju e Cranberry" loading="lazy">
-          <div class="more-bar-body">
-            <div class="more-bar-name">Castanha de Caju e Cranberry</div>
-            <div class="more-bar-desc">Barra proteica com whey protein e cranberry.</div>
-            <a class="sd-product-buy" href="https://www.emporiodunorte.com.br/produtos/barra-de-castanha-de-caju-e-cranberry-60g-love-nuts/" target="_blank" rel="noopener" onclick="if(window.clarity){clarity('event','lovenuts_buy_click');clarity('set','lovenuts_product','LoveNuts Castanha de Caju e Cranberry');}">Comprar / saiba mais</a>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1796,14 +1697,24 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <p class="lede">O Soul Experience nunca se repete. Cada edição explora um universo diferente do wellness.</p>
     </div>
     <div class="edicoes-grid">
+      <div class="edicoes-card soon" id="edicoesTerceiraCard">
+        <div class="edicoes-soon-art" aria-hidden="true">3ª</div>
+        <div class="content">
+          <span class="edicoes-badge atual">3ª edição · em breve</span>
+          <h3>Em construção</h3>
+          <div class="meta">Data e local a anunciar</div>
+          <p>Estamos preparando a próxima experiência do Soul Experience. Entre na lista de espera e receba as novidades e o ingresso em primeira mão.</p>
+          <span class="link"><a href="#terceira-edicao">Entrar na lista de espera →</a></span>
+        </div>
+      </div>
       <div class="edicoes-card expandable" id="edicoesCircuitoCard">
         <img src="assets/iguatemi-bosque.webp" alt="Circuito das Estações">
         <div class="content">
-          <span class="edicoes-badge atual">2ª edição · 28 nov 2026</span>
+          <span class="edicoes-badge realizada">2ª edição · 28 nov 2026</span>
           <h3>Circuito das Estações</h3>
           <div class="meta">Iguatemi Bosque, Fortaleza</div>
-          <p>Um circuito de 5 estações de atividade física, cada uma com um momento LoveNuts, terminando com uma atividade surpresa e premiação especial.</p>
-          <span class="link">Ver o local do evento ↓</span>
+          <p>Um circuito de 5 estações de atividade física, cada uma com um momento LoveNuts, terminando com uma atividade surpresa e premiação especial. Veja as atividades, o cronograma e o local.</p>
+          <span class="link">Ver como foi ↗</span>
         </div>
       </div>
       <div class="edicoes-card expandable" id="edicoesPerolaCard">
@@ -1937,76 +1848,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<!-- ================= CRONOGRAMA ================= -->
-<section id="cronograma" class="cronograma-dark" style="background:linear-gradient(160deg, #241811 0%, #4A2C1C 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Linha do tempo</span>
-      <h2 class="section-title">Cronograma do evento</h2>
-      <p class="lede">3h30 de circuito, do amanhecer ao encerramento.</p>
-    </div>
-    <div class="timeline">
-      <div class="tl-item"><span class="dot"></span><div class="time">06:00</div><div class="title">Abertura</div><div class="desc">Welcome kit e recepção dos convidados</div></div>
-      <div class="tl-item"><span class="dot"></span><div class="time">06:15</div><div class="title">Bate-papo</div><div class="desc">Roda de conversa com as nutricionistas parceiras</div></div>
-      <div class="tl-item"><span class="dot"></span><div class="time">06:30</div><div class="title">Circuito livre</div><div class="desc">Estações abertas, cada uma com profissional especializado e amostras LoveNuts pelo percurso</div></div>
-      <div class="tl-item"><span class="dot"></span><div class="time">08:45</div><div class="title">Revelação</div><div class="desc">Lançamento surpresa da 6ª estação e do novo produto LoveNuts</div></div>
-      <div class="tl-item"><span class="dot"></span><div class="time">09:15</div><div class="title">Fechamento simbólico</div><div class="desc">Música e distribuição dos prêmios finais</div></div>
-      <div class="tl-item"><span class="dot"></span><div class="time">09:30</div><div class="title">Encerramento</div><div class="desc">Fim da 2ª edição do Soul Experience</div></div>
-    </div>
-    <div class="cronograma-notes">
-      <div class="cronograma-note">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <div>
-          <div class="note-title">Chegue no horário</div>
-          <div class="note-text">A abertura é às 06h. Chegar no horário garante que você participe de todas as estações e do circuito completo.</div>
-        </div>
-      </div>
-      <div class="cronograma-note">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3L3 7l2 3 2-2v13h10V8l2 2 2-3-6-4-3 2-3-2z"/></svg></div>
-        <div>
-          <div class="note-title">Dress code: as cores das estações</div>
-          <div class="note-text">Venha com roupa de treino em qualquer uma das cores LoveNuts: laranja, marrom, verde, verde-pistache ou terracota.</div>
-          <div class="color-dots">
-            <span style="background:#f68e43;"></span>
-            <span style="background:#6B4423;"></span>
-            <span style="background:#009C30;"></span>
-            <span style="background:#9CB454;"></span>
-            <span style="background:#A83C24;"></span>
-          </div>
-        </div>
-      </div>
-      <div class="cronograma-note">
-        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.2a3.2 3.2 0 0 1 0 6.2M20.5 20c0-3-1.9-5.5-4.5-6.3"/></svg></div>
-        <div>
-          <div class="note-title">Vagas por atividade</div>
-          <div class="note-text">Cada estação terá duas sessões: a primeira é reservada por nome no momento da compra do ingresso no Sympla, e a segunda é livre. Ou seja, cada pessoa participa de até 2 modalidades ao longo da manhã, encerrando com a atividade surpresa.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= LOCAL (placeholder) ================= -->
-<section id="local">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Onde acontece</span>
-      <h2 class="section-title">Iguatemi Bosque</h2>
-      <p class="lede">A 2ª edição acontece na área externa do Iguatemi Bosque, na saída da Zara, em Fortaleza. Um dos shoppings mais conhecidos e frequentados da cidade, com estrutura completa e fácil acesso.</p>
-    </div>
-    <div class="local-photo">
-      <img src="assets/iguatemi-bosque.webp" alt="Área externa do Iguatemi Bosque">
-      <div class="local-photo-logo"><img src="assets/iguatemi-bosque-logo.png" alt="Iguatemi Bosque"></div>
-    </div>
-    <div class="benefit-highlight">
-      <div>
-        <div class="benefit-title">Fácil acesso, num endereço de referência</div>
-        <div class="benefit-text">O Iguatemi Bosque é um dos endereços mais reconhecidos de Fortaleza, com estacionamento fácil e estrutura completa pra você chegar tranquilo e aproveitar a manhã.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= COORDENACAO ================= -->
 <section id="coordenacao" style="background:var(--panel-lav);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
@@ -2096,16 +1937,16 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
     <div class="faq-list">
       <details class="faq-item">
+        <summary>Quando será a 3ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">A 3ª edição está em construção e a data ainda não foi definida. Entre na lista de espera nesta página e receba as novidades em primeira mão.</p>
+      </details>
+      <details class="faq-item">
         <summary>Onde compro meu ingresso?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">As vagas da 2ª edição estão encerradas. Entre na lista de espera da 3ª edição nesta página e receba o ingresso em primeira mão.</p>
+        <p class="a">Os ingressos da 3ª edição ainda não estão à venda. Quem está na lista de espera recebe o aviso primeiro, com desconto exclusivo.</p>
       </details>
       <details class="faq-item">
-        <summary>O que está incluso no ingresso?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Participação em 2 das 5 atividades do circuito (a primeira reservada no momento da compra, a segunda livre no dia) mais a atividade surpresa de encerramento, totalizando 3 atividades. Além disso, Welcome Kit com produtos e mimos das marcas parceiras, ativações ao longo do percurso, bate-papo com nutricionistas parceiras e premiação especial na atividade surpresa.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Quantas vagas existem?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">É uma edição seletiva e intimista. As vagas da 2ª edição estão encerradas. Para não perder a próxima, entre na lista de espera da 3ª edição e receba o ingresso em primeira mão.</p>
+        <summary>Como foi a 2ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">A 2ª edição, o Circuito das Estações, aconteceu em 28 de novembro de 2026, no Iguatemi Bosque, em Fortaleza. Veja as atividades, o cronograma e o local na seção "Edições" desta página.</p>
       </details>
     </div>
     <button type="button" class="faq-more-toggle" id="faqMoreToggle" aria-expanded="false" aria-controls="faqMore">
@@ -2114,12 +1955,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </button>
     <div class="faq-list faq-more" id="faqMore">
       <details class="faq-item">
-        <summary>Quando e onde acontece a 2ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">A 2ª edição do Soul Experience acontece no dia 28 de novembro de 2026, das 06h às 09h30, na área externa do Iguatemi Bosque, em Fortaleza.</p>
-      </details>
-      <details class="faq-item">
         <summary>Como funciona o Soul Experience?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">É uma manhã de bem-estar com um circuito de 5 estações de atividade física (Bike, WolfFit, Yoga, Dance Mix e Fit Dance e Aerobox), mais uma atividade surpresa de encerramento, cada uma com profissionais acompanhando. No fechamento, todo mundo participa da atividade surpresa, com premiação especial.</p>
+        <p class="a">É um evento de bem-estar que reúne atividade física, marcas parceiras e conexão entre as pessoas. Cada edição tem nome, identidade visual e experiências próprias. Na 2ª edição foram 5 estações de atividade física, mais uma atividade surpresa de encerramento, cada uma com profissionais acompanhando.</p>
       </details>
       <details class="faq-item">
         <summary>Quem coordena o evento?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -2127,11 +1964,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       </details>
       <details class="faq-item">
         <summary>Como foi a 1ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">A 1ª edição, Pérola Tropical, aconteceu em 21 de agosto no Sunrise Beach Club, em Fortaleza, reunindo marcas, influenciadores e convidados numa manhã de bem-estar. Você pode ver fotos e vídeos na seção "Edições" desta página.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Preciso levar algo?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Venha com roupa confortável pra atividade física e disposição pra participar das estações. Qualquer detalhe adicional (garrafa de água, tênis, etc.) a gente confirma mais perto da data por aqui e pelas redes.</p>
+        <p class="a">A 1ª edição, Pérola Tropical, aconteceu em 21 de agosto no Sunrise Beach Club, em Fortaleza, reunindo marcas, influenciadores e convidados numa noite de bem-estar. Você pode ver fotos e vídeo na seção "Edições" desta página.</p>
       </details>
     </div>
   </div>
@@ -2142,9 +1975,9 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <!-- ================= LISTA DE ESPERA 3a EDICAO ================= -->
 <section id="terceira-edicao" style="border-top:1px solid var(--line);background:var(--panel-lav);">
   <div class="wrap" style="max-width:620px;text-align:center;">
-    <span class="eyebrow">Vagas encerradas</span>
-    <h2 class="section-title" style="font-size:clamp(22px,3vw,28px);margin-top:10px;">Vagas encerradas! Quer participar da nossa próxima edição?</h2>
-    <p class="lede" style="margin-inline:auto;margin-top:10px;">Se você não conseguiu participar desta edição, entre na lista de espera e receba o ingresso da 3ª edição em primeira mão, antes de todo mundo e com desconto exclusivo. Assim você não perde a próxima.</p>
+    <span class="eyebrow">3ª edição · em breve</span>
+    <h2 class="section-title" style="font-size:clamp(22px,3vw,28px);margin-top:10px;">A terceira edição está em construção</h2>
+    <p class="lede" style="margin-inline:auto;margin-top:10px;">Entre na lista de espera e receba as novidades e o ingresso da 3ª edição em primeira mão, antes de todo mundo e com desconto exclusivo. Assim você não perde a próxima.</p>
     <button type="button" class="btn btn-primary" id="waitlistOpenBtn">Quero entrar na lista de espera</button>
 
     <form class="waitlist-form" id="waitlistForm" style="display:none;">
@@ -2187,62 +2020,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <strong>Prontinho! 🎉</strong>
       <span>Você está na lista de espera da 3ª edição. A gente avisa em primeira mão, com desconto exclusivo.</span>
     </div>
-  </div>
-</section>
-
-<!-- ================= INGRESSOS + CONTATO (final) ================= -->
-<div class="bf-strip" aria-hidden="true"><div class="bf-tape-track"><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i></div></div>
-<section id="ingressos" style="border-top:1px solid var(--line);">
-  <div class="wrap">
-    <div class="urg-banner bf-hide"><b>Vagas encerradas!</b><span>Todas as vagas da 2ª edição foram preenchidas.</span></div>
-    <div class="bf-ticket bf-only"><b class="big">Black Friday Soul</b><b class="bf-ticket-price">R$ 69,99</b><span>Só até quinta, 19/11. Depois desse dia o preço da Black Friday acaba.</span></div>
-    <div class="section-head center">
-      <span class="eyebrow">Segunda edição · Circuito das Estações</span>
-      <h2 class="section-title">Garanta seu ingresso</h2>
-      <p class="lede bf-hide">As vagas da 2ª edição estão encerradas. Entre na lista de espera e receba em primeira mão o ingresso da 3ª edição.</p>
-      <p class="lede bf-only">Preço de Black Friday, válido só até 19/11. Os ingressos são vendidos pelo Sympla.</p>
-    </div>
-
-    <div class="pricing single">
-      <div class="price-card featured">
-        <div class="quota urg-quota bf-hide"><i class="urg-dot"></i>VAGAS ENCERRADAS</div>
-        <div class="quota bf-only">2º lote · valor original</div>
-        <div class="tier-name">Ingresso · Segunda edição</div>
-        <div class="price">Esgotado</div>
-        <div class="bf-orig bf-only">Valor original do 2º lote. Na Black Friday: <b>R$ 69,99</b>, só até 19/11</div>
-        <div class="price-list">
-          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Participação em 2 das 5 atividades do circuito + atividade surpresa de encerramento</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Welcome Kit com produtos e mimos das marcas parceiras</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ativações e brindes ao longo de todo o percurso</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bate-papo com nutricionistas parceiras</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Uma manhã inteira de bem-estar e conexão com outras pessoas</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Premiação especial na atividade surpresa</div>
-        </div>
-        <a class="btn btn-primary" href="#terceira-edicao">Entrar na lista de espera da 3ª edição</a>
-        <div class="ticket-info" style="margin-top:22px;">
-          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 28 de novembro de 2026 · 06h às 09h30</div>
-          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Iguatemi Bosque, Fortaleza</div>
-          <div class="ticket-detail bf-hide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.2a3.2 3.2 0 0 1 0 6.2M20.5 20c0-3-1.9-5.5-4.5-6.3"/></svg> Vagas encerradas · todos os ingressos foram preenchidos</div>
-        </div>
-        <span class="ticket-note bf-hide" style="display:block;margin-top:10px;">Vendas encerradas · lista de espera aberta para a 3ª edição</span>
-        <span class="ticket-note bf-only" style="margin-top:10px;">Vendas pelo Sympla · preço de Black Friday só até 19/11</span>
-      </div>
-    </div>
-
-    <div class="meia-info">
-      <strong>Meia-entrada e acessibilidade</strong>
-      Seguimos a Lei nº 12.933/2013. Têm direito à meia-entrada estudantes, pessoas com deficiência (e acompanhante, quando necessário) e jovens de 15 a 29 anos de baixa renda. Pessoas idosas também têm desconto, conforme o Estatuto da Pessoa Idosa (Lei nº 10.741/2003). Se a pessoa com deficiência precisar de acompanhante, ele também tem direito à meia-entrada, mas o ingresso dele deve ser comprado e pago, não é gratuito. A lei limita a meia-entrada a 40% dos ingressos do evento e exige comprovação do direito. Para solicitar, <a href="https://wa.me/558597712114?text=Oi!%20Quero%20saber%20sobre%20a%20meia-entrada%20do%20Soul%20Experience." target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.
-    </div>
-
-    <div class="countdown" id="eventCountdown">
-      <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">dias</span></div>
-      <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">horas</span></div>
-      <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">min</span></div>
-      <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">seg</span></div>
-    </div>
-    <p class="countdown-caption">até a 2ª edição do Soul Experience, 28 de novembro</p>
-    <p class="launch-reminder">Lembrando: o evento será dia 28 de novembro de 2026. Não perca a data.</p>
-
     <div class="interesse-contact" style="justify-content:center;margin-top:36px;">
       <a href="mailto:souvivasso@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> souvivasso@gmail.com</a>
       <a href="https://wa.me/558597712114?text=Oi!%20Estou%20com%20uma%20%C3%BAltima%20d%C3%BAvida%20sobre%20o%20ingresso%20do%20Soul%20Experience." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 0C5.372 0 0 5.373 0 12.004c0 2.116.552 4.192 1.601 6.02L0 24l6.145-1.612c1.759.968 3.744 1.478 5.859 1.478h.001c6.63 0 12.003-5.373 12.003-12.005 0-3.208-1.248-6.223-3.516-8.49C18.226 1.25 15.211.002 12.004 0zm.001 21.999h-.001a9.947 9.947 0 01-5.075-1.393l-.364-.216-3.642.955.972-3.553-.237-.365a9.958 9.958 0 01-1.529-5.416c.001-5.502 4.478-9.979 9.98-9.979 2.665 0 5.171 1.038 7.053 2.922 1.883 1.883 2.92 4.39 2.92 7.055-.004 5.502-4.48 9.979-9.978 9.979z"/></svg> (85) 9771-2114 (WhatsApp)</a>
@@ -2286,7 +2063,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <button class="chat-close" id="chat-close" type="button" aria-label="Fechar assistente"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="chat-body clarity-mask" id="chat-body">
-    <div class="chat-msg bot">Oi! Eu sou o João Victor 👋 Sou o atendente virtual do Soul Experience. Pode perguntar sobre data, local, atividades ou como vai funcionar o Soul Experience. As vagas da 2ª edição estão encerradas, mas você pode entrar na lista de espera da 3ª edição. Se preferir, toque numa das opções abaixo.</div>
+    <div class="chat-msg bot">Oi! Eu sou o João Victor 👋 Sou o atendente virtual do Soul Experience. Pode perguntar sobre data, local, atividades ou como vai funcionar o Soul Experience. A 2ª edição já aconteceu e a 3ª está em construção, mas você pode entrar na lista de espera. Se preferir, toque numa das opções abaixo.</div>
   </div>
   <div class="chat-quick" id="chat-quick">
     <button type="button" data-q="Quando é o evento?">Quando é?</button>
@@ -2312,6 +2089,194 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   </button>
   <img id="photoLightboxImg" src="" alt="">
+</div>
+
+<!-- ================= JANELA DA 2ª EDIÇÃO ================= -->
+<div class="ed-modal" id="ed2Modal" hidden role="dialog" aria-modal="true" aria-labelledby="ed2Title">
+  <button type="button" class="ed-close" id="ed2Close" aria-label="Fechar 2ª edição">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Fechar</span>
+  </button>
+  <div class="ed-scroll" id="ed2Scroll">
+    <section class="grao ed-top">
+      <div class="wrap">
+        <span class="eyebrow">2ª edição · 28 de novembro de 2026</span>
+        <h2 class="section-title" id="ed2Title">Obrigado por viver essa manhã com a gente</h2>
+        <p class="lede">No dia 28 de novembro, o Iguatemi Bosque virou um circuito de bem-estar: cinco estações de movimento, uma atividade surpresa de encerramento e muita gente boa se mexendo junto. Obrigado a cada pessoa que acordou cedo e vestiu as cores das estações, às marcas e aos profissionais parceiros, ao Iguatemi Bosque, à Bodytech, à LoveNuts e a toda a equipe.</p>
+        <div class="ed-actions">
+          <a class="btn btn-primary" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener">Resgatar minhas fotos</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/wellnessoulexp" target="_blank" rel="noopener">Ver no Instagram</a>
+        </div>
+        <p class="ed-soon">Bastidores, vídeo e mais momentos desta edição chegam em breve por aqui.</p>
+    <div style="margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14);">
+      <span class="eyebrow">Segunda edição · com apoio LoveNuts</span>
+      <img src="assets/circuito-logo-white.png" alt="Circuito das Estações" class="circuito-logo">
+      <p class="lede" style="margin-top:14px;"><strong>Cada estação, um momento.</strong> Estruturado como um circuito de estações, cada um com um momento e para cada momento uma LoveNuts, unindo movimento, sabor e descoberta. No fechamento, todo mundo se encontra numa atividade surpresa, com premiação especial.</p>
+    </div>
+
+    <p style="margin-top:32px;font-size:14px;font-weight:700;color:#F3D9B4;text-align:left;">Clique na atividade e veja mais detalhes.</p>
+    <div class="stations">
+      <a class="station station-mix station-dark" href="estacoes.html#bike" data-station="bike" style="background:#f8a76c;">
+        <div class="station-photo" style="background-image:url('assets/stations/bike.jpg');"></div>
+        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M208,116a43.66,43.66,0,0,0-18.62,4.15L159,68h33a12,12,0,0,1,12,12,4,4,0,0,0,8,0,20,20,0,0,0-20-20H152a4,4,0,0,0-3.46,6L163.7,92H97L79.46,62A4,4,0,0,0,76,60H48a4,4,0,0,0,0,8H73.7L89.89,95.76,70.57,122.25A44.21,44.21,0,1,0,77,127L94.29,103.3,128.54,162a4,4,0,0,0,3.46,2,4.11,4.11,0,0,0,2-.54,4,4,0,0,0,1.44-5.48l-33.83-58h66.74l14.11,24.19A44,44,0,1,0,208,116ZM84,160a36,36,0,1,1-18.16-31.25L44.77,157.64a4,4,0,0,0,6.46,4.72l21.07-28.9A35.92,35.92,0,0,1,84,160Zm124,36a36,36,0,0,1-21.47-64.88l18,30.9a4,4,0,0,0,3.46,2,4.11,4.11,0,0,0,2-.54,4,4,0,0,0,1.44-5.48l-18-30.89A36,36,0,1,1,208,196Z"/></svg>
+        <div class="station-tag">Bike</div>
+        <div class="name">Estação Acelera</div>
+        <div class="desc">Pedalada que acorda o corpo e acelera o dia</div>
+      </a>
+      <a class="station station-mix station-dark" href="estacoes.html#wolffit" data-station="wolffit" style="background:#9a8069;">
+        <div class="station-photo" style="background-image:url('assets/stations/wolffit.jpg');"></div>
+        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M248,124H236V88a12,12,0,0,0-12-12H204V64a12,12,0,0,0-12-12H168a12,12,0,0,0-12,12v60H100V64A12,12,0,0,0,88,52H64A12,12,0,0,0,52,64V76H32A12,12,0,0,0,20,88v36H8a4,4,0,0,0,0,8H20v36a12,12,0,0,0,12,12H52v12a12,12,0,0,0,12,12H88a12,12,0,0,0,12-12V132h56v60a12,12,0,0,0,12,12h24a12,12,0,0,0,12-12V180h20a12,12,0,0,0,12-12V132h12a4,4,0,0,0,0-8ZM32,172a4,4,0,0,1-4-4V88a4,4,0,0,1,4-4H52v88Zm60,20a4,4,0,0,1-4,4H64a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4H88a4,4,0,0,1,4,4Zm104,0a4,4,0,0,1-4,4H168a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4h24a4,4,0,0,1,4,4Zm32-24a4,4,0,0,1-4,4H204V84h20a4,4,0,0,1,4,4Z"/></svg>
+        <div class="station-tag">WolfFit</div>
+        <div class="name">Estação Movimento</div>
+        <div class="desc">Treino em grupo que energiza todo mundo</div>
+      </a>
+      <a class="station station-mix station-dark" href="estacoes.html#yoga" data-station="yoga" style="background:#52bc72;">
+        <div class="station-photo" style="background-image:url('assets/stations/yoga.jpg');"></div>
+        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M242.37,123.65a11.54,11.54,0,0,0-7.08-5.46A71.5,71.5,0,0,0,209,116.52c5.48-21.46,2.38-38.36-.75-48a12.16,12.16,0,0,0-14.16-8.19,82.85,82.85,0,0,0-31,14.17,91.06,91.06,0,0,0-27.9-36,11.91,11.91,0,0,0-14.44,0,91.06,91.06,0,0,0-27.9,36,82.92,82.92,0,0,0-31-14.17,12.16,12.16,0,0,0-14.16,8.19c-3.13,9.68-6.23,26.58-.75,48a71.5,71.5,0,0,0-26.26,1.67,11.54,11.54,0,0,0-7.08,5.46,12,12,0,0,0-1.2,9.22c3.24,12,13.2,34.81,43.52,52.92S113.45,204,128,204s41.61,0,72.07-18.21,40.28-40.93,43.52-52.92A12,12,0,0,0,242.37,123.65ZM195.8,68.11A4.2,4.2,0,0,1,200.67,71c4,12.5,8,38.35-10.77,71-10.45,18.19-25.11,32.2-38.11,41.44C162,170,172,149.24,172,119.19a113.35,113.35,0,0,0-5.88-37A75.28,75.28,0,0,1,195.8,68.11ZM55.33,71a4.19,4.19,0,0,1,4.87-2.84A75.28,75.28,0,0,1,89.88,82.19a113.35,113.35,0,0,0-5.88,37c0,30.05,10,50.82,20.21,64.23-13-9.24-27.66-23.25-38.11-41.44C47.32,109.3,51.29,83.45,55.33,71Zm4.72,108c-27.9-16.67-37-37.32-39.9-48.15a4,4,0,0,1,.41-3.13,3.59,3.59,0,0,1,2.21-1.73,64.62,64.62,0,0,1,26.73-1,123.48,123.48,0,0,0,9.66,21c13.28,23.1,32.66,39.67,48.27,49.11A116.34,116.34,0,0,1,60.05,178.93Zm68,16.34a75.75,75.75,0,0,1-17.08-16.4C98.37,162.58,92,142.5,92,119.19c0-44.25,23.49-66.75,33.59-74.36a4,4,0,0,1,4.82,0C140.51,52.44,164,74.94,164,119.19c0,23.31-6.37,43.39-18.92,59.68A75.75,75.75,0,0,1,128,195.27Zm107.85-64.49c-2.92,10.83-12,31.48-39.9,48.15a116.34,116.34,0,0,1-47.38,16.15c15.61-9.44,35-26,48.27-49.11a123.48,123.48,0,0,0,9.66-21,64.45,64.45,0,0,1,26.73,1,3.59,3.59,0,0,1,2.21,1.73A4,4,0,0,1,235.85,130.78Z"/></svg>
+        <div class="station-tag">Yoga</div>
+        <div class="name">Estação Equilíbrio</div>
+        <div class="desc">Uma pausa que acalma corpo e mente</div>
+      </a>
+      <a class="station station-mix station-dark" href="estacoes.html#dance" data-station="dance" style="background:#bccc8b;">
+        <div class="station-photo" style="background-image:url('assets/stations/dance.jpg');"></div>
+        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M128,28A100,100,0,1,0,228,128,100.11,100.11,0,0,0,128,28Zm0,192a92,92,0,1,1,92-92A92.1,92.1,0,0,1,128,220Zm0-152a60.07,60.07,0,0,0-60,60,4,4,0,0,1-8,0,68.07,68.07,0,0,1,68-68,4,4,0,0,1,0,8Zm68,60a68.07,68.07,0,0,1-68,68,4,4,0,0,1,0-8,60.07,60.07,0,0,0,60-60,4,4,0,0,1,8,0Zm-40,0a28,28,0,1,0-28,28A28,28,0,0,0,156,128Zm-48,0a20,20,0,1,1,20,20A20,20,0,0,1,108,128Z"/></svg>
+        <div class="station-tag">Dance Mix</div>
+        <div class="name">Estação Ritmo</div>
+        <div class="desc">Dança que solta o corpo e contagia todo mundo</div>
+      </a>
+      <a class="station station-mix station-dark" href="estacoes.html#aerobox" data-station="aerobox" style="background:#c47a6a;">
+        <div class="station-photo" style="background-image:url('assets/stations/aerobox.jpg');"></div>
+        <svg width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M168,20H120A52.06,52.06,0,0,0,68,72v4H56a28,28,0,0,0-28,28v29.19a12,12,0,0,0,2.63,7.5c.1.12.2.24.31.35L68,177.67V216a12,12,0,0,0,12,12H192a12,12,0,0,0,12-12V176.56l15.54-54.38a12.34,12.34,0,0,0,.46-3.3V72A52.06,52.06,0,0,0,168,20Zm44,98.88a4.11,4.11,0,0,1-.15,1.1l-15.7,54.92A4.11,4.11,0,0,0,196,176v40a4,4,0,0,1-4,4H80a4,4,0,0,1-4-4V176a4,4,0,0,0-1.19-2.84L36.76,135.54a4,4,0,0,1-.76-2.35V104A20,20,0,0,1,56,84H68v20a4,4,0,0,0,8,0V72a44.05,44.05,0,0,1,44-44h48a44.05,44.05,0,0,1,44,44Zm-42.21,44.7L145,176l24.84,12.42a4,4,0,0,1-3.58,7.16L136,180.47l-30.21,15.11a4,4,0,1,1-3.58-7.16L127.05,176l-24.84-12.42a4,4,0,1,1,3.58-7.16L136,171.53l30.21-15.11a4,4,0,0,1,3.58,7.16Z"/></svg>
+        <div class="station-tag">Aerobox</div>
+        <div class="name">Estação Força</div>
+        <div class="desc">Boxe funcional que libera energia e tensão</div>
+      </a>
+      <a class="station" href="estacoes.html#corrida" data-station="corrida">
+        <svg width="30" height="30" viewBox="0 0 256 256" fill="#A6683F"><path d="M128,24l20,64l64,20l-64,20l-20,64l-20,-64l-64,-20l64,-20Z"/></svg>
+        <div class="station-tag">Surpresa</div>
+        <div class="name">Atividade Surpresa</div>
+        <div class="desc">Todo mundo participa e ganha um brinde LoveNuts</div>
+      </a>
+    </div>
+    <div class="station-detail" id="stationDetail"></div>
+    <div class="more-bars">
+      <h3 class="more-bars-title">Conheça também outras barras LoveNuts</h3>
+      <div class="more-bars-grid">
+        <div class="more-bar">
+          <img src="assets/lovenuts/barra-banana-canela-h.webp" alt="LoveNuts Banana e Canela" loading="lazy">
+          <div class="more-bar-body">
+            <div class="more-bar-name">Banana e Canela</div>
+            <div class="more-bar-desc">Barra de nuts com banana e canela, sem adição de açúcares.</div>
+            <a class="sd-product-buy" href="https://www.emporiodunorte.com.br/produtos/barra-de-nuts-banana-e-canela-30g-love-nuts-1rof5/" target="_blank" rel="noopener" onclick="if(window.clarity){clarity('event','lovenuts_buy_click');clarity('set','lovenuts_product','LoveNuts Banana e Canela');}">Comprar / saiba mais</a>
+          </div>
+        </div>
+        <div class="more-bar">
+          <img src="assets/lovenuts/barra-cranberry-whey-h.webp" alt="LoveNuts Castanha de Caju e Cranberry" loading="lazy">
+          <div class="more-bar-body">
+            <div class="more-bar-name">Castanha de Caju e Cranberry</div>
+            <div class="more-bar-desc">Barra proteica com whey protein e cranberry.</div>
+            <a class="sd-product-buy" href="https://www.emporiodunorte.com.br/produtos/barra-de-castanha-de-caju-e-cranberry-60g-love-nuts/" target="_blank" rel="noopener" onclick="if(window.clarity){clarity('event','lovenuts_buy_click');clarity('set','lovenuts_product','LoveNuts Castanha de Caju e Cranberry');}">Comprar / saiba mais</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      </div>
+    </section>
+
+<!-- ================= CRONOGRAMA ================= -->
+<section id="cronograma" class="cronograma-dark ed-sec" style="background:linear-gradient(160deg, #241811 0%, #4A2C1C 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Linha do tempo</span>
+      <h2 class="section-title">Cronograma do evento</h2>
+      <p class="lede">3h30 de circuito, do amanhecer ao encerramento.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><span class="dot"></span><div class="time">06:00</div><div class="title">Abertura</div><div class="desc">Welcome kit e recepção dos convidados</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">06:15</div><div class="title">Bate-papo</div><div class="desc">Roda de conversa com as nutricionistas parceiras</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">06:30</div><div class="title">Circuito livre</div><div class="desc">Estações abertas, cada uma com profissional especializado e amostras LoveNuts pelo percurso</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">08:45</div><div class="title">Revelação</div><div class="desc">Lançamento surpresa da 6ª estação e do novo produto LoveNuts</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">09:15</div><div class="title">Fechamento simbólico</div><div class="desc">Música e distribuição dos prêmios finais</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">09:30</div><div class="title">Encerramento</div><div class="desc">Fim da 2ª edição do Soul Experience</div></div>
+    </div>
+    <div class="cronograma-notes">
+      <div class="cronograma-note">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3L3 7l2 3 2-2v13h10V8l2 2 2-3-6-4-3 2-3-2z"/></svg></div>
+        <div>
+          <div class="note-title">Dress code: as cores das estações</div>
+          <div class="note-text">O dress code foi roupa de treino em uma das cores LoveNuts: laranja, marrom, verde, verde-pistache ou terracota.</div>
+          <div class="color-dots">
+            <span style="background:#f68e43;"></span>
+            <span style="background:#6B4423;"></span>
+            <span style="background:#009C30;"></span>
+            <span style="background:#9CB454;"></span>
+            <span style="background:#A83C24;"></span>
+          </div>
+        </div>
+      </div>
+      <div class="cronograma-note">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.2a3.2 3.2 0 0 1 0 6.2M20.5 20c0-3-1.9-5.5-4.5-6.3"/></svg></div>
+        <div>
+          <div class="note-title">Vagas por atividade</div>
+          <div class="note-text">Cada estação teve duas sessões: a primeira foi reservada por nome no momento da compra do ingresso, e a segunda foi livre. Cada pessoa participou de até 2 modalidades ao longo da manhã, encerrando com a atividade surpresa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCAL (placeholder) ================= -->
+<section id="local" class="ed-sec">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Onde acontece</span>
+      <h2 class="section-title">Iguatemi Bosque</h2>
+      <p class="lede">A 2ª edição aconteceu na área externa do Iguatemi Bosque, na saída da Zara, em Fortaleza. Um dos shoppings mais conhecidos e frequentados da cidade, com estrutura completa e fácil acesso.</p>
+    </div>
+    <div class="local-photo">
+      <img src="assets/iguatemi-bosque.webp" alt="Área externa do Iguatemi Bosque">
+      <div class="local-photo-logo"><img src="assets/iguatemi-bosque-logo.png" alt="Iguatemi Bosque"></div>
+    </div>
+    <div class="benefit-highlight">
+      <div>
+        <div class="benefit-title">Fácil acesso, num endereço de referência</div>
+        <div class="benefit-text">O Iguatemi Bosque é um dos endereços mais reconhecidos de Fortaleza, com estacionamento fácil e estrutura completa para quem chegou tranquilo e aproveitou a manhã.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ingressos" class="ed-sec">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Segunda edição · Circuito das Estações</span>
+      <h2 class="section-title">O que estava incluso</h2>
+      <p class="lede">O ingresso da 2ª edição, que esgotou, dava acesso a tudo isto.</p>
+    </div>
+    <div class="pricing single">
+      <div class="price-card featured">
+        <div class="tier-name">Ingresso · Segunda edição</div>
+        <div class="price-list">
+          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Participação em 2 das 5 atividades do circuito + atividade surpresa de encerramento</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Welcome Kit com produtos e mimos das marcas parceiras</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ativações e brindes ao longo de todo o percurso</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bate-papo com nutricionistas parceiras</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Uma manhã inteira de bem-estar e conexão com outras pessoas</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Premiação especial na atividade surpresa</div>
+        </div>
+        <div class="ticket-info" style="margin-top:22px;">
+          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 28 de novembro de 2026 · 06h às 09h30</div>
+          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Iguatemi Bosque, Fortaleza</div>
+        </div>
+      </div>
+    </div>
+    <div class="ed-next">
+      <p>A próxima edição já está sendo construída.</p>
+      <button type="button" class="btn btn-primary" id="ed2Waitlist">Entrar na lista de espera da 3ª edição</button>
+    </div>
+  </div>
+</section>
+  </div>
 </div>
 
 </main>
@@ -2340,7 +2305,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
   </div>
   <div class="footer-row">
-    <span><strong>Soul Experience</strong> · 2ª edição</span>
+    <span><strong>Soul Experience</strong></span>
     <span>Produzido por Vivasso</span>
     <span>Desenvolvido por <a href="https://provecto.app" target="_blank" rel="noopener">Provecto</a></span>
     <button type="button" class="footer-privacy-btn" id="footerPrivacyBtn">Política de Privacidade</button>
@@ -2355,41 +2320,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 <script>
 (function(){
-  var EVENT_START = new Date('2026-11-28T06:00:00-03:00').getTime();
-  var cdWrap = document.getElementById('eventCountdown');
-  var cdD = document.getElementById('cd-days');
-  var cdH = document.getElementById('cd-hours');
-  var cdM = document.getElementById('cd-mins');
-  var cdS = document.getElementById('cd-secs');
-  var cdBar = document.getElementById('countdownBar');
-  var cdBarTime = document.getElementById('countdownBarTime');
-  var cdTimer;
-  function pad(n){ return String(n).padStart(2,'0'); }
-  function cdTick(){
-    var diff = EVENT_START - Date.now();
-    if(diff <= 0){
-      if(cdWrap) cdWrap.innerHTML = '<div class="countdown-ended">O Soul Experience começou!</div>';
-      if(cdBar) cdBar.hidden = true;
-      if(nav) nav.style.top = '0px';
-      clearInterval(cdTimer);
-      return;
-    }
-    var d = Math.floor(diff / 86400000);
-    var h = Math.floor((diff % 86400000) / 3600000);
-    var m = Math.floor((diff % 3600000) / 60000);
-    var s = Math.floor((diff % 60000) / 1000);
-    if(cdWrap){
-      cdD.textContent = pad(d);
-      cdH.textContent = pad(h);
-      cdM.textContent = pad(m);
-      cdS.textContent = pad(s);
-    }
-    if(cdBarTime){
-      cdBarTime.textContent = d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
-    }
-  }
-  cdTick();
-  cdTimer = setInterval(cdTick, 1000);
 
   var nav = document.getElementById('siteNav');
   var countdownBarEl = document.getElementById('countdownBar');
@@ -2655,29 +2585,29 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
   var BOT_FAQ = [
     { kw:['oi','ola','bom dia','boa tarde','boa noite','tudo bem'],
-      a:'Oi! Tudo bem? Pode perguntar sobre data, local, atividades ou como vai funcionar o Soul Experience. As vagas da 2ª edição estão encerradas, mas você pode entrar na lista de espera da 3ª edição. Se preferir, toque numa das opções aqui embaixo.' },
+      a:'Oi! Tudo bem? Pode perguntar sobre data, local, atividades ou como vai funcionar o Soul Experience. A 2ª edição já aconteceu e a 3ª está em construção, mas você pode entrar na lista de espera. Se preferir, toque numa das opções aqui embaixo.' },
     { kw:['obrigado','obrigada','valeu','entendi','ajudou'],
       a:'De nada! Se aparecer outra dúvida é só chamar por aqui. 🙂' },
     { kw:['quando e o evento','que dia','data do evento','dia do evento','qual a data','quando acontece','horario','que horas'],
-      a:'A 2ª edição do Soul Experience acontece no dia 28 de novembro de 2026 (sexta-feira), das 06h às 09h30, em Fortaleza.' },
+      a:'A 2ª edição, o Circuito das Estações, aconteceu em 28 de novembro de 2026. A 3ª edição está em construção e ainda não tem data. Entre na lista de espera para saber primeiro: https://soulexperience.vivasso.com.br/#terceira-edicao [[BOTAO:ingresso]]' },
     { kw:['onde vai ser','onde e o evento','local do evento','onde fica','endereco','onde acontece'],
-      a:'O evento acontece na área externa do Iguatemi Bosque, na saída da Zara, em Fortaleza. Um dos shoppings mais conhecidos da cidade, com estrutura completa.' },
+      a:'A 2ª edição aconteceu na área externa do Iguatemi Bosque, em Fortaleza. O local da 3ª edição ainda será anunciado.' },
     { kw:['o que e o soul experience','o que e isso','do que se trata','como funciona o evento','o que e esse evento'],
       a:'O Soul Experience é um evento de bem-estar da Vivasso: uma manhã com um circuito de estações de atividade física (bike, yoga, WolfFit, dance mix e fit dance, aerobox e uma atividade surpresa de encerramento), cada uma com um momento LoveNuts, com premiação especial na atividade surpresa final.' },
     { kw:['onde compro ingresso','como compro ingresso','quero comprar','quero me inscrever','quero participar','ainda tem vaga','tem vaga','tem ingresso','ainda tem ingresso','sympla','comprar ingresso','quanto custa o ingresso','valor do ingresso','preco do ingresso','quando abrem os ingressos','vendas dos ingressos','inscricao','me inscrever'],
-      a:'As vagas da 2ª edição estão encerradas! Mas você pode entrar na lista de espera da 3ª edição e receber o ingresso em primeira mão, com desconto exclusivo: https://soulexperience.vivasso.com.br/#terceira-edicao [[BOTAO:ingresso]]' },
+      a:'A 2ª edição já aconteceu e a 3ª está em construção! Entre na lista de espera e receba o ingresso em primeira mão, com desconto exclusivo: https://soulexperience.vivasso.com.br/#terceira-edicao [[BOTAO:ingresso]]' },
     { kw:['quantas vagas','vagas limitadas','quantas pessoas','lotacao','capacidade do evento'],
-      a:(document.documentElement.classList.contains('bf')?'É uma edição seletiva e intimista. As vagas da 2ª edição estão encerradas. Entre na lista de espera da 3ª edição e receba o ingresso em primeira mão.':'É uma edição seletiva e intimista. As vagas da 2ª edição estão encerradas. Entre na lista de espera da 3ª edição e receba o ingresso em primeira mão.') },
+      a:(document.documentElement.classList.contains('bf')?'É uma edição seletiva e intimista. A 2ª edição já aconteceu e a 3ª está em construção. Entre na lista de espera e receba o ingresso em primeira mão.':'É uma edição seletiva e intimista. A 2ª edição já aconteceu e a 3ª está em construção. Entre na lista de espera e receba o ingresso em primeira mão.') },
     { kw:['como funcionam as sessoes','quantas sessoes','duas sessoes','como reservo minha vaga','como escolho a atividade','em quantas atividades posso participar','reservar atividade','vagas por atividade'],
       a:'Cada estação tem duas sessões: a primeira foi escolhida e reservada por nome no momento da compra do ingresso, e a segunda é livre no dia. Ou seja, cada pessoa participa de até 2 modalidades ao longo da manhã, encerrando com a atividade surpresa.' },
     { kw:['o que esta incluso','o que vem no ingresso','o que ganho no evento','o que tem incluido'],
-      a:'O ingresso dá participação em 2 das 5 atividades do circuito (uma reservada na compra, outra livre no dia) mais a atividade surpresa de encerramento, totalizando 3 atividades. Também inclui Welcome Kit com produtos das marcas parceiras, ativações ao longo do percurso, bate-papo com nutricionistas e premiação especial na atividade surpresa.' },
+      a:'O ingresso da 2ª edição dava participação em 2 das 5 atividades do circuito (uma reservada na compra, outra livre no dia) mais a atividade surpresa de encerramento, totalizando 3 atividades. Também incluía Welcome Kit com produtos das marcas parceiras, ativações ao longo do percurso, bate-papo com nutricionistas e premiação especial na atividade surpresa.' },
     { kw:['ativacao na bodytech','o que e essa ativacao','academia bodytech'],
       a:'A Academia Bodytech é uma das apoiadoras do evento e empresta parte da estrutura de bem-estar e atividade física usada no circuito de estações.' },
     { kw:['carmen prado','quem coordena','quem organiza','bodytech','quem e a carmen'],
       a:'O evento é coordenado por Carmen Prado, diretora de eventos com anos de experiência em Fortaleza e atual diretora de eventos da Academia Bodytech.' },
     { kw:['quais atividades','quais estacoes','circuito de estacoes','o que tem no circuito','quais sao as atividades'],
-      a:'O circuito tem 5 estações: Bike, WolfFit, Yoga, Dance Mix e Fit Dance e Aerobox, mais uma atividade surpresa de encerramento. Cada uma leva um momento LoveNuts, e no final todo mundo participa da atividade surpresa, com premiação especial.' },
+      a:'O circuito da 2ª edição teve 5 estações: Bike, WolfFit, Yoga, Dance Mix e Fit Dance e Aerobox, mais uma atividade surpresa de encerramento. Cada uma leva um momento LoveNuts, e no final todo mundo participa da atividade surpresa, com premiação especial.' },
     { kw:['influenciadores','quem sao os influenciadores','quantos influenciadores','quais creators'],
       a:'São 11 perfis de Fortaleza alinhados ao universo wellness e lifestyle, entre nutricionistas, psicóloga, advogada e criadores de conteúdo. [[BOTAO:influenciadores]]' },
     { kw:['primeira edicao','edicao passada','perola tropical','como foi a primeira'],
@@ -2792,7 +2722,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       var res = await fetch(VIVI_API_URL, {
         method: 'POST',
         headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ message: CHAT_IDENTITY + '[AVISO ATUAL DO SITE, obrigatório: as vagas da 2ª edição do Soul Experience (28/11/2026) estão ENCERRADAS e não existe mais venda de ingressos. Nunca indique o Sympla nem diga que há ingressos ou vagas disponíveis. Avise que as vagas foram encerradas e convide a pessoa a entrar na lista de espera da 3ª edição para receber o ingresso em primeira mão, com desconto exclusivo, enviando este link: https://soulexperience.vivasso.com.br/#terceira-edicao . Termine a resposta com [[BOTAO:ingresso]]. Pergunta da pessoa:] ' + q, history: chatHistory.slice(-6), site: 'soul-ingressos', notice: 'vagas-encerradas', waitlist_url: 'https://soulexperience.vivasso.com.br/#terceira-edicao' }),
+        body: JSON.stringify({ message: CHAT_IDENTITY + '[AVISO ATUAL DO SITE, obrigatório: a 2ª edição do Soul Experience (Circuito das Estações, 28/11/2026) já aconteceu e não existe venda de ingressos. A 3ª edição está em construção, sem data nem local definidos, e será anunciada em breve. Nunca indique o Sympla, nunca diga que há ingressos ou vagas disponíveis e nunca invente data ou local da 3ª edição. Convide a pessoa a entrar na lista de espera da 3ª edição para receber as novidades e o ingresso em primeira mão, com desconto exclusivo, enviando este link: https://soulexperience.vivasso.com.br/#terceira-edicao . Termine a resposta com [[BOTAO:ingresso]]. Pergunta da pessoa:] ' + q, history: chatHistory.slice(-6), site: 'soul-ingressos', notice: 'vagas-encerradas', waitlist_url: 'https://soulexperience.vivasso.com.br/#terceira-edicao' }),
         signal: ctrl.signal
       });
       clearTimeout(timeoutId);
@@ -2800,7 +2730,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       var data = await res.json();
       if(!data || !data.reply) throw new Error('no reply');
       typing.remove();
-      if (/sympla|garanta (a )?sua|ingressos? (est[aã]o|j[aá] est[aã]o) (a )?venda|[uú]ltimas vagas|vagas dispon/i.test(data.reply)) { data.reply = 'As vagas da 2ª edição estão encerradas! Mas você pode entrar na lista de espera da 3ª edição e receber o ingresso em primeira mão, com desconto exclusivo: https://soulexperience.vivasso.com.br/#terceira-edicao [[BOTAO:ingresso]]'; }
+      if (/sympla|garanta (a )?sua|ingressos? (est[aã]o|j[aá] est[aã]o) (a )?venda|[uú]ltimas vagas|vagas dispon/i.test(data.reply)) { data.reply = 'A 2ª edição já aconteceu e a 3ª está em construção! Entre na lista de espera e receba o ingresso em primeira mão, com desconto exclusivo: https://soulexperience.vivasso.com.br/#terceira-edicao [[BOTAO:ingresso]]'; }
       var parsed = extractChatAction(data.reply);
       addChatMsg(linkifyChatReply(parsed.clean), 'bot');
       if (parsed.action) addChatActionBtn(parsed.action);
@@ -3316,46 +3246,39 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded', function(){
   var circuitoCard = document.getElementById('edicoesCircuitoCard');
-  var localSection = document.getElementById('local');
-  if(!circuitoCard || !localSection) return;
-  circuitoCard.addEventListener('click', function(){
-    localSection.scrollIntoView({behavior:'smooth', block:'start'});
+  var modal = document.getElementById('ed2Modal');
+  var scroller = document.getElementById('ed2Scroll');
+  var closeBtn = document.getElementById('ed2Close');
+  if(!circuitoCard || !modal) return;
+  function openEd(){
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if(scroller) scroller.scrollTop = 0;
+    if(closeBtn) closeBtn.focus();
+    try{ if(window.gtag) gtag('event', 'edicao_aberta', {edicao:'2'}); }catch(e){}
+  }
+  function closeEd(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    circuitoCard.focus && circuitoCard.focus();
+  }
+  circuitoCard.setAttribute('tabindex', '0');
+  circuitoCard.setAttribute('role', 'button');
+  circuitoCard.addEventListener('click', openEd);
+  circuitoCard.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEd(); } });
+  if(closeBtn) closeBtn.addEventListener('click', closeEd);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeEd(); });
+  var wl = document.getElementById('ed2Waitlist');
+  if(wl) wl.addEventListener('click', function(){
+    closeEd();
+    setTimeout(function(){
+      var t = document.getElementById('terceira-edicao');
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 60);
   });
-})();
-</script>
-
-<script>
-(function(){
-  var cv=document.getElementById('fireworksCanvas'); if(!cv) return;
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ctx=cv.getContext('2d'), parts=[], running=false, last=0, nextBurst=0;
-  var cols=['#F7E3B5','#D9A441','#D48A52','#FFFFFF','#F0B67F'];
-  function size(){ var r=cv.getBoundingClientRect(); var d=window.devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); }
-  function burst(){
-    var r=cv.getBoundingClientRect(); var x=r.width*(0.12+Math.random()*0.76), y=r.height*(0.08+Math.random()*0.4);
-    var c=cols[Math.floor(Math.random()*cols.length)], n=34;
-    for(var i=0;i<n;i++){ var a=Math.PI*2*i/n, v=1.4+Math.random()*2.2; parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:c}); }
-  }
-  function frame(t){
-    if(!running) return;
-    var r=cv.getBoundingClientRect();
-    ctx.clearRect(0,0,r.width,r.height);
-    if(t>nextBurst){ burst(); nextBurst=t+900+Math.random()*900; }
-    for(var i=parts.length-1;i>=0;i--){ var p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.035; p.vx*=0.985; p.life-=0.016;
-      if(p.life<=0){ parts.splice(i,1); continue; }
-      ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2,0,6.283); ctx.fill(); }
-    ctx.globalAlpha=1;
-    requestAnimationFrame(frame);
-  }
-  function start(){ if(running) return; running=true; size(); requestAnimationFrame(frame); }
-  function stop(){ running=false; parts=[]; }
-  window.addEventListener('resize',function(){ if(running) size(); });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es[0].isIntersecting?start():stop(); },{threshold:0.1}).observe(document.getElementById('heroSection'));
-  } else { start(); }
-})();
+});
 </script>
 
 <!-- Modal: todas as matérias de um veículo -->

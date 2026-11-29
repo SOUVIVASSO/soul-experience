@@ -57,3 +57,56 @@ header.nav.solid .nav-brand img{height:36px;}
 .eq-ig:hover{color:var(--violet);}
 @media (max-width:900px){.eq-grid{grid-template-columns:repeat(2,1fr);gap:16px;}}
 @media (max-width:480px){.eq-info{padding:14px 12px 16px;}.eq-info h3{font-size:15px;}.eq-papel{font-size:12.5px;}}
+
+/* ---------- barra: links colados no botao, a direita ---------- */
+.nav-brand{margin-right:0;}
+.nav-links{margin-left:auto;}
+.nav-right{margin-left:0;}
+
+/* ---------- creditos das fotos (bem legiveis) ---------- */
+.fot-credito{font-size:15px;color:var(--ink);}
+.fot-credito strong{font-weight:800;}
+.fot-actions .fotos-ig{color:var(--violet);font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+.fot-actions .fotos-ig:hover{color:var(--violet-2);}
+
+/* ---------- equipe compacta (dentro do evento) ---------- */
+.eq-mini{margin-top:46px;padding-top:34px;border-top:1px solid rgba(255,255,255,.16);}
+.eq-mini-titulo{font-size:clamp(17px,2.2vw,21px);color:#fff;margin-bottom:22px;}
+.eq-bolas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:26px 34px;}
+.eq-bolas li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:150px;}
+.eq-bola{width:76px;height:76px;border-radius:50%;overflow:hidden;background:#3a281c;border:2px solid rgba(255,255,255,.3);margin-bottom:8px;display:block;flex:none;}
+.eq-bola img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;}
+.eq-bola.vazia{display:grid;place-items:center;background:linear-gradient(150deg,#241811,#A35B29);font-family:'Unbounded',sans-serif;font-weight:800;font-size:20px;color:#F7E3B5;}
+.eq-bolas b{font-size:14px;color:#fff;line-height:1.25;}
+.eq-bolas li > span:not(.eq-bola){font-size:12.5px;color:#F3D9B4;line-height:1.3;}
+.eq-mais{margin-top:28px;}
+.grao .eq-mais{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(255,255,255,.08);}
+.grao .eq-mais:hover{border-color:#fff;}
+@media (max-width:640px){.eq-bolas{gap:22px 18px;}.eq-bolas li{width:calc(50% - 10px);}}
+
+/* ---------- janela da equipe ---------- */
+.eq-lista{margin-top:38px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.eq-linha{display:flex;gap:20px;align-items:flex-start;padding:22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:background .25s,transform .25s;}
+.eq-linha:hover{background:rgba(255,255,255,.1);transform:translateY(-3px);}
+.eq-foto-g{flex:none;width:112px;height:112px;border-radius:50%;overflow:hidden;background:#3a281c;border:2px solid rgba(255,255,255,.3);display:block;}
+.eq-foto-g img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;}
+.eq-foto-g.vazia{display:grid;place-items:center;background:linear-gradient(150deg,#241811,#A35B29);font-family:'Unbounded',sans-serif;font-weight:800;font-size:30px;color:#F7E3B5;}
+.eq-linha h3{font-size:19px;color:#fff;}
+.eq-papel-g{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:#F3D9B4;}
+.eq-linha p{margin-top:10px;font-size:14.5px;line-height:1.55;color:rgba(250,240,225,.82);}
+.eq-ig-g{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:#F7E3B5;text-decoration:underline;text-underline-offset:3px;}
+.eq-ig-g:hover{color:#fff;}
+.eq-prod{margin-top:34px;padding:24px 26px;border-radius:20px;border:1px dashed rgba(255,255,255,.3);display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;color:rgba(250,240,225,.82);}
+.eq-prod-rotulo{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F3D9B4;}
+.eq-prod strong{font-family:'Unbounded',sans-serif;font-size:20px;color:#fff;}
+.eq-prod-links{display:flex;gap:16px;margin-left:auto;}
+.eq-prod-links a{color:#F7E3B5;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:800px){.eq-lista{grid-template-columns:1fr;}.eq-prod-links{margin-left:0;width:100%;}}
+@media (max-width:480px){.eq-linha{padding:18px;gap:14px;}.eq-foto-g{width:84px;height:84px;}}
+
+/* ---------- barra (especificidade maior para vencer o CSS da pagina) ---------- */
+header.nav .nav-inner{display:flex;align-items:center;gap:30px;}
+header.nav .nav-brand{margin-right:0;grid-column:auto;justify-self:auto;}
+header.nav .nav-links{margin-left:auto;grid-column:auto;justify-self:auto;gap:30px;font-size:15px;color:rgba(255,255,255,.9);}
+header.nav .nav-right{margin-left:0;grid-column:auto;justify-self:auto;}
+@media (max-width:900px){header.nav .nav-inner{justify-content:space-between;}header.nav .nav-right{margin-left:auto;}}

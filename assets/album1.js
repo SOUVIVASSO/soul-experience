@@ -171,9 +171,9 @@
     });
     slides.innerHTML = sl;
 
-    var cont = document.getElementById('tabCont');
+    var contTab = document.getElementById('tabCont');
     function pos() { var h = slides.clientHeight || 1; return Math.max(0, Math.min(rotulos.length - 1, Math.round(slides.scrollTop / h))); }
-    function atualizaCont() { cont.textContent = rotulos[pos()]; }
+    function atualizaCont() { contTab.textContent = rotulos[pos()]; }
     atualizaCont();
     var ticking = false;
     slides.addEventListener('scroll', function () {

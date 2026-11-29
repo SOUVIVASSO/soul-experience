@@ -224,8 +224,8 @@
 
   /* ---------- dica "arraste para baixo": some assim que a pessoa mexe ---------- */
   function escondeDica() {
-    document.querySelectorAll('.dica-tela').forEach(function (e) { e.classList.add('oculta'); });
-    document.querySelectorAll('.pg-dica').forEach(function (e) { e.classList.add('feita'); });
+    document.querySelectorAll('#perola-galeria .dica-tela').forEach(function (e) { e.classList.add('oculta'); });
+    document.querySelectorAll('#perola-galeria .pg-dica').forEach(function (e) { e.classList.add('feita'); });
   }
   [feed, document.getElementById('tabSlides')].forEach(function (el) {
     if (!el) return;

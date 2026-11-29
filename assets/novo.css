@@ -483,3 +483,11 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 /* ---------- logo da barra: um tamanho so, antes e depois de rolar ---------- */
 header.nav .nav-brand img,header.nav.solid .nav-brand img{height:42px;transition:none;}
 @media (max-width:900px){header.nav .nav-brand img,header.nav.solid .nav-brand img{height:36px;}}
+
+/* ---------- 2a edicao: painel que abre embaixo, igual ao da 1a ---------- */
+#circuito-galeria{max-height:0;opacity:0;overflow:hidden;padding-block:0;transition:max-height .5s ease, opacity .4s ease, padding-block .4s ease;}
+#circuito-galeria.open{max-height:4200px;opacity:1;padding-block:clamp(56px,9vw,108px);}
+#circuito-galeria .perola-logo{height:80px;}
+.tab-foto,.post-foto{text-decoration:none;}
+a.tab-foto{display:block;}
+a.post-foto{display:block;}

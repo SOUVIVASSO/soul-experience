@@ -125,65 +125,85 @@
     if (Math.abs(dx) > 60) mostra(atual + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
-  /* ---------- tablet (computador): perfil na esquerda, grade de fotos que rola na direita ---------- */
-  var perfilTab = document.getElementById('tabPerfil');
-  var grade = document.getElementById('tabGrade');
+  /* ---------- tablet (computador): barra do perfil em cima e fotos uma por vez (arraste para o lado) ---------- */
+  var topo = document.getElementById('tabTopo');
+  var slides = document.getElementById('tabSlides');
   var VER = '<svg class="ig-ver" viewBox="0 0 24 24" aria-label="Conta verificada"><path fill="#0095f6" d="M12 1.6l2.5 1.7 3-.2 1.2 2.8 2.6 1.5-.5 3 1.2 2.7-1.9 2.4-.3 3-2.9.9-2 2.3L12 21.6l-2.7 1.1-2-2.3-2.9-.9-.3-3L2.2 14l1.2-2.7-.5-3 2.6-1.5 1.2-2.8 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.7 2.7 5.3-5.6"/></svg>';
-  if (perfilTab && grade) {
-    perfilTab.innerHTML =
+  if (topo && slides) {
+    var TOTAL = VIDEOS.length + D.length;
+    topo.innerHTML =
       '<a class="ig-avatar tab-av" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener" aria-label="Instagram do Soul Experience"><span><img src="assets/logo-soul-white.png" alt="Soul Experience" width="52" height="34"></span></a>' +
-      '<div class="tab-nome"><b>wellnessoulexp</b>' + VER + '</div>' +
-      '<ul class="ig-nums tab-nums"><li><b>' + (D.length + VIDEOS.length) + '</b><span>posts</span></li><li><b>378</b><span>seguidores</span></li><li><b>169</b><span>seguindo</span></li></ul>' +
-      '<div class="ig-bio"><b>Soul Experience</b><span class="ig-cat">Evento</span><p>Evento de <a href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></p></div>' +
-      '<a class="ig-seguir" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener">Seguir no Instagram</a>';
+      '<div class="tab-info"><div class="tab-nome"><b>wellnessoulexp</b>' + VER + '</div>' +
+      '<ul class="tab-stats"><li><b>' + TOTAL + '</b> posts</li><li><b>378</b> seguidores</li><li><b>169</b> seguindo</li></ul>' +
+      '<p class="tab-bio"><b>Soul Experience</b> <span>Evento</span> · Evento de <a href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></p></div>' +
+      '<a class="ig-seguir tab-seguir" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener">Seguir no Instagram</a>';
 
-    var g = '';
+    var sl = '';
     VIDEOS.forEach(function (vd, k) {
-      g += '<button type="button" class="tab-cel tab-video" data-k="' + k + '" aria-label="Assistir vídeo ' + (k + 1) + '">' +
-        '<img src="' + vd.poster + '" loading="lazy" decoding="async" alt="Capa do vídeo da 1ª edição">' +
-        '<span class="tab-play" aria-hidden="true">' + ICON_PLAY + '</span></button>';
+      sl += '<div class="tab-slide tab-slide-video" data-k="' + k + '"><img src="' + vd.poster + '" loading="lazy" alt="Capa do vídeo da 1ª edição">' +
+        '<button type="button" class="post-play" data-k="' + k + '" aria-label="Assistir vídeo ' + (k + 1) + '"><span>' + ICON_PLAY + '</span></button></div>';
     });
     D.forEach(function (f, i) {
-      g += '<button type="button" class="tab-cel" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + ' de ' + D.length + '">' +
+      sl += '<button type="button" class="tab-slide tab-slide-foto" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + ' de ' + D.length + '">' +
         '<img src="' + pequena(f[0]) + '" loading="lazy" alt="Foto da 1ª edição: ' + f[1] + '"></button>';
     });
-    grade.innerHTML = g;
+    slides.innerHTML = sl;
 
-    // visualizador de video (abre o player num quadro grande)
-    var vv = document.createElement('div');
-    vv.className = 'fv'; vv.hidden = true;
-    vv.setAttribute('role', 'dialog'); vv.setAttribute('aria-modal', 'true'); vv.setAttribute('aria-label', 'Vídeo da 1ª edição');
-    vv.innerHTML = '<div class="fv-topo"><span class="fv-cont" id="fvVidTit"></span>' +
-      '<button type="button" class="fv-fechar" id="fvVidFechar" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>' +
-      '<div class="fv-palco fv-palco-video" id="fvVidPalco"></div>';
-    document.body.appendChild(vv);
-    var palcoV = document.getElementById('fvVidPalco');
-    function abreVideo(k) {
-      var vd = VIDEOS[k];
-      var src = vd.tipo === 'yt'
-        ? 'https://www.youtube.com/embed/' + vd.id + '?autoplay=1&playsinline=1&rel=0'
-        : 'https://drive.google.com/file/d/' + vd.id + '/preview';
-      palcoV.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vídeo da 1ª edição"></iframe>';
-      document.getElementById('fvVidTit').textContent = vd.titulo + ' · por ' + vd.credito;
-      vv.hidden = false;
-      document.body.style.overflow = 'hidden';
-      document.getElementById('fvVidFechar').focus();
+    var cont = document.getElementById('tabCont');
+    function pos() { var w = slides.clientWidth || 1; return Math.round(slides.scrollLeft / w); }
+    function atualizaCont() {
+      var p = pos();
+      var nome = p < VIDEOS.length ? 'Vídeo' : 'Foto';
+      cont.textContent = (p + 1) + ' / ' + TOTAL + ' · ' + nome;
     }
-    function fechaVideo() {
-      vv.hidden = true;
-      palcoV.innerHTML = '';
-      document.body.style.overflow = '';
-    }
-    document.getElementById('fvVidFechar').addEventListener('click', fechaVideo);
-    vv.addEventListener('click', function (e) { if (e.target === vv || e.target === palcoV) fechaVideo(); });
-    document.addEventListener('keydown', function (e) { if (!vv.hidden && e.key === 'Escape') fechaVideo(); });
-
-    grade.addEventListener('click', function (e) {
-      var c = e.target.closest('.tab-cel');
-      if (!c) return;
-      if (c.hasAttribute('data-k')) abreVideo(+c.getAttribute('data-k'));
-      else abre(+c.getAttribute('data-i'), c);
+    atualizaCont();
+    var ticking = false;
+    slides.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; atualizaCont(); }); }
+    }, { passive: true });
+    function vai(d) { slides.scrollBy({ left: d * slides.clientWidth, behavior: 'smooth' }); }
+    document.getElementById('tabAnt').addEventListener('click', function () { vai(-1); });
+    document.getElementById('tabProx').addEventListener('click', function () { vai(1); });
+    slides.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); vai(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); vai(-1); }
     });
+
+    // arrastar com o mouse
+    var down = false, moved = false, x0 = 0, s0 = 0;
+    slides.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.target.closest('iframe,.post-play')) return;
+      down = true; moved = false; x0 = e.clientX; s0 = slides.scrollLeft;
+      slides.classList.add('arrastando');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - x0;
+      if (Math.abs(dx) > 4) moved = true;
+      slides.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      slides.classList.remove('arrastando');
+      var w = slides.clientWidth || 1;
+      slides.scrollTo({ left: Math.round(slides.scrollLeft / w) * w, behavior: 'smooth' });
+    });
+    slides.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+      var pl = e.target.closest('.post-play');
+      if (pl) {
+        var vd = VIDEOS[+pl.getAttribute('data-k')];
+        var box = pl.closest('.tab-slide');
+        var src = vd.tipo === 'yt'
+          ? 'https://www.youtube.com/embed/' + vd.id + '?autoplay=1&playsinline=1&rel=0'
+          : 'https://drive.google.com/file/d/' + vd.id + '/preview';
+        box.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vídeo da 1ª edição"></iframe>';
+        return;
+      }
+      var f = e.target.closest('.tab-slide-foto');
+      if (f) abre(+f.getAttribute('data-i'), f);
+    }, true);
   }
 
   /* ---------- dica "arraste para baixo": some assim que a pessoa mexe ---------- */
@@ -191,9 +211,9 @@
     document.querySelectorAll('.dica-tela').forEach(function (e) { e.classList.add('oculta'); });
     document.querySelectorAll('.pg-dica').forEach(function (e) { e.classList.add('feita'); });
   }
-  [feed, document.getElementById('tabGrade')].forEach(function (el) {
+  [feed, document.getElementById('tabSlides')].forEach(function (el) {
     if (!el) return;
-    el.addEventListener('scroll', function () { if (el.scrollTop > 24) escondeDica(); }, { passive: true });
+    el.addEventListener('scroll', function () { if (el.scrollTop > 24 || el.scrollLeft > 24) escondeDica(); }, { passive: true });
     el.addEventListener('wheel', escondeDica, { passive: true });
     el.addEventListener('touchmove', escondeDica, { passive: true });
   });

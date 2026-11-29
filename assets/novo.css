@@ -380,3 +380,11 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .p1-marcas{padding-bottom:0;}
 .p1-marcas .marquee-row{margin-top:34px;}
 .p1-marcas-titulo{margin-bottom:0;}
+
+/* ---------- imprensa: convite para jornalistas e colunistas ---------- */
+.imp-contato{margin-top:30px;padding:26px 28px;border-radius:20px;background:var(--bg-alt);border:1px dashed var(--violet);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 30px;}
+.imp-texto{flex:1 1 380px;min-width:0;}
+.imp-texto h3{font-size:clamp(17px,2.2vw,21px);color:var(--ink);}
+.imp-texto p{margin-top:8px;font-size:14.5px;line-height:1.55;color:var(--ink-dim);max-width:640px;}
+.imp-btn{flex:none;gap:10px;}
+@media (max-width:640px){.imp-contato{padding:22px 20px;}.imp-btn{width:100%;justify-content:center;}}

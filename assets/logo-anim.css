@@ -11,14 +11,14 @@
   transform-origin:84.2% 64.5%;
 }
 @media (prefers-reduced-motion:no-preference){
-  /* 1) o nome aparece (0 a 1,1s). 2) o fantasma ja comeca a nascer ainda durante a entrada do nome (0,45s) */
-  .logo-anim > img{animation:laNome 1.2s cubic-bezier(.2,.8,.2,1) both;}
+  /* nome e fantasma comecam juntos: o fantasma ja nasce enquanto o nome ainda esta aparecendo */
+  .logo-anim > img{animation:laNome 1.7s cubic-bezier(.2,.7,.2,1) both;}
   /* a ondulacao ja esta rodando desde o primeiro instante: nada para e recomeca */
-  .logo-anim .la-fant{animation:laOnda 7.3s ease-in-out infinite alternate;}
+  .logo-anim .la-fant{animation:laOnda 7.3s ease-in-out infinite alternate, laFade 1s ease-out both;}
   .logo-anim .la-fant img{
     animation:
-      laCresce 2.6s cubic-bezier(.35,.55,.4,1) .45s both,
-      laEscala 2.6s cubic-bezier(.3,1.25,.5,1) .45s both,
+      laCresce 2.7s cubic-bezier(.3,.4,.35,1) 0s both,
+      laEscala 2.7s cubic-bezier(.3,1.2,.5,1) 0s both,
       laRespira 5.1s ease-in-out infinite alternate;
   }
 }
@@ -27,6 +27,7 @@
   from{opacity:0;transform:translateY(16px) scale(.96);filter:blur(6px);}
   to{opacity:1;transform:none;filter:blur(0);}
 }
+@keyframes laFade{from{opacity:0;}to{opacity:1;}}
 @keyframes laCresce{
   from{--vv-r:0%;}
   to{--vv-r:115%;}

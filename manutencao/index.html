@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Soul Experience · voltamos em breve</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  @font-face{font-family:'Unbounded';src:url('assets/fonts/unbounded.woff2') format('woff2');font-weight:200 900;font-display:swap;}
+  @font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans.woff2') format('woff2');font-weight:200 800;font-display:swap;}
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{background:linear-gradient(160deg,#241811 0%,#4A2C1C 100%);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:28px;overflow:hidden;position:relative;}
+  .blob{position:absolute;border-radius:62% 38% 55% 45%/50% 60% 40% 50%;pointer-events:none;animation:morph 14s ease-in-out infinite,flut 11s ease-in-out infinite alternate;}
+  .b1{width:360px;height:360px;right:-90px;top:6%;opacity:.4;background:radial-gradient(circle at 30% 30%,#FFC98A,#F68E43 55%,#C4553A);}
+  .b2{width:260px;height:260px;left:-80px;bottom:8%;opacity:.32;background:radial-gradient(circle at 30% 30%,#F3B9A5,#C4553A 75%);animation-duration:11s,13s;}
+  @keyframes morph{50%{border-radius:38% 62% 45% 55%/60% 40% 60% 40%;}}
+  @keyframes flut{to{transform:translate(26px,-34px) rotate(10deg);}}
+  main{position:relative;z-index:2;max-width:520px;}
+  img.logo{width:min(240px,62vw);height:auto;margin:0 auto;animation:resp 6.5s ease-in-out infinite alternate;}
+  @keyframes resp{0%{transform:translateY(0) rotate(-1deg);}100%{transform:translateY(-9px) rotate(1.4deg);}}
+  h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,5vw,32px);line-height:1.15;margin:34px 0 0;}
+  p{margin:16px 0 0;color:rgba(250,240,225,.8);font-size:15.5px;line-height:1.6;}
+  .links{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .links a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);transition:transform .2s,border-color .2s;}
+  .links a:hover{border-color:#fff;transform:translateY(-2px);}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;}}
+</style>
+</head>
+<body>
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <main>
+    <img class="logo" src="assets/logo-soul-white.png" alt="Soul Experience">
+    <h1>Estamos dando uma cara nova ao site</h1>
+    <p>Em breve voltamos com tudo, e com novidades. A 3ª edição do Soul Experience está em construção.</p>
+    <div class="links">
+      <a href="https://instagram.com/wellnessoulexp" target="_blank" rel="noopener">Siga no Instagram</a>
+      <a href="https://wa.me/558597712114" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </main>
+</body>
+</html>

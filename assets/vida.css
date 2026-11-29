@@ -3,30 +3,6 @@
 /* ---------- barra de progresso da rolagem ---------- */
 .vv-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:700;pointer-events:none;background:linear-gradient(90deg,#D9A441,#F68E43,#C4553A);transform:scaleX(0);transform-origin:0 50%;}
 
-/* ---------- formas que flutuam e mudam de forma ---------- */
-.vv-blob{position:absolute;pointer-events:none;z-index:1;border-radius:62% 38% 55% 45%/50% 60% 40% 50%;will-change:transform;
-  translate:calc(var(--mx,0) * var(--k,20) * 1px) calc(var(--my,0) * var(--k,20) * 1px);transition:translate .7s cubic-bezier(.2,.8,.2,1);
-  animation:vvMorph var(--dur,14s) ease-in-out infinite, vvFlut calc(var(--dur,14s) * .8) ease-in-out infinite alternate;}
-@keyframes vvMorph{50%{border-radius:38% 62% 45% 55%/60% 40% 60% 40%;}}
-@keyframes vvFlut{0%{transform:translate(0,0) rotate(0deg);}100%{transform:translate(26px,-34px) rotate(10deg);}}
-.vv-b-orange{background:radial-gradient(circle at 30% 30%,#FFC98A,#F68E43 55%,#C4553A);}
-.vv-b-gold{background:radial-gradient(circle at 30% 30%,#FFF1CC,#D9A441 70%);}
-.vv-b-green{background:radial-gradient(circle at 30% 30%,#E3EDB5,#9CB454 70%);}
-.vv-b-terra{background:radial-gradient(circle at 30% 30%,#F3B9A5,#C4553A 75%);}
-.vv-host{overflow:hidden;}
-.vv-host > .wrap, .vv-host > .hero-inner{position:relative;z-index:2;}
-
-/* ---------- faixas inclinadas que correm ---------- */
-.vv-faixas{position:relative;z-index:6;height:132px;margin-top:-52px;overflow:hidden;pointer-events:none;}
-.vv-faixa{position:absolute;left:-6%;width:112%;overflow:hidden;padding:13px 0;}
-.vv-faixa.a{top:20px;background:linear-gradient(90deg,#D9A441,#F68E43);color:#241811;transform:rotate(-1.7deg);box-shadow:0 10px 26px rgba(36,24,17,.22);}
-.vv-faixa.b{top:62px;background:#241811;color:#F7E3B5;transform:rotate(1.3deg);box-shadow:0 10px 26px rgba(36,24,17,.28);}
-.vv-trilho{display:flex;gap:30px;white-space:nowrap;width:max-content;align-items:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.05em;animation:vvCorre 42s linear infinite;}
-.vv-faixa.b .vv-trilho{animation-direction:reverse;animation-duration:50s;}
-.vv-trilho i{display:inline-block;width:11px;height:11px;background:currentColor;transform:rotate(45deg);flex:none;border-radius:2px;animation:vvGira 6s linear infinite;}
-@keyframes vvCorre{to{transform:translateX(-50%);}}
-@keyframes vvGira{to{transform:rotate(405deg);}}
-
 /* ---------- selo giratorio ---------- */
 .vv-selo{position:absolute;z-index:3;left:7%;bottom:17%;width:128px;height:128px;pointer-events:none;}
 .vv-selo svg{width:100%;height:100%;overflow:visible;animation:vvGirar 22s linear infinite;}
@@ -35,13 +11,6 @@
 @keyframes vvGirar{to{transform:rotate(360deg);}}
 @keyframes vvBalanca{0%{transform:rotate(-7deg) scale(1);}100%{transform:rotate(7deg) scale(1.06);}}
 @media (max-width:900px){.vv-selo{left:4%;bottom:auto;top:92px;width:92px;height:92px;}.vv-selo-miolo{inset:19px;font-size:18px;}.vv-selo text{font-size:12.5px;}}
-
-/* ---------- hero respirando ---------- */
-@keyframes vvLogo{0%{transform:translateY(0) rotate(-1deg);}100%{transform:translateY(-9px) rotate(1.4deg);}}
-#heroLogo{animation:vvLogo 6.5s ease-in-out infinite alternate;transform-origin:50% 60%;}
-@keyframes vvPulso{0%,100%{box-shadow:0 0 0 0 rgba(217,164,65,.65),0 10px 26px rgba(10,4,20,.35);}50%{box-shadow:0 0 0 16px rgba(217,164,65,0),0 10px 26px rgba(10,4,20,.35);}}
-#heroCtaBtn{animation:vvPulso 2.6s ease-in-out infinite;}
-.hero-date svg{animation:vvGirar 9s linear infinite;}
 
 /* ---------- botoes com brilho ---------- */
 .btn-primary{position:relative;overflow:hidden;}
@@ -61,16 +30,14 @@ html.js-vida [data-palavras].in .pal{opacity:1;transform:none;}
 .testi-card:nth-child(1){transform:rotate(-.9deg);}
 .testi-card:nth-child(3){transform:rotate(.9deg);}
 .edicoes-card:hover,.testi-card:hover{transform:rotate(0) translateY(-7px);}
-@keyframes vvTres{0%,100%{transform:rotate(-4deg) scale(1);}50%{transform:rotate(4deg) scale(1.05);}}
-.edicoes-soon-art{animation:vvTres 5s ease-in-out infinite;}
-
-/* ---------- letrao que anda com a rolagem ---------- */
-.vv-letrao{position:absolute;left:0;top:50%;z-index:0;pointer-events:none;white-space:nowrap;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(110px,19vw,280px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:rgba(255,255,255,.05);transform:translate(var(--lx,0),-50%);will-change:transform;}
-.vv-letrao.claro{color:rgba(163,91,41,.07);}
 
 /* ---------- respeita quem prefere menos movimento ---------- */
 @media (prefers-reduced-motion:reduce){
-  .vv-blob,.vv-trilho,.vv-trilho i,.vv-selo svg,.vv-selo-miolo,#heroLogo,#heroCtaBtn,.hero-date svg,.edicoes-soon-art{animation:none !important;}
+  .vv-selo svg,.vv-selo-miolo{animation:none !important;}
   html.js-vida .rv,html.js-vida [data-palavras] .pal{opacity:1 !important;transform:none !important;transition:none !important;}
-  .vv-progress,.vv-letrao{display:none;}
+  .vv-progress{display:none;}
 }
+
+/* ---------- transicao entre o hero e a proxima secao ---------- */
+.vv-onda{position:relative;z-index:3;display:block;width:100%;height:clamp(56px,9vw,120px);margin-top:calc(clamp(56px,9vw,120px) * -1 + 1px);color:var(--bg);line-height:0;pointer-events:none;}
+.vv-onda svg{display:block;width:100%;height:100%;}

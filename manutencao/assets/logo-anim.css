@@ -14,7 +14,8 @@
   /* nome e fantasma comecam juntos: o fantasma ja nasce enquanto o nome ainda esta aparecendo */
   .logo-anim > img{animation:laNome 1.7s cubic-bezier(.2,.7,.2,1) both;}
   /* a ondulacao ja esta rodando desde o primeiro instante: nada para e recomeca */
-  .logo-anim .la-fant{animation:laOnda 7.3s ease-in-out infinite alternate, laFade 1s ease-out both;}
+  /* o fantasma clareia e desborra no mesmo tempo e no mesmo ritmo do nome */
+  .logo-anim .la-fant{animation:laOnda 7.3s ease-in-out infinite alternate, laFade 1.7s cubic-bezier(.2,.7,.2,1) both, laBlur 1.7s cubic-bezier(.2,.7,.2,1) both;}
   .logo-anim .la-fant img{
     animation:
       laCresce 2.7s cubic-bezier(.3,.4,.35,1) 0s both,
@@ -28,6 +29,7 @@
   to{opacity:1;transform:none;filter:blur(0);}
 }
 @keyframes laFade{from{opacity:0;}to{opacity:1;}}
+@keyframes laBlur{from{filter:blur(6px);}to{filter:blur(0);}}
 @keyframes laCresce{
   from{--vv-r:0%;}
   to{--vv-r:115%;}

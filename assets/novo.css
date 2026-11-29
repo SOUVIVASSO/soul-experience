@@ -215,3 +215,41 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .fv-prox{right:14px;}
 .fv-dica{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.6);padding:0 70px;}
 @media (max-width:640px){.fv-palco{padding:60px 10px 74px;}.fv-seta{top:auto;bottom:70px;transform:none;width:40px;height:40px;}.fv-ant{left:12px;}.fv-prox{right:12px;}.fv-dica{padding:0 14px;font-size:11px;}}
+
+/* ---------- celular centralizado, maior, com videos ---------- */
+.perola-gallery{display:flex;justify-content:center;gap:0;}
+.perola-gallery .pg-fone-wrap{width:100%;}
+.fone{width:330px;height:680px;}
+.perola-gallery .perola-actions{margin-top:22px;justify-content:center;}
+.post-video{position:relative;display:block;width:100%;aspect-ratio:9/16;background:#241811;overflow:hidden;}
+.post-video > img{width:100%;height:100%;object-fit:cover;display:block;}
+.post-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.post-video .post-play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(0,0,0,.18);cursor:pointer;padding:0;}
+.post-video .post-play span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--violet);display:grid;place-items:center;box-shadow:0 14px 34px rgba(20,10,5,.4);transition:transform .2s;}
+.post-video .post-play:hover span{transform:scale(1.08);}
+.post-video .post-play svg{width:22px;height:22px;margin-left:3px;}
+.post-selo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--violet);color:#fff;font-size:10px;font-weight:700;vertical-align:middle;}
+@media (max-width:900px){.fone{height:620px;}}
+.post-head b .post-selo{display:inline-block;}
+
+/* ---------- celular: perfil fiel ao Instagram do evento ---------- */
+.ig-topo{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;padding:32px 14px 9px;background:#fff;border-bottom:1px solid #ece7e2;color:#262626;}
+.ig-topo b{font-size:14px;font-weight:800;}
+.ig-ver{width:15px;height:15px;flex:none;display:block;}
+.ig-perfil{background:#fff;padding:14px 14px 14px;margin-bottom:8px;color:#262626;}
+.ig-linha{display:flex;align-items:center;gap:18px;}
+.ig-avatar{flex:none;width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);display:block;}
+.ig-avatar span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:linear-gradient(145deg,#8a5a3a,#5e3a24);overflow:hidden;box-sizing:border-box;}
+.ig-avatar img{width:46px;height:auto;display:block;}
+.ig-nums{list-style:none;margin:0;padding:0;display:flex;flex:1;justify-content:space-between;text-align:center;}
+.ig-nums b{display:block;font-size:15px;font-weight:800;line-height:1.2;}
+.ig-nums span{display:block;font-size:11.5px;color:#262626;}
+.ig-bio{margin-top:10px;font-size:12.5px;line-height:1.4;}
+.ig-bio b{display:block;font-size:13px;font-weight:800;}
+.ig-cat{display:block;color:#737373;font-size:12px;}
+.ig-bio p{margin:2px 0 0;}
+.ig-bio a{color:#00376b;font-weight:600;}
+.ig-seguir{display:block;margin-top:12px;text-align:center;padding:8px 10px;border-radius:9px;background:#0095f6;color:#fff;font-weight:700;font-size:13px;}
+.ig-seguir:hover{background:#1877f2;}
+.post-av{background:linear-gradient(145deg,#8a5a3a,#5e3a24);}
+.post-head b .post-selo{color:#fff;font-size:10px;line-height:1.5;margin-left:6px;}

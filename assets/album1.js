@@ -14,13 +14,32 @@
 
   var ICON_DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg>';
 
-  /* ---------- feed ---------- */
-  var html = '';
+  /* ---------- feed: primeiro os videos, depois as fotos ---------- */
+  var VIDEOS = [
+    { tipo: 'yt', id: 'dmipirNU0xA', poster: DIR + 'v1.jpg?v=2', titulo: 'Vídeo oficial', credito: '@vieira.maxwella' },
+    { tipo: 'drive', id: '14tDMP0tuJdBWibtpMYqPvIPvJZvZoHlO', poster: DIR + 'v2.jpg', titulo: 'Vídeo', credito: '@zoomstudio.ag' }
+  ];
+  var ICON_PLAY = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5-11-6.5z"/></svg>';
+  var PERFIL = '<section class="ig-perfil">' +
+    '<div class="ig-linha"><a class="ig-avatar" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener" aria-label="Instagram do Soul Experience"><span><img src="assets/logo-soul-white.png" alt="Soul Experience" width="52" height="34"></span></a>' +
+    '<ul class="ig-nums"><li><b>' + (D.length + 2) + '</b><span>posts</span></li><li><b>378</b><span>seguidores</span></li><li><b>169</b><span>seguindo</span></li></ul></div>' +
+    '<div class="ig-bio"><b>Soul Experience</b><span class="ig-cat">Evento</span>' +
+    '<p>Evento de <a href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></p></div>' +
+    '<a class="ig-seguir" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener">Seguir no Instagram</a></section>';
+  var html = PERFIL;
+  VIDEOS.forEach(function (vd, k) {
+    html += '<article class="post">' +
+      '<div class="post-head"><span class="post-av"><img src="assets/logo-soul-white.png" alt="" width="24" height="16"></span>' +
+      '<div><b>wellnessoulexp<span class="post-selo">vídeo</span></b><span>' + vd.titulo + ' · por ' + vd.credito + '</span></div></div>' +
+      '<div class="post-video" data-k="' + k + '"><img src="' + vd.poster + '" loading="lazy" decoding="async" alt="Capa do vídeo da 1ª edição">' +
+      '<button type="button" class="post-play" data-k="' + k + '" aria-label="Assistir vídeo ' + (k + 1) + '"><span>' + ICON_PLAY + '</span></button></div>' +
+      '<div class="post-foot"><span>Vídeo ' + (k + 1) + ' de ' + VIDEOS.length + '</span></div></article>';
+  });
   D.forEach(function (f, i) {
     var n = f[0], cat = f[1], w = f[2], h = f[3];
     html += '<article class="post">' +
       '<div class="post-head"><span class="post-av"><img src="assets/logo-soul-white.png" alt="" width="24" height="16"></span>' +
-      '<div><b>soulexperience</b><span>' + cat + '</span></div></div>' +
+      '<div><b>wellnessoulexp</b><span>' + cat + '</span></div></div>' +
       '<button type="button" class="post-foto" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + ' de ' + D.length + '">' +
       '<img src="' + pequena(n) + '" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" alt="Foto da 1ª edição: ' + cat + '"></button>' +
       '<div class="post-foot"><span>' + (i + 1) + ' de ' + D.length + '</span>' +
@@ -74,6 +93,16 @@
   }
 
   feed.addEventListener('click', function (e) {
+    var pl = e.target.closest('.post-play');
+    if (pl) {
+      var vd = VIDEOS[+pl.getAttribute('data-k')];
+      var box = pl.closest('.post-video');
+      var src = vd.tipo === 'yt'
+        ? 'https://www.youtube.com/embed/' + vd.id + '?autoplay=1&playsinline=1&rel=0'
+        : 'https://drive.google.com/file/d/' + vd.id + '/preview';
+      box.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vídeo da 1ª edição"></iframe>';
+      return;
+    }
     var b = e.target.closest('.post-foto');
     if (b) abre(+b.getAttribute('data-i'), b);
   });

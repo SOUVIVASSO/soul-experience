@@ -110,3 +110,19 @@ header.nav .nav-brand{margin-right:0;grid-column:auto;justify-self:auto;}
 header.nav .nav-links{margin-left:auto;grid-column:auto;justify-self:auto;gap:30px;font-size:15px;color:rgba(255,255,255,.9);}
 header.nav .nav-right{margin-left:0;grid-column:auto;justify-self:auto;}
 @media (max-width:900px){header.nav .nav-inner{justify-content:space-between;}header.nav .nav-right{margin-left:auto;}}
+
+/* ---------- visoes dentro do site (2a edicao e equipe): mesma pagina, uma barra de rolagem so ---------- */
+main .ed-modal{position:static;inset:auto;z-index:auto;background:transparent;display:block;}
+main .ed-modal[hidden]{display:none;}
+main .ed-scroll{overflow:visible;flex:none;}
+main .ed-close{display:none;}
+/* a pagina inicial fica "enrolada" (altura zero), sem display:none, para nao reiniciar a animacao da logo ao voltar */
+body.view-aberta main > section,
+body.view-aberta main > .bf-tapes,
+body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;padding:0 !important;margin:0 !important;border:0 !important;overflow:hidden !important;visibility:hidden !important;}
+
+/* destaque ao passar o mouse nos cartoes (aprovado) */
+.edicoes-card,.testi-card{transition:transform .3s,border-color .2s,box-shadow .2s;}
+.edicoes-card:hover,.testi-card:hover{transform:translateY(-5px);}
+.view-voltar{display:flex;width:fit-content;align-items:center;gap:8px;margin-bottom:26px;padding:10px 18px 10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s;}
+.view-voltar:hover{border-color:#fff;background:rgba(255,255,255,.14);transform:translateX(-2px);}

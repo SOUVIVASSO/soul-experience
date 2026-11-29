@@ -49,8 +49,7 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-base.png?v=8" as="image">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/vida.css?v=3">
-<link rel="stylesheet" href="assets/novo.css?v=4">
+<link rel="stylesheet" href="assets/novo.css?v=6">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1585,6 +1584,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   <div class="wrap nav-inner">
     <a href="#top" class="nav-brand"><img src="assets/logo-soul-nav.png" alt="Soul Experience"></a>
     <nav class="nav-links">
+      <a href="#top">Início</a>
       <a href="#evento">Evento</a>
       <a href="#edicoes">Edições</a>
       <a href="#equipe" data-abrir-equipe>Equipe</a>
@@ -1599,6 +1599,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
+    <a href="#top">Início</a>
     <a href="#evento">Evento</a>
     <a href="#edicoes">Edições</a>
     <a href="#equipe" data-abrir-equipe>Equipe</a>
@@ -1662,7 +1663,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
           <li><span class="eq-bola"><img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></span><b>João Victor Prado</b><span>Diretor e CEO</span></li>
           <li><span class="eq-bola"><img src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado" loading="lazy"></span><b>Carmen Prado</b><span>Relações públicas e produção</span></li>
           <li><span class="eq-bola"><img src="assets/team/rayana-silveira.webp" alt="Rayana Silveira" loading="lazy"></span><b>Rayana Silveira</b><span>Host e supervisão</span></li>
-          <li><span class="eq-bola vazia" aria-hidden="true">MV</span><b>Maxwella Vieira</b><span>Storymaker</span></li>
+          <li><span class="eq-bola"><img src="assets/team/max-vieira.webp" alt="Max Vieira" loading="lazy"></span><b>Max Vieira</b><span>Storymaker</span></li>
           </ul>
           <button type="button" class="btn btn-ghost eq-mais" data-abrir-equipe>Saber mais sobre a equipe</button>
         </div>
@@ -1680,7 +1681,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <p class="lede">O Soul Experience nunca se repete. Cada edição explora um universo diferente do wellness.</p>
     </div>
     <div class="edicoes-grid">
-      <div class="edicoes-card expandable" id="edicoesCircuitoCard">
+      <div class="edicoes-card expandable" id="edicoesCircuitoCard" data-abrir-view="ed2" role="button" tabindex="0">
         <img src="assets/iguatemi-bosque.webp" alt="Circuito das Estações">
         <div class="content">
           <span class="edicoes-badge realizada">2ª edição · 28 nov 2026</span>
@@ -1905,7 +1906,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       </details>
       <details class="faq-item">
         <summary>Quem coordena o evento?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, relações públicas e produção de Carmen Prado, host e supervisão de Rayana Silveira e storymaker de Maxwella Vieira. Para conhecer a equipe, clique em "Equipe" no menu.</p>
+        <p class="a">O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, relações públicas e produção de Carmen Prado, host e supervisão de Rayana Silveira e storymaker de Max Vieira. Para conhecer a equipe, clique em "Equipe" no menu.</p>
       </details>
       <details class="faq-item">
         <summary>Como foi a 1ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -2038,13 +2039,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 <!-- ================= JANELA DA EQUIPE ================= -->
 <div class="ed-modal" id="equipeModal" hidden role="dialog" aria-modal="true" aria-labelledby="eqTitulo">
-  <button type="button" class="ed-close" id="eqClose" aria-label="Fechar equipe">
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <span>Fechar</span>
-  </button>
   <div class="ed-scroll">
     <section class="grao ed-top">
       <div class="wrap">
+        <button type="button" class="view-voltar" data-fechar-view><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao início</button>
         <span class="eyebrow">Equipe</span>
         <h2 class="section-title" id="eqTitulo">Quem faz o Soul Experience acontecer</h2>
         <p class="lede">O Soul Experience é produzido pela Vivasso, agência de marketing wellness de Fortaleza. Conheça as pessoas por trás de cada edição.</p>
@@ -2052,7 +2050,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></span><div><h3>João Victor Prado</h3><span class="eq-papel-g">Diretor e CEO</span><p>Responsável pela direção do Soul Experience e da Vivasso, a agência de marketing wellness que produz o evento.</p><a class="eq-ig-g" href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></div></article>
         <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado" loading="lazy"></span><div><h3>Carmen Prado</h3><span class="eq-papel-g">Relações públicas e produção</span><p>Cuida das parcerias: busca fornecedores, fecha patrocinadores e o local e conduz a produção do evento. Diretora de eventos com anos de experiência em Fortaleza.</p><a class="eq-ig-g" href="https://www.instagram.com/carmenpradoeventos/" target="_blank" rel="noopener">@carmenpradoeventos</a></div></article>
         <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/rayana-silveira.webp" alt="Rayana Silveira" loading="lazy"></span><div><h3>Rayana Silveira</h3><span class="eq-papel-g">Host e supervisão</span><p>Recebe o público como host e coordena a equipe durante o evento.</p><a class="eq-ig-g" href="https://www.instagram.com/rayanasg/" target="_blank" rel="noopener">@rayanasg</a></div></article>
-        <article class="eq-linha"><span class="eq-foto-g vazia" aria-hidden="true">MV</span><div><h3>Maxwella Vieira</h3><span class="eq-papel-g">Storymaker</span><p>Registra e conta a história do evento nos stories e nas redes.</p><a class="eq-ig-g" href="https://www.instagram.com/vieira.maxwella/" target="_blank" rel="noopener">@vieira.maxwella</a></div></article>
+        <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/max-vieira.webp" alt="Max Vieira" loading="lazy"></span><div><h3>Max Vieira</h3><span class="eq-papel-g">Storymaker</span><p>Registra e conta a história do evento nos stories e nas redes.</p><a class="eq-ig-g" href="https://www.instagram.com/vieira.maxwella/" target="_blank" rel="noopener">@vieira.maxwella</a></div></article>
         </div>
         <div class="eq-prod">
           <span class="eq-prod-rotulo">Produção</span>
@@ -2067,13 +2065,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 <!-- ================= JANELA DA 2ª EDIÇÃO ================= -->
 <div class="ed-modal" id="ed2Modal" hidden role="dialog" aria-modal="true" aria-labelledby="ed2Title">
-  <button type="button" class="ed-close" id="ed2Close" aria-label="Fechar 2ª edição">
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <span>Fechar</span>
-  </button>
   <div class="ed-scroll" id="ed2Scroll">
     <section class="grao ed-top">
       <div class="wrap">
+        <button type="button" class="view-voltar" data-fechar-view><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao início</button>
         <span class="eyebrow">2ª edição · 28 de novembro de 2026</span>
         <h2 class="section-title" id="ed2Title">Obrigado por viver essa manhã com a gente</h2>
         <p class="lede">No dia 28 de novembro, o Iguatemi Bosque virou um circuito de bem-estar: cinco estações de movimento, uma atividade surpresa de encerramento e muita gente boa se mexendo junto. Obrigado a cada pessoa que acordou cedo e vestiu as cores das estações, às marcas e aos profissionais parceiros, ao Iguatemi Bosque, à Bodytech, à LoveNuts e a toda a equipe.</p>
@@ -2246,7 +2241,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
     <div class="ed-next">
       <p>A próxima edição já está sendo construída.</p>
-      <button type="button" class="btn btn-primary" id="ed2Waitlist">Entrar na lista de espera da 3ª edição</button>
+      <button type="button" class="btn btn-primary" data-ir="#terceira-edicao">Entrar na lista de espera da 3ª edição</button>
     </div>
   </div>
 </section>
@@ -2579,7 +2574,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     { kw:['ativacao na bodytech','o que e essa ativacao','academia bodytech'],
       a:'A Academia Bodytech é uma das apoiadoras do evento e empresta parte da estrutura de bem-estar e atividade física usada no circuito de estações.' },
     { kw:['carmen prado','quem coordena','quem organiza','bodytech','quem e a carmen'],
-      a:'O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, relações públicas e produção de Carmen Prado, host e supervisão de Rayana Silveira e storymaker de Maxwella Vieira.' },
+      a:'O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, relações públicas e produção de Carmen Prado, host e supervisão de Rayana Silveira e storymaker de Max Vieira.' },
     { kw:['quais atividades','quais estacoes','circuito de estacoes','o que tem no circuito','quais sao as atividades'],
       a:'O circuito da 2ª edição teve 5 estações: Bike, WolfFit, Yoga, Dance Mix e Fit Dance e Aerobox, mais uma atividade surpresa de encerramento. Cada uma leva um momento LoveNuts, e no final todo mundo participa da atividade surpresa, com premiação especial.' },
     { kw:['influenciadores','quem sao os influenciadores','quantos influenciadores','quais creators'],
@@ -3219,48 +3214,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </script>
 
 
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var circuitoCard = document.getElementById('edicoesCircuitoCard');
-  var modal = document.getElementById('ed2Modal');
-  var scroller = document.getElementById('ed2Scroll');
-  var closeBtn = document.getElementById('ed2Close');
-  if(!circuitoCard || !modal) return;
-  function openEd(){
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if(scroller) scroller.scrollTop = 0;
-    if(closeBtn) closeBtn.focus();
-    try{ if(window.gtag) gtag('event', 'edicao_aberta', {edicao:'2'}); }catch(e){}
-    // entrada no historico: o botao voltar do navegador fecha a janela e fica no site
-    try{ if(!(history.state && history.state.ed)) history.pushState({ed:2}, '', '#2a-edicao'); }catch(e){}
-  }
-  function closeEd(fromPop){
-    if(modal.hidden) return;
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    circuitoCard.focus && circuitoCard.focus();
-    if(fromPop !== true){
-      try{ if(history.state && history.state.ed) history.back(); }catch(e){}
-    }
-  }
-  window.addEventListener('popstate', function(){ if(!modal.hidden) closeEd(true); });
-  circuitoCard.setAttribute('tabindex', '0');
-  circuitoCard.setAttribute('role', 'button');
-  circuitoCard.addEventListener('click', openEd);
-  circuitoCard.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEd(); } });
-  if(closeBtn) closeBtn.addEventListener('click', function(){ closeEd(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeEd(); });
-  var wl = document.getElementById('ed2Waitlist');
-  if(wl) wl.addEventListener('click', function(){
-    closeEd();
-    setTimeout(function(){
-      var t = document.getElementById('terceira-edicao');
-      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
-    }, 250);
-  });
-});
-</script>
 
 <!-- Modal: todas as matérias de um veículo -->
 <div class="saimos-modal" id="saimosModal" hidden role="dialog" aria-modal="true" aria-labelledby="saimosModalTitle">
@@ -3333,7 +3286,6 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) close(); });
 })();
 </script>
-<script src="assets/vida.js?v=2" defer></script>
-<script src="assets/equipe.js?v=1" defer></script>
+<script src="assets/views.js?v=1" defer></script>
 </body>
 </html>

@@ -49,7 +49,8 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-base.png?v=8" as="image">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/vida.css?v=2">
+<link rel="stylesheet" href="assets/vida.css?v=3">
+<link rel="stylesheet" href="assets/novo.css?v=1">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1585,12 +1586,12 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <a href="#top" class="nav-brand"><img src="assets/logo-soul-nav.png" alt="Soul Experience"></a>
     <nav class="nav-links">
       <a href="#evento">Evento</a>
-      <a href="#sobre">Sobre</a>
       <a href="#edicoes">Edições</a>
-      <a href="#terceira-edicao">Lista de espera</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#faq">Dúvidas</a>
     </nav>
     <div class="nav-right">
-      <a class="nav-cta" href="#terceira-edicao">Lista de espera da 3ª edição</a>
+      <a class="nav-cta" href="#terceira-edicao">Lista de espera</a>
       <a class="nav-cta-mobile" href="#terceira-edicao">Lista de espera</a>
       <button class="burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 4h16M1 9h16M1 14h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1599,9 +1600,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#evento">Evento</a>
-    <a href="#sobre">Sobre</a>
     <a href="#edicoes">Edições</a>
-    <a href="#terceira-edicao">Lista de espera da 3ª edição</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="#terceira-edicao">Lista de espera</a>
   </div>
 </header>
 </div>
@@ -1610,16 +1612,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <!-- ================= HERO ================= -->
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
-    <div class="vv-selo" aria-hidden="true">
-      <svg viewBox="0 0 128 128"><defs><path id="vvCirc" d="M64,64 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#vvCirc" textLength="320" lengthAdjust="spacing">EM BREVE • 3ª EDIÇÃO • EM BREVE • 3ª EDIÇÃO • </textPath></text></svg>
-      <div class="vv-selo-miolo">3ª</div>
-    </div>
   <div class="wrap hero-inner">
     <span class="logo-mark lg" id="heroLogo"><span class="logo-anim"><img src="assets/logo-soul-base.png?v=8" alt="Soul Experience" width="575" height="375"><span class="la-fant"><img src="assets/logo-soul-ghost.png?v=8" alt="" width="575" height="375"></span></span></span>
-    <span class="hero-date">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-      3ª edição · em breve
-    </span>
     <h1 class="hero-tagline">Terceira edição, em breve</h1>
     <p class="hero-sub">Estamos construindo a próxima experiência de <span class="nw">bem-estar</span> do Soul Experience, em Fortaleza. Entre na lista de espera e saia na frente.</p>
     <div class="hero-cta">
@@ -1627,8 +1621,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
   </div>
 </section>
-
-<div class="vv-onda" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,70 C180,20 330,110 560,78 C780,48 900,6 1120,34 C1280,54 1370,84 1440,60 L1440,120 L0,120 Z"/></svg></div>
 
 <!-- BF: faixas -->
 <div class="bf-tapes" aria-hidden="true">
@@ -1639,17 +1631,15 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <!-- ================= FOTOS DO EVENTO ================= -->
 <section id="fotos">
   <div class="wrap">
-    <div class="fotos-card">
-      <div class="fotos-body">
-        <span class="eyebrow">Fotos do evento</span>
-        <h2>Resgate a sua foto aqui</h2>
-        <p>O Gleysão Fotógrafo registrou o Circuito das Estações. Suas fotos ficam reunidas em um álbum, é só entrar, se encontrar e baixar.</p>
-        <div class="fotos-actions">
-          <a class="btn btn-primary" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener">Resgatar minhas fotos</a>
-          <a class="fotos-ig" href="https://www.instagram.com/gleysaofotografo/" target="_blank" rel="noopener">@gleysaofotografo</a>
-        </div>
-      </div>
-      <div class="fotos-stage"><img class="fotos-photo" src="assets/team/gleysao-fotografo.webp" alt="Gleysão Fotógrafo segurando a câmera" width="330" height="461" loading="lazy"></div>
+    <div class="section-head center">
+      <span class="eyebrow">Fotos do evento</span>
+      <h2 class="section-title">Mais de 60 fotos. Encontre a sua.</h2>
+      <p class="lede">O Gleysão Fotógrafo registrou o Circuito das Estações. Dê uma espiada e entre no álbum para achar a sua.</p>
+    </div>
+    <div class="fot-row" aria-label="Prévia de fotos do álbum"><a class="fot-item" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener" tabindex="-1"><img src="assets/fotos/f01.webp?v=1" alt="Foto do Circuito das Estações, por Gleysão Fotógrafo" loading="lazy"></a><a class="fot-item" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener" tabindex="-1"><img src="assets/fotos/f02.webp?v=1" alt="Foto do Circuito das Estações, por Gleysão Fotógrafo" loading="lazy"></a><a class="fot-item" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener" tabindex="-1"><img src="assets/fotos/f03.webp?v=1" alt="Foto do Circuito das Estações, por Gleysão Fotógrafo" loading="lazy"></a><a class="fot-item" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener" tabindex="-1"><img src="assets/fotos/f04.webp?v=1" alt="Foto do Circuito das Estações, por Gleysão Fotógrafo" loading="lazy"></a><a class="fot-item" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener" tabindex="-1"><img src="assets/fotos/f05.webp?v=1" alt="Foto do Circuito das Estações, por Gleysão Fotógrafo" loading="lazy"></a><a class="fot-item" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener" tabindex="-1"><img src="assets/fotos/f06.webp?v=1" alt="Foto do Circuito das Estações, por Gleysão Fotógrafo" loading="lazy"></a><a class="fot-item" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener" tabindex="-1"><img src="assets/fotos/f07.webp?v=1" alt="Foto do Circuito das Estações, por Gleysão Fotógrafo" loading="lazy"></a></div>
+    <div class="fot-actions">
+      <a class="btn btn-primary" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener">Ver todas as fotos</a>
+      <a class="fotos-ig" href="https://www.instagram.com/gleysaofotografo/" target="_blank" rel="noopener">@gleysaofotografo</a>
     </div>
   </div>
 </section>
@@ -1661,36 +1651,11 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <div>
         <span class="eyebrow">O evento</span>
         <h2 class="section-title">Soul Experience</h2>
-        <p class="lede">Nasce para celebrar o bem-estar em suas múltiplas dimensões: física, emocional, mental, sensorial e social. Cada edição tem nome, identidade visual e cores próprias, sempre priorizando a experiência de quem participa, nunca um padrão a ser seguido.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= SOBRE ================= -->
-<section id="sobre">
-  <div class="wrap">
-    <span class="eyebrow">Quem somos</span>
-    <h2 class="section-title">A marca por trás do movimento</h2>
-    <p class="lede">A VIVASSO é uma agência voltada para o movimento Wellness, saúde e qualidade de vida. Criamos projetos que enriquecem corpo e mente, promovendo conexão e aprendizado para todas as idades, inspirando uma vida mais plena e consciente.</p>
-    <img class="vivasso-logo" src="assets/vivasso-dark.png" alt="Vivasso">
-    <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/souvivasso" target="_blank" rel="noopener" style="margin-top:14px;">Acesse o Instagram da Vivasso</a>
-
-    <div class="about-more">
-      <h3>Uma edição nunca repete a outra</h3>
-      <p>Cada edição do Soul Experience tem nome, identidade visual e cores próprias, sempre priorizando a experiência de quem participa, nunca um padrão fixo a ser seguido. A <strong>Pérola Tropical</strong> nasceu da fusão entre a delicadeza da pérola e a força do trópico. O <strong>Circuito das Estações</strong> transforma bem-estar em movimento, com cada estação levando um momento LoveNuts. As próximas edições vão continuar essa busca por reinventar o que significa cuidar de si.</p>
-
-      <div class="about-quote">"Sempre priorizo a experiência de quem participa, nunca um padrão a ser seguido."</div>
-
-      <h3>O fundador</h3>
-      <div class="coord-feature">
-        <img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado">
-        <div class="content">
-          <h3 style="margin-top:0;">João Victor Prado</h3>
-          <span>Fundador da Vivasso</span>
-          <p>Fortalezense e apaixonado por empreender desde sempre, João Victor tem 28 anos e vive fora do Brasil desde 2023. Formado em Marketing, ele transformou tudo o que aprendeu pelo caminho na Vivasso, seu projeto mais recente.</p>
-        </div>
+        <p class="lede">Um encontro de bem-estar que reúne movimento, marcas e pessoas em experiências pensadas para a gente se cuidar junto. Cada edição tem nome, identidade visual e cores próprias, sempre com o foco em quem participa.</p>
+        <p class="lede">Nasceu para celebrar o bem-estar em todas as suas dimensões:</p>
+        <ul class="dim-chips" aria-label="Dimensões do bem-estar">
+          <li>Física</li><li>Emocional</li><li>Mental</li><li>Sensorial</li><li>Social</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1846,31 +1811,19 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<!-- ================= COORDENACAO ================= -->
-<section id="coordenacao" style="background:var(--panel-lav);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+<!-- ================= EQUIPE ================= -->
+<section id="equipe" style="background:var(--panel-lav);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Direção e coordenação</span>
-      <h2 class="section-title">Coordenação por Carmen Prado com apoio Bodytech</h2>
+      <span class="eyebrow">Equipe</span>
+      <h2 class="section-title">Quem faz o Soul Experience acontecer</h2>
+      <p class="lede">O Soul Experience é produzido pela Vivasso, agência de marketing wellness de Fortaleza. Conheça quem está por trás de cada edição.</p>
     </div>
-    <div class="coord-feature">
-      <img src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado">
-      <div class="content" style="padding-top:16px;">
-        <h3>Carmen Prado</h3>
-        <span>Direção e coordenação</span>
-        <p>Diretora de eventos com mais de 30 anos de experiência em Fortaleza e atual diretora de eventos da Academia Bodytech, coordena o Soul Experience de ponta a ponta.</p>
-        <div class="coord-signature-row">
-          <img class="coord-signature-carmen" src="assets/carmen-prado.png" alt="Carmen Prado Eventos e Produções">
-          <span class="coord-signature-divider"></span>
-          <svg class="coord-signature-bodytech" viewBox="63 234 576 232" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,403)"><path d="M208.851-153.532V46.21H78.686v-199.742" fill="#00bc8e" fill-opacity="1" fill-rule="nonzero"/><path d="M195.077-2.704q0 13.374-7.223 20.922-7.698 7.794-18.537 7.794-10.717-.006-18.297-7.554Q143.45 10.9 143.45.21v-48.95h11.65v18.601h17.13v11.624H155.1V.21q0 5.921 4.193 10.055a13.87 13.87 0 0 0 10.024 4.124q5.953 0 10.023-4.182 4.086-4.188 4.086-12.91z" fill="#ffffff" fill-opacity="1" fill-rule="nonzero"/><path d="M144.087.154q0 10.7-7.58 18.286-7.575 7.57-18.174 7.57c-14.286 0-25.883-14.174-25.883-14.174V-48.74h11.661v27.44a25.34 25.34 0 0 1 14.222-4.3q10.605 0 18.174 7.57 7.586 7.564 7.58 18.185m-11.655 0q0-5.852-4.134-9.98a13.6 13.6 0 0 0-9.965-4.167 13.76 13.76 0 0 0-10.024 4.166 13.5 13.5 0 0 0-4.198 9.981q0 5.943 4.198 10.093a13.76 13.76 0 0 0 10.024 4.14q5.814 0 9.965-4.14 4.128-4.15 4.134-10.093" fill="#ffffff" fill-opacity="1" fill-rule="nonzero"/><path d="M456.128 11.806a12.7 12.7 0 0 1-9.484 3.952q-5.521 0-9.49-3.9a12.8 12.8 0 0 1-3.974-9.521v-14.152h16.222v-11.01H433.18v-11.72h-11.032V2.337q0 10.13 7.175 17.278 7.164 7.154 17.32 7.154 10.259 0 17.54-7.373 6.844-7.153 6.85-19.812h-11.048q.005 8.253-3.857 12.222M295.254-22.309q-10.114 0-17.256 7.143-7.154 7.154-7.16 17.156 0 10.103 7.16 17.251 7.142 7.148 17.256 7.148 10.008 0 17.156-7.148t7.143-17.251q0-10.002-7.143-17.156-7.148-7.143-17.156-7.143m9.405 33.82a12.8 12.8 0 0 1-9.405 3.91q-5.606 0-9.51-3.91a12.96 12.96 0 0 1-3.9-9.521q0-5.51 3.9-9.421a12.96 12.96 0 0 1 9.51-3.915q5.5.005 9.405 3.915a12.8 12.8 0 0 1 3.91 9.42q0 5.612-3.91 9.523m245.717-22.986q5.932 0 11.656 6.358l8.573-6.844q-9.122-10.482-20.229-10.477-10.007 0-17.155 7.143t-7.143 17.14q0 10.124 7.143 17.262 7.148 7.143 17.155 7.137 10.002 0 19.023-8.882l-7.484-8.001q-5.932 5.921-11.539 5.926-5.494 0-9.399-3.91a12.96 12.96 0 0 1-3.91-9.532q0-5.5 3.91-9.416a12.8 12.8 0 0 1 9.4-3.904m63.917-2.878q-7.02-7.03-16.84-7.025-7.138 0-13.177 3.984v-16.67H573.47v60.509h10.807V2.473q0-5.41 3.873-9.245 3.905-3.835 9.303-3.83 5.393-.005 9.229 3.83a12.8 12.8 0 0 1 3.835 9.346v23.872h10.797V2.596q0-9.938-7.02-16.948m-370.368-7.651q-7.186-.005-13.283 4.022v-16.9h-10.904v47.867s10.834 13.26 24.186 13.26q9.923 0 16.996-7.073 7.09-7.084 7.09-17.107 0-9.917-7.09-16.99-7.073-7.079-16.995-7.079m9.319 33.516a12.7 12.7 0 0 1-9.32 3.868q-5.446 0-9.367-3.868a12.8 12.8 0 0 1-3.915-9.447q-.006-5.452 3.915-9.325 3.921-3.883 9.367-3.883 5.458 0 9.32 3.883a12.8 12.8 0 0 1 3.867 9.325q0 5.564-3.867 9.447m105.5-29.495a22.57 22.57 0 0 0-12.947-4.023q-9.666 0-16.563 7.08-6.908 7.073-6.903 16.99-.005 10.023 6.903 17.107 6.897 7.068 16.563 7.073c13.005 0 23.568-13.256 23.568-13.256v-47.87h-10.621Zm-3.82 29.494q-3.825 3.867-9.127 3.867-5.313 0-9.08-3.867a13.07 13.07 0 0 1-3.776-9.448q0-5.446 3.777-9.324a12.16 12.16 0 0 1 9.08-3.878q5.301-.006 9.126 3.878a12.8 12.8 0 0 1 3.82 9.324q0 5.57-3.82 9.448M498.48-22.483q-10.119 0-17.262 7.148t-7.148 17.15q0 10.109 7.148 17.257 7.143 7.148 17.262 7.143 10.008 0 17.15-7.143a23.74 23.74 0 0 0 6.066-9.874H509.64a14.4 14.4 0 0 1-1.766 2.14 12.8 12.8 0 0 1-9.394 3.904 12.9 12.9 0 0 1-9.51-3.905 12.8 12.8 0 0 1-3.73-7.207h34.098v-.005h3.334q.107-1.141.107-2.31 0-10.002-7.148-17.15-7.143-7.148-17.15-7.148m0 10.973q5.494 0 9.393 3.91 1.68 1.67 2.636 3.654h-24.17q.944-1.984 2.63-3.654a12.9 12.9 0 0 1 9.51-3.91m-80.876 22.704V-22.31H407.25V4.996c0 6.043-5.174 10.94-11.56 10.94s-11.554-4.897-11.554-10.94v-27.34H372.96V1.993q0 10.21 6.551 17.31.97 1.035 1.995 1.932l1.552 1.242a20.16 20.16 0 0 0 12.168 3.91q6.732 0 12.259-3.926v.646q0 5.612-3.644 9.527-3.643 3.894-8.705 3.9-5.159-.006-8.706-3.958-2.049-2.294-2.902-6.028H373.2c.806 5.547 2.737 10.082 5.842 13.613q6.678 7.372 16.094 7.372 9.319 0 15.896-7.153 6.428-6.988 6.572-16.809h.01V11.194Z" fill="#292829" fill-opacity="1" fill-rule="nonzero"/></g></svg>
-        </div>
-      </div>
-    </div>
-    <div class="benefit-highlight">
-      <div>
-        <div class="benefit-title">Equipamento da Academia Bodytech</div>
-        <div class="benefit-text">Todo o equipamento físico usado no circuito de estações, além de parte dos professores, vem da Academia Bodytech, um dos espaços mais respeitados de Fortaleza, garantindo qualidade em cada estação.</div>
-      </div>
+    <div class="eq-grid">
+      <article class="eq-card"><div class="eq-foto"><img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></div><div class="eq-info"><h3>João Victor Prado</h3><span class="eq-papel">Diretor e CEO</span><a class="eq-ig" href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></div></article>
+      <article class="eq-card"><div class="eq-foto"><img src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado" loading="lazy"></div><div class="eq-info"><h3>Carmen Prado</h3><span class="eq-papel">Relações públicas e produção</span><a class="eq-ig" href="https://www.instagram.com/carmenpradoeventos/" target="_blank" rel="noopener">@carmenpradoeventos</a></div></article>
+      <article class="eq-card"><div class="eq-foto"><img src="assets/team/rayana-silveira.webp" alt="Rayana Silveira" loading="lazy"></div><div class="eq-info"><h3>Rayana Silveira</h3><span class="eq-papel">Host e supervisão</span><a class="eq-ig" href="https://www.instagram.com/rayanasg/" target="_blank" rel="noopener">@rayanasg</a></div></article>
+      <article class="eq-card"><div class="eq-foto vazia" aria-hidden="true"><span>MV</span></div><div class="eq-info"><h3>Maxwella Vieira</h3><span class="eq-papel">Storymaker</span><a class="eq-ig" href="https://www.instagram.com/vieira.maxwella/" target="_blank" rel="noopener">@vieira.maxwella</a></div></article>
     </div>
   </div>
 </section>
@@ -1958,7 +1911,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       </details>
       <details class="faq-item">
         <summary>Quem coordena o evento?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Carmen Prado, diretora de eventos com anos de experiência em Fortaleza e atual diretora de eventos da Academia Bodytech, coordena o Soul Experience de ponta a ponta.</p>
+        <p class="a">O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, relações públicas e produção de Carmen Prado, host e supervisão de Rayana Silveira e storymaker de Maxwella Vieira. Conheça a equipe na seção "Equipe" desta página.</p>
       </details>
       <details class="faq-item">
         <summary>Como foi a 1ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -2603,7 +2556,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     { kw:['ativacao na bodytech','o que e essa ativacao','academia bodytech'],
       a:'A Academia Bodytech é uma das apoiadoras do evento e empresta parte da estrutura de bem-estar e atividade física usada no circuito de estações.' },
     { kw:['carmen prado','quem coordena','quem organiza','bodytech','quem e a carmen'],
-      a:'O evento é coordenado por Carmen Prado, diretora de eventos com anos de experiência em Fortaleza e atual diretora de eventos da Academia Bodytech.' },
+      a:'O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, relações públicas e produção de Carmen Prado, host e supervisão de Rayana Silveira e storymaker de Maxwella Vieira.' },
     { kw:['quais atividades','quais estacoes','circuito de estacoes','o que tem no circuito','quais sao as atividades'],
       a:'O circuito da 2ª edição teve 5 estações: Bike, WolfFit, Yoga, Dance Mix e Fit Dance e Aerobox, mais uma atividade surpresa de encerramento. Cada uma leva um momento LoveNuts, e no final todo mundo participa da atividade surpresa, com premiação especial.' },
     { kw:['influenciadores','quem sao os influenciadores','quantos influenciadores','quais creators'],

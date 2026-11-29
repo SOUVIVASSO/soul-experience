@@ -3,15 +3,6 @@
 /* ---------- barra de progresso da rolagem ---------- */
 .vv-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:700;pointer-events:none;background:linear-gradient(90deg,#D9A441,#F68E43,#C4553A);transform:scaleX(0);transform-origin:0 50%;}
 
-/* ---------- selo giratorio ---------- */
-.vv-selo{position:absolute;z-index:3;left:7%;bottom:17%;width:128px;height:128px;pointer-events:none;}
-.vv-selo svg{width:100%;height:100%;overflow:visible;animation:vvGirar 22s linear infinite;}
-.vv-selo text{font-family:'Unbounded',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.17em;fill:#F7E3B5;text-transform:uppercase;}
-.vv-selo-miolo{position:absolute;inset:26px;border-radius:50%;background:linear-gradient(140deg,#D9A441,#F68E43);display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:25px;color:#241811;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:vvBalanca 4.5s ease-in-out infinite alternate;}
-@keyframes vvGirar{to{transform:rotate(360deg);}}
-@keyframes vvBalanca{0%{transform:rotate(-7deg) scale(1);}100%{transform:rotate(7deg) scale(1.06);}}
-@media (max-width:900px){.vv-selo{left:4%;bottom:auto;top:92px;width:92px;height:92px;}.vv-selo-miolo{inset:19px;font-size:18px;}.vv-selo text{font-size:12.5px;}}
-
 /* ---------- botoes com brilho ---------- */
 .btn-primary{position:relative;overflow:hidden;}
 .btn-primary::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none;}
@@ -25,19 +16,11 @@ html.js-vida [data-palavras].in .pal{opacity:1;transform:none;}
 
 /* ---------- cartoes levemente tortos que endireitam ---------- */
 .edicoes-card,.testi-card,.fotos-card{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s;}
-.edicoes-card:nth-child(odd){transform:rotate(-.5deg);}
-.edicoes-card:nth-child(even){transform:rotate(.5deg);}
-.testi-card:nth-child(1){transform:rotate(-.9deg);}
-.testi-card:nth-child(3){transform:rotate(.9deg);}
-.edicoes-card:hover,.testi-card:hover{transform:rotate(0) translateY(-7px);}
+.edicoes-card:hover,.testi-card:hover{transform:translateY(-5px);}
 
 /* ---------- respeita quem prefere menos movimento ---------- */
 @media (prefers-reduced-motion:reduce){
-  .vv-selo svg,.vv-selo-miolo{animation:none !important;}
   html.js-vida .rv,html.js-vida [data-palavras] .pal{opacity:1 !important;transform:none !important;transition:none !important;}
   .vv-progress{display:none;}
 }
 
-/* ---------- transicao entre o hero e a proxima secao ---------- */
-.vv-onda{position:relative;z-index:3;display:block;width:100%;height:clamp(56px,9vw,120px);margin-top:calc(clamp(56px,9vw,120px) * -1 + 1px);color:var(--bg);line-height:0;pointer-events:none;}
-.vv-onda svg{display:block;width:100%;height:100%;}

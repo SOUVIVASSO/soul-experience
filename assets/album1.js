@@ -124,4 +124,77 @@
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 60) mostra(atual + (dx < 0 ? 1 : -1));
   }, { passive: true });
+
+  /* ---------- tablet (computador): perfil na esquerda, grade de fotos que rola na direita ---------- */
+  var perfilTab = document.getElementById('tabPerfil');
+  var grade = document.getElementById('tabGrade');
+  var VER = '<svg class="ig-ver" viewBox="0 0 24 24" aria-label="Conta verificada"><path fill="#0095f6" d="M12 1.6l2.5 1.7 3-.2 1.2 2.8 2.6 1.5-.5 3 1.2 2.7-1.9 2.4-.3 3-2.9.9-2 2.3L12 21.6l-2.7 1.1-2-2.3-2.9-.9-.3-3L2.2 14l1.2-2.7-.5-3 2.6-1.5 1.2-2.8 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.7 2.7 5.3-5.6"/></svg>';
+  if (perfilTab && grade) {
+    perfilTab.innerHTML =
+      '<a class="ig-avatar tab-av" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener" aria-label="Instagram do Soul Experience"><span><img src="assets/logo-soul-white.png" alt="Soul Experience" width="52" height="34"></span></a>' +
+      '<div class="tab-nome"><b>wellnessoulexp</b>' + VER + '</div>' +
+      '<ul class="ig-nums tab-nums"><li><b>' + (D.length + VIDEOS.length) + '</b><span>posts</span></li><li><b>378</b><span>seguidores</span></li><li><b>169</b><span>seguindo</span></li></ul>' +
+      '<div class="ig-bio"><b>Soul Experience</b><span class="ig-cat">Evento</span><p>Evento de <a href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></p></div>' +
+      '<a class="ig-seguir" href="https://www.instagram.com/wellnessoulexp/" target="_blank" rel="noopener">Seguir no Instagram</a>';
+
+    var g = '';
+    VIDEOS.forEach(function (vd, k) {
+      g += '<button type="button" class="tab-cel tab-video" data-k="' + k + '" aria-label="Assistir vídeo ' + (k + 1) + '">' +
+        '<img src="' + vd.poster + '" loading="lazy" decoding="async" alt="Capa do vídeo da 1ª edição">' +
+        '<span class="tab-play" aria-hidden="true">' + ICON_PLAY + '</span></button>';
+    });
+    D.forEach(function (f, i) {
+      g += '<button type="button" class="tab-cel" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + ' de ' + D.length + '">' +
+        '<img src="' + pequena(f[0]) + '" loading="lazy" alt="Foto da 1ª edição: ' + f[1] + '"></button>';
+    });
+    grade.innerHTML = g;
+
+    // visualizador de video (abre o player num quadro grande)
+    var vv = document.createElement('div');
+    vv.className = 'fv'; vv.hidden = true;
+    vv.setAttribute('role', 'dialog'); vv.setAttribute('aria-modal', 'true'); vv.setAttribute('aria-label', 'Vídeo da 1ª edição');
+    vv.innerHTML = '<div class="fv-topo"><span class="fv-cont" id="fvVidTit"></span>' +
+      '<button type="button" class="fv-fechar" id="fvVidFechar" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>' +
+      '<div class="fv-palco fv-palco-video" id="fvVidPalco"></div>';
+    document.body.appendChild(vv);
+    var palcoV = document.getElementById('fvVidPalco');
+    function abreVideo(k) {
+      var vd = VIDEOS[k];
+      var src = vd.tipo === 'yt'
+        ? 'https://www.youtube.com/embed/' + vd.id + '?autoplay=1&playsinline=1&rel=0'
+        : 'https://drive.google.com/file/d/' + vd.id + '/preview';
+      palcoV.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Vídeo da 1ª edição"></iframe>';
+      document.getElementById('fvVidTit').textContent = vd.titulo + ' · por ' + vd.credito;
+      vv.hidden = false;
+      document.body.style.overflow = 'hidden';
+      document.getElementById('fvVidFechar').focus();
+    }
+    function fechaVideo() {
+      vv.hidden = true;
+      palcoV.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('fvVidFechar').addEventListener('click', fechaVideo);
+    vv.addEventListener('click', function (e) { if (e.target === vv || e.target === palcoV) fechaVideo(); });
+    document.addEventListener('keydown', function (e) { if (!vv.hidden && e.key === 'Escape') fechaVideo(); });
+
+    grade.addEventListener('click', function (e) {
+      var c = e.target.closest('.tab-cel');
+      if (!c) return;
+      if (c.hasAttribute('data-k')) abreVideo(+c.getAttribute('data-k'));
+      else abre(+c.getAttribute('data-i'), c);
+    });
+  }
+
+  /* ---------- dica "arraste para baixo": some assim que a pessoa mexe ---------- */
+  function escondeDica() {
+    document.querySelectorAll('.dica-tela').forEach(function (e) { e.classList.add('oculta'); });
+    document.querySelectorAll('.pg-dica').forEach(function (e) { e.classList.add('feita'); });
+  }
+  [feed, document.getElementById('tabGrade')].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('scroll', function () { if (el.scrollTop > 24) escondeDica(); }, { passive: true });
+    el.addEventListener('wheel', escondeDica, { passive: true });
+    el.addEventListener('touchmove', escondeDica, { passive: true });
+  });
 })();

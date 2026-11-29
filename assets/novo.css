@@ -271,3 +271,64 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .p1-marcas .marquee-track img{width:100%;height:100%;object-fit:contain;opacity:.92;}
 .p1-marcas .marquee-row.left .marquee-track{animation-duration:90s;}
 @media (max-width:600px){.p1-marcas .marquee-track span{width:70px;height:32px;}.p1-marcas .marquee-track{gap:28px;}}
+
+/* ---------- computador: tablet na horizontal; celular: telefone ---------- */
+.tablet{display:none;position:relative;width:780px;max-width:100%;height:500px;padding:14px 14px 14px 22px;border-radius:30px;background:#0d0906;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px #3a2a20;box-sizing:border-box;}
+.tablet-cam{position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#1f1713;box-shadow:inset 0 0 0 1px #3a2a20;}
+.tablet-tela{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;height:100%;border-radius:16px;overflow:hidden;background:#fff;}
+.tab-perfil{padding:22px 18px;border-right:1px solid #ece7e2;overflow:hidden;color:#262626;display:flex;flex-direction:column;align-items:flex-start;}
+.tab-av{width:88px;height:88px;}
+.tab-av img{width:52px;}
+.tab-nome{display:flex;align-items:center;gap:5px;margin-top:14px;}
+.tab-nome b{font-size:15px;font-weight:800;}
+.tab-nums{margin-top:14px;width:100%;}
+.tab-perfil .ig-bio{margin-top:14px;}
+.tab-perfil .ig-seguir{width:100%;box-sizing:border-box;margin-top:16px;}
+.tab-grade{overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;align-content:start;background:#f4f0ec;scrollbar-width:none;}
+.tab-grade::-webkit-scrollbar{display:none;width:0;height:0;}
+.tab-cel{position:relative;display:block;padding:0;border:0;background:#e9dccd;aspect-ratio:4/5;overflow:hidden;cursor:zoom-in;}
+.tab-cel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,filter .25s;}
+.tab-cel:hover img{transform:scale(1.06);filter:brightness(.82);}
+.tab-video{cursor:pointer;}
+.tab-play{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;}
+.tab-play svg{width:12px;height:12px;margin-left:1px;}
+.fv-palco-video{padding:64px 40px 40px;}
+.fv-palco-video iframe{height:100%;width:auto;aspect-ratio:9/16;max-width:100%;border:0;border-radius:12px;background:#000;}
+@media (min-width:901px){.fone{display:none;}.tablet{display:block;}}
+.tab-perfil .tab-nums{flex:none;}
+
+/* ---------- dica: arraste para baixo ---------- */
+.pg-aparelho{display:flex;align-items:center;gap:34px;}
+.pg-dica{order:2;display:flex;align-items:center;gap:14px;max-width:300px;color:#F7E3B5;}
+.pg-aparelho > .fone,.pg-aparelho > .tablet{order:1;}
+.dica-titulo{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(17px,2vw,22px);line-height:1.25;color:#fff;}
+.dica-sub{margin-top:10px;font-size:13.5px;line-height:1.5;color:rgba(250,240,225,.72);}
+.dica-seta{flex:none;color:#F7E3B5;}
+.dica-lado{width:84px;height:auto;}
+.dica-baixo{display:none;width:28px;height:auto;}
+.tablet-tela,.fone-tela{position:relative;}
+.dica-tela{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;pointer-events:none;z-index:3;transition:opacity .4s ease,transform .4s ease;}
+.dica-tela span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(36,24,17,.88);color:#fff;font-size:12px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.3);}
+.dica-tela.oculta{opacity:0;transform:translateY(10px);}
+.pg-dica.feita{opacity:.55;}
+.tablet .dica-tela{left:230px;}
+@media (prefers-reduced-motion:no-preference){
+  .dica-tela span svg{animation:dicaPula 1.3s ease-in-out infinite;}
+  .dica-baixo{animation:dicaPula 1.3s ease-in-out infinite;}
+}
+@keyframes dicaPula{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+@media (max-width:1240px){
+  .pg-aparelho{flex-direction:column;align-items:flex-start;gap:14px;}
+  .pg-dica{order:0;max-width:340px;}
+  .pg-aparelho > .fone,.pg-aparelho > .tablet{order:1;}
+  .dica-lado{display:none;}
+  .dica-baixo{display:block;}
+  .dica-titulo{font-size:17px;}
+}
+
+/* grade do tablet: sem filtro nem transformacao nas imagens (evita falha de desenho com muitas fotos) */
+.tab-cel img{transition:none;filter:none;transform:none;}
+.tab-cel:hover img{transform:none;filter:none;}
+.tab-cel::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .2s;pointer-events:none;}
+.tab-cel:hover::after{background:rgba(0,0,0,.28);}
+.tab-grade{grid-auto-rows:max-content;}

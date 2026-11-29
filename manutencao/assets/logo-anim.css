@@ -1,33 +1,34 @@
-/* Logo animada: o fantasminha nasce da ponta do L, balança e volta para dentro. Em loop. */
-@property --vv-r{syntax:'<percentage>';inherits:false;initial-value:130%;}
+/* Logo animada: o fantasminha nasce do ponto mais apertado do L, se desenrola e fica ondulando de leve. */
+@property --vv-r{syntax:'<percentage>';inherits:false;initial-value:115%;}
 
 .logo-anim{position:relative;display:inline-block;width:230px;max-width:100%;line-height:0;}
 .logo-anim img{display:block;width:100%;height:auto;}
-.logo-anim .la-fant{position:absolute;inset:0;transform-origin:94.3% 40%;}
+.logo-anim .la-fant{position:absolute;inset:0;transform-origin:84.2% 64.5%;}
 .logo-anim .la-fant img{
-  --vv-r:130%;
-  -webkit-mask-image:radial-gradient(circle at 94.3% 40%,#000 calc(var(--vv-r) - 22%),transparent var(--vv-r));
-          mask-image:radial-gradient(circle at 94.3% 40%,#000 calc(var(--vv-r) - 22%),transparent var(--vv-r));
-  transform-origin:94.3% 40%;
+  --vv-r:115%;
+  -webkit-mask-image:radial-gradient(circle at 84.2% 64.5%,#000 calc(var(--vv-r) - 24%),transparent var(--vv-r));
+          mask-image:radial-gradient(circle at 84.2% 64.5%,#000 calc(var(--vv-r) - 24%),transparent var(--vv-r));
+  transform-origin:84.2% 64.5%;
 }
 @media (prefers-reduced-motion:no-preference){
-  .logo-anim .la-fant{animation:laBalanca 5.5s ease-in-out infinite alternate;}
-  .logo-anim .la-fant img{animation:laCiclo 13s cubic-bezier(.3,.7,.3,1) infinite;--vv-r:0%;}
+  /* nasce uma vez, depois so ondula (sem subir e descer) */
+  .logo-anim .la-fant{animation:laOnda 7.3s ease-in-out 3.2s infinite alternate;}
+  .logo-anim .la-fant img{animation:laSai 3.4s cubic-bezier(.22,.8,.25,1) .5s both, laRespira 5.1s ease-in-out 3.6s infinite alternate;}
 }
-/* o fantasma sai do L (cresce, passa do ponto, assenta), fica vivo, e volta para dentro */
-@keyframes laCiclo{
-  0%{--vv-r:0%;transform:scale(.25) rotate(16deg);}
-  4%{--vv-r:0%;transform:scale(.25) rotate(16deg);}
-  11%{--vv-r:95%;transform:scale(1.09) rotate(-4deg);}
-  16%{--vv-r:135%;transform:scale(1) rotate(1.5deg);}
-  19%{--vv-r:135%;transform:scale(1) rotate(0deg);}
-  80%{--vv-r:135%;transform:scale(1) rotate(0deg);}
-  84%{--vv-r:135%;transform:scale(1.04) rotate(-2deg);}
-  95%{--vv-r:0%;transform:scale(.3) rotate(14deg);}
-  100%{--vv-r:0%;transform:scale(.25) rotate(16deg);}
+@keyframes laSai{
+  0%{--vv-r:0%;transform:scale(.5) rotate(12deg);}
+  45%{--vv-r:70%;transform:scale(1.03) rotate(-4deg);}
+  70%{--vv-r:115%;transform:scale(1) rotate(2deg);}
+  85%{--vv-r:115%;transform:scale(1) rotate(-.8deg);}
+  100%{--vv-r:115%;transform:scale(1) rotate(0deg);}
 }
-/* balanco leve enquanto esta para fora */
-@keyframes laBalanca{
-  0%{transform:rotate(-2.2deg) translateY(0);}
-  100%{transform:rotate(2.4deg) translateY(-3px);}
+/* a cauda balanca em torno do ponto do L, com ritmos diferentes para parecer organico */
+@keyframes laOnda{
+  0%{rotate:0deg;transform:skewX(0deg);}
+  50%{rotate:1.7deg;transform:skewX(-1.2deg);}
+  100%{rotate:-1.3deg;transform:skewX(1deg);}
+}
+@keyframes laRespira{
+  0%{scale:1 1;}
+  100%{scale:1.012 1.03;}
 }

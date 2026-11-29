@@ -524,3 +524,14 @@ a.post-foto{display:block;}
 #circuito-galeria .p1-marcas .marquee-track img{filter:brightness(0);opacity:.72;}
 #circuito-galeria .fone,#circuito-galeria .tablet{box-shadow:0 26px 50px rgba(40,50,120,.35),inset 0 0 0 2px #3a2a20;}
 #circuito-galeria .lede,#circuito-galeria .dica-titulo,#circuito-galeria .dica-sub,#circuito-galeria .fone-legenda{text-shadow:0 0 14px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.7);}
+
+/* ---------- 2a edicao: letras em azul marinho, sem sombra ---------- */
+#circuito-galeria.perola{color:#0b2a5b;}
+#circuito-galeria .eyebrow{color:#0b2a5b;}
+#circuito-galeria .lede,#circuito-galeria .dica-titulo,#circuito-galeria .dica-sub,#circuito-galeria .fone-legenda,#circuito-galeria .fone-legenda b{text-shadow:none;color:#0b2a5b;}
+#circuito-galeria .dica-sub,#circuito-galeria .fone-legenda{color:rgba(11,42,91,.85);}
+#circuito-galeria .btn-ghost{color:#0b2a5b;border-color:rgba(11,42,91,.4);}
+#circuito-galeria .btn-ghost:hover{border-color:#0b2a5b;}
+#circuito-galeria .p1-marcas-titulo{color:#0b2a5b;}
+#circuito-galeria .p1-marcas{border-top-color:rgba(11,42,91,.25);}
+#circuito-galeria .p1-marcas .marquee-track img{filter:none;opacity:.9;}

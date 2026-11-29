@@ -48,6 +48,7 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-white.png" as="image">
+<link rel="stylesheet" href="assets/vida.css?v=1">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1608,6 +1609,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <!-- ================= HERO ================= -->
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
+    <div class="vv-selo" aria-hidden="true">
+      <svg viewBox="0 0 128 128"><defs><path id="vvCirc" d="M64,64 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#vvCirc" textLength="320" lengthAdjust="spacing">EM BREVE • 3ª EDIÇÃO • EM BREVE • 3ª EDIÇÃO • </textPath></text></svg>
+      <div class="vv-selo-miolo">3ª</div>
+    </div>
   <div class="wrap hero-inner">
     <span class="logo-mark lg" id="heroLogo"><img src="assets/logo-soul-white.png" alt="Soul Experience"></span>
     <span class="hero-date">
@@ -1621,6 +1626,11 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
   </div>
 </section>
+
+<div class="vv-faixas" aria-hidden="true">
+  <div class="vv-faixa a"><div class="vv-trilho"><span>Soul Experience</span><i></i><span>3ª edição em breve</span><i></i><span>Movimento</span><i></i><span>Bem-estar</span><i></i><span>Conexão</span><i></i><span>Fortaleza</span><i></i><span>Uma pausa, um respiro, um encontro</span><i></i><span>Soul Experience</span><i></i><span>3ª edição em breve</span><i></i><span>Movimento</span><i></i><span>Bem-estar</span><i></i><span>Conexão</span><i></i><span>Fortaleza</span><i></i><span>Uma pausa, um respiro, um encontro</span><i></i></div></div>
+  <div class="vv-faixa b"><div class="vv-trilho"><span>Entre na lista de espera</span><i></i><span>Terceira edição</span><i></i><span>Fique por dentro</span><i></i><span>Saia na frente</span><i></i><span>Soul Experience</span><i></i><span>Em construção</span><i></i><span>Entre na lista de espera</span><i></i><span>Terceira edição</span><i></i><span>Fique por dentro</span><i></i><span>Saia na frente</span><i></i><span>Soul Experience</span><i></i><span>Em construção</span><i></i></div></div>
+</div>
 
 <!-- BF: faixas -->
 <div class="bf-tapes" aria-hidden="true">
@@ -3359,5 +3369,6 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) close(); });
 })();
 </script>
+<script src="assets/vida.js?v=1" defer></script>
 </body>
 </html>

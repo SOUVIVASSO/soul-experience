@@ -1,9 +1,8 @@
-/* Visoes dentro do site (2a edicao e equipe): ficam na mesma pagina, com a barra do topo, os botoes flutuantes e o rodape.
+/* Visoes dentro do site (2a edicao): ficam na mesma pagina, com a barra do topo, os botoes flutuantes e o rodape.
    A pagina inicial some enquanto a visao esta aberta; o botao voltar do navegador (ou "Voltar ao inicio") traz tudo de volta. */
 (function () {
   var VIEWS = {
-    ed2: { el: document.getElementById('ed2Modal'), hash: '#2a-edicao', evento: 'edicao_aberta' },
-    eq: { el: document.getElementById('equipeModal'), hash: '#equipe', evento: 'equipe_aberta' }
+    ed2: { el: document.getElementById('ed2Modal'), hash: '#2a-edicao', evento: 'edicao_aberta' }
   };
   var atual = null, salvo = 0, origemFoco = null;
   var body = document.body;
@@ -52,11 +51,11 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t.closest) return;
-    var gatilho = t.closest('[data-abrir-view],[data-abrir-equipe]');
+    var gatilho = t.closest('[data-abrir-view]');
     if (gatilho) {
       e.preventDefault(); e.stopPropagation();
       fecharMenu();
-      abrir(gatilho.getAttribute('data-abrir-view') || 'eq', gatilho);
+      abrir(gatilho.getAttribute('data-abrir-view'), gatilho);
       return;
     }
     if (!atual) return;

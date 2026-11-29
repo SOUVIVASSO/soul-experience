@@ -134,3 +134,5 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .eq-bolas li{width:128px;}
 .eq-bola{width:72px;height:72px;}
 @media (max-width:640px){.eq-bolas{gap:20px 12px;}.eq-bolas li{width:calc(50% - 6px);}}
+
+.eq-mini{scroll-margin-top:90px;}

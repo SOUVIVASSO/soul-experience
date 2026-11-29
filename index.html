@@ -1585,8 +1585,9 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <a href="#top" class="nav-brand"><img src="assets/logo-soul-nav.png" alt="Soul Experience"></a>
     <nav class="nav-links">
       <a href="#top">Início</a>
-      <a href="#evento">Sobre</a>
+      <a href="#evento">Evento</a>
       <a href="#edicoes">Edições</a>
+      <a href="#equipe">Equipe</a>
       <a href="#faq">Dúvidas</a>
     </nav>
     <div class="nav-right">
@@ -1599,8 +1600,9 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#top">Início</a>
-    <a href="#evento">Sobre</a>
+    <a href="#evento">Evento</a>
     <a href="#edicoes">Edições</a>
+    <a href="#equipe">Equipe</a>
     <a href="#faq">Dúvidas</a>
     <a href="#terceira-edicao">Lista de espera</a>
   </div>
@@ -1648,10 +1650,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   <div class="wrap">
     <div class="grao-head">
       <div>
-        <span class="eyebrow">Sobre</span>
+        <span class="eyebrow">O evento</span>
         <h2 class="section-title">Soul Experience</h2>
         <p class="lede">Um encontro de bem-estar que reúne movimento, marcas e pessoas em experiências pensadas para a gente se cuidar junto. Nasceu para celebrar o bem-estar em todas as suas dimensões.</p>
-        <div class="eq-mini">
+        <div class="eq-mini" id="equipe">
           <h3 class="eq-mini-titulo">Quem faz o Soul Experience acontecer</h3>
           <ul class="eq-bolas">
           <li><span class="eq-bola"><img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></span><b>João Victor Prado</b><span>Diretor e CEO</span></li>
@@ -2028,32 +2030,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   </button>
   <img id="photoLightboxImg" src="" alt="">
-</div>
-
-<!-- ================= JANELA DA EQUIPE ================= -->
-<div class="ed-modal" id="equipeModal" hidden role="dialog" aria-modal="true" aria-labelledby="eqTitulo">
-  <div class="ed-scroll">
-    <section class="grao ed-top">
-      <div class="wrap">
-        <button type="button" class="view-voltar" data-fechar-view><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao início</button>
-        <span class="eyebrow">Equipe</span>
-        <h2 class="section-title" id="eqTitulo">Quem faz o Soul Experience acontecer</h2>
-        <p class="lede">O Soul Experience é produzido pela Vivasso, agência de marketing wellness de Fortaleza. Conheça as pessoas por trás de cada edição.</p>
-        <div class="eq-lista">
-        <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></span><div><h3>João Victor Prado</h3><span class="eq-papel-g">Diretor e CEO</span><p>Responsável pela direção do Soul Experience e da Vivasso, a agência de marketing wellness que produz o evento.</p><a class="eq-ig-g" href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></div></article>
-        <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado" loading="lazy"></span><div><h3>Carmen Prado</h3><span class="eq-papel-g">Relações públicas e produção</span><p>Cuida das parcerias: busca fornecedores, fecha patrocinadores e o local e conduz a produção do evento. Diretora de eventos com anos de experiência em Fortaleza.</p><a class="eq-ig-g" href="https://www.instagram.com/carmenpradoeventos/" target="_blank" rel="noopener">@carmenpradoeventos</a></div></article>
-        <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/rayana-silveira.webp" alt="Rayana Silveira" loading="lazy"></span><div><h3>Rayana Silveira</h3><span class="eq-papel-g">Host e supervisão</span><p>Recebe o público como host e coordena a equipe durante o evento.</p><a class="eq-ig-g" href="https://www.instagram.com/rayanasg/" target="_blank" rel="noopener">@rayanasg</a></div></article>
-        <article class="eq-linha"><span class="eq-foto-g"><img src="assets/team/max-vieira.webp" alt="Max Vieira" loading="lazy"></span><div><h3>Max Vieira</h3><span class="eq-papel-g">Storymaker</span><p>Registra e conta a história do evento nos stories e nas redes.</p><a class="eq-ig-g" href="https://www.instagram.com/vieira.maxwella/" target="_blank" rel="noopener">@vieira.maxwella</a></div></article>
-        </div>
-        <div class="eq-prod">
-          <span class="eq-prod-rotulo">Produção</span>
-          <strong>Vivasso</strong>
-          <span>Agência de marketing wellness</span>
-          <div class="eq-prod-links"><a href="https://vivasso.com.br" target="_blank" rel="noopener">vivasso.com.br</a><a href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></div>
-        </div>
-      </div>
-    </section>
-  </div>
 </div>
 
 <!-- ================= JANELA DA 2ª EDIÇÃO ================= -->
@@ -3279,6 +3255,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) close(); });
 })();
 </script>
-<script src="assets/views.js?v=1" defer></script>
+<script src="assets/views.js?v=2" defer></script>
 </body>
 </html>

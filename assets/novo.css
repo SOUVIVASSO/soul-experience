@@ -370,3 +370,13 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .tab-slide .post-play span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--violet);display:grid;place-items:center;box-shadow:0 14px 34px rgba(20,10,5,.4);transition:transform .2s;}
 .tab-slide .post-play:hover span{transform:scale(1.08);}
 .tab-slide .post-play svg{width:22px;height:22px;margin-left:3px;}
+
+/* ---------- tablet: feed vertical, uma foto por vez ---------- */
+.tab-slides{flex-direction:column;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;}
+.tab-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;}
+.tab-slides.arrastando{scroll-snap-type:none;}
+
+/* ---------- marcas da 1a edicao: mais espaco do titulo e do fim da secao ---------- */
+.p1-marcas{padding-bottom:0;}
+.p1-marcas .marquee-row{margin-top:34px;}
+.p1-marcas-titulo{margin-bottom:0;}

@@ -125,7 +125,7 @@
     if (Math.abs(dx) > 60) mostra(atual + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
-  /* ---------- tablet (computador): barra do perfil em cima e fotos uma por vez (arraste para o lado) ---------- */
+  /* ---------- tablet (computador): barra do perfil em cima e feed vertical, uma foto por vez (arraste para baixo) ---------- */
   var topo = document.getElementById('tabTopo');
   var slides = document.getElementById('tabSlides');
   var VER = '<svg class="ig-ver" viewBox="0 0 24 24" aria-label="Conta verificada"><path fill="#0095f6" d="M12 1.6l2.5 1.7 3-.2 1.2 2.8 2.6 1.5-.5 3 1.2 2.7-1.9 2.4-.3 3-2.9.9-2 2.3L12 21.6l-2.7 1.1-2-2.3-2.9-.9-.3-3L2.2 14l1.2-2.7-.5-3 2.6-1.5 1.2-2.8 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.7 2.7 5.3-5.6"/></svg>';
@@ -150,7 +150,7 @@
     slides.innerHTML = sl;
 
     var cont = document.getElementById('tabCont');
-    function pos() { var w = slides.clientWidth || 1; return Math.round(slides.scrollLeft / w); }
+    function pos() { var h = slides.clientHeight || 1; return Math.round(slides.scrollTop / h); }
     function atualizaCont() {
       var p = pos();
       var nome = p < VIDEOS.length ? 'Vídeo' : 'Foto';
@@ -161,33 +161,31 @@
     slides.addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; atualizaCont(); }); }
     }, { passive: true });
-    function vai(d) { slides.scrollBy({ left: d * slides.clientWidth, behavior: 'smooth' }); }
-    document.getElementById('tabAnt').addEventListener('click', function () { vai(-1); });
-    document.getElementById('tabProx').addEventListener('click', function () { vai(1); });
+    function vai(d) { slides.scrollBy({ top: d * slides.clientHeight, behavior: 'smooth' }); }
     slides.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); vai(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); vai(-1); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); vai(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); vai(-1); }
     });
 
     // arrastar com o mouse
-    var down = false, moved = false, x0 = 0, s0 = 0;
+    var down = false, moved = false, y0 = 0, s0 = 0;
     slides.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.target.closest('iframe,.post-play')) return;
-      down = true; moved = false; x0 = e.clientX; s0 = slides.scrollLeft;
+      down = true; moved = false; y0 = e.clientY; s0 = slides.scrollTop;
       slides.classList.add('arrastando');
     });
     window.addEventListener('pointermove', function (e) {
       if (!down) return;
-      var dx = e.clientX - x0;
-      if (Math.abs(dx) > 4) moved = true;
-      slides.scrollLeft = s0 - dx;
+      var dy = e.clientY - y0;
+      if (Math.abs(dy) > 4) moved = true;
+      slides.scrollTop = s0 - dy;
     });
     window.addEventListener('pointerup', function () {
       if (!down) return;
       down = false;
       slides.classList.remove('arrastando');
-      var w = slides.clientWidth || 1;
-      slides.scrollTo({ left: Math.round(slides.scrollLeft / w) * w, behavior: 'smooth' });
+      var h = slides.clientHeight || 1;
+      slides.scrollTo({ top: Math.round(slides.scrollTop / h) * h, behavior: 'smooth' });
     });
     slides.addEventListener('click', function (e) {
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }

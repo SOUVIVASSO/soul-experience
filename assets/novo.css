@@ -535,3 +535,13 @@ a.post-foto{display:block;}
 #circuito-galeria .p1-marcas-titulo{color:#0b2a5b;}
 #circuito-galeria .p1-marcas{border-top-color:rgba(11,42,91,.25);}
 #circuito-galeria .p1-marcas .marquee-track img{filter:none;opacity:.9;}
+
+/* ---------- hero e legenda das fotos: sempre em uma linha ---------- */
+.hero-tagline{white-space:nowrap;max-width:none;font-size:clamp(20px,6vw,36px);}
+#fotos .fot-leg{white-space:nowrap;max-width:none;font-size:clamp(11px,3.3vw,18px);}
+
+@media (max-width:640px){
+  .hero-tagline{font-size:5.4vw !important;}
+  #fotos .fot-leg{font-size:2.9vw;}
+  .so-desk{display:none;}
+}

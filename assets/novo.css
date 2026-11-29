@@ -253,3 +253,21 @@ body.view-aberta main > .bf-strip{height:0 !important;min-height:0 !important;pa
 .ig-seguir:hover{background:#1877f2;}
 .post-av{background:linear-gradient(145deg,#8a5a3a,#5e3a24);}
 .post-head b .post-selo{color:#fff;font-size:10px;line-height:1.5;margin-left:6px;}
+
+/* ---------- 1a edicao: tudo alinhado a esquerda, feed sem barra de rolagem, marcas da edicao ---------- */
+#perola-galeria .section-head .lede + .lede{margin-top:14px;}
+.perola-gallery{justify-content:flex-start;}
+.perola-gallery .pg-fone-wrap{align-items:flex-start;width:auto;}
+.perola-gallery .fone{margin:0;}
+.fone-legenda{text-align:left;}
+.perola-gallery .perola-actions{justify-content:flex-start;}
+.fone-feed{scrollbar-width:none;-ms-overflow-style:none;}
+.fone-feed::-webkit-scrollbar{display:none;width:0;height:0;}
+.p1-marcas{margin-top:48px;padding-top:30px;border-top:1px solid rgba(255,255,255,.14);}
+.p1-marcas-titulo{font-size:clamp(15px,2vw,18px);color:#fff;margin-bottom:6px;}
+.p1-marcas .marquee-row{margin-top:18px;}
+.p1-marcas .marquee-track{gap:38px;}
+.p1-marcas .marquee-track span{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:84px;height:38px;}
+.p1-marcas .marquee-track img{width:100%;height:100%;object-fit:contain;opacity:.92;}
+.p1-marcas .marquee-row.left .marquee-track{animation-duration:90s;}
+@media (max-width:600px){.p1-marcas .marquee-track span{width:70px;height:32px;}.p1-marcas .marquee-track{gap:28px;}}

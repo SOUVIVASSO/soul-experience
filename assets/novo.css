@@ -551,3 +551,6 @@ a.post-foto{display:block;}
 /* 2a edicao: titulo e subtitulo da dica com a cor cheia, sem translucidez */
 #circuito-galeria .pg-dica.feita{opacity:1;}
 #circuito-galeria .dica-titulo,#circuito-galeria .dica-sub{color:#0b2a5b;opacity:1;}
+
+/* ---------- imprensa: selo da edicao nas materias unicas ---------- */
+.saimos-ed{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:rgba(163,91,41,.14);color:var(--violet);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.2;}

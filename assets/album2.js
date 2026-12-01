@@ -8,8 +8,8 @@
 
   var DIR = 'assets/fotos2/';
   function pad(n) { return ('00' + n).slice(-3); }
-  function grande(n) { return DIR + 'e2-' + pad(n) + '.jpg?v=2'; }
-  function pequena(n) { return DIR + 'e2-' + pad(n) + '-s.jpg?v=2'; }
+  function grande(n) { return DIR + 'e2-' + pad(n) + '.jpg?v=3'; }
+  function pequena(n) { return DIR + 'e2-' + pad(n) + '-s.jpg?v=3'; }
   function nomeArquivo(n) { return 'soul-experience-2a-edicao-' + pad(n) + '.jpg'; }
 
   var ICON_DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg>';

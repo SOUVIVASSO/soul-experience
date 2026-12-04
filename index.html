@@ -182,22 +182,19 @@
   footer.sec-dark{border-top:0;color:rgba(250,240,225,.7);}
   footer.sec-dark strong{color:#fff;}
   /* ---------- CLUBE DELAS: idealizadoras ---------- */
-  .prg{background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);}
-  .prg .eyebrow{color:#F4C9D3;}
-  .prg .eyebrow::before{background:#F4C9D3;}
-  .prg .section-title{color:#fff;}
-  .prg .lede{color:rgba(250,240,225,.78);}
+  .prg{background:var(--bg);}
   .prg-lista{list-style:none;margin:0 auto;padding:0;max-width:720px;display:grid;gap:12px;}
-  .prg-lista li{display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:start;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);}
-  .prg-hora{font-family:'Unbounded',sans-serif;font-weight:700;font-size:17px;color:#F4C9D3;line-height:1.3;}
-  .prg-lista b{display:block;color:#fff;font-size:16px;font-weight:700;}
-  .prg-lista p{margin-top:4px;font-size:14px;line-height:1.55;color:rgba(250,240,225,.78);}
-  .prg-nota{margin:18px auto 0;max-width:720px;text-align:center;font-size:13.5px;color:rgba(250,240,225,.65);}
+  .prg-lista li{display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:start;padding:16px 20px;border-radius:16px;background:var(--bg-alt);border:1px solid var(--line);}
+  .prg-hora{font-family:'Unbounded',sans-serif;font-weight:700;font-size:17px;color:#9A1F45;line-height:1.3;}
+  .prg-lista b{display:block;color:var(--ink);font-size:16px;font-weight:700;}
+  .prg-lista p{margin-top:4px;font-size:14px;line-height:1.55;color:var(--ink-dim);}
+  .prg-nota{margin:18px auto 0;max-width:720px;text-align:center;font-size:13.5px;color:var(--ink-dim);}
   @media (max-width:520px){.prg-lista li{grid-template-columns:1fr;gap:4px;}}
+  .sec-dark .edicoes-card{--ink:#2A0C14;--ink-dim:#7A5A60;--line:rgba(42,12,20,.10);}
+  .sec-dark .cd-card{--ink:#2A0C14;--ink-dim:#7A5A60;--line:rgba(42,12,20,.10);}
   .sec-dark .trab-box{--ink:#2A0C14;--ink-dim:#7A5A60;--line:rgba(42,12,20,.10);}
   .cd-quem{background:var(--bg);}
   .cd-quote{margin:22px auto 0;max-width:560px;text-align:center;font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(15px,2.2vw,19px);line-height:1.4;color:#9A1F45;text-wrap:balance;}
-  .cd-para{margin-top:clamp(28px,4vw,44px);max-width:860px;margin-inline:auto;text-align:center;}
   .cd-sub{font-size:clamp(17px,2.4vw,21px);font-weight:700;color:var(--ink);}
   .cd-sub-quem{margin-top:clamp(36px,5vw,56px);text-align:center;}
   .cd-para-txt{margin:10px auto 0;max-width:600px;text-align:center;font-size:14.5px;line-height:1.6;color:var(--ink-dim);}
@@ -216,7 +213,7 @@
   .cd-ig:hover{color:var(--ink);}
   .cd-fecho{margin:26px auto 0;max-width:600px;text-align:center;font-size:14.5px;color:var(--ink-dim);line-height:1.6;}
   @media (max-width:700px){.cd-grid{grid-template-columns:1fr;}}
-  .pk-tapes{position:relative;z-index:5;height:120px;margin-top:-62px;margin-bottom:-18px;overflow:hidden;pointer-events:none;}
+  .pk-tapes{position:relative;z-index:5;height:120px;margin-top:-62px;margin-bottom:-18px;overflow-x:clip;overflow-y:visible;pointer-events:none;}
   .pk-tape{position:absolute;left:-10%;width:120%;overflow:hidden;white-space:nowrap;padding:13px 0;font-family:'Unbounded',system-ui,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 24px rgba(46,6,16,.35);}
   .pk-tape.a{top:20px;background:#F4C9D3;color:#5C0B20;transform:rotate(-2.5deg);}
   .pk-tape.b{top:50px;background:#9A1F45;color:#fff;transform:rotate(2deg);z-index:1;}
@@ -1712,24 +1709,22 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <section id="clube-delas" class="cd-quem">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">O Clube Delas</span>
-      <h2 class="section-title">Um espaço para lembrar de cuidar de si</h2>
-      <p class="lede">O Clube Delas é uma experiência presencial que reúne atividade física, ativações de marcas e uma roda de conversa sobre posicionamento profissional, empreendedorismo, autocuidado e bem-estar íntimo e sexual.</p>
-      <p class="lede">Na edição pocket, em Fortaleza, no sábado, 20 de fevereiro de 2027, são cerca de 50 mulheres reunidas para se mover, conversar de verdade e cuidar de si, num espaço que conecta corpo, mente e vida profissional. Também é um lugar de aprimoramento: você sai com reflexões práticas sobre posicionamento e empreendedorismo, troca experiências com outras mulheres e amplia sua rede de contatos.</p>
+      <span class="eyebrow">A collab</span>
+      <h2 class="section-title">Clube Delas</h2>
+      <p class="lede">Uma experiência presencial que reúne atividade física, ativações de marcas e uma roda de conversa sobre posicionamento profissional, empreendedorismo, autocuidado e bem-estar íntimo e sexual.</p>
       <p class="cd-quote">Cuidar de todo mundo é fácil. O Clube Delas é sobre lembrar de cuidar de si.</p>
     </div>
-    <div class="cd-para">
-      <h3 class="cd-sub">Para quem é</h3>
-      <p class="cd-para-txt">Para mulheres que vivem cuidando de todo mundo e costumam se colocar por último: profissionais de saúde, psicólogas, empreendedoras e mulheres interessadas em autocuidado, movimento e bem-estar.</p>
-      <div class="cd-mini">
-        <div><b>Mulheres adultas</b><span>Com interesse em saúde, bem-estar e desenvolvimento profissional.</span></div>
-        <div><b>Grupo reduzido</b><span>Cerca de 50 participantes: contato próximo e conversa de verdade com cada marca.</span></div>
-        <div><b>Aprimoramento e networking</b><span>Além de cuidar de si, você aprende sobre posicionamento e faz conexões profissionais.</span></div>
-        <div><b>Comunidade</b><span>Mulheres que se apoiam e crescem juntas, dentro e fora do evento.</span></div>
-      </div>
+  </div>
+</section>
+
+<!-- ================= CLUBE DELAS: QUEM IDEALIZOU ================= -->
+<section id="idealizadoras" class="sec-dark cd-ideal">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Quem idealizou</span>
+      <h2 class="section-title">Duas psicólogas, um espaço para você</h2>
+      <p class="lede">Natacha Fraga e Lívia Nádia, com trajetórias complementares, criaram o Clube Delas para as mulheres saírem do modo automático por algumas horas.</p>
     </div>
-    <h3 class="cd-sub cd-sub-quem">Quem idealizou</h3>
-    <p class="cd-para-txt">O Clube Delas nasce da parceria entre duas psicólogas com trajetórias complementares, que decidiram criar um espaço para as mulheres saírem do modo automático por algumas horas. Não é um congresso, nem uma palestra formal. É uma experiência.</p>
     <div class="cd-grid">
       <article class="cd-card">
         <img class="cd-foto" src="assets/team/natacha-fraga.jpg" alt="Natacha Fraga" width="112" height="112" loading="lazy">
@@ -1746,7 +1741,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <a class="cd-ig" href="https://www.instagram.com/nomundopsi/" target="_blank" rel="noopener">@nomundopsi</a>
       </article>
     </div>
-    <p class="cd-fecho">Juntas, idealizaram o Clube Delas como uma iniciativa recorrente que conecta saúde, protagonismo feminino, experiências presenciais e comunidade.</p>
   </div>
 </section>
 
@@ -1771,7 +1765,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </section>
 
 <!-- ================= EDICOES ================= -->
-<section id="edicoes">
+<section id="edicoes" class="sec-dark">
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">Edições</span>
@@ -1904,29 +1898,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<!-- ================= EVENTO / GRAO ================= -->
-<section id="evento" class="grao">
-  <div class="wrap">
-    <div class="grao-head">
-      <div>
-        <span class="eyebrow">O evento</span>
-        <h2 class="section-title">Soul Experience</h2>
-        <p class="lede">Um encontro de bem-estar que reúne movimento, marcas e pessoas em experiências pensadas para a gente se cuidar junto. Nasceu para celebrar o bem-estar em todas as suas dimensões.</p>
-        <div class="eq-mini" id="equipe">
-          <h3 class="eq-mini-titulo">Quem faz o Soul Experience acontecer</h3>
-          <ul class="eq-bolas">
-          <li><span class="eq-bola eq-marca"><img src="assets/team/vivasso-simbolo.png" alt="Vivasso" width="72" height="72" loading="lazy"></span><b>Vivasso</b><span>Idealizadora</span><a class="eq-ig-mini" href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></li>
-          <li><span class="eq-bola"><img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></span><b>João Victor Prado</b><span>Diretor e CEO</span></li>
-          <li><span class="eq-bola"><img src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado" loading="lazy"></span><b>Carmen Prado</b><span>Parcerias e produção</span><a class="eq-ig-mini" href="https://www.instagram.com/carmenpradoeventos/" target="_blank" rel="noopener">@carmenpradoeventos</a></li>
-          <li><span class="eq-bola"><img src="assets/team/rayana-silveira.webp" alt="Rayana Silveira" loading="lazy"></span><b>Rayana Silveira</b><span>Hostess e supervisão</span><a class="eq-ig-mini" href="https://www.instagram.com/rayanasg/" target="_blank" rel="noopener">@rayanasg</a></li>
-          <li><span class="eq-bola"><img src="assets/team/max-vieira.webp" alt="Max Vieira" loading="lazy"></span><b>Max Vieira</b><span>Storymaker</span><a class="eq-ig-mini" href="https://www.instagram.com/vieira.maxwella/" target="_blank" rel="noopener">@vieira.maxwella</a></li>
-          </ul>
-          <p class="eq-dica">Arraste para o lado e confira a equipe completa.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 
 
@@ -2181,8 +2153,32 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <!-- ================= INSTAGRAM ================= -->
 
 
+<!-- ================= EVENTO / GRAO ================= -->
+<section id="evento" class="grao">
+  <div class="wrap">
+    <div class="grao-head">
+      <div>
+        <span class="eyebrow">O evento</span>
+        <h2 class="section-title">Soul Experience</h2>
+        <p class="lede">Um encontro de bem-estar que reúne movimento, marcas e pessoas em experiências pensadas para a gente se cuidar junto. Nasceu para celebrar o bem-estar em todas as suas dimensões.</p>
+        <div class="eq-mini" id="equipe">
+          <h3 class="eq-mini-titulo">Quem faz o Soul Experience acontecer</h3>
+          <ul class="eq-bolas">
+          <li><span class="eq-bola eq-marca"><img src="assets/team/vivasso-simbolo.png" alt="Vivasso" width="72" height="72" loading="lazy"></span><b>Vivasso</b><span>Idealizadora</span><a class="eq-ig-mini" href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></li>
+          <li><span class="eq-bola"><img src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></span><b>João Victor Prado</b><span>Diretor e CEO</span></li>
+          <li><span class="eq-bola"><img src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado" loading="lazy"></span><b>Carmen Prado</b><span>Parcerias e produção</span><a class="eq-ig-mini" href="https://www.instagram.com/carmenpradoeventos/" target="_blank" rel="noopener">@carmenpradoeventos</a></li>
+          <li><span class="eq-bola"><img src="assets/team/rayana-silveira.webp" alt="Rayana Silveira" loading="lazy"></span><b>Rayana Silveira</b><span>Hostess e supervisão</span><a class="eq-ig-mini" href="https://www.instagram.com/rayanasg/" target="_blank" rel="noopener">@rayanasg</a></li>
+          <li><span class="eq-bola"><img src="assets/team/max-vieira.webp" alt="Max Vieira" loading="lazy"></span><b>Max Vieira</b><span>Storymaker</span><a class="eq-ig-mini" href="https://www.instagram.com/vieira.maxwella/" target="_blank" rel="noopener">@vieira.maxwella</a></li>
+          </ul>
+          <p class="eq-dica">Arraste para o lado e confira a equipe completa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= TRABALHE CONOSCO ================= -->
-<section id="trabalhe" class="trabalhe sec-dark">
+<section id="trabalhe" class="trabalhe">
   <div class="wrap">
     <div class="trab-box">
       <div class="trab-texto">
@@ -2262,7 +2258,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 </main>
 
-<footer>
+<footer class="sec-dark">
   <div class="footer-cta-row">
     <div class="newsletter-box">
       <div class="newsletter-text">

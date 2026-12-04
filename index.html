@@ -629,6 +629,9 @@
   #terceira-edicao .interesse-contact a{color:var(--ink);}
   /* cartao da 3a edicao */
   .edicoes-soon-art{width:160px;height:160px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#2E0610 0%,#9A1F45 100%);color:#F7E3B5;font-family:'Unbounded',sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em;}
+  .ed-art{width:160px;height:160px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;padding:14px;background:linear-gradient(155deg,#2E0610 0%,#5C0B20 55%,#8A1B3A 100%);}
+  .ed-art img{width:100%;height:auto;object-fit:contain;border-radius:0;}
+  @media (max-width:640px){.ed-art{width:100%;height:180px;}.ed-art img{width:auto;height:100%;max-width:100%;}}
   .edicoes-card.soon{border-style:dashed;border-color:var(--violet);}
   .edicoes-card .link a{color:inherit;text-decoration:none;}
   @media (max-width:640px){.edicoes-soon-art{width:100%;height:120px;}}
@@ -1670,6 +1673,16 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <p class="lede">O Soul Experience nunca se repete. Cada edição explora um universo diferente do wellness.</p>
     </div>
     <div class="edicoes-grid">
+      <div class="edicoes-card soon" id="edicoesClubeCard">
+        <div class="ed-art" aria-hidden="true"><img src="assets/clube-delas-escuro.png?v=2" alt="" width="900" height="531" loading="lazy"></div>
+        <div class="content">
+          <span class="edicoes-badge atual">3ª edição · 20 fev 2027</span>
+          <h3>Soul Experience × Clube Delas</h3>
+          <div class="meta">Edição Pocket · Fortaleza · local em breve</div>
+          <p>Uma manhã feita para mulheres: roda de conversa sobre psicologia, sexualidade, bem-estar e empreendedorismo feminino, atividade física, ativações de marcas e sorteios. Um encontro pequeno, para ficar de verdade.</p>
+          <span class="link"><a href="#terceira-edicao">Entrar na lista de espera →</a></span>
+        </div>
+      </div>
       <div class="edicoes-card expandable" id="edicoesCircuitoCard" role="button" tabindex="0">
         <img src="assets/iguatemi-bosque.webp" alt="Circuito das Estações">
         <div class="content">

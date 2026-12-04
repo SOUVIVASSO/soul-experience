@@ -173,6 +173,27 @@
   .logo-mark{display:inline-block;}
   .logo-mark img{width:150px;height:auto;aspect-ratio:1.5333;display:block;}
   .logo-mark.lg img{width:230px;}
+  .sec-dark{background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);border-color:transparent !important;--ink:#fff;--ink-dim:rgba(250,240,225,.78);--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.28);color:rgba(250,240,225,.78);}
+  .sec-dark .eyebrow{color:#F4C9D3;}
+  .sec-dark .eyebrow::before{background:#F4C9D3;}
+  .sec-dark .testi-card{--ink:#2A0C14;--ink-dim:#7A5A60;--line:rgba(42,12,20,.10);}
+  .sec-dark .faq-item summary .chev,.sec-dark .faq-more-toggle .chev{stroke:#F4C9D3;}
+  .sec-dark .faq-more-toggle{color:#F4C9D3;}
+  footer.sec-dark{border-top:0;color:rgba(250,240,225,.7);}
+  footer.sec-dark strong{color:#fff;}
+  /* ---------- CLUBE DELAS: idealizadoras ---------- */
+  .cd-quem{background:var(--bg);}
+  .cd-quote{margin:22px auto 0;max-width:560px;text-align:center;font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(15px,2.2vw,19px);line-height:1.4;color:#9A1F45;text-wrap:balance;}
+  .cd-grid{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:860px;margin-inline:auto;}
+  .cd-card{background:var(--bg-alt);border:1px solid var(--line);border-radius:22px;padding:26px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;}
+  .cd-foto{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #F4C9D3;box-shadow:0 8px 22px rgba(92,11,32,.18);}
+  .cd-card h3{margin-top:16px;font-size:20px;font-weight:700;color:var(--ink);}
+  .cd-papel{margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9A1F45;}
+  .cd-card p{margin-top:12px;font-size:14px;line-height:1.6;color:var(--ink-dim);}
+  .cd-ig{margin-top:14px;font-size:14px;font-weight:700;color:#9A1F45;text-decoration:underline;text-underline-offset:4px;}
+  .cd-ig:hover{color:var(--ink);}
+  .cd-fecho{margin:26px auto 0;max-width:600px;text-align:center;font-size:14.5px;color:var(--ink-dim);line-height:1.6;}
+  @media (max-width:700px){.cd-grid{grid-template-columns:1fr;}}
   .collab{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.5vw,34px);flex-wrap:nowrap;}
   .collab .logo-mark{display:block;width:clamp(129px,33.7vw,258px);flex:none;}
   .collab .logo-mark .logo-anim{display:block;width:100%;}
@@ -1606,6 +1627,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <a href="#top" class="nav-brand"><img src="assets/logo-soul-nav.png" alt="Soul Experience"></a>
     <nav class="nav-links">
       <a href="#top">Início</a>
+      <a href="#clube-delas">Clube Delas</a>
       <a href="#evento">Evento</a>
       <a href="#edicoes">Edições</a>
       <a href="#faq">Dúvidas</a>
@@ -1620,6 +1642,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#top">Início</a>
+    <a href="#clube-delas">Clube Delas</a>
     <a href="#evento">Evento</a>
     <a href="#edicoes">Edições</a>
     <a href="#faq">Dúvidas</a>
@@ -1648,6 +1671,35 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   <div class="bf-tape a"><div class="bf-tape-track"><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i></div></div>
   <div class="bf-tape b"><div class="bf-tape-track"><span>CORRE</span><i>⚡</i><span>NÃO VAI TER MAIS</span><i>⚡</i><span>R$ 69,99</span><i>⚡</i><span>28 DE NOVEMBRO</span><i>⚡</i><span>CIRCUITO DAS ESTAÇÕES</span><i>⚡</i><span>CORRE</span><i>⚡</i><span>NÃO VAI TER MAIS</span><i>⚡</i><span>R$ 69,99</span><i>⚡</i><span>28 DE NOVEMBRO</span><i>⚡</i><span>CIRCUITO DAS ESTAÇÕES</span><i>⚡</i><span>CORRE</span><i>⚡</i><span>NÃO VAI TER MAIS</span><i>⚡</i><span>R$ 69,99</span><i>⚡</i><span>28 DE NOVEMBRO</span><i>⚡</i><span>CIRCUITO DAS ESTAÇÕES</span><i>⚡</i><span>CORRE</span><i>⚡</i><span>NÃO VAI TER MAIS</span><i>⚡</i><span>R$ 69,99</span><i>⚡</i><span>28 DE NOVEMBRO</span><i>⚡</i><span>CIRCUITO DAS ESTAÇÕES</span><i>⚡</i></div></div>
 </div>
+
+<!-- ================= CLUBE DELAS: QUEM SÃO ================= -->
+<section id="clube-delas" class="cd-quem">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Quem idealizou</span>
+      <h2 class="section-title">Clube Delas: duas psicólogas, um espaço para você</h2>
+      <p class="lede">O Clube Delas nasce da parceria entre Natacha Fraga e Lívia Nádia, com trajetórias complementares e um mesmo desejo: criar um lugar onde as mulheres saiam do modo automático por algumas horas. Não é um congresso, nem uma palestra formal. É uma experiência.</p>
+      <p class="cd-quote">Cuidar de todo mundo é fácil. O Clube Delas é sobre lembrar de cuidar de si.</p>
+    </div>
+    <div class="cd-grid">
+      <article class="cd-card">
+        <img class="cd-foto" src="assets/team/natacha-fraga.jpg" alt="Natacha Fraga" width="112" height="112" loading="lazy">
+        <h3>Natacha Fraga</h3>
+        <span class="cd-papel">Psicóloga e terapeuta sexual</span>
+        <p>Autora do livro <i>Desatando o Nó</i> e mentora de profissionais de saúde na área de sexualidade. Mais de 14 anos de experiência clínica, mais de 10 dedicados à sexualidade humana. Professora de pós-graduação na UNIFOR.</p>
+        <a class="cd-ig" href="https://www.instagram.com/natachafraga.psi/" target="_blank" rel="noopener">@natachafraga.psi</a>
+      </article>
+      <article class="cd-card">
+        <img class="cd-foto" src="assets/team/livia-nadia.jpg" alt="Lívia Nádia" width="112" height="112" loading="lazy">
+        <h3>Lívia Nádia</h3>
+        <span class="cd-papel">Psicóloga e mentora de posicionamento</span>
+        <p>Psicoterapia para mulheres há mais de 6 anos e mentora de psicólogas no digital (Posicionar-se). Atua na interseção entre comunicação, empreendedorismo e desenvolvimento de carreira, ajudando profissionais a construírem presença com autenticidade e estratégia.</p>
+        <a class="cd-ig" href="https://www.instagram.com/nomundopsi/" target="_blank" rel="noopener">@nomundopsi</a>
+      </article>
+    </div>
+    <p class="cd-fecho">Juntas, idealizaram o Clube Delas como uma iniciativa recorrente que conecta saúde, protagonismo feminino, experiências presenciais e comunidade.</p>
+  </div>
+</section>
 
 <!-- ================= EVENTO / GRAO ================= -->
 <section id="evento" class="grao">
@@ -1807,8 +1859,31 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
+<!-- ================= MARCAS ================= -->
+<section id="marcas" class="marcas">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Confiança de quem já participou</span>
+      <h2 class="section-title">Marcas que já passaram por aqui</h2>
+      <p class="lede">Um recorte das marcas que estiveram na 1ª e na 2ª edição do Soul Experience.</p>
+    </div>
+  </div>
+  <div class="marquee-row right">
+    <div class="marquee-track">
+      <span title="Cherry Glow"><img src="assets/brands/cherry-glow.png" alt="Cherry Glow"></span><span title="JD Cirurgia Plástica"><img src="assets/brands/jd-cirurgia.png" alt="JD Cirurgia Plástica"></span><span title="Love Nuts"><img src="assets/brands/love-nuts.png" alt="Love Nuts"></span><span title="CURC Creatina e Colflex Whey"><img src="assets/brands/curc-colflex.png" alt="CURC Creatina e Colflex Whey"></span><span title="Qvino"><img src="assets/brands/qvino.png" alt="Qvino"></span><span title="Breno Diniz Imóveis"><img src="assets/brands/breno-diniz.png" alt="Breno Diniz Imóveis"></span><span title="Saladex"><img src="assets/brands/saladex.png" alt="Saladex"></span><span title="Shake 2Go"><img src="assets/brands/shake2go.png" alt="Shake 2Go"></span><span title="Jatobá Estofados"><img src="assets/brands/jatoba.png" alt="Jatobá Estofados"></span><span title="Bodytech"><img src="assets/brands/bodytech.png" alt="Bodytech"></span><span title="Moura Dubeux"><img src="assets/brands/moura-dubeux.png" alt="Moura Dubeux"></span><span title="Naturalle Iceup"><img src="assets/brands/naturalle-iceup.png" alt="Naturalle Iceup"></span><span title="MadNutz"><img src="assets/brands/madnutz.png" alt="MadNutz"></span><span title="União Vegetal"><img src="assets/brands/uniao-vegetal.png" alt="União Vegetal"></span><span title="J. Simões"><img src="assets/brands/j-simoes.png" alt="J. Simões"></span><span title="Emape"><img src="assets/brands/emape.png" alt="Emape"></span><span title="Essential"><img src="assets/brands/essential.png" alt="Essential"></span><span title="Mandala Spa"><img src="assets/brands/mandala-spa.png" alt="Mandala Spa"></span><span title="Vision Áudio, Luz e Imagem"><img src="assets/brands/vision.png" alt="Vision Áudio, Luz e Imagem"></span><span title="Speciale Pães Artesanais"><img src="assets/brands/speciale.png" alt="Speciale Pães Artesanais"></span><span title="Viva Fruit"><img src="assets/brands/viva-fruit.png" alt="Viva Fruit"></span><span title="Vovó Branca Pão de Queijo"><img src="assets/brands/vovo-branca.png" alt="Vovó Branca Pão de Queijo"></span><span title="Bufo Snacks"><img src="assets/brands/bufo-snacks.png" alt="Bufo Snacks"></span><span title="Beija-flor Livre"><img src="assets/brands/beija-flor-livre.png" alt="Beija-flor Livre"></span><span title="Rovee"><img src="assets/brands/rovee.png" alt="Rovee"></span><span title="BrigaZero"><img src="assets/brands/brigazero.png" alt="BrigaZero"></span><span title="Complexo Vivaz"><img src="assets/brands/complexo-vivaz.png" alt="Complexo Vivaz"></span>
+      <span tabindex="-1" aria-hidden="true"><img src="assets/brands/cherry-glow.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/jd-cirurgia.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/love-nuts.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/curc-colflex.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/qvino.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/breno-diniz.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/saladex.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/shake2go.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/jatoba.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/bodytech.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/moura-dubeux.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/naturalle-iceup.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/madnutz.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/uniao-vegetal.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/j-simoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/emape.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/essential.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/mandala-spa.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/vision.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/speciale.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/viva-fruit.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/vovo-branca.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/bufo-snacks.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/beija-flor-livre.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/rovee.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/brigazero.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/complexo-vivaz.png" alt=""></span>
+    </div>
+  </div>
+  <div class="marquee-row left">
+    <div class="marquee-track">
+      <span title="Aquaclara"><img src="assets/brands/aquaclara.png" alt="Aquaclara"></span><span title="Pesō Carnes Especiais"><img src="assets/brands/peso-carnes.png" alt="Pesō Carnes Especiais"></span><span title="TS Health Center"><img src="assets/brands/ts-health.png" alt="TS Health Center"></span><span title="Artcenic Eventos"><img src="assets/brands/artcenic.png" alt="Artcenic Eventos"></span><span title="doTERRA"><img src="assets/brands/doterra.png" alt="doTERRA"></span><span title="Subli Mídia"><img src="assets/brands/subli-midia.png" alt="Subli Mídia"></span><span title="Hits Produções"><img src="assets/brands/hits-producoes.png" alt="Hits Produções"></span><span title="S4 Soluções Visuais"><img src="assets/brands/s4-solucoes.png" alt="S4 Soluções Visuais"></span><span title="Supplements Sports Nutrition"><img src="assets/brands/supplements.png" alt="Supplements Sports Nutrition"></span><span title="Imua Ceará Vaca"><img src="assets/brands/imua-ceara.png" alt="Imua Ceará Vaca"></span><span title="Le'Loyn"><img src="assets/brands/leloyn.png" alt="Le'Loyn"></span><span title="awe"><img src="assets/brands/awe.png" alt="awe"></span><span title="Sport Glue"><img src="assets/brands/sport-glue.png" alt="Sport Glue"></span><span title="Frütbiss"><img src="assets/brands/frutbiss.png" alt="Frütbiss"></span><span title="Soo Deli"><img src="assets/brands/soo-deli.png" alt="Soo Deli"></span><span title="Soul Dreams"><img src="assets/brands/soul-dreams.png" alt="Soul Dreams"></span><span title="Monte Carmo Cafés Especiais"><img src="assets/brands/monte-carmo.png" alt="Monte Carmo Cafés Especiais"></span><span title="Luiza Barcelos"><img src="assets/brands/luiza-barcelos.png" alt="Luiza Barcelos"></span><span title="Spresh"><img src="assets/brands/spresh.png" alt="Spresh"></span><span title="Gleysão Fotógrafo"><img src="assets/brands/gleysao-fotografo.png" alt="Gleysão Fotógrafo"></span><span title="Opção Wine"><img src="assets/brands/opcao-wine.png" alt="Opção Wine"></span><span title="Coconut Beach Residence"><img src="assets/brands/coconut.png" alt="Coconut Beach Residence"></span><span title="Speed Films"><img src="assets/brands/speed-films.png" alt="Speed Films"></span><span title="Labshoes"><img src="assets/brands/labshoes.png" alt="Labshoes"></span><span title="Leão Fica de Boa"><img src="assets/brands/leao.png" alt="Leão Fica de Boa"></span><span title="Power Ade"><img src="assets/brands/power-ade.png" alt="Power Ade"></span>
+      <span tabindex="-1" aria-hidden="true"><img src="assets/brands/aquaclara.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/peso-carnes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/ts-health.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/artcenic.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/doterra.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/subli-midia.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/hits-producoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/s4-solucoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/supplements.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/imua-ceara.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/leloyn.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/awe.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/sport-glue.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/frutbiss.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/soo-deli.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/soul-dreams.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/monte-carmo.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/luiza-barcelos.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/spresh.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/gleysao-fotografo.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/opcao-wine.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/coconut.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/speed-films.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/labshoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/leao.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/power-ade.png" alt=""></span>
+    </div>
+  </div>
+</section>
+
 <!-- ================= NA MIDIA ================= -->
-<section id="midia" style="padding-block:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel-lav);">
+<section id="midia" style="padding-block:48px;background:var(--bg);">
   <div class="wrap">
     <div class="saimos">
       <span class="eyebrow">Imprensa</span>
@@ -1905,31 +1980,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </section>
 
 
-<!-- ================= MARCAS ================= -->
-<section id="marcas" class="marcas">
-  <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">Confiança de quem já participou</span>
-      <h2 class="section-title">Marcas que já passaram por aqui</h2>
-      <p class="lede">Um recorte das marcas que estiveram na 1ª e na 2ª edição do Soul Experience.</p>
-    </div>
-  </div>
-  <div class="marquee-row right">
-    <div class="marquee-track">
-      <span title="Cherry Glow"><img src="assets/brands/cherry-glow.png" alt="Cherry Glow"></span><span title="JD Cirurgia Plástica"><img src="assets/brands/jd-cirurgia.png" alt="JD Cirurgia Plástica"></span><span title="Love Nuts"><img src="assets/brands/love-nuts.png" alt="Love Nuts"></span><span title="CURC Creatina e Colflex Whey"><img src="assets/brands/curc-colflex.png" alt="CURC Creatina e Colflex Whey"></span><span title="Qvino"><img src="assets/brands/qvino.png" alt="Qvino"></span><span title="Breno Diniz Imóveis"><img src="assets/brands/breno-diniz.png" alt="Breno Diniz Imóveis"></span><span title="Saladex"><img src="assets/brands/saladex.png" alt="Saladex"></span><span title="Shake 2Go"><img src="assets/brands/shake2go.png" alt="Shake 2Go"></span><span title="Jatobá Estofados"><img src="assets/brands/jatoba.png" alt="Jatobá Estofados"></span><span title="Bodytech"><img src="assets/brands/bodytech.png" alt="Bodytech"></span><span title="Moura Dubeux"><img src="assets/brands/moura-dubeux.png" alt="Moura Dubeux"></span><span title="Naturalle Iceup"><img src="assets/brands/naturalle-iceup.png" alt="Naturalle Iceup"></span><span title="MadNutz"><img src="assets/brands/madnutz.png" alt="MadNutz"></span><span title="União Vegetal"><img src="assets/brands/uniao-vegetal.png" alt="União Vegetal"></span><span title="J. Simões"><img src="assets/brands/j-simoes.png" alt="J. Simões"></span><span title="Emape"><img src="assets/brands/emape.png" alt="Emape"></span><span title="Essential"><img src="assets/brands/essential.png" alt="Essential"></span><span title="Mandala Spa"><img src="assets/brands/mandala-spa.png" alt="Mandala Spa"></span><span title="Vision Áudio, Luz e Imagem"><img src="assets/brands/vision.png" alt="Vision Áudio, Luz e Imagem"></span><span title="Speciale Pães Artesanais"><img src="assets/brands/speciale.png" alt="Speciale Pães Artesanais"></span><span title="Viva Fruit"><img src="assets/brands/viva-fruit.png" alt="Viva Fruit"></span><span title="Vovó Branca Pão de Queijo"><img src="assets/brands/vovo-branca.png" alt="Vovó Branca Pão de Queijo"></span><span title="Bufo Snacks"><img src="assets/brands/bufo-snacks.png" alt="Bufo Snacks"></span><span title="Beija-flor Livre"><img src="assets/brands/beija-flor-livre.png" alt="Beija-flor Livre"></span><span title="Rovee"><img src="assets/brands/rovee.png" alt="Rovee"></span><span title="BrigaZero"><img src="assets/brands/brigazero.png" alt="BrigaZero"></span><span title="Complexo Vivaz"><img src="assets/brands/complexo-vivaz.png" alt="Complexo Vivaz"></span>
-      <span tabindex="-1" aria-hidden="true"><img src="assets/brands/cherry-glow.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/jd-cirurgia.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/love-nuts.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/curc-colflex.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/qvino.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/breno-diniz.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/saladex.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/shake2go.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/jatoba.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/bodytech.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/moura-dubeux.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/naturalle-iceup.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/madnutz.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/uniao-vegetal.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/j-simoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/emape.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/essential.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/mandala-spa.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/vision.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/speciale.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/viva-fruit.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/vovo-branca.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/bufo-snacks.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/beija-flor-livre.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/rovee.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/brigazero.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/complexo-vivaz.png" alt=""></span>
-    </div>
-  </div>
-  <div class="marquee-row left">
-    <div class="marquee-track">
-      <span title="Aquaclara"><img src="assets/brands/aquaclara.png" alt="Aquaclara"></span><span title="Pesō Carnes Especiais"><img src="assets/brands/peso-carnes.png" alt="Pesō Carnes Especiais"></span><span title="TS Health Center"><img src="assets/brands/ts-health.png" alt="TS Health Center"></span><span title="Artcenic Eventos"><img src="assets/brands/artcenic.png" alt="Artcenic Eventos"></span><span title="doTERRA"><img src="assets/brands/doterra.png" alt="doTERRA"></span><span title="Subli Mídia"><img src="assets/brands/subli-midia.png" alt="Subli Mídia"></span><span title="Hits Produções"><img src="assets/brands/hits-producoes.png" alt="Hits Produções"></span><span title="S4 Soluções Visuais"><img src="assets/brands/s4-solucoes.png" alt="S4 Soluções Visuais"></span><span title="Supplements Sports Nutrition"><img src="assets/brands/supplements.png" alt="Supplements Sports Nutrition"></span><span title="Imua Ceará Vaca"><img src="assets/brands/imua-ceara.png" alt="Imua Ceará Vaca"></span><span title="Le'Loyn"><img src="assets/brands/leloyn.png" alt="Le'Loyn"></span><span title="awe"><img src="assets/brands/awe.png" alt="awe"></span><span title="Sport Glue"><img src="assets/brands/sport-glue.png" alt="Sport Glue"></span><span title="Frütbiss"><img src="assets/brands/frutbiss.png" alt="Frütbiss"></span><span title="Soo Deli"><img src="assets/brands/soo-deli.png" alt="Soo Deli"></span><span title="Soul Dreams"><img src="assets/brands/soul-dreams.png" alt="Soul Dreams"></span><span title="Monte Carmo Cafés Especiais"><img src="assets/brands/monte-carmo.png" alt="Monte Carmo Cafés Especiais"></span><span title="Luiza Barcelos"><img src="assets/brands/luiza-barcelos.png" alt="Luiza Barcelos"></span><span title="Spresh"><img src="assets/brands/spresh.png" alt="Spresh"></span><span title="Gleysão Fotógrafo"><img src="assets/brands/gleysao-fotografo.png" alt="Gleysão Fotógrafo"></span><span title="Opção Wine"><img src="assets/brands/opcao-wine.png" alt="Opção Wine"></span><span title="Coconut Beach Residence"><img src="assets/brands/coconut.png" alt="Coconut Beach Residence"></span><span title="Speed Films"><img src="assets/brands/speed-films.png" alt="Speed Films"></span><span title="Labshoes"><img src="assets/brands/labshoes.png" alt="Labshoes"></span><span title="Leão Fica de Boa"><img src="assets/brands/leao.png" alt="Leão Fica de Boa"></span><span title="Power Ade"><img src="assets/brands/power-ade.png" alt="Power Ade"></span>
-      <span tabindex="-1" aria-hidden="true"><img src="assets/brands/aquaclara.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/peso-carnes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/ts-health.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/artcenic.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/doterra.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/subli-midia.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/hits-producoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/s4-solucoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/supplements.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/imua-ceara.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/leloyn.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/awe.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/sport-glue.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/frutbiss.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/soo-deli.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/soul-dreams.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/monte-carmo.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/luiza-barcelos.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/spresh.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/gleysao-fotografo.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/opcao-wine.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/coconut.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/speed-films.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/labshoes.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/leao.png" alt=""></span><span tabindex="-1" aria-hidden="true"><img src="assets/brands/power-ade.png" alt=""></span>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= DEPOIMENTOS ================= -->
-<section id="depoimentos" style="border-top:1px solid var(--line);">
+<section id="depoimentos" class="sec-dark">
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">Quem viveu, recomenda</span>
@@ -1951,52 +2005,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section id="faq" style="background:var(--panel-lav);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Perguntas frequentes</span>
-      <h2 class="section-title">Dúvidas mais comuns</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Quando será a 3ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">A 3ª edição está em construção e a data ainda não foi definida. Entre na lista de espera nesta página e receba as novidades em primeira mão.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Como entro na lista de espera?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">É só clicar em "Lista de espera" aqui no topo da página e informar seu nome, e-mail e WhatsApp. Quem está na lista recebe o aviso em primeira mão, com desconto exclusivo.</p>
-      </details>
-    </div>
-    <button type="button" class="faq-more-toggle" id="faqMoreToggle" aria-expanded="false" aria-controls="faqMore">
-      <span>Veja outras dúvidas</span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
-    <div class="faq-list faq-more" id="faqMore">
-      <details class="faq-item">
-        <summary>Tem meia-entrada?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Seguimos a Lei nº 12.933/2013. Têm direito à meia-entrada estudantes, pessoas com deficiência (e acompanhante, quando necessário) e jovens de 15 a 29 anos de baixa renda. Pessoas idosas também têm desconto, conforme o Estatuto da Pessoa Idosa. A lei limita a meia-entrada a 40% dos ingressos e exige comprovação do direito. Para solicitar, fale com a gente no WhatsApp.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Quero ir com um grupo de amigas. Como faço?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Fale com a nossa equipe pelo WhatsApp que a gente te ajuda a organizar a ida do grupo.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Sou marca e quero fazer parte. Como faço?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Fale com a nossa equipe pelo WhatsApp ou escreva para souvivasso@gmail.com. A gente conversa sobre as formas de participar do Soul Experience.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Quem coordena o evento?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, parcerias e produção de Carmen Prado, hostess e supervisão de Rayana Silveira e storymaker de Max Vieira. Você conhece a equipe na seção "Evento" desta página.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SEJA INFLUENCIADOR ================= -->
-<!-- ================= INSTAGRAM ================= -->
 <!-- ================= LISTA DE ESPERA 3a EDICAO ================= -->
-<section id="terceira-edicao" style="border-top:1px solid var(--line);background:var(--panel-lav);">
+<section id="terceira-edicao" style="background:var(--bg);">
   <div class="wrap" style="max-width:620px;text-align:center;">
     <span class="eyebrow">3ª edição · em breve</span>
     <h2 class="section-title" style="font-size:clamp(22px,3vw,28px);margin-top:10px;">A terceira edição está em construção</h2>
@@ -2049,6 +2059,52 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
   </div>
 </section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="sec-dark">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 class="section-title">Dúvidas mais comuns</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Quando será a 3ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">A 3ª edição está em construção e a data ainda não foi definida. Entre na lista de espera nesta página e receba as novidades em primeira mão.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como entro na lista de espera?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">É só clicar em "Lista de espera" aqui no topo da página e informar seu nome, e-mail e WhatsApp. Quem está na lista recebe o aviso em primeira mão, com desconto exclusivo.</p>
+      </details>
+    </div>
+    <button type="button" class="faq-more-toggle" id="faqMoreToggle" aria-expanded="false" aria-controls="faqMore">
+      <span>Veja outras dúvidas</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="faq-list faq-more" id="faqMore">
+      <details class="faq-item">
+        <summary>Tem meia-entrada?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Seguimos a Lei nº 12.933/2013. Têm direito à meia-entrada estudantes, pessoas com deficiência (e acompanhante, quando necessário) e jovens de 15 a 29 anos de baixa renda. Pessoas idosas também têm desconto, conforme o Estatuto da Pessoa Idosa. A lei limita a meia-entrada a 40% dos ingressos e exige comprovação do direito. Para solicitar, fale com a gente no WhatsApp.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quero ir com um grupo de amigas. Como faço?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Fale com a nossa equipe pelo WhatsApp que a gente te ajuda a organizar a ida do grupo.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Sou marca e quero fazer parte. Como faço?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Fale com a nossa equipe pelo WhatsApp ou escreva para souvivasso@gmail.com. A gente conversa sobre as formas de participar do Soul Experience.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quem coordena o evento?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, parcerias e produção de Carmen Prado, hostess e supervisão de Rayana Silveira e storymaker de Max Vieira. Você conhece a equipe na seção "Evento" desta página.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEJA INFLUENCIADOR ================= -->
+<!-- ================= INSTAGRAM ================= -->
+
 
 <!-- ================= TRABALHE CONOSCO ================= -->
 <section id="trabalhe" class="trabalhe">
@@ -2131,7 +2187,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 </main>
 
-<footer>
+<footer class="sec-dark">
   <div class="footer-cta-row">
     <div class="newsletter-box">
       <div class="newsletter-text">

@@ -216,18 +216,19 @@
   .cd-ig:hover{color:var(--ink);}
   .cd-fecho{margin:26px auto 0;max-width:600px;text-align:center;font-size:14.5px;color:var(--ink-dim);line-height:1.6;}
   @media (max-width:700px){.cd-grid{grid-template-columns:1fr;}}
+  .pk-tapes{position:relative;z-index:5;height:120px;margin-top:-62px;margin-bottom:-18px;overflow:hidden;pointer-events:none;}
+  .pk-tape{position:absolute;left:-10%;width:120%;overflow:hidden;white-space:nowrap;padding:13px 0;font-family:'Unbounded',system-ui,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 24px rgba(46,6,16,.35);}
+  .pk-tape.a{top:20px;background:#F4C9D3;color:#5C0B20;transform:rotate(-2.5deg);}
+  .pk-tape.b{top:50px;background:#9A1F45;color:#fff;transform:rotate(2deg);z-index:1;}
+  .pk-track{display:inline-block;animation:bfScroll 30s linear infinite;}
+  .pk-tape.b .pk-track{animation-direction:reverse;animation-duration:36s;}
+  .pk-track i{font-style:normal;margin:0 18px;}
+  @media (prefers-reduced-motion:reduce){.pk-track{animation:none !important;}}
+  @media (max-width:640px){.pk-tapes{height:104px;margin-top:-52px;}.pk-tape{font-size:12.5px;}.pk-tape.a{top:16px;}.pk-tape.b{top:42px;}}
   .collab{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.5vw,34px);flex-wrap:nowrap;}
   .collab .logo-mark{display:block;width:clamp(129px,33.7vw,258px);flex:none;}
   .collab .logo-mark .logo-anim{display:block;width:100%;}
   .collab .logo-mark img{width:100%;height:auto;aspect-ratio:1.5333;}
-  .pocket-seal{position:relative;width:104px;height:104px;margin:22px auto 0;display:grid;place-items:center;}
-  .pocket-seal .ring{position:absolute;inset:0;width:100%;height:100%;animation:sealSpin 22s linear infinite;}
-  .pocket-seal .ring text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:10.4px;letter-spacing:.2em;fill:#F4C9D3;}
-  .pocket-seal .core{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#F4C9D3,#C23A5E);color:#2E0610;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.35);transform:rotate(-8deg);}
-  .pocket-seal .core b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:11px;letter-spacing:.02em;line-height:1;}
-  .pocket-seal .core i{display:block;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:3px;opacity:.85;}
-  @keyframes sealSpin{to{transform:rotate(360deg);}}
-  @media (prefers-reduced-motion:reduce){.pocket-seal .ring{animation:none;}}
   .collab-x{font-family:'Unbounded',sans-serif;font-weight:300;font-size:clamp(22px,5vw,40px);line-height:1;color:rgba(250,240,225,.7);}
   .collab-clube{height:clamp(84px,22vw,168px);width:auto;display:block;}
 
@@ -1679,7 +1680,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <section class="hero on-dark" id="heroSection">
   <div class="wrap hero-inner">
     <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><span class="logo-anim"><img src="assets/logo-soul-base.png?v=8" alt="Soul Experience" width="575" height="375"><span class="la-fant"><img src="assets/logo-soul-ghost.png?v=8" alt="" width="575" height="375"></span></span></span><span class="collab-x" aria-hidden="true">×</span><img class="collab-clube" src="assets/clube-delas-escuro.png?v=2" alt="Clube Delas: voz, corpo e prazer" width="900" height="531"></div>
-    <div class="pocket-seal" role="img" aria-label="Edição Pocket: uma edição curta e intimista"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealPath" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#sealPath" startOffset="0">EDIÇÃO POCKET ✦ EDIÇÃO CURTA ✦ </textPath></text></svg><div class="core"><span><b>POCKET</b><i>3h30</i></span></div></div>
     <h1 class="hero-tagline">Vem aí a 3ª edição</h1>
     <p class="hero-sub">Estamos construindo a próxima experiência de <span class="nw">bem-estar</span> do Soul Experience, em Fortaleza. Entre na lista de espera e saia na frente.</p>
     <div class="hero-cta">
@@ -1698,6 +1698,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
+<div class="pk-tapes" aria-hidden="true">
+  <div class="pk-tape a"><div class="pk-track"><span>EDIÇÃO POCKET</span><i>✦</i><span>SÓ 50 CONVIDADOS</span><i>✦</i><span>EDIÇÃO POCKET</span><i>✦</i><span>SÓ 50 CONVIDADOS</span><i>✦</i><span>EDIÇÃO POCKET</span><i>✦</i><span>SÓ 50 CONVIDADOS</span><i>✦</i><span>EDIÇÃO POCKET</span><i>✦</i><span>SÓ 50 CONVIDADOS</span><i>✦</i><span>EDIÇÃO POCKET</span><i>✦</i><span>SÓ 50 CONVIDADOS</span><i>✦</i><span>EDIÇÃO POCKET</span><i>✦</i><span>SÓ 50 CONVIDADOS</span><i>✦</i></div></div>
+  <div class="pk-tape b"><div class="pk-track"><span>SOUL EXPERIENCE × CLUBE DELAS</span><i>✦</i><span>20 DE FEVEREIRO</span><i>✦</i><span>SOUL EXPERIENCE × CLUBE DELAS</span><i>✦</i><span>20 DE FEVEREIRO</span><i>✦</i><span>SOUL EXPERIENCE × CLUBE DELAS</span><i>✦</i><span>20 DE FEVEREIRO</span><i>✦</i><span>SOUL EXPERIENCE × CLUBE DELAS</span><i>✦</i><span>20 DE FEVEREIRO</span><i>✦</i><span>SOUL EXPERIENCE × CLUBE DELAS</span><i>✦</i><span>20 DE FEVEREIRO</span><i>✦</i><span>SOUL EXPERIENCE × CLUBE DELAS</span><i>✦</i><span>20 DE FEVEREIRO</span><i>✦</i></div></div>
+</div>
 <!-- BF: faixas -->
 <div class="bf-tapes" aria-hidden="true">
   <div class="bf-tape a"><div class="bf-tape-track"><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i><span>BLACK FRIDAY</span><i>★</i><span>SOUL EXPERIENCE</span><i>★</i><span>R$ 69,99</span><i>★</i><span>SÓ ATÉ 19/11</span><i>★</i></div></div>

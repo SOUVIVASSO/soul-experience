@@ -184,6 +184,15 @@
   /* ---------- CLUBE DELAS: idealizadoras ---------- */
   .cd-quem{background:var(--bg);}
   .cd-quote{margin:22px auto 0;max-width:560px;text-align:center;font-family:'Unbounded',sans-serif;font-weight:600;font-size:clamp(15px,2.2vw,19px);line-height:1.4;color:#9A1F45;text-wrap:balance;}
+  .cd-para{margin-top:clamp(28px,4vw,44px);max-width:860px;margin-inline:auto;text-align:center;}
+  .cd-sub{font-size:clamp(17px,2.4vw,21px);font-weight:700;color:var(--ink);}
+  .cd-sub-quem{margin-top:clamp(36px,5vw,56px);text-align:center;}
+  .cd-para-txt{margin:10px auto 0;max-width:600px;text-align:center;font-size:14.5px;line-height:1.6;color:var(--ink-dim);}
+  .cd-mini{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left;}
+  .cd-mini div{background:var(--bg-alt);border:1px solid var(--line);border-radius:16px;padding:18px 20px;}
+  .cd-mini b{display:block;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:#9A1F45;}
+  .cd-mini span{display:block;margin-top:6px;font-size:13.5px;line-height:1.55;color:var(--ink-dim);}
+  @media (max-width:700px){.cd-mini{grid-template-columns:1fr;}}
   .cd-grid{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:860px;margin-inline:auto;}
   .cd-card{background:var(--bg-alt);border:1px solid var(--line);border-radius:22px;padding:26px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;}
   .cd-foto{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #F4C9D3;box-shadow:0 8px 22px rgba(92,11,32,.18);}
@@ -1676,11 +1685,24 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <section id="clube-delas" class="cd-quem">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">Quem idealizou</span>
-      <h2 class="section-title">Clube Delas: duas psicólogas, um espaço para você</h2>
-      <p class="lede">O Clube Delas nasce da parceria entre Natacha Fraga e Lívia Nádia, com trajetórias complementares e um mesmo desejo: criar um lugar onde as mulheres saiam do modo automático por algumas horas. Não é um congresso, nem uma palestra formal. É uma experiência.</p>
+      <span class="eyebrow">O Clube Delas</span>
+      <h2 class="section-title">Um espaço para lembrar de cuidar de si</h2>
+      <p class="lede">O Clube Delas é uma experiência presencial que reúne atividade física, ativações de marcas e uma roda de conversa sobre posicionamento profissional, empreendedorismo, autocuidado e bem-estar íntimo e sexual.</p>
+      <p class="lede">Na edição pocket, em Fortaleza, são cerca de 50 mulheres reunidas para se mover, conversar de verdade e cuidar de si, num espaço que conecta corpo, mente e vida profissional. Também é um lugar de aprimoramento: você sai com reflexões práticas sobre posicionamento e empreendedorismo, troca experiências com outras mulheres e amplia sua rede de contatos.</p>
       <p class="cd-quote">Cuidar de todo mundo é fácil. O Clube Delas é sobre lembrar de cuidar de si.</p>
     </div>
+    <div class="cd-para">
+      <h3 class="cd-sub">Para quem é</h3>
+      <p class="cd-para-txt">Para mulheres que vivem cuidando de todo mundo e costumam se colocar por último: profissionais de saúde, psicólogas, empreendedoras e mulheres interessadas em autocuidado, movimento e bem-estar.</p>
+      <div class="cd-mini">
+        <div><b>Mulheres adultas</b><span>Com interesse em saúde, bem-estar e desenvolvimento profissional.</span></div>
+        <div><b>Grupo reduzido</b><span>Cerca de 50 participantes: contato próximo e conversa de verdade com cada marca.</span></div>
+        <div><b>Aprimoramento e networking</b><span>Além de cuidar de si, você aprende sobre posicionamento e faz conexões profissionais.</span></div>
+        <div><b>Comunidade</b><span>Mulheres que se apoiam e crescem juntas, dentro e fora do evento.</span></div>
+      </div>
+    </div>
+    <h3 class="cd-sub cd-sub-quem">Quem idealizou</h3>
+    <p class="cd-para-txt">O Clube Delas nasce da parceria entre duas psicólogas com trajetórias complementares, que decidiram criar um espaço para as mulheres saírem do modo automático por algumas horas. Não é um congresso, nem uma palestra formal. É uma experiência.</p>
     <div class="cd-grid">
       <article class="cd-card">
         <img class="cd-foto" src="assets/team/natacha-fraga.jpg" alt="Natacha Fraga" width="112" height="112" loading="lazy">

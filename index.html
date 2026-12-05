@@ -213,7 +213,7 @@
   .cd-ig:hover{color:var(--ink);}
   .cd-fecho{margin:26px auto 0;max-width:600px;text-align:center;font-size:14.5px;color:var(--ink-dim);line-height:1.6;}
   @media (max-width:700px){.cd-grid{grid-template-columns:1fr;}}
-  .pk-tapes{position:relative;z-index:5;height:120px;margin-top:-62px;margin-bottom:-18px;overflow-x:clip;overflow-y:visible;pointer-events:none;}
+  .pk-tapes{position:relative;z-index:5;height:120px;margin-top:-112px;margin-bottom:-8px;overflow-x:clip;overflow-y:visible;pointer-events:none;}
   .pk-tape{position:absolute;left:-10%;width:120%;overflow:hidden;white-space:nowrap;padding:13px 0;font-family:'Unbounded',system-ui,sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 24px rgba(46,6,16,.35);}
   .pk-tape.a{top:20px;background:#F4C9D3;color:#5C0B20;transform:rotate(-2.5deg);}
   .pk-tape.b{top:50px;background:#9A1F45;color:#fff;transform:rotate(2deg);z-index:1;}
@@ -221,7 +221,7 @@
   .pk-tape.b .pk-track{animation-direction:reverse;animation-duration:36s;}
   .pk-track i{font-style:normal;margin:0 18px;}
   @media (prefers-reduced-motion:reduce){.pk-track{animation:none !important;}}
-  @media (max-width:640px){.pk-tapes{height:104px;margin-top:-52px;}.pk-tape{font-size:12.5px;}.pk-tape.a{top:16px;}.pk-tape.b{top:42px;}}
+  @media (max-width:640px){.pk-tapes{height:104px;margin-top:-98px;margin-bottom:-6px;}.pk-tape{font-size:12.5px;}.pk-tape.a{top:16px;}.pk-tape.b{top:42px;}}
   .collab{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.5vw,34px);flex-wrap:nowrap;}
   .collab .logo-mark{display:block;width:clamp(129px,33.7vw,258px);flex:none;}
   .collab .logo-mark .logo-anim{display:block;width:100%;}
@@ -730,6 +730,26 @@
     .pg-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
     .pg-item{width:100%;height:auto;aspect-ratio:1;}
   }
+  .sp-fotos-wrap{position:relative;}
+  .sp-fotos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+  .sp-foto{flex:0 0 auto;height:300px;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;scroll-snap-align:start;background:rgba(255,255,255,.2);}
+  .sp-foto img{height:100%;width:auto;display:block;}
+  @media (max-width:760px){.sp-foto{height:220px;}.sp-seta{display:none;}}
+  .sp-seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#2E0610;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:3;}
+  .sp-ant{left:-14px;}.sp-prox{right:-14px;}
+  #circuito-galeria .sp-seta{background:#0b2a5b;color:#fff;}
+  #perola-galeria .sp-foto-cta,#perola-galeria .sp-foto-cta a{color:#fff;}
+  .spotify-btn{display:inline-flex;align-items:center;gap:10px;background:#121212;color:#fff;font-weight:700;font-size:15px;padding:12px 24px 12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:background .2s;}
+  .spotify-btn:hover{background:#1f1f1f;}
+  .perola-actions{justify-content:center;}
+  .fx-lb{position:fixed;inset:0;z-index:900;background:rgba(10,6,8,.92);display:flex;align-items:center;justify-content:center;padding:24px;}
+  .fx-lb[hidden]{display:none;}
+  .fx-lb img{max-width:min(92vw,1100px);max-height:80vh;border-radius:10px;}
+  .fx-x{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:38px;cursor:pointer;}
+  .fx-n{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border:0;color:#fff;font-size:34px;width:48px;height:48px;border-radius:50%;cursor:pointer;}
+  .fx-a{left:14px;}.fx-p{right:14px;}
+  .fx-b{position:absolute;bottom:16px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:14px;}
+  .fx-b a{background:#fff;color:#2E0610;font-weight:700;padding:9px 20px;border-radius:999px;text-decoration:none;}
   .hero-data{margin:14px 0 0;text-align:center;font-size:1.15rem;color:#fff;}
   .perola-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
 
@@ -1822,29 +1842,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
     <div class="perola-gallery">
       <div class="pg-fone-wrap">
-        <div class="pg-aparelho">
-        <div class="pg-dica"><div><p class="dica-titulo">Arraste para baixo e confira todas as fotos!</p>
-          <p class="dica-sub">São 74 fotos oficiais do Circuito das Estações. Toque numa foto para ampliar e baixar.</p></div></div>
-        <div class="fone">
-          <span class="fone-notch" aria-hidden="true"></span>
-          <div class="fone-tela">
-            <div class="ig-topo"><b>wellnessoulexp</b><svg class="ig-ver" viewBox="0 0 24 24" aria-label="Conta verificada"><path fill="#0095f6" d="M12 1.6l2.5 1.7 3-.2 1.2 2.8 2.6 1.5-.5 3 1.2 2.7-1.9 2.4-.3 3-2.9.9-2 2.3L12 21.6l-2.7 1.1-2-2.3-2.9-.9-.3-3L2.2 14l1.2-2.7-.5-3 2.6-1.5 1.2-2.8 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.7 2.7 5.3-5.6"/></svg></div>
-            <div class="fone-feed" id="foneFeed2" tabindex="0" aria-label="Fotos do Circuito das Estações"></div><div class="dica-tela" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg> Arraste para ver as fotos</span></div>
-          </div>
-        </div>
-        <div class="tablet" aria-label="Fotos do Circuito das Estações">
-          <span class="tablet-cam" aria-hidden="true"></span>
-          <div class="tablet-tela">
-            <div class="tab-topo" id="tabTopo2"></div>
-            <div class="tab-palco">
-              <div class="tab-slides" id="tabSlides2" tabindex="0" aria-label="Fotos do Circuito das Estações"></div>
-              <span class="tab-cont" id="tabCont2"></span>
-              <div class="dica-tela dica-tablet" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg> Arraste para ver as fotos</span></div>
-            </div>
-          </div>
-        </div>
-        </div>
-        <p class="fone-legenda"><b id="foneTotal2">74</b> fotos oficiais do Circuito das Estações.</p>
+        <div class="sp-fotos-wrap"><button type="button" class="sp-seta sp-ant" aria-label="Fotos anteriores">‹</button><div class="sp-fotos" id="faixa2" tabindex="0"></div><button type="button" class="sp-seta sp-prox" aria-label="Próximas fotos">›</button></div>
         <p class="sp-foto-cta"><a class="sp-foto-link" href="https://banlek.com/album/2be0fa" target="_blank" rel="noopener">Mais de 4.500 fotos. Encontre a sua.</a><span class="sp-foto-cred"><span class="nw">Fotos de <strong>Gleysão Fotógrafo</strong></span><a href="https://www.instagram.com/gleysaofotografo/" target="_blank" rel="noopener">@gleysaofotografo</a></span></p>
       </div>
     </div>
@@ -1865,32 +1863,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div>
     <div class="perola-gallery">
       <div class="pg-fone-wrap">
-        <div class="pg-aparelho">
-        <div class="pg-dica"><div><p class="dica-titulo">Arraste para baixo e confira todas as fotos!</p>
-          <p class="dica-sub">São 117 fotos e 2 vídeos da 1ª edição. Toque numa foto para ampliar e baixar.</p></div></div>
-        <div class="fone">
-          <span class="fone-notch" aria-hidden="true"></span>
-          <div class="fone-tela">
-            <div class="ig-topo"><b>wellnessoulexp</b><svg class="ig-ver" viewBox="0 0 24 24" aria-label="Conta verificada"><path fill="#0095f6" d="M12 1.6l2.5 1.7 3-.2 1.2 2.8 2.6 1.5-.5 3 1.2 2.7-1.9 2.4-.3 3-2.9.9-2 2.3L12 21.6l-2.7 1.1-2-2.3-2.9-.9-.3-3L2.2 14l1.2-2.7-.5-3 2.6-1.5 1.2-2.8 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.3l2.7 2.7 5.3-5.6"/></svg></div>
-            <div class="fone-feed" id="foneFeed" tabindex="0" aria-label="Vídeos e fotos da 1ª edição"></div><div class="dica-tela" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg> Arraste para ver as fotos</span></div>
-          </div>
-        </div>
-        <div class="tablet" aria-label="Vídeos e fotos da 1ª edição">
-          <span class="tablet-cam" aria-hidden="true"></span>
-          <div class="tablet-tela">
-            <div class="tab-topo" id="tabTopo"></div>
-            <div class="tab-palco">
-              <div class="tab-slides" id="tabSlides" tabindex="0" aria-label="Fotos e vídeos da 1ª edição"></div>
-              <span class="tab-cont" id="tabCont"></span>
-              <div class="dica-tela dica-tablet" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg> Arraste para ver as fotos</span></div>
-            </div>
-          </div>
-        </div>
-        </div>
-        <p class="fone-legenda"><b>2</b> vídeos e <b id="foneTotal">117</b> fotos. Role, toque para ampliar e baixe as fotos.</p>
+        <div class="sp-fotos-wrap"><button type="button" class="sp-seta sp-ant" aria-label="Fotos anteriores">‹</button><div class="sp-fotos" id="faixa1" tabindex="0"></div><button type="button" class="sp-seta sp-prox" aria-label="Próximas fotos">›</button></div>
         <p class="sp-foto-cta"><a class="sp-foto-link" href="https://www.fotto.com.br/soul-experience/e/402636" target="_blank" rel="noopener">Mais de 1.400 fotos. Encontre a sua.</a><span class="sp-foto-cred"><span class="nw">Fotos de <strong>César Costa</strong></span><a href="https://www.instagram.com/cesarcostafotografia/" target="_blank" rel="noopener">@cesarcostafotografia</a></span></p>
         <div class="perola-actions">
-          <a href="https://open.spotify.com/playlist/51Q1posiwUpnbpTWyc8k9e" target="_blank" rel="noopener" class="btn btn-ghost">Ouvir playlist oficial</a>
+          <a class="spotify-btn" href="https://open.spotify.com/playlist/51Q1posiwUpnbpTWyc8k9e" target="_blank" rel="noopener"><svg class="sp-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5.6 9.2c4.3-1.2 9.4-.8 13 1.4" stroke="#0b0b0b" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M6.3 12.5c3.6-1 7.7-.7 10.7 1.1" stroke="#0b0b0b" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M7 15.6c3-.8 6.2-.5 8.7.9" stroke="#0b0b0b" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Ouvir a playlist oficial no Spotify</a>
         </div>
       </div>
     </div>
@@ -3314,7 +3290,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </script>
 <script src="assets/fotos1/lista.js?v=1" defer></script>
 <script src="assets/fotos2/lista.js?v=3" defer></script>
-<script src="assets/album1.js?v=12" defer></script>
-<script src="assets/album2.js?v=6" defer></script>
+<script src="assets/faixa.js?v=1" defer></script>
 </body>
 </html>

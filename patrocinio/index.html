@@ -797,6 +797,28 @@
   @media (max-width:560px){.part-grid{grid-template-columns:1fr;}}
   .sec-dark .price-card{--ink:#2A0C14;--ink-dim:#7A5A60;--line:rgba(42,12,20,.10);background:#FCF4EB;}
   .sec-dark .price-note{color:rgba(250,240,225,.7);}
+  .aud{max-width:900px;margin:30px auto 0;padding:26px 24px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.05);text-align:center;}
+  .aud-eyebrow{margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;color:#fff;}
+  .aud-fonte{margin:6px 0 20px;font-size:12.5px;color:rgba(250,240,225,.65);}
+  .aud-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .aud-kpis div{background:rgba(255,255,255,.06);border-radius:16px;padding:16px 10px;}
+  .aud-kpis b{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(22px,4vw,32px);color:#fff;}
+  .aud-kpis span{display:block;margin-top:4px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#F4C9D3;}
+  .aud-kpis em{display:block;margin-top:4px;font-size:12px;font-style:normal;color:rgba(250,240,225,.7);}
+  .aud-grid{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:22px;margin-top:24px;text-align:left;}
+  .aud-bloco h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(250,240,225,.75);}
+  .aud-big{margin:4px 0 8px;font-size:15px;color:rgba(250,240,225,.85);}
+  .aud-big b{font-family:'Unbounded',sans-serif;font-size:40px;color:#fff;margin-right:6px;}
+  .aud-gen{grid-template-columns:1fr;margin:0;}
+  .aud-gen i{height:12px;}
+  .aud-sub{margin:8px 0 0;font-size:12.5px;color:rgba(250,240,225,.65);}
+  .aud-bar{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:10px;margin:10px 0;font-size:13px;color:rgba(250,240,225,.85);}
+  .aud-bar i{display:block;height:9px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;overflow:hidden;}
+  .aud-bar i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:99px;background:#9A1F45;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1);}
+  .aud.in .aud-bar i::after{transform:none;}
+  .aud-bar.hi i::after,.aud-gen i::after{background:#F4C9D3;}
+  .aud-bar b{color:#fff;font-size:13px;}
+  @media (max-width:760px){.aud-grid{grid-template-columns:1fr;}.aud-kpis{grid-template-columns:1fr;}}
   .hero-data{margin:14px 0 0;text-align:center;font-size:1.15rem;color:#fff;}
   .perola-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
 
@@ -1813,6 +1835,34 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <p class="cd-alcance-num"><span id="cdAlcanceNum" data-alvo="24460">24 mil</span> <small>seguidores</small></p>
       <div class="cd-barra" role="img" aria-label="Natacha Fraga: 11,7 mil seguidores. Lívia Nádia: 12,7 mil seguidores."><span class="a" style="flex:11708"></span><span class="b" style="flex:12752"></span></div>
       <div class="cd-legenda"><span><i class="a"></i>@natachafraga.psi <b>11,7 mil</b></span><span><i class="b"></i>@nomundopsi <b>12,7 mil</b></span></div>
+    </div>
+
+    <div class="aud" id="aud">
+      <p class="aud-eyebrow">A audiência por trás do Clube Delas</p>
+      <p class="aud-fonte">Instagram da Lívia Nádia (@nomundopsi) · últimos 30 dias, de 5 de nov a 4 de dez de 2026</p>
+      <div class="aud-kpis">
+        <div><b>809 mil</b><span>visualizações</span><em>+15% no período</em></div>
+        <div><b>238 mil</b><span>contas alcançadas</span><em>+23,5% no período</em></div>
+        <div><b>+656</b><span>novos seguidores</span><em>12,7 mil no total</em></div>
+      </div>
+      <div class="aud-grid">
+        <div class="aud-bloco">
+          <h4>Quem acompanha</h4>
+          <p class="aud-big"><b>90%</b> mulheres</p><div class="aud-bar aud-gen"><i style="--w:90.1%"></i></div><p class="aud-sub">e 10% homens</p>
+        </div>
+        <div class="aud-bloco">
+          <h4>Faixa etária</h4>
+          <div class="aud-bar"><span>18 a 24</span><i style="--w:13.1%"></i><b>13%</b></div>
+          <div class="aud-bar hi"><span>25 a 34</span><i style="--w:56%"></i><b>56%</b></div>
+          <div class="aud-bar hi"><span>35 a 44</span><i style="--w:20.4%"></i><b>20%</b></div>
+        </div>
+        <div class="aud-bloco">
+          <h4>Visualizações por formato</h4>
+          <div class="aud-bar"><span>Reels</span><i style="--w:100%"></i><b>310 mil</b></div>
+          <div class="aud-bar"><span>Stories</span><i style="--w:82.6%"></i><b>256 mil</b></div>
+          <div class="aud-bar"><span>Posts</span><i style="--w:78.4%"></i><b>243 mil</b></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -3089,5 +3139,9 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 })();
 </script>
 
+<script>
+(function(){var b=document.getElementById('aud');if(!b)return;function r(){b.classList.add('in');}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();r();}},{threshold:.3});o.observe(b);}else r();})();
+</script>
 </body>
 </html>

@@ -750,6 +750,11 @@
   .fx-a{left:14px;}.fx-p{right:14px;}
   .fx-b{position:absolute;bottom:16px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:14px;}
   .fx-b a{background:#fff;color:#2E0610;font-weight:700;padding:9px 20px;border-radius:999px;text-decoration:none;}
+  #programacao .cronograma-notes{max-width:720px;margin-inline:auto;}
+  #programacao .cronograma-note{background:#fff;border-color:var(--line);}
+  #programacao .cronograma-note .icon{background:#F4C9D3;color:#5C0B20;}
+  #programacao .cronograma-note .note-title{color:#2E0610;}
+  #programacao .cronograma-note .note-text{color:#5b4a4f;}
   .hero-data{margin:14px 0 0;text-align:center;font-size:1.15rem;color:#fff;}
   .perola-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
 
@@ -1781,7 +1786,25 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <div class="tl-item"><span class="dot"></span><div class="time">06:50</div><div class="title">Bate-papo</div><div class="desc">Cerca de 40 minutos com Natacha Fraga e Lívia Nádia</div></div>
       <div class="tl-item"><span class="dot"></span><div class="time">07:30</div><div class="title">Pausa</div><div class="desc">Hidratação, fotos, música e tempo livre</div></div>
       <div class="tl-item"><span class="dot"></span><div class="time">07:50</div><div class="title">Atividade física</div><div class="desc">Aula coletiva com a Bodytech</div></div>
-      <div class="tl-item"><span class="dot"></span><div class="time">08:30</div><div class="title">Sorteios e brindes</div><div class="desc">Sorteios, agradecimentos e encerramento, até por volta das 9h30</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">08:30</div><div class="title">Sorteios e brindes</div><div class="desc">Sorteios, agradecimentos e premiações</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">09:30</div><div class="title">Encerramento</div><div class="desc">Até a próxima!</div></div>
+    </div>
+    <div class="cronograma-notes">
+      <div class="cronograma-note">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div>
+          <div class="note-title">Chegue no horário</div>
+          <div class="note-text">A abertura é às 06h. Chegar no horário garante que você aproveite o evento do começo ao fim.</div>
+        </div>
+      </div>
+      <div class="cronograma-note">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3L3 7l2 3 2-2v13h10V8l2 2 2-3-6-4-3 2-3-2z"/></svg></div>
+        <div>
+          <div class="note-title">Dress code: vinho</div>
+          <div class="note-text">Venha com roupa de treino em tons de vinho, a cor do nosso Clube Delas.</div>
+          <div class="color-dots"><span style="background:#5C0B20;"></span><span style="background:#7A1230;"></span><span style="background:#9A1F45;"></span></div>
+        </div>
+      </div>
     </div>
     <p class="prg-nota" style="margin-top:34px">As ativações das marcas ficam abertas durante todo o evento.</p>
   </div>
@@ -1969,7 +1992,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       </div>
       <div class="imp-contato">
         <div class="imp-texto">
-          <h3><span class="imp-cheio">Quer escrever uma matéria sobre a gente?</span><span class="imp-curto">Quer escrever sobre a gente?</span></h3>
+          <h3><span class="imp-cheio">Quer escrever uma matéria sobre nosso evento?</span><span class="imp-curto">Quer escrever sobre nosso evento?</span></h3>
           <p>Fale com a nossa equipe pelo WhatsApp. Podemos enviar fotos e informações para a sua matéria.</p>
         </div>
         <a class="btn btn-primary btn-sm imp-btn" href="https://wa.me/558597712114?text=Oi%21%20Sou%20jornalista/colunista%20e%20gostaria%20de%20escrever%20uma%20mat%C3%A9ria%20sobre%20o%20Soul%20Experience.%20Podemos%20conversar%3F" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12 0C5.37 0 0 5.37 0 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.61A11.95 11.95 0 0 0 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 22a9.95 9.95 0 0 1-5.08-1.39l-.36-.22-3.64.95.97-3.55-.24-.37A9.96 9.96 0 0 1 2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/></svg>Falar com a gente</a>

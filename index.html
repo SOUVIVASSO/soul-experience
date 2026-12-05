@@ -755,6 +755,16 @@
   #programacao .cronograma-note .icon{background:#F4C9D3;color:#5C0B20;}
   #programacao .cronograma-note .note-title{color:#2E0610;}
   #programacao .cronograma-note .note-text{color:#5b4a4f;}
+  .testi-carrossel{position:relative;margin-top:36px;}
+  .testi-grid{margin-top:0;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .testi-grid::-webkit-scrollbar{display:none;}
+  .testi-grid .testi-card{flex:0 0 min(380px,82vw);scroll-snap-align:start;}
+  .testi-seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#5C0B20;color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:3;box-shadow:0 6px 18px rgba(46,6,16,.25);}
+  .testi-ant{left:-14px;}.testi-prox{right:-14px;}
+  @media (max-width:760px){.testi-seta{display:none;}}
+  .testi-pontos{display:flex;justify-content:center;gap:7px;margin:10px 0 0;}
+  .testi-pontos span{width:7px;height:7px;border-radius:50%;background:rgba(92,11,32,.22);transition:background .2s;}
+  .testi-pontos span.on{background:#5C0B20;}
   .hero-data{margin:14px 0 0;text-align:center;font-size:1.15rem;color:#fff;}
   .perola-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
 
@@ -2035,9 +2045,9 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <div class="section-head center">
       <span class="eyebrow">Quem viveu, recomenda</span>
       <h2 class="section-title">O que dizem sobre o Soul Experience</h2>
-      <p class="lede">Depoimentos de convidados da 1ª edição, a Pérola Tropical.</p>
+      <p class="lede">Depoimentos de convidados das edições anteriores.</p>
     </div>
-    <div class="testi-grid">
+    <div class="testi-carrossel"><button type="button" class="testi-seta testi-ant" aria-label="Depoimento anterior">‹</button><div class="testi-grid" id="testiTrilho">
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
         <p class="testi-text">Gostaria de parabenizar pela iniciativa. O cuidado com cada detalhe, desde o cenário na praia até a proposta da vestimenta em estilo boho chic, tornou a experiência muito acolhedora e elegante.</p>
@@ -2048,7 +2058,12 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <p class="testi-text">Gostei do evento, cheio de gente bonita, elegante. Muitas ativações de patrocinadores tops. Palestras com conteúdos bem proveitosos. Já estou aguardando a segunda edição.</p>
         <div class="testi-author">Marli Barros</div>
       </div>
-    </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Esse evento foi muito perfeito! Mesmo eu sendo autista e tendo minhas limitações me diverti demais. Até pra corrida eu fui!!! Achei super organizado. Eu amei!!!!!!!! 😍</p>
+        <div class="testi-author">Larissa Querem</div>
+      </div>
+    </div><button type="button" class="testi-seta testi-prox" aria-label="Próximo depoimento">›</button></div>
   </div>
 </section>
 
@@ -3314,5 +3329,25 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <script src="assets/fotos1/lista.js?v=1" defer></script>
 <script src="assets/fotos2/lista.js?v=3" defer></script>
 <script src="assets/faixa.js?v=1" defer></script>
+<script>
+(function(){
+  var tr=document.getElementById('testiTrilho'); if(!tr) return;
+  var car=tr.parentNode, cards=tr.querySelectorAll('.testi-card');
+  car.querySelector('.testi-ant').onclick=function(){tr.scrollBy({left:-tr.clientWidth*0.8,behavior:'smooth'});};
+  car.querySelector('.testi-prox').onclick=function(){tr.scrollBy({left:tr.clientWidth*0.8,behavior:'smooth'});};
+  var pontos=document.createElement('div'); pontos.className='testi-pontos'; pontos.setAttribute('aria-hidden','true');
+  for(var i=0;i<cards.length;i++) pontos.appendChild(document.createElement('span'));
+  car.parentNode.insertBefore(pontos,car.nextSibling);
+  function atualiza(){
+    var max=tr.scrollWidth-tr.clientWidth; pontos.style.display=max>8?'':'none';
+    var n=0,melhor=1e9;
+    for(var k=0;k<cards.length;k++){var d=Math.abs(cards[k].offsetLeft-tr.offsetLeft-tr.scrollLeft-2); if(d<melhor){melhor=d;n=k;}}
+    if(max>0&&tr.scrollLeft>=max-4) n=cards.length-1;
+    for(var j=0;j<pontos.children.length;j++) pontos.children[j].className=j===n?'on':'';
+  }
+  tr.addEventListener('scroll',atualiza,{passive:true}); window.addEventListener('resize',atualiza); window.addEventListener('load',atualiza); atualiza();
+})();
+</script>
+
 </body>
 </html>

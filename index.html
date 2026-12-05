@@ -780,6 +780,19 @@
   .footer-bottom a{color:inherit;text-decoration:underline;}
   @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
   @media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+  .cd-alcance{max-width:560px;margin:34px auto 0;text-align:center;padding:22px 24px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.05);}
+  .cd-alcance-top{margin:0;font-size:13px;letter-spacing:.04em;color:rgba(250,240,225,.7);}
+  .cd-alcance-num{margin:6px 0 14px;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(30px,6vw,44px);color:#fff;line-height:1.1;}
+  .cd-alcance-num small{font-family:inherit;font-weight:600;font-size:.4em;letter-spacing:.06em;text-transform:uppercase;color:#F4C9D3;}
+  .cd-barra{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:3px;background:transparent;}
+  .cd-barra span{display:block;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1);}
+  .cd-alcance.in .cd-barra span{transform:scaleX(1);}
+  .cd-barra .a,.cd-legenda i.a{background:#F4C9D3;}
+  .cd-barra .b,.cd-legenda i.b{background:#9A1F45;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset;}
+  .cd-legenda{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:rgba(250,240,225,.78);}
+  .cd-legenda i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;}
+  .cd-legenda b{color:#fff;margin-left:4px;}
+  @media (prefers-reduced-motion:reduce){.cd-barra span{transition:none;}}
   .hero-data{margin:14px 0 0;text-align:center;font-size:1.15rem;color:#fff;}
   .perola-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
 
@@ -1783,16 +1796,22 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <img class="cd-foto" src="assets/team/natacha-fraga.jpg" alt="Natacha Fraga" width="112" height="112" loading="lazy">
         <h3>Natacha Fraga</h3>
         <span class="cd-papel">Psicóloga e terapeuta sexual</span>
-        <p>Autora do livro <i>Desatando o Nó</i> e mentora de profissionais de saúde na área de sexualidade. Mais de 14 anos de experiência clínica, mais de 10 dedicados à sexualidade humana. Professora de pós-graduação na UNIFOR.</p>
+        <p>Autora de <i>Desatando o Nó</i> e mentora de profissionais de saúde em sexualidade. Mais de 14 anos de clínica e professora de pós-graduação na UNIFOR.</p>
         <a class="cd-ig" href="https://www.instagram.com/natachafraga.psi/" target="_blank" rel="noopener">@natachafraga.psi</a>
       </article>
       <article class="cd-card">
         <img class="cd-foto" src="assets/team/livia-nadia.jpg" alt="Lívia Nádia" width="112" height="112" loading="lazy">
         <h3>Lívia Nádia</h3>
         <span class="cd-papel">Psicóloga e mentora de posicionamento</span>
-        <p>Psicoterapia para mulheres há mais de 6 anos e mentora de psicólogas no digital (Posicionar-se). Atua na interseção entre comunicação, empreendedorismo e desenvolvimento de carreira, ajudando profissionais a construírem presença com autenticidade e estratégia.</p>
+        <p>Psicoterapia para mulheres há mais de 6 anos e mentora de psicólogas no digital. Une comunicação, empreendedorismo e carreira para ajudar profissionais a se posicionarem com autenticidade.</p>
         <a class="cd-ig" href="https://www.instagram.com/nomundopsi/" target="_blank" rel="noopener">@nomundopsi</a>
       </article>
+    </div>
+    <div class="cd-alcance" id="cdAlcance">
+      <p class="cd-alcance-top">Juntas, elas reúnem no Instagram mais de</p>
+      <p class="cd-alcance-num"><span id="cdAlcanceNum" data-alvo="24460">24 mil</span> <small>seguidores</small></p>
+      <div class="cd-barra" role="img" aria-label="Natacha Fraga: 11,7 mil seguidores. Lívia Nádia: 12,7 mil seguidores."><span class="a" style="flex:11708"></span><span class="b" style="flex:12752"></span></div>
+      <div class="cd-legenda"><span><i class="a"></i>@natachafraga.psi <b>11,7 mil</b></span><span><i class="b"></i>@nomundopsi <b>12,7 mil</b></span></div>
     </div>
   </div>
 </section>
@@ -3312,6 +3331,21 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <script src="assets/fotos1/lista.js?v=1" defer></script>
 <script src="assets/fotos2/lista.js?v=3" defer></script>
 <script src="assets/faixa.js?v=1" defer></script>
+<script>
+(function(){
+  var box=document.getElementById('cdAlcance'),num=document.getElementById('cdAlcanceNum'); if(!box||!num) return;
+  var alvo=+num.getAttribute('data-alvo');
+  function roda(){
+    box.classList.add('in');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){num.textContent='24 mil';return;}
+    var t0=null;
+    function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1300),v=Math.round(alvo*(1-Math.pow(1-k,3)));num.textContent=k<1?v.toLocaleString('pt-BR'):'24 mil';if(k<1)requestAnimationFrame(f);}
+    requestAnimationFrame(f);
+  }
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();roda();}},{threshold:.4});o.observe(box);}else roda();
+})();
+</script>
+
 <script>
 (function(){
   var tr=document.getElementById('testiTrilho'); if(!tr) return;

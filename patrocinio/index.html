@@ -799,7 +799,7 @@
   #cotas .pricing{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto;}
   @media (max-width:700px){#cotas .pricing{grid-template-columns:1fr;}}
   .sec-dark .price-note{color:rgba(250,240,225,.7);}
-  .aud{max-width:900px;margin:30px auto 0;padding:26px 24px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.05);text-align:center;}
+  .aud{max-width:1000px;margin:30px auto 0;padding:26px 24px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(255,255,255,.05);text-align:center;}
   .aud-eyebrow{margin:0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;color:#fff;}
   .aud-fonte{margin:6px 0 20px;font-size:12.5px;color:rgba(250,240,225,.65);}
   .aud-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
@@ -820,7 +820,17 @@
   .aud.in .aud-bar i::after{transform:none;}
   .aud-bar.hi i::after,.aud-gen i::after{background:#F4C9D3;}
   .aud-bar b{color:#fff;font-size:13px;}
-  @media (max-width:760px){.aud-grid{grid-template-columns:1fr;}.aud-kpis{grid-template-columns:1fr;}}
+  .aud-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;text-align:left;}
+  .aud-pessoa{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 18px 8px;}
+  .aud-pessoa h4{margin:0 0 12px;font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;color:#fff;letter-spacing:0;text-transform:none;}
+  .aud-pessoa h4 em{display:block;margin-top:3px;font-family:inherit;font-size:12.5px;font-style:normal;font-weight:400;color:#F4C9D3;}
+  .aud-kpis-s{gap:8px;margin-bottom:14px;}
+  .aud-kpis-s div{padding:12px 6px;}
+  .aud-kpis-s b{font-size:clamp(16px,2.6vw,20px);}
+  .aud-kpis-s span{font-size:10.5px;letter-spacing:.03em;}
+  .aud-ages{margin-top:10px;}
+  .aud-nota{margin:16px 0 0;font-size:11.5px;color:rgba(250,240,225,.55);text-align:center;}
+  @media (max-width:760px){.aud-duo{grid-template-columns:1fr;}.aud>.aud-kpis{grid-template-columns:1fr;}}
   #heroSection .hero-tagline{white-space:normal !important;text-wrap:balance;text-align:center;margin-inline:auto;max-width:18ch !important;font-size:clamp(26px,5.4vw,44px) !important;line-height:1.12;}
   .hero-data{margin:14px 0 0;text-align:center;font-size:1.15rem;color:#fff;}
   .perola-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
@@ -1842,30 +1852,29 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
     <div class="aud" id="aud">
       <p class="aud-eyebrow">A audiência por trás do Clube Delas</p>
-      <p class="aud-fonte">Instagram da Lívia Nádia (@nomundopsi) · últimos 30 dias, de 5 de nov a 4 de dez de 2026</p>
+      <p class="aud-fonte">Instagram das duas · últimos 30 dias, entre 5 de nov e 6 de dez de 2026</p>
       <div class="aud-kpis">
-        <div><b>809 mil</b><span>visualizações</span><em>+15% no período</em></div>
-        <div><b>238 mil</b><span>contas alcançadas</span><em>+23,5% no período</em></div>
-        <div><b>+656</b><span>novos seguidores</span><em>12,7 mil no total</em></div>
+        <div><b>514 mil</b><span>contas alcançadas*</span><em>238 mil + 276 mil</em></div>
+        <div><b>75%</b><span>têm de 25 a 44 anos</span><em>público adulto e decisor</em></div>
+        <div><b>86%</b><span>são mulheres</span><em>média das duas audiências</em></div>
       </div>
-      <div class="aud-grid">
-        <div class="aud-bloco">
-          <h4>Quem acompanha</h4>
-          <p class="aud-big"><b>90%</b> mulheres</p><div class="aud-bar aud-gen"><i style="--w:90.1%"></i></div><p class="aud-sub">e 10% homens</p>
-        </div>
-        <div class="aud-bloco">
-          <h4>Faixa etária</h4>
-          <div class="aud-bar"><span>18 a 24</span><i style="--w:13.1%"></i><b>13%</b></div>
-          <div class="aud-bar hi"><span>25 a 34</span><i style="--w:56%"></i><b>56%</b></div>
-          <div class="aud-bar hi"><span>35 a 44</span><i style="--w:20.4%"></i><b>20%</b></div>
-        </div>
-        <div class="aud-bloco">
-          <h4>Visualizações por formato</h4>
-          <div class="aud-bar"><span>Reels</span><i style="--w:100%"></i><b>310 mil</b></div>
-          <div class="aud-bar"><span>Stories</span><i style="--w:82.6%"></i><b>256 mil</b></div>
-          <div class="aud-bar"><span>Posts</span><i style="--w:78.4%"></i><b>243 mil</b></div>
-        </div>
+      <div class="aud-duo">
+        <article class="aud-pessoa">
+          <h4>Lívia Nádia <em>@nomundopsi</em></h4>
+          <div class="aud-kpis aud-kpis-s"><div><b>809 mil</b><span>visualizações</span></div><div><b>238 mil</b><span>alcançadas</span></div><div><b>+656</b><span>novos seguidores</span></div></div>
+          <p class="aud-big"><b>90%</b> mulheres</p>
+          <div class="aud-bar aud-gen"><i style="--w:90%"></i></div>
+          <div class="aud-ages"><div class="aud-bar"><span>18 a 24</span><i style="--w:13.1%"></i><b>13%</b></div><div class="aud-bar hi"><span>25 a 34</span><i style="--w:56%"></i><b>56%</b></div><div class="aud-bar hi"><span>35 a 44</span><i style="--w:20.4%"></i><b>20%</b></div></div>
+        </article>
+        <article class="aud-pessoa">
+          <h4>Natacha Fraga <em>@natachafraga.psi</em></h4>
+          <div class="aud-kpis aud-kpis-s"><div><b>618 mil</b><span>views de reels</span></div><div><b>276 mil</b><span>alcançadas</span></div><div><b>11 mil</b><span>salvamentos</span></div></div>
+          <p class="aud-big"><b>81%</b> mulheres</p>
+          <div class="aud-bar aud-gen"><i style="--w:81%"></i></div>
+          <div class="aud-ages"><div class="aud-bar"><span>18 a 24</span><i style="--w:5%"></i><b>5%</b></div><div class="aud-bar hi"><span>25 a 34</span><i style="--w:36.5%"></i><b>37%</b></div><div class="aud-bar hi"><span>35 a 44</span><i style="--w:36.2%"></i><b>36%</b></div></div>
+        </article>
       </div>
+      <p class="aud-nota">*Soma dos visualizadores de cada perfil; uma mesma pessoa pode seguir as duas. Dados do Instagram Insights de cada idealizadora.</p>
     </div>
   </div>
 </section>

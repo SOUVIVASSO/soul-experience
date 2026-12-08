@@ -23,14 +23,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Previa privada do site completo (endereco nao divulgado, sem indexacao)
+      - name: Montar o site (publico + previa privada do patrocinio)
         run: |
-          DEST=manutencao/ver-k7q2m9x4
+          mkdir _site
+          # site publico: tudo, menos a pagina de patrocinio e a pagina de manutencao
+          rsync -a --exclude _site --exclude manutencao --exclude .git --exclude .github --exclude patrocinio ./ _site/
+          # copia completa em endereco nao divulgado (inclui o patrocinio), sem indexacao
+          DEST=_site/ver-k7q2m9x4
           mkdir -p "$DEST"
-          rsync -a --exclude manutencao --exclude .git --exclude .github --exclude CNAME ./ "$DEST/"
+          rsync -a --exclude _site --exclude manutencao --exclude .git --exclude .github --exclude CNAME ./ "$DEST/"
           find "$DEST" -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" content="noindex, nofollow">#' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: manutencao
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

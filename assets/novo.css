@@ -565,15 +565,6 @@ html,body{touch-action:pan-x pan-y;}
 @media (max-width:600px){
   .hero .hero-sub{max-width:100%;font-size:13.5px;}
 }
-@media (max-width:700px){
-  .cd-ideal .cd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-  .cd-ideal .cd-card{padding:16px 10px 14px;border-radius:18px;}
-  .cd-ideal .cd-foto{width:76px;height:76px;border-width:2px;}
-  .cd-ideal .cd-card h3{margin-top:10px;font-size:15px;}
-  .cd-ideal .cd-papel{font-size:11px;line-height:1.3;}
-  .cd-ideal .cd-card p{display:none;}
-  .cd-ideal .cd-ig{font-size:11px;margin-top:8px;}
-}
 @media (max-width:640px){
   .imp-texto h3{font-size:13px;white-space:normal;text-wrap:balance;line-height:1.3;}
 }
@@ -597,4 +588,9 @@ html,body{touch-action:pan-x pan-y;}
   .hero .hero-support-logos{width:138px;height:54px;padding:0 12px;}
   .hero .hero-support-logos img{max-height:32px;}
   .hero .hero-support-logos img[alt="Bodytech"]{max-height:28px;}
+}
+
+/* clube delas (logo apos as faixas): respiro igual em cima e embaixo */
+@media (max-width:640px){
+  #clube-delas.cd-quem{padding-top:84px;padding-bottom:8px;}
 }

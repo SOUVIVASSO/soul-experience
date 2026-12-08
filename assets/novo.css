@@ -2,7 +2,7 @@
 
 /* ---------- barra de topo: transparente no alto, escura ao rolar; logo e botao sempre visiveis ---------- */
 header.nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid transparent;padding-block:20px;transition:background .3s,padding .3s,border-color .3s;}
-header.nav.solid{background:rgba(36,24,17,.88);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom-color:rgba(255,255,255,.08);padding-block:12px;}
+header.nav.solid{background:rgba(42,6,16,.95);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom-color:rgba(255,255,255,.08);padding-block:12px;}
 .nav-inner{display:flex;align-items:center;gap:30px;}
 .nav-brand{margin-right:auto;}
 .nav-brand img{opacity:1 !important;height:42px;transition:height .3s;}
@@ -558,25 +558,27 @@ a.post-foto{display:block;}
 /* ---------- 08/12: hero empilhado (Soul em cima, X, Clube Delas menor), sem zoom, cards, imprensa, bolinhas, video ---------- */
 html,body{touch-action:pan-x pan-y;}
 #heroCollab{flex-direction:column;gap:clamp(8px,2.2vw,14px);}
-#heroCollab .logo-mark{width:min(320px,78vw);}
+#heroCollab .logo-mark{width:min(300px,74vw);}
 #heroLogo .logo-anim{width:100%;}
 #heroCollab .collab-x{width:clamp(16px,4vw,22px);height:clamp(16px,4vw,22px);}
-#heroCollab .collab-clube{height:clamp(72px,19vw,104px);}
+#heroCollab .collab-clube{height:clamp(80px,21vw,112px);}
 @media (max-width:600px){
   .hero .hero-sub{max-width:100%;font-size:13.5px;}
 }
 @media (max-width:640px){
   .imp-texto h3{font-size:13px;white-space:normal;text-wrap:balance;line-height:1.3;}
 }
-/* bolinhas das fotos (indicam que da para passar para o lado) */
-.fx-pontos{display:flex;justify-content:center;gap:7px;margin:12px 0 0;}
-.fx-pontos span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .2s,transform .2s;}
-.fx-pontos span.on{background:#fff;transform:scale(1.2);}
+/* bolinhas das fotos: a pilula anda junto com a faixa */
+.fx-pontos{position:relative;display:flex;justify-content:space-between;align-items:center;width:88px;height:8px;margin:14px auto 0;align-self:center;}
+.fx-pontos span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);}
+.fx-pontos .fx-pill{position:absolute;left:0;top:0;width:26px;height:8px;border-radius:8px;background:#fff;will-change:transform;}
 #circuito-galeria .fx-pontos span{background:rgba(11,42,91,.25);}
-#circuito-galeria .fx-pontos span.on{background:#0b2a5b;}
+#circuito-galeria .fx-pontos .fx-pill{background:#0b2a5b;}
 /* video oficial como primeiro item da faixa */
 .sp-video{flex:0 0 auto;position:relative;height:300px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;scroll-snap-align:start;}
-.sp-video video{width:100%;height:100%;object-fit:contain;display:block;background:#000;}
+.sp-video video{width:100%;height:100%;object-fit:cover;display:block;background:#000;}
+.sp-video video:fullscreen{object-fit:contain;}
+.sp-video video:-webkit-full-screen{object-fit:contain;}
 .sp-video-tag{position:absolute;top:10px;left:10px;z-index:2;pointer-events:none;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;}
 @media (max-width:760px){.sp-video{height:220px;width:100%;aspect-ratio:auto;}}
 

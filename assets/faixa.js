@@ -19,13 +19,14 @@
     var pts = document.createElement('div');
     pts.className = 'fx-pontos'; pts.setAttribute('aria-hidden', 'true');
     for (var q = 0; q < 5; q++) pts.appendChild(document.createElement('span'));
+    var pill = document.createElement('i'); pill.className = 'fx-pill'; pts.appendChild(pill);
     wrap.parentNode.insertBefore(pts, wrap.nextSibling);
     var vid = el.querySelector('video');
     function atualiza() {
       var max = el.scrollWidth - el.clientWidth;
       pts.style.display = max > 8 ? '' : 'none';
-      var p = max > 0 ? el.scrollLeft / max : 0, n = Math.round(p * (pts.children.length - 1));
-      for (var k = 0; k < pts.children.length; k++) pts.children[k].className = k === n ? 'on' : '';
+      var p = max > 0 ? Math.max(0, Math.min(1, el.scrollLeft / max)) : 0;
+      pill.style.transform = 'translateX(' + (p * (pts.offsetWidth - pill.offsetWidth)) + 'px)';
       if (vid && !vid.paused && el.scrollLeft > vid.parentNode.offsetWidth * 0.6) vid.pause();
     }
     el.addEventListener('scroll', atualiza, { passive: true });

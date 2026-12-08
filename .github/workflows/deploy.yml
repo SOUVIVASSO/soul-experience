@@ -26,8 +26,10 @@ jobs:
       - name: Montar o site (publico + previa privada do patrocinio)
         run: |
           mkdir _site
-          # site publico: tudo, menos a pagina de patrocinio e a pagina de manutencao
-          rsync -a --exclude _site --exclude manutencao --exclude .git --exclude .github --exclude patrocinio ./ _site/
+          # site publico: tudo, menos a pagina de manutencao
+          rsync -a --exclude _site --exclude manutencao --exclude .git --exclude .github ./ _site/
+          # patrocinio publico em /patrocinio/ (sem link no site e sem indexacao)
+          find _site/patrocinio -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" content="noindex, nofollow">#' {} +
           # copia completa em endereco nao divulgado (inclui o patrocinio), sem indexacao
           DEST=_site/ver-k7q2m9x4
           mkdir -p "$DEST"

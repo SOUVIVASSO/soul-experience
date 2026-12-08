@@ -6,7 +6,7 @@
     var grande = function (n) { return dir + pre + pad(n) + '.jpg'; };
     var peq = function (n) { return dir + pre + pad(n) + '-s.jpg'; };
     var html = '';
-    if (video) html += '<div class="sp-video"><span class="sp-video-tag">Vídeo oficial</span><video src="' + video.src + '" poster="' + video.poster + '" controls playsinline preload="none" aria-label="Vídeo oficial"></video></div>';
+    if (video) html += '<div class="sp-video"><video src="' + video.src + '" poster="' + video.poster + '" controls playsinline preload="none" aria-label="Vídeo oficial"></video></div>';
     lista.forEach(function (f, i) {
       html += '<button type="button" class="sp-foto" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + '"><img src="' + peq(f[0]) + '" alt="' + rotulo + ': ' + f[1] + '" loading="lazy" width="' + Math.round(300 * f[2] / f[3]) + '" height="300"></button>';
     });

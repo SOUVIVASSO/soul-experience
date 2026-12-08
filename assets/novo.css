@@ -554,3 +554,37 @@ a.post-foto{display:block;}
 
 /* ---------- imprensa: selo da edicao nas materias unicas ---------- */
 .saimos-ed{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:rgba(163,91,41,.14);color:var(--violet);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.2;}
+
+/* ---------- 08/12: hero empilhado (Soul em cima, X, Clube Delas menor), sem zoom, cards, imprensa, bolinhas, video ---------- */
+html,body{touch-action:pan-x pan-y;}
+.collab{flex-direction:column;gap:clamp(8px,2.2vw,14px);}
+.collab .logo-mark{width:min(320px,80vw);}
+#heroLogo .logo-anim{width:100%;}
+.collab-x{width:clamp(16px,4vw,22px);height:clamp(16px,4vw,22px);}
+.collab-clube{height:clamp(78px,21vw,116px);}
+@media (max-width:600px){
+  .hero .hero-sub{max-width:100%;font-size:13.5px;}
+}
+@media (max-width:700px){
+  .cd-ideal .cd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .cd-ideal .cd-card{padding:16px 10px 14px;border-radius:18px;}
+  .cd-ideal .cd-foto{width:76px;height:76px;border-width:2px;}
+  .cd-ideal .cd-card h3{margin-top:10px;font-size:15px;}
+  .cd-ideal .cd-papel{font-size:11px;line-height:1.3;}
+  .cd-ideal .cd-card p{display:none;}
+  .cd-ideal .cd-ig{font-size:11px;margin-top:8px;}
+}
+@media (max-width:640px){
+  .imp-texto h3{font-size:13px;white-space:normal;text-wrap:balance;line-height:1.3;}
+}
+/* bolinhas das fotos (indicam que da para passar para o lado) */
+.fx-pontos{display:flex;justify-content:center;gap:7px;margin:12px 0 0;}
+.fx-pontos span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .2s,transform .2s;}
+.fx-pontos span.on{background:#fff;transform:scale(1.2);}
+#circuito-galeria .fx-pontos span{background:rgba(11,42,91,.25);}
+#circuito-galeria .fx-pontos span.on{background:#0b2a5b;}
+/* video oficial como primeiro item da faixa */
+.sp-video{flex:0 0 auto;position:relative;height:300px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;scroll-snap-align:start;}
+.sp-video video{width:100%;height:100%;object-fit:contain;display:block;background:#000;}
+.sp-video-tag{position:absolute;top:10px;left:10px;z-index:2;pointer-events:none;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;}
+@media (max-width:760px){.sp-video{height:220px;width:100%;aspect-ratio:auto;}}

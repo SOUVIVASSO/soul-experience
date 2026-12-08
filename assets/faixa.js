@@ -1,11 +1,12 @@
 /* Faixa de fotos das edicoes (estilo site Vivasso): fotos lado a lado, setas e visualizador com download. */
 (function () {
-  function monta(el, lista, dir, pre, nome, rotulo) {
+  function monta(el, lista, dir, pre, nome, rotulo, video) {
     if (!el || !lista || !lista.length) return;
     var pad = function (n) { return ('00' + n).slice(-3); };
     var grande = function (n) { return dir + pre + pad(n) + '.jpg'; };
     var peq = function (n) { return dir + pre + pad(n) + '-s.jpg'; };
     var html = '';
+    if (video) html += '<div class="sp-video"><span class="sp-video-tag">Vídeo oficial</span><video src="' + video.src + '" poster="' + video.poster + '" controls playsinline preload="none" aria-label="Vídeo oficial"></video></div>';
     lista.forEach(function (f, i) {
       html += '<button type="button" class="sp-foto" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + '"><img src="' + peq(f[0]) + '" alt="' + rotulo + ': ' + f[1] + '" loading="lazy" width="' + Math.round(300 * f[2] / f[3]) + '" height="300"></button>';
     });
@@ -13,6 +14,26 @@
     var wrap = el.parentNode;
     wrap.querySelector('.sp-ant').onclick = function () { el.scrollBy({ left: -el.clientWidth * 0.8, behavior: 'smooth' }); };
     wrap.querySelector('.sp-prox').onclick = function () { el.scrollBy({ left: el.clientWidth * 0.8, behavior: 'smooth' }); };
+
+    // bolinhas: mostram que da para passar para o lado (5 marcas ao longo da faixa)
+    var pts = document.createElement('div');
+    pts.className = 'fx-pontos'; pts.setAttribute('aria-hidden', 'true');
+    for (var q = 0; q < 5; q++) pts.appendChild(document.createElement('span'));
+    wrap.parentNode.insertBefore(pts, wrap.nextSibling);
+    var vid = el.querySelector('video');
+    function atualiza() {
+      var max = el.scrollWidth - el.clientWidth;
+      pts.style.display = max > 8 ? '' : 'none';
+      var p = max > 0 ? el.scrollLeft / max : 0, n = Math.round(p * (pts.children.length - 1));
+      for (var k = 0; k < pts.children.length; k++) pts.children[k].className = k === n ? 'on' : '';
+      if (vid && !vid.paused && el.scrollLeft > vid.parentNode.offsetWidth * 0.6) vid.pause();
+    }
+    el.addEventListener('scroll', atualiza, { passive: true });
+    window.addEventListener('resize', atualiza); window.addEventListener('load', atualiza); atualiza();
+    if (vid) {
+      var painel = el.closest('section');
+      if (painel && window.MutationObserver) new MutationObserver(function () { if (!painel.classList.contains('open')) vid.pause(); }).observe(painel, { attributes: true, attributeFilter: ['class'] });
+    }
 
     var v = document.createElement('div');
     v.className = 'fx-lb'; v.hidden = true;
@@ -49,6 +70,6 @@
       if (Math.abs(dx) > 60) mostra(at + (dx < 0 ? 1 : -1));
     }, { passive: true });
   }
-  monta(document.getElementById('faixa2'), window.FOTOS_2ED, 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações');
+  monta(document.getElementById('faixa2'), window.FOTOS_2ED, 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { src: 'assets/video/aftermovie-circuito.mp4', poster: 'assets/video/aftermovie-circuito.jpg' });
   monta(document.getElementById('faixa1'), window.FOTOS_1ED, 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical');
 })();

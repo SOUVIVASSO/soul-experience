@@ -557,11 +557,11 @@ a.post-foto{display:block;}
 
 /* ---------- 08/12: hero empilhado (Soul em cima, X, Clube Delas menor), sem zoom, cards, imprensa, bolinhas, video ---------- */
 html,body{touch-action:pan-x pan-y;}
-.collab{flex-direction:column;gap:clamp(8px,2.2vw,14px);}
-.collab .logo-mark{width:min(320px,80vw);}
+#heroCollab{flex-direction:column;gap:clamp(8px,2.2vw,14px);}
+#heroCollab .logo-mark{width:min(320px,80vw);}
 #heroLogo .logo-anim{width:100%;}
-.collab-x{width:clamp(16px,4vw,22px);height:clamp(16px,4vw,22px);}
-.collab-clube{height:clamp(78px,21vw,116px);}
+#heroCollab .collab-x{width:clamp(16px,4vw,22px);height:clamp(16px,4vw,22px);}
+#heroCollab .collab-clube{height:clamp(78px,21vw,116px);}
 @media (max-width:600px){
   .hero .hero-sub{max-width:100%;font-size:13.5px;}
 }

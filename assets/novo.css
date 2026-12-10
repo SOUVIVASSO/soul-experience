@@ -697,3 +697,8 @@ html,body{touch-action:pan-x pan-y;}
 #local .aw-slide{width:auto !important;height:320px;aspect-ratio:var(--ar,4/5) !important;}
 #local .aw-slide img{object-fit:cover;}
 @media (max-width:760px){#local .aw-slide{height:250px;}}
+
+/* endereco do local clicavel (abre o Google Maps) */
+#local a.aw-addr{display:block;width:fit-content;text-decoration:underline;text-decoration-color:rgba(247,227,181,.45);text-underline-offset:4px;cursor:pointer;transition:color .2s,text-decoration-color .2s;}
+#local a.aw-addr:hover,#local a.aw-addr:focus-visible{color:#fff;text-decoration-color:#fff;}
+@media (max-width:760px){#local a.aw-addr{margin-inline:auto;}}

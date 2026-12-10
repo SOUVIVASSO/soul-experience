@@ -656,3 +656,7 @@ html,body{touch-action:pan-x pan-y;}
 #local .aw-slide figcaption span{font-size:12.5px;font-weight:600;color:#FDF4E5;}
 #local .aw-pontos{margin-top:14px;}
 @media (max-width:760px){#local .aw-slide{width:165px;}#local .aw-slide figcaption b{font-size:25px;}}
+
+/* sem barra de rolagem nas fotos das edicoes (prioridade sobre a regra inline) */
+#faixa1.sp-fotos,#faixa2.sp-fotos{scrollbar-width:none !important;-ms-overflow-style:none;}
+#faixa1.sp-fotos::-webkit-scrollbar,#faixa2.sp-fotos::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important;}

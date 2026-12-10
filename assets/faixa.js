@@ -6,7 +6,7 @@
     var grande = function (n) { return dir + pre + pad(n) + '.jpg'; };
     var peq = function (n) { return dir + pre + pad(n) + '-s.jpg'; };
     var html = '';
-    if (video && video.yt) html += '<div class="sp-video sp-yt"><button type="button" class="sp-yt-play" aria-label="Assistir ao vídeo da 1ª edição"><img src="' + video.poster + '" alt="Vídeo da 1ª edição" width="540" height="960" loading="lazy"><span class="sp-yt-ico" aria-hidden="true"></span></button></div>';
+    if (video && video.yt) html += '<div class="sp-video sp-yt' + (video.wide ? ' sp-yt-wide' : '') + '"><button type="button" class="sp-yt-play" aria-label="Assistir ao ' + video.label + '"><img src="' + video.poster + '" alt="' + video.label + '" width="' + (video.wide ? 1280 : 540) + '" height="' + (video.wide ? 720 : 960) + '" loading="lazy"><span class="sp-yt-ico" aria-hidden="true"></span></button></div>';
     else if (video) html += '<div class="sp-video"><video src="' + video.src + '" poster="' + video.poster + '" controls playsinline preload="none" aria-label="Vídeo oficial"></video></div>';
     lista.forEach(function (f, i) {
       html += '<button type="button" class="sp-foto" data-i="' + i + '" aria-label="Ampliar foto ' + (i + 1) + '"><img src="' + peq(f[0]) + '" alt="' + rotulo + ': ' + f[1] + '" loading="lazy" width="' + Math.round(300 * f[2] / f[3]) + '" height="300"></button>';
@@ -26,12 +26,12 @@
     var yt = el.querySelector('.sp-yt');
     function ytReset() {
       if (!yt || !yt.querySelector('iframe')) return;
-      yt.innerHTML = '<button type="button" class="sp-yt-play" aria-label="Assistir ao vídeo da 1ª edição"><img src="' + video.poster + '" alt="Vídeo da 1ª edição" width="540" height="960"><span class="sp-yt-ico" aria-hidden="true"></span></button>';
+      yt.innerHTML = '<button type="button" class="sp-yt-play" aria-label="Assistir ao ' + video.label + '"><img src="' + video.poster + '" alt="' + video.label + '"><span class="sp-yt-ico" aria-hidden="true"></span></button>';
     }
     if (yt) {
       yt.addEventListener('click', function (e) {
         if (!e.target.closest('.sp-yt-play')) return;
-        yt.innerHTML = '<iframe src="https://www.youtube.com/embed/' + video.yt + '?autoplay=1&playsinline=1&rel=0" title="Vídeo da 1ª edição" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen frameborder="0"></iframe>';
+        yt.innerHTML = '<iframe src="https://www.youtube.com/embed/' + video.yt + '?autoplay=1&playsinline=1&rel=0" title="' + video.label + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen frameborder="0"></iframe>';
       });
       var pn = el.closest('section');
       if (pn && window.MutationObserver) new MutationObserver(function () { if (!pn.classList.contains('open')) ytReset(); }).observe(pn, { attributes: true, attributeFilter: ['class'] });
@@ -86,6 +86,6 @@
       if (Math.abs(dx) > 60) mostra(at + (dx < 0 ? 1 : -1));
     }, { passive: true });
   }
-  monta(document.getElementById('faixa2'), window.FOTOS_2ED, 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { src: 'assets/video/aftermovie-circuito.mp4', poster: 'assets/video/aftermovie-circuito.jpg' });
-  monta(document.getElementById('faixa1'), window.FOTOS_1ED, 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical', { yt: 'dmipirNU0xA', poster: 'assets/video/short-1a-edicao.jpg?v=1' });
+  monta(document.getElementById('faixa2'), window.FOTOS_2ED, 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { yt: '1cQD2lAC5hA', wide: true, label: 'vídeo oficial da 2ª edição', poster: 'assets/video/aftermovie-circuito.jpg' });
+  monta(document.getElementById('faixa1'), window.FOTOS_1ED, 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical', { yt: 'dmipirNU0xA', label: 'vídeo da 1ª edição', poster: 'assets/video/short-1a-edicao.jpg?v=1' });
 })();

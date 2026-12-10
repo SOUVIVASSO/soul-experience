@@ -720,3 +720,7 @@ html,body{touch-action:pan-x pan-y;}
 .aw-modal-btn{display:inline-block;margin-top:22px;padding:13px 26px;border-radius:999px;background:#5C0B20;color:#fff;font-weight:700;font-size:15px;text-decoration:none;}
 .aw-modal-btn:hover{background:#7a1230;}
 @media (max-width:760px){.aw-modal-body{padding:22px 22px 26px;}.aw-modal-body h3{font-size:32px;}}
+
+/* links dentro das respostas do FAQ (WhatsApp / e-mail) */
+.faq-item .a a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.faq-item .a a:hover{opacity:.8;}

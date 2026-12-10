@@ -596,3 +596,22 @@ html,body{touch-action:pan-x pan-y;}
 @media (max-width:640px){
   #clube-delas.cd-quem{padding-top:84px;padding-bottom:8px;}
 }
+
+/* local: AllWell */
+#local.aw-local{padding:56px 0;}
+#local .aw-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);border-radius:24px;padding:44px;color:#fff;}
+#local .aw-logo{display:flex;align-items:center;justify-content:center;}
+#local .aw-logo img{width:min(300px,100%);height:auto;}
+#local .eyebrow{color:#F4C9D3;}
+#local .eyebrow::before{background:#F4C9D3;}
+#local .section-title{color:#fff;font-size:clamp(22px,3.4vw,30px);}
+#local .lede{color:rgba(255,255,255,.82);}
+#local .aw-addr{margin:16px 0 20px;font-weight:700;color:#F7E3B5;font-size:15px;}
+#local .aw-btns{display:flex;flex-wrap:wrap;gap:10px;}
+#local .aw-btns .btn-ghost{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(255,255,255,.08);}
+@media (max-width:760px){
+  #local.aw-local{padding:36px 0;}
+  #local .aw-card{grid-template-columns:1fr;gap:22px;padding:30px 22px;text-align:center;}
+  #local .aw-logo img{width:min(220px,70%);}
+  #local .aw-btns{justify-content:center;}
+}

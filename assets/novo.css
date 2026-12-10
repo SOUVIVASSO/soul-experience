@@ -660,3 +660,12 @@ html,body{touch-action:pan-x pan-y;}
 /* sem barra de rolagem nas fotos das edicoes (prioridade sobre a regra inline) */
 #faixa1.sp-fotos,#faixa2.sp-fotos{scrollbar-width:none !important;-ms-overflow-style:none;}
 #faixa1.sp-fotos::-webkit-scrollbar,#faixa2.sp-fotos::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important;}
+
+/* video (YouTube Shorts) da 1a edicao: vertical, primeiro da faixa */
+.sp-video.sp-yt{height:300px;width:169px;aspect-ratio:9/16;background:#000;}
+.sp-yt .sp-yt-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;}
+.sp-yt .sp-yt-play img{width:100%;height:100%;object-fit:cover;display:block;}
+.sp-yt .sp-yt-ico{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;}
+.sp-yt .sp-yt-ico::after{content:"";position:absolute;left:21px;top:15px;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;}
+.sp-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+@media (max-width:760px){.sp-video.sp-yt{height:300px;width:169px;aspect-ratio:9/16;}}

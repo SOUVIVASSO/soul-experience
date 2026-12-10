@@ -724,3 +724,17 @@ html,body{touch-action:pan-x pan-y;}
 /* links dentro das respostas do FAQ (WhatsApp / e-mail) */
 .faq-item .a a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
 .faq-item .a a:hover{opacity:.8;}
+
+/* local: foto grande da fachada embaixo do logo */
+#local .aw-logo{flex-direction:column;gap:26px;}
+#local .aw-logo .aw-logo-img{width:min(300px,100%);height:auto;}
+#local .aw-logo .aw-foto{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.35);}
+@media (max-width:760px){#local .aw-logo .aw-logo-img{width:min(220px,70%);}#local .aw-logo .aw-foto{max-width:100%;}}
+/* card da 3a edicao clicavel */
+#edicoesClubeCard{cursor:pointer;}
+/* formulario da lista de espera dentro do ingresso */
+.ing-form{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+.ing-form input{font-family:inherit;font-size:14px;padding:13px 18px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box;}
+.ing-form .btn{justify-content:center;width:100%;}
+.ing-ok{margin-top:6px;padding:14px 16px;border-radius:14px;background:rgba(92,11,32,.08);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;}
+.ing-ok[hidden]{display:none;}

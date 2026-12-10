@@ -49,7 +49,7 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-novo.png?v=2" as="image">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/novo.css?v=110">
+<link rel="stylesheet" href="assets/novo.css?v=111">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1870,7 +1870,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <section id="local" class="aw-local">
   <div class="wrap">
     <div class="aw-card">
-      <div class="aw-logo"><img src="assets/allwell-logo-cream.png" alt="AllWell Studio" width="800" height="335" loading="lazy"></div>
+      <div class="aw-logo"><img class="aw-logo-img" src="assets/allwell-logo-cream.png" alt="AllWell Studio" width="800" height="335" loading="lazy"><img class="aw-foto" src="assets/allwell-espaco-2.jpg" alt="Fachada da AllWell Studio, na Aldeota" width="800" height="800" loading="lazy"></div>
       <div class="aw-txt">
         <span class="eyebrow">O local</span>
         <h2 class="section-title">No coração da Aldeota</h2>
@@ -1898,14 +1898,14 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <p class="lede">O Soul Experience nunca se repete. Cada edição explora um universo diferente do wellness.</p>
     </div>
     <div class="edicoes-grid">
-      <div class="edicoes-card soon" id="edicoesClubeCard">
+      <div class="edicoes-card soon" id="edicoesClubeCard" role="link" tabindex="0" aria-label="Ver o local da 3ª edição">
         <div class="ed-art ed-foto"><img src="assets/allwell-espaco-2.jpg" alt="Fachada da AllWell Studio, onde acontece a 3ª edição" width="800" height="800" loading="lazy"></div>
         <div class="content">
           <span class="edicoes-badge atual">3ª edição · 20 fev 2027</span>
           <h3>Soul Experience × Clube Delas</h3>
           <div class="meta">Edição Pocket · AllWell Studio, Aldeota · Fortaleza</div>
           <p>Uma manhã feita para mulheres: roda de conversa sobre psicologia, sexualidade, bem-estar e empreendedorismo feminino, atividade física, ativações de marcas e sorteios. Um encontro pequeno, para ficar de verdade.</p>
-          <span class="link"><a href="#newsletter">Entrar na lista de espera →</a></span>
+          <span class="link"><a href="#ingressos">Entrar na lista de espera →</a></span>
         </div>
       </div>
       <div class="edicoes-card expandable" id="edicoesCircuitoCard" role="button" tabindex="0">
@@ -2228,7 +2228,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
           <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ativações, brindes e sorteios das marcas parceiras</div>
           <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Uma manhã para se mover, conversar de verdade e conhecer outras mulheres</div>
         </div>
-        <a class="btn btn-primary" href="#newsletter">Entrar na lista de espera</a>
+        <form class="ing-form" id="ingForm"><input type="text" id="ingNome" placeholder="Seu nome" autocomplete="name" required><input type="email" id="ingEmail" placeholder="Seu e-mail" autocomplete="email" required><button type="submit" class="btn btn-primary">Entrar na lista de espera</button></form><div class="ing-ok" id="ingOk" hidden>Prontinho! Você está na lista de espera e será avisada em primeira mão quando as vendas abrirem.</div>
         <div class="ticket-info" style="margin-top:22px;">
           <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sábado, 20 de fevereiro de 2027 · 6h às 9h30</div>
           <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> AllWell Studio · Av. Virgílio Távora, 1677, Aldeota · Fortaleza</div>
@@ -2729,7 +2729,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   }
   function linkifyChatReply(s){
     var esc = escapeChatHtml(s);
-    esc = esc.replace(/https:\/\/soulexperience\.vivasso\.com\.br\/#terceira-edicao/g, '<a href="#newsletter">Entrar na lista de espera</a>');
+    esc = esc.replace(/https:\/\/soulexperience\.vivasso\.com\.br\/#terceira-edicao/g, '<a href="#ingressos">Entrar na lista de espera</a>');
     esc = esc.replace(/souvivasso@gmail\.com/g, '<a href="mailto:souvivasso@gmail.com">souvivasso@gmail.com</a>');
     esc = esc.replace(/\(85\)\s?9771[.-]?2114/g, '<a href="https://wa.me/558597712114" target="_blank" rel="noopener">$&</a>');
     return esc;
@@ -2750,7 +2750,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   function chatTrack(name, params){ try{ if(window.gtag) gtag('event', name, params || {}); }catch(e){} }
 
   var CHAT_ACTIONS = {
-    ingresso: { label: 'Entrar na lista de espera', href: '#newsletter' },
+    ingresso: { label: 'Entrar na lista de espera', href: '#ingressos' },
     contato: { label: 'Falar com a gente', href: '#newsletter' },
     whatsapp: { label: 'Falar no WhatsApp', href: 'https://wa.me/558597712114?text=' + encodeURIComponent('Oi! Estava conversando com o João Victor (atendente virtual) no site do Soul Experience e não consegui resolver minha dúvida por lá.'), target: '_blank' },
     influenciadores: { label: 'Falar sobre parceria', href: 'https://wa.me/558597712114?text=' + encodeURIComponent('Oi! Tenho interesse em ser influenciador do Soul Experience. Quero saber como funciona.') }
@@ -2944,6 +2944,16 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       submitNewsletter(document.getElementById('newsletterNome').value, document.getElementById('newsletterEmail').value);
       footerForm.style.display = 'none';
       if(footerSuccess) footerSuccess.classList.add('show');
+    });
+  }
+
+  var ingForm = document.getElementById('ingForm'), ingOk = document.getElementById('ingOk');
+  if(ingForm){
+    ingForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      submitNewsletter(document.getElementById('ingNome').value, document.getElementById('ingEmail').value);
+      try { track('Lead', {content_name:'Lista de espera'}); } catch(x){}
+      ingForm.style.display = 'none'; if(ingOk) ingOk.hidden = false;
     });
   }
 
@@ -3450,6 +3460,14 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   }
   t.addEventListener('scroll',up,{passive:true});
   window.addEventListener('resize',up);window.addEventListener('load',up);up();
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById('edicoesClubeCard'); if(!c) return;
+  function vai(){ var l=document.getElementById('local'); if(l) l.scrollIntoView({behavior:'smooth',block:'start'}); }
+  c.addEventListener('click',function(e){ if(e.target.closest('a')) return; vai(); });
+  c.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){ e.preventDefault(); vai(); } });
 })();
 </script>
 </body>

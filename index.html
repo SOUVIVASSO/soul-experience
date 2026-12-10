@@ -49,7 +49,7 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-novo.png?v=2" as="image">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/novo.css?v=71">
+<link rel="stylesheet" href="assets/novo.css?v=72">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1876,7 +1876,11 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
           <a class="btn btn-ghost" href="https://www.allwellstudio.com.br/" target="_blank" rel="noopener">Conhecer a AllWell</a>
         </div>
       </div>
-    </div>
+
+      <div class="aw-car">
+        <div class="aw-trilho" id="awTrilho" tabindex="0" aria-label="Modalidades da AllWell"><figure class="aw-slide"><img src="assets/allwell/wellcore.webp" alt="Mulher em exercício de Pilates no Reformer" width="560" height="700" loading="lazy"><figcaption><b>WellCore</b><span>Reformer</span></figcaption></figure><figure class="aw-slide"><img src="assets/allwell/jabwell.webp" alt="Mulher em treino de luta com luvas" width="560" height="700" loading="lazy"><figcaption><b>JabWell</b><span>Luta + funcional</span></figcaption></figure><figure class="aw-slide"><img src="assets/allwell/movewell.webp" alt="Mulheres em treino de ginástica localizada com halteres" width="560" height="700" loading="lazy"><figcaption><b>MoveWell</b><span>Ginástica localizada</span></figcaption></figure><figure class="aw-slide"><img src="assets/allwell/barre.webp" alt="Mulher em aula de Barre" width="560" height="700" loading="lazy"><figcaption><b>Barre</b><span>WellSculpt</span></figcaption></figure><figure class="aw-slide"><img src="assets/allwell/mat.webp" alt="Mulher em aula de Mat Pilates" width="560" height="700" loading="lazy"><figcaption><b>Mat Pilates</b><span>WellSculpt</span></figcaption></figure></div>
+        <div class="fx-pontos aw-pontos" id="awPontos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><i class="fx-pill"></i></div>
+      </div>    </div>
   </div>
 </section>
 
@@ -3426,5 +3430,21 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 })();
 </script>
 
+
+<script>
+(function(){
+  var t=document.getElementById('awTrilho'),pts=document.getElementById('awPontos');
+  if(!t||!pts)return;
+  var pill=pts.querySelector('.fx-pill');
+  function up(){
+    var max=t.scrollWidth-t.clientWidth;
+    pts.style.display=max>8?'':'none';
+    var p=max>0?Math.max(0,Math.min(1,t.scrollLeft/max)):0;
+    pill.style.transform='translateX('+(p*(pts.offsetWidth-pill.offsetWidth))+'px)';
+  }
+  t.addEventListener('scroll',up,{passive:true});
+  window.addEventListener('resize',up);window.addEventListener('load',up);up();
+})();
+</script>
 </body>
 </html>

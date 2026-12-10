@@ -630,3 +630,10 @@ html,body{touch-action:pan-x pan-y;}
   .hero .hero-support-logos img[alt="Bodytech"]{max-height:34px;}
   .hero .hero-support-logos img[alt="AllWell"]{max-height:38px;}
 }
+/* hero: so o nome da Vivasso; local menor */
+.hero .hero-support-logos img[alt="Vivasso"]{max-height:26px;}
+.hero .hero-support-logos img[alt="AllWell"]{max-height:34px;}
+@media (max-width:480px){
+  .hero .hero-support-logos img[alt="Vivasso"]{max-height:22px;}
+  .hero .hero-support-logos img[alt="AllWell"]{max-height:30px;}
+}

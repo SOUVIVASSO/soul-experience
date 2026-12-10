@@ -87,5 +87,5 @@
     }, { passive: true });
   }
   monta(document.getElementById('faixa2'), window.FOTOS_2ED, 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { src: 'assets/video/aftermovie-circuito.mp4', poster: 'assets/video/aftermovie-circuito.jpg' });
-  monta(document.getElementById('faixa1'), window.FOTOS_1ED, 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical', { yt: 'dmipirNU0xA', poster: 'assets/video/short-1a-edicao.jpg' });
+  monta(document.getElementById('faixa1'), window.FOTOS_1ED, 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical', { yt: 'dmipirNU0xA', poster: 'assets/video/short-1a-edicao.jpg?v=1' });
 })();

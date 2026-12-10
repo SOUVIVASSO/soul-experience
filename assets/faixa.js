@@ -24,17 +24,23 @@
     wrap.parentNode.insertBefore(pts, wrap.nextSibling);
     var vid = el.querySelector('video');
     var yt = el.querySelector('.sp-yt');
-    function ytReset() {
-      if (!yt || !yt.querySelector('iframe')) return;
-      yt.innerHTML = '<button type="button" class="sp-yt-play" aria-label="Assistir ao ' + video.label + '"><img src="' + video.poster + '" alt="' + video.label + '"><span class="sp-yt-ico" aria-hidden="true"></span></button>';
-    }
+    function ytReset() {}
     if (yt) {
+      // video do YouTube abre ampliado (como as fotos)
+      var m = document.createElement('div');
+      m.className = 'fx-lb fx-ytm'; m.hidden = true;
+      m.innerHTML = '<button type="button" class="fx-x" aria-label="Fechar">×</button><div class="fx-ytbox' + (video.wide ? ' wide' : '') + '"></div>';
+      document.body.appendChild(m);
+      var box = m.querySelector('.fx-ytbox');
+      var fechaYt = function () { m.hidden = true; box.innerHTML = ''; document.body.style.overflow = ''; };
       yt.addEventListener('click', function (e) {
         if (!e.target.closest('.sp-yt-play')) return;
-        yt.innerHTML = '<iframe src="https://www.youtube.com/embed/' + video.yt + '?autoplay=1&playsinline=1&rel=0" title="' + video.label + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen frameborder="0"></iframe>';
+        box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + video.yt + '?autoplay=1&playsinline=1&rel=0" title="' + video.label + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen frameborder="0"></iframe>';
+        m.hidden = false; document.body.style.overflow = 'hidden';
       });
-      var pn = el.closest('section');
-      if (pn && window.MutationObserver) new MutationObserver(function () { if (!pn.classList.contains('open')) ytReset(); }).observe(pn, { attributes: true, attributeFilter: ['class'] });
+      m.querySelector('.fx-x').onclick = fechaYt;
+      m.addEventListener('click', function (e) { if (e.target === m) fechaYt(); });
+      document.addEventListener('keydown', function (e) { if (!m.hidden && e.key === 'Escape') fechaYt(); });
     }
     function atualiza() {
       var max = el.scrollWidth - el.clientWidth;

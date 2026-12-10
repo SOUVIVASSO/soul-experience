@@ -738,3 +738,8 @@ html,body{touch-action:pan-x pan-y;}
 .ing-form .btn{justify-content:center;width:100%;}
 .ing-ok{margin-top:6px;padding:14px 16px;border-radius:14px;background:rgba(92,11,32,.08);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;}
 .ing-ok[hidden]{display:none;}
+
+/* local: logo + texto em cima, foto completa da fachada embaixo (sem carrossel) */
+#local .aw-logo{flex-direction:row;}
+#local .aw-foto-wrap{grid-column:1 / -1;display:flex;justify-content:center;}
+#local .aw-foto-wrap .aw-foto{display:block;width:min(520px,100%);height:auto;aspect-ratio:auto;object-fit:contain;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.35);}

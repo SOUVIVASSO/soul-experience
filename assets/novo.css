@@ -620,3 +620,13 @@ html,body{touch-action:pan-x pan-y;}
 #edicoesClubeCard .ed-art.ed-foto{padding:0;overflow:hidden;background:#2E0610;display:block;}
 #edicoesClubeCard .ed-art.ed-foto img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;}
 @media (max-width:640px){#edicoesClubeCard .ed-art.ed-foto img{width:100%;height:100%;max-width:none;}}
+
+/* logos do hero: paleta vinho, tamanhos ajustados */
+.hero .hero-support-logos img{max-height:30px;}
+.hero .hero-support-logos img[alt="Bodytech"]{max-height:40px;}
+.hero .hero-support-logos img[alt="AllWell"]{max-height:44px;}
+@media (max-width:480px){
+  .hero .hero-support-logos img{max-height:26px;}
+  .hero .hero-support-logos img[alt="Bodytech"]{max-height:34px;}
+  .hero .hero-support-logos img[alt="AllWell"]{max-height:38px;}
+}

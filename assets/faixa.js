@@ -1,5 +1,6 @@
 /* Faixa de fotos das edicoes (estilo site Vivasso): fotos lado a lado, setas e visualizador com download. */
 (function () {
+  var BASE = document.documentElement.getAttribute('data-base') || '';
   function monta(el, lista, dir, pre, nome, rotulo, video) {
     if (!el || !lista || !lista.length) return;
     var pad = function (n) { return ('00' + n).slice(-3); };
@@ -92,6 +93,6 @@
       if (Math.abs(dx) > 60) mostra(at + (dx < 0 ? 1 : -1));
     }, { passive: true });
   }
-  monta(document.getElementById('faixa2'), window.FOTOS_2ED, 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { yt: '1cQD2lAC5hA', wide: true, label: 'vídeo oficial da 2ª edição', poster: 'assets/video/aftermovie-circuito.jpg' });
-  monta(document.getElementById('faixa1'), window.FOTOS_1ED, 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical', { yt: 'dmipirNU0xA', label: 'vídeo da 1ª edição', poster: 'assets/video/short-1a-edicao.jpg?v=1' });
+  monta(document.getElementById('faixa2'), window.FOTOS_2ED, BASE + 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { yt: '1cQD2lAC5hA', wide: true, label: 'vídeo oficial da 2ª edição', poster: BASE + 'assets/video/aftermovie-circuito.jpg' });
+  monta(document.getElementById('faixa1'), window.FOTOS_1ED, BASE + 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical', { yt: 'dmipirNU0xA', label: 'vídeo da 1ª edição', poster: BASE + 'assets/video/short-1a-edicao.jpg?v=1' });
 })();

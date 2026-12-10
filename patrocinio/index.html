@@ -38,7 +38,7 @@
 <link rel="preload" href="../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/logo-soul-novo.png?v=2" as="image">
 <link rel="stylesheet" href="../assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="../assets/novo.css?v=60">
+<link rel="stylesheet" href="../assets/novo.css?v=96">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1092,6 +1092,11 @@
   .testi-quote{color:var(--gold);opacity:.7;}
   .testi-text{margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink);font-style:italic;}
   .testi-author{margin-top:16px;font-family:'Unbounded',sans-serif;font-weight:600;font-size:13.5px;color:var(--pink);}
+  .testi-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;}
+  .testi-foot .testi-author{margin-top:0;}
+  .testi-cargo{display:block;margin-top:5px;font-family:inherit;font-weight:500;font-size:12px;color:var(--ink-dim);letter-spacing:.01em;}
+  .testi-brand{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;}
+  .testi-brand img{display:block;height:26px;width:auto;max-width:120px;object-fit:contain;}
 
   /* ---------- INGRESSOS ---------- */
   .ticket-card{
@@ -1901,6 +1906,58 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <div class="part-card"><div class="icon v"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Presença digital</h3><p>Divulgação nas mídias do Soul Experience, do Clube Delas e das idealizadoras.</p></div>
       <div class="part-card"><div class="icon p"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Momento com as marcas</h3><p>Um bloco da programação dedicado a conhecer, experimentar e conversar com as marcas parceiras.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Quem já patrocinou, recomenda</span>
+      <h2 class="section-title">O que dizem as marcas parceiras</h2>
+      <p class="lede">Feedbacks de marcas que participaram das edições anteriores do Soul Experience.</p>
+    </div>
+    <div class="testi-carrossel"><button type="button" class="testi-seta testi-ant" aria-label="Depoimento anterior">‹</button><div class="testi-grid" id="testiTrilho">
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Foi maravilhoso. A organização estava impecável. A gente amou mesmo de verdade, e queremos participar das próximas edições. Conte sempre com a gente.</p>
+        <div class="testi-foot"><div class="testi-author">Opção Wine</div><span class="testi-brand"><img src="../assets/brands-navy/opcao-wine.png" alt="Opção Wine" loading="lazy" style="height:30px"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Foi ótimo! Deu para vender muitas tâmaras. Todo mundo saiu de lá elogiando o evento e dizendo que adorou as tâmaras. Pode contar com a gente nos próximos!</p>
+        <div class="testi-foot"><div class="testi-author">Bufo Snacks<span class="testi-cargo">Proprietária</span></div><span class="testi-brand"><img src="../assets/brands-navy/bufo-snacks.png" alt="Bufo Snacks" loading="lazy" style="height:34px"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Nós amamos a experiência, foi super divertido, organizado e muito bom para disseminarmos a marca. Com certeza será a primeira edição de muitas que iremos participar.</p>
+        <div class="testi-foot"><div class="testi-author">Luiza Barcelos</div><span class="testi-brand"><img src="../assets/brands-navy/luiza-barcelos.png" alt="Luiza Barcelos" loading="lazy" style="height:30px;max-width:150px"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Vi que o evento foi incrível. Vocês arrasam muito!!!!</p>
+        <div class="testi-foot"><div class="testi-author">Soul Dreams</div><span class="testi-brand"><img src="../assets/brands/soul-dreams-original.png" alt="Soul Dreams" loading="lazy" style="height:36px"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Foi uma honra participar de um evento tão maravilhoso. Vimos a grandeza do evento, com muita conexão com o nosso público-alvo. Muitas das pessoas que conversaram com a gente já consumiam os nossos produtos. Foi muito positivo!</p>
+        <div class="testi-foot"><div class="testi-author">Urbano Alimentos</div><span class="testi-brand"><img src="../assets/brands/urbano-alimentos.png" alt="Urbano Alimentos" loading="lazy" style="height:44px"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">O evento foi incrível e eu me diverti muito, foi uma alegria ter participado! 🩷🩷🩷 Bora pra cima!</p>
+        <div class="testi-foot"><div class="testi-author">ROWA<span class="testi-cargo">Proprietária</span></div><span class="testi-brand"><img src="../assets/brands/rowa-rose.png" alt="ROWA" loading="lazy"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Bom demaisssss. Esse evento foi um dos mais criativos que já vimos.</p>
+        <div class="testi-foot"><div class="testi-author">Mad Nuts</div><span class="testi-brand"><img src="../assets/brands/madnutz-vinho.png" alt="Mad Nutz" loading="lazy"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Evento maravilhosoooooo. Eu amei demais e me diverti muitoooooo 🫶🫶🫶💖</p>
+        <div class="testi-foot"><div class="testi-author">Love Nuts<span class="testi-cargo">Supervisora comercial</span></div><span class="testi-brand"><img src="../assets/lovenuts/lovenuts-logo.png" alt="Love Nuts" loading="lazy"></span></div>
+      </div>
+    </div><button type="button" class="testi-seta testi-prox" aria-label="Próximo depoimento">›</button></div>
   </div>
 </section>
 
@@ -3110,7 +3167,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   for(var i=0;i<cards.length;i++) pontos.appendChild(document.createElement('span'));
   car.parentNode.insertBefore(pontos,car.nextSibling);
   function atualiza(){
-    var max=tr.scrollWidth-tr.clientWidth; pontos.style.display=max>8?'':'none';
+    var max=tr.scrollWidth-tr.clientWidth; pontos.style.display=max>8?'':'none'; car.querySelector('.testi-ant').style.display=car.querySelector('.testi-prox').style.display=max>8?'':'none';
     var n=0,melhor=1e9;
     for(var k=0;k<cards.length;k++){var d=Math.abs(cards[k].offsetLeft-tr.offsetLeft-tr.scrollLeft-2); if(d<melhor){melhor=d;n=k;}}
     if(max>0&&tr.scrollLeft>=max-4) n=cards.length-1;

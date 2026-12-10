@@ -687,3 +687,8 @@ html,body{touch-action:pan-x pan-y;}
 #depoimentos .testi-card .testi-foot,#depoimentos .testi-card .testi-author{margin-top:auto;padding-top:16px;}
 #depoimentos .testi-card .testi-foot .testi-author{padding-top:0;}
 #depoimentos .testi-pontos{margin-top:6px;}
+
+/* depoimentos: mais folga em volta dos cartoes para a sombra nao ser cortada */
+#depoimentos .testi-grid{padding:40px 36px 76px !important;margin:-30px -36px -60px !important;scroll-padding-left:36px;}
+#depoimentos .testi-card{box-shadow:0 10px 26px rgba(42,12,20,.12) !important;}
+@media (max-width:640px){#depoimentos .testi-grid{padding:36px 28px 66px !important;margin:-28px -28px -52px !important;scroll-padding-left:28px;}}

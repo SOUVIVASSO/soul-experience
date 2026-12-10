@@ -743,3 +743,6 @@ html,body{touch-action:pan-x pan-y;}
 #local .aw-logo{flex-direction:row;}
 #local .aw-foto-wrap{grid-column:1 / -1;display:flex;justify-content:center;}
 #local .aw-foto-wrap .aw-foto{display:block;width:min(520px,100%);height:auto;aspect-ratio:auto;object-fit:contain;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.35);}
+
+/* foto do local mais horizontal */
+#local .aw-foto-wrap .aw-foto{width:min(820px,100%);}

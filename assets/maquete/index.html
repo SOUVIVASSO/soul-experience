@@ -10,6 +10,7 @@
   .bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px;background:rgba(255,255,255,.88);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.18);max-width:94vw}
   .bar button{border:0;background:#7A1A38;color:#fff;padding:9px 14px;border-radius:9px;font-size:14px;cursor:pointer}
   .bar button:hover{background:#C23A5E}
+  .bar button.on{outline:2px solid #fff;box-shadow:0 0 0 2px #7A1A38}
   .bar button.alt{background:#F5E4DF;color:#2A0C14}
   .tip{position:fixed;top:14px;left:14px;background:rgba(255,255,255,.85);padding:8px 12px;border-radius:10px;font-size:13px;color:#333}
   #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#cfe6f5;font-size:18px;color:#4a1428}
@@ -19,13 +20,10 @@
 <body>
 <div id="load">Carregando maquete...</div>
 <canvas id="c"></canvas>
-<div class="tip">Arraste para girar. Role para aproximar.</div>
+<div class="tip" id="tip" style="display:none">Arraste para girar. Role para aproximar.</div>
 <div class="bar">
-  <button data-v="foto">Como na foto</button>
-  <button data-v="aerea">Visão aérea</button>
-  <button data-v="rua">Da rua</button>
-  <button data-v="pessoa">Altura de uma pessoa</button>
-  <button class="alt" id="rot">Girar sozinho</button>
+  <button id="bAuto" class="on">Automático</button>
+  <button id="bMan">Manual</button>
 </div>
 
 <script type="importmap">
@@ -385,21 +383,36 @@ const views={
 };
 let tween=null;
 function goTo(k){const v=views[k];tween={t:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...v.p),t1:new THREE.Vector3(...v.t)};}
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>goTo(b.dataset.v));
-const rotBtn=document.getElementById('rot');
-rotBtn.onclick=()=>{controls.autoRotate=!controls.autoRotate;rotBtn.textContent=controls.autoRotate?'Parar giro':'Girar sozinho';};
-controls.autoRotateSpeed=0.8;
+// ===== modo automatico (passeio) e manual =====
+const camPts=[[-26,2.6,16],[-16,2.4,19],[0,2.2,18],[16,3,14],[22,9,26],[16,22,30],[-4,24,24],[-22,14,22],[-14,Y0+1.65,9],[-4,Y0+1.65,5],[6,Y0+1.65,5],[2,4,15]].map(a=>new THREE.Vector3(...a));
+const tgtPts=[[-4,4.5,-6],[-4,4.5,-6],[-2,4,-4],[2,3.5,-4],[0,3,-4],[-2,1,-4],[-2,1,-4],[-4,3,-4],[-6,Y0+2.4,-6],[-2,Y0+2.6,-6],[4,Y0+2.6,-6],[-2,4,-4]].map(a=>new THREE.Vector3(...a));
+const camCurve=new THREE.CatmullRomCurve3(camPts,true,'catmullrom',0.5);
+const tgtCurve=new THREE.CatmullRomCurve3(tgtPts,true,'catmullrom',0.5);
+let auto=true,tourT=0;const TOUR_SECONDS=70;
+const bAuto=document.getElementById('bAuto'),bMan=document.getElementById('bMan'),tip=document.getElementById('tip');
+function setMode(a){
+  auto=a;controls.enabled=!a;
+  bAuto.classList.toggle('on',a);bMan.classList.toggle('on',!a);
+  tip.style.display=a?'none':'block';
+  canvas.style.touchAction=a?'pan-y':'none';
+  if(a){/* retoma do ponto do passeio mais perto da camera atual */
+    let best=0,bd=1e9;for(let i=0;i<=200;i++){const d=camCurve.getPoint(i/200).distanceTo(camera.position);if(d<bd){bd=d;best=i/200;}}tourT=best;}
+}
+bAuto.onclick=()=>setMode(true);bMan.onclick=()=>setMode(false);
+controls.autoRotate=false;
+camera.position.copy(camCurve.getPoint(0));controls.target.copy(tgtCurve.getPoint(0));
+setMode(true);
 camera.position.set(...views.foto.p);controls.target.set(...views.foto.t);
 
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 document.getElementById('load').remove();
-(function tick(){
-  if(tween){tween.t=Math.min(1,tween.t+0.02);const e=1-Math.pow(1-tween.t,3);
-    camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.t0,tween.t1,e);if(tween.t>=1)tween=null;}
+let last=performance.now();
+(function tick(now){
+  now=now||performance.now();const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(auto){tourT=(tourT+dt/TOUR_SECONDS)%1;camera.position.copy(camCurve.getPoint(tourT));controls.target.copy(tgtCurve.getPoint(tourT));}
   controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);
 })();
-window.__goTo=goTo;
 </script>
 </body>
 </html>

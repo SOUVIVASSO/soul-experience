@@ -783,3 +783,8 @@ html,body{touch-action:pan-x pan-y;}
   main .price-card li, main .price-list .row, main ul.ck li, main li{font-size:14px;}
   main .prg-nota, main .ticket-note{font-size:12.5px !important;}
 }
+
+/* local: titulo em uma linha e mais respiro entre bolinha, logo e titulo */
+#local .aw-txt .eyebrow{margin-bottom:8px;}
+#local .aw-txt .aw-logo{margin:30px 0 30px !important;}
+#local .aw-txt .section-title{white-space:nowrap;margin:0 0 6px;font-size:clamp(20px,6.4vw,30px);}

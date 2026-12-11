@@ -38,7 +38,7 @@
 <link rel="preload" href="../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/logo-soul-novo.png?v=2" as="image">
 <link rel="stylesheet" href="../assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="../assets/novo.css?v=127">
+<link rel="stylesheet" href="../assets/novo.css?v=128">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1855,6 +1855,25 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
+<!-- ================= MAQUETE 3D DO ESPACO ================= -->
+<section id="maquete" class="aw-maq">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Explore o espaço</span>
+      <h2 class="section-title">Passeie pela AllWell em 3D</h2>
+      <p class="lede">Gire, aproxime e conheça o espaço onde a 3ª edição acontece, do terraço até a fachada.</p>
+    </div>
+    <div class="maq-frame" id="maqFrame" data-src="../assets/maquete/">
+      <button type="button" class="maq-start" id="maqStart" aria-label="Explorar a maquete em 3D">
+        <span class="maq-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+        <span class="maq-txt">Toque para explorar</span>
+      </button>
+    </div>
+    <p class="maq-dica">Arraste para girar e use dois dedos ou a rolagem para aproximar.</p>
+  </div>
+</section>
+
+
 
 
 <section id="idealizadoras" class="sec-dark cd-ideal">
@@ -3307,6 +3326,19 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <script>
 (function(){var b=document.getElementById('aud');if(!b)return;function r(){b.classList.add('in');}
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();r();}},{threshold:.3});o.observe(b);}else r();})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('maqFrame'),b=document.getElementById('maqStart');
+  if(!f||!b)return;
+  function abre(){
+    if(f.querySelector('iframe'))return;
+    var i=document.createElement('iframe');
+    i.src=f.getAttribute('data-src');i.title='Maquete 3D do espaço do Soul Experience';i.setAttribute('allowfullscreen','');
+    f.appendChild(i);b.style.display='none';f.classList.add('on');
+  }
+  b.addEventListener('click',abre);
+})();
 </script>
 </body>
 </html>

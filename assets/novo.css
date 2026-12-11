@@ -762,3 +762,15 @@ html,body{touch-action:pan-x pan-y;}
 #local .aw-btns{gap:8px;}
 #local .aw-btns .btn{padding:9px 18px;font-size:13px;min-height:0;}
 @media (max-width:480px){#local a.aw-addr{font-size:12px;white-space:normal;}}
+
+/* celular: realizacao, apoio e local lado a lado (os tres na mesma linha) */
+@media (max-width:560px){
+  .hero .hero-support{flex-wrap:nowrap !important;gap:8px !important;justify-content:center;width:100%;}
+  .hero .hero-support-group{flex:1 1 0;min-width:0;gap:7px;}
+  .hero .hero-support-group>span{font-size:9px;letter-spacing:.05em;white-space:nowrap;}
+  .hero .hero-support-logos{width:100% !important;height:44px !important;padding:0 6px !important;box-sizing:border-box;border-radius:12px;}
+  .hero .hero-support-logos img{max-width:100% !important;max-height:20px !important;}
+  .hero .hero-support-logos img[alt="Bodytech"]{max-height:26px !important;}
+  .hero .hero-support-logos img[alt="AllWell"]{max-height:26px !important;}
+  .hero .hero-support-logos img[alt="Vivasso"]{max-height:16px !important;}
+}

@@ -326,42 +326,6 @@ function tree(x,z,s=1){
   for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1.2+rp()*.6,12,10),std(lm[i%3]));m.position.set((rp()-.5)*2,3.2+rp()*1.2,(rp()-.5)*2);m.castShadow=true;t.add(m);}
   scene.add(t);
 }
-// ===== BACKDROP da 3ª edição (Soul Experience x Clube Delas), no terraço entre a allwell e o COFFEE =====
-(function(){
-  const BW=6.0,BH=2.6,cx=5.3,cz=-0.6;   // parede de 6 m, do fundo (z -3,6) até perto da grade (z 2,4); sobra passagem pela frente
-  const cv=document.createElement('canvas');cv.width=1800;cv.height=780;const g=cv.getContext('2d');
-  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-  const mkImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src;});
-  function bg(){
-    const gr=g.createLinearGradient(0,0,cv.width,cv.height);
-    gr.addColorStop(0,'#3D0816');gr.addColorStop(.45,'#7A1A38');gr.addColorStop(.8,'#C23A5E');gr.addColorStop(1,'#D9A441');
-    g.fillStyle=gr;g.fillRect(0,0,cv.width,cv.height);
-    g.fillStyle='rgba(61,8,22,.35)';g.fillRect(0,0,cv.width,cv.height);
-  }
-  bg();tex.needsUpdate=true;
-  Promise.all([mkImg(window.TEX.logo_soul),mkImg(window.TEX.logo_delas)]).then(([soul,delas])=>{
-    bg();
-    const sw=520,sh=sw*soul.height/soul.width;g.drawImage(soul,(cv.width-sw)/2,40,sw,sh);
-    g.fillStyle='#F5E4DF';g.font='300 54px Arial';g.textAlign='center';g.fillText('×',cv.width/2,40+sh+52);
-    const dw=470,dh=dw*delas.height/delas.width;g.drawImage(delas,(cv.width-dw)/2,40+sh+70,dw,dh);
-    const y=40+sh+70+dh+70;
-    g.fillStyle='#D9A441';g.font='bold 62px Arial';g.fillText('3ª edição',cv.width/2,y);
-    g.fillStyle='#FCF4EB';g.font='bold 40px Arial';g.fillText('20 de fevereiro de 2027',cv.width/2,y+58);
-    g.font='28px Arial';g.fillStyle='#F5E4DF';g.fillText('uma pausa, um respiro, um encontro',cv.width/2,y+104);
-    tex.needsUpdate=true;
-  });
-  const dark=std(0x161618,{roughness:.5,metalness:.4});
-  // painel gira 90 graus: fica como um muro (ao longo de z), com a arte virada para o lado das esteiras (-x)
-  const panel=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),new THREE.MeshStandardMaterial({map:tex,roughness:.7,side:THREE.DoubleSide}));
-  panel.rotation.y=-Math.PI/2;
-  panel.position.set(cx,Y0+0.25+BH/2,cz);panel.castShadow=true;scene.add(panel);
-  box(0.06,0.06,BW+0.1,dark,cx,Y0+0.25+BH+0.03,cz);               // barra de cima
-  box(0.05,0.05,BW+0.1,dark,cx,Y0+0.25,cz);                       // barra de baixo
-  for(const s of[-1,1]){
-    box(0.06,BH+0.2,0.06,dark,cx,Y0+(BH+0.2)/2+0.15,cz+s*(BW/2+0.03));   // colunas
-    box(0.9,0.04,0.1,dark,cx,Y0+0.02,cz+s*(BW/2+0.03));                  // pés (cruzando o painel)
-  }
-})();
 // palmeiras (sobre os blocos, como na foto)
 function palm(x,y,z,h=5.2){
   const g=new THREE.Group();g.position.set(x,y,z);

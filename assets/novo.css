@@ -811,3 +811,11 @@ html,body{touch-action:pan-x pan-y;}
 .maq-start:hover .maq-ico{background:rgba(255,255,255,.24);}
 .maq-dica{margin:14px 0 0;text-align:center;font-size:13px;color:var(--ink-dim);}
 @media (max-width:760px){.aw-maq{padding:0 0 36px;}.maq-frame{height:min(60vh,440px);min-height:340px;border-radius:18px;}}
+
+/* local no celular: titulo e texto menores, endereco em uma linha */
+@media (max-width:560px){
+  #local .aw-card{padding:26px 12px !important;}
+  #local .aw-txt .section-title{font-size:clamp(16px,4.8vw,22px) !important;white-space:nowrap;}
+  #local .aw-txt .lede{font-size:12.5px !important;line-height:1.55;padding-inline:6px;}
+  #local a.aw-addr{white-space:nowrap !important;font-size:clamp(9px,2.75vw,12px) !important;margin:12px auto 14px;}
+}

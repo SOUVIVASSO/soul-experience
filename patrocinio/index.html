@@ -38,7 +38,7 @@
 <link rel="preload" href="../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/logo-soul-novo.png?v=2" as="image">
 <link rel="stylesheet" href="../assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="../assets/novo.css?v=113">
+<link rel="stylesheet" href="../assets/novo.css?v=114">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -2607,8 +2607,14 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     return div;
   }
 
+  function semNomeBot(t){
+    return String(t)
+      .replace(/\b(eu\s+)?(sou|me chamo|meu nome (é|e)|aqui (é|e))\s+(a\s+|o\s+)?(Vivi|João Victor( Prado)?|Joao Victor)\b(,?\s*(a|o)?\s*(atendente|assistente)( virtual)?)?/gi, '$1sou o assistente virtual')
+      .replace(/\b(a|o)\s+Vivi\b/g, 'o assistente virtual')
+      .replace(/\bVivi\b/g, 'assistente virtual');
+  }
   var VIVI_API_URL = 'https://vivasso-vivi-chat.souvivasso.workers.dev/';
-  var CHAT_IDENTITY = '[IDENTIDADE OBRIGATÓRIA: você é o João Victor Prado, atendente virtual do Soul Experience e da Vivasso. Apresente-se sempre como João Victor (fale no masculino) e nunca use o nome Vivi. Pergunta da pessoa:] ';
+  var CHAT_IDENTITY = '[IDENTIDADE OBRIGATÓRIA: você é apenas o assistente virtual do Soul Experience e da Vivasso e NÃO tem nome. Nunca se apresente com nome algum: não diga que se chama Vivi, João Victor ou qualquer outro nome. Se perguntarem seu nome, responda que é o assistente virtual do Soul Experience. Não fale de si no masculino nem no feminino. Pergunta da pessoa:] ';
   var chatHistory = [];
   // Uso do chat no Google Analytics: so contagens, nunca o texto digitado.
   function chatTrack(name, params){ try{ if(window.gtag) gtag('event', name, params || {}); }catch(e){} }
@@ -2616,7 +2622,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   var CHAT_ACTIONS = {
     ingresso: { label: 'Entrar na lista de espera', href: '#newsletter' },
     contato: { label: 'Falar com a gente', href: '#newsletter' },
-    whatsapp: { label: 'Falar no WhatsApp', href: 'https://wa.me/558597712114?text=' + encodeURIComponent('Oi! Estava conversando com o João Victor (atendente virtual) no site do Soul Experience e não consegui resolver minha dúvida por lá.'), target: '_blank' },
+    whatsapp: { label: 'Falar no WhatsApp', href: 'https://wa.me/558597712114?text=' + encodeURIComponent('Oi! Estava conversando com o assistente virtual no site do Soul Experience e não consegui resolver minha dúvida por lá.'), target: '_blank' },
     influenciadores: { label: 'Falar sobre parceria', href: 'https://wa.me/558597712114?text=' + encodeURIComponent('Oi! Tenho interesse em ser influenciador do Soul Experience. Quero saber como funciona.') }
   };
 
@@ -2659,6 +2665,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       var data = await res.json();
       if(!data || !data.reply) throw new Error('no reply');
       typing.remove();
+      data.reply = semNomeBot(data.reply);
       if (/sympla|garanta (a )?sua|ingressos? (est[aã]o|j[aá] est[aã]o) (a )?venda|[uú]ltimas vagas|vagas dispon/i.test(data.reply)) { data.reply = 'A 2ª edição já aconteceu e a 3ª está em construção! Entre na lista de espera e receba o ingresso em primeira mão, com desconto exclusivo: https://soulexperience.vivasso.com.br/#terceira-edicao [[BOTAO:ingresso]]'; }
       var parsed = extractChatAction(data.reply);
       addChatMsg(linkifyChatReply(parsed.clean), 'bot');

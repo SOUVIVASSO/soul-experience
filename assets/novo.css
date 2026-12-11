@@ -749,7 +749,6 @@ html,body{touch-action:pan-x pan-y;}
 
 /* cards das edicoes: imagem o mais completa possivel dentro do quadrado */
 #edicoesClubeCard .ed-art.ed-foto img{object-position:center;}
-.edicoes-grid .edicoes-card:not(#edicoesClubeCard) > img{object-fit:contain;background:#2E0610;}
 
 /* videos da faixa no celular: mesma altura das fotos (so expandem ao clicar) */
 @media (max-width:760px){

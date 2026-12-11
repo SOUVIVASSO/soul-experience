@@ -756,3 +756,9 @@ html,body{touch-action:pan-x pan-y;}
   .sp-video.sp-yt{height:220px !important;width:124px !important;aspect-ratio:9/16 !important;}
   .sp-video.sp-yt.sp-yt-wide{height:220px !important;width:391px !important;aspect-ratio:16/9 !important;}
 }
+
+/* local: endereco em uma linha so e botoes menores */
+#local a.aw-addr{white-space:nowrap;font-size:13.5px;margin:14px 0 16px;}
+#local .aw-btns{gap:8px;}
+#local .aw-btns .btn{padding:9px 18px;font-size:13px;min-height:0;}
+@media (max-width:480px){#local a.aw-addr{font-size:12px;white-space:normal;}}

@@ -20,7 +20,7 @@
 <body>
 <div id="load">Carregando maquete...</div>
 <canvas id="c"></canvas>
-<div class="tip" id="tip" style="display:none">Arraste para girar. Role para aproximar.</div>
+<div class="tip" id="tip" style="display:none">Arraste para girar. Faça o movimento de pinça para aproximar.</div>
 <div class="bar">
   <button id="bAuto" class="on">Automático</button>
   <button id="bMan">Manual</button>
@@ -393,7 +393,7 @@ const bAuto=document.getElementById('bAuto'),bMan=document.getElementById('bMan'
 function setMode(a){
   auto=a;controls.enabled=!a;
   bAuto.classList.toggle('on',a);bMan.classList.toggle('on',!a);
-  tip.style.display=a?'none':'block';
+  tip.style.display=a?'none':'block';if(!matchMedia('(pointer:coarse)').matches)tip.textContent='Arraste para girar. Use a rolagem do mouse para aproximar.';
   canvas.style.touchAction=a?'pan-y':'none';
   if(a){/* retoma do ponto do passeio mais perto da camera atual */
     let best=0,bd=1e9;for(let i=0;i<=200;i++){const d=camCurve.getPoint(i/200).distanceTo(camera.position);if(d<bd){bd=d;best=i/200;}}tourT=best;}

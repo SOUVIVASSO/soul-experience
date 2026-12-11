@@ -788,3 +788,14 @@ html,body{touch-action:pan-x pan-y;}
 #local .aw-txt .eyebrow{margin-bottom:8px;}
 #local .aw-txt .aw-logo{margin:30px 0 30px !important;}
 #local .aw-txt .section-title{white-space:nowrap;margin:0 0 6px;font-size:clamp(20px,6.4vw,30px);}
+
+/* local: tudo centralizado em uma coluna (bolinha "O local", logo, titulo, texto, endereco e botoes) */
+#local .aw-card{grid-template-columns:minmax(0,1fr) !important;text-align:center;gap:22px;}
+#local .aw-txt{display:flex;flex-direction:column;align-items:center;min-width:0;}
+#local .aw-txt .eyebrow{justify-content:center;}
+#local .aw-txt .aw-logo{display:flex;justify-content:center;}
+#local .aw-txt .aw-logo .aw-logo-img{width:min(260px,70%);height:auto;}
+#local .aw-txt .section-title{font-size:clamp(18px,5.6vw,30px);}
+#local .aw-txt .lede{max-width:640px;margin-inline:auto;}
+#local a.aw-addr{margin:14px auto 16px;text-align:center;}
+#local .aw-btns{justify-content:center;}

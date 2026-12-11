@@ -279,6 +279,41 @@ for(const [x,z] of [[7.4,0.4],[10.3,1.2],[9,-1.4]]){
   box(0.06,0.75,0.06,iron,x,0.37,z,F,false);
   for(const a of[0,1.57,3.14,4.71]){box(0.4,0.05,0.4,std(0x4a3a2e),x+Math.cos(a)*0.8,0.45,z+Math.sin(a)*0.8,F,false);}
 }
+// ===== FUNDOS E TETOS: fecha os blocos (volume até o fundo + telhado de cor própria) =====
+function plasterMat(w,h,col){const m=std(0xffffff,{map:T('white_plaster_rough_01',Math.max(1,w/3),Math.max(1,h/3)),roughness:.92});if(col){m.color.setHex(col).multiplyScalar(1.9);}m.emissive.setHex(0x4a4640);return m;}
+function volume(x0,x1,top,zBack,wallCol,roofCol,rimCol){
+  const w=x1-x0,zFront=-5.5,d=zFront-zBack,cx=(x0+x1)/2,cz=(zFront+zBack)/2;
+  box(w,top,d,plasterMat(Math.max(w,d),top,wallCol),cx,top/2,cz);
+  // telhado (cobre também o topo dos blocos da frente) + platibanda
+  const rz0=-3.7,rd=rz0-zBack;
+  box(w+0.3,0.2,rd+0.3,std(roofCol,{roughness:.8}),cx,top+0.1,(rz0+zBack)/2);
+  const rim=std(rimCol,{roughness:.85});
+  box(w+0.3,0.35,0.16,rim,cx,top+0.3,rz0+0.08);
+  box(w+0.3,0.35,0.16,rim,cx,top+0.3,zBack-0.08);
+  box(0.16,0.35,rd+0.3,rim,x0-0.07,top+0.3,(rz0+zBack)/2);
+  box(0.16,0.35,rd+0.3,rim,x1+0.07,top+0.3,(rz0+zBack)/2);
+  // janelas nos fundos e na lateral direita
+  const win=std(0x7f949c,{roughness:.1,metalness:.2});
+  const nW=Math.max(2,Math.floor(w/2.2));
+  for(let r=0;r<2;r++)for(let i=0;i<nW;i++){const wx=x0+(i+0.5)*(w/nW);box(0.9,1.1,0.06,win,wx,2.4+r*2.4,zBack+0.02,scene,false);}
+  // equipamentos no telhado
+  const ac=std(0xbfc4c6,{roughness:.6,metalness:.3});
+  box(1.1,0.6,0.8,ac,cx-w*0.25,top+0.5,cz-d*0.2);
+  box(1.1,0.6,0.8,ac,cx+w*0.2,top+0.5,cz-d*0.05);
+  box(0.9,0.5,0.9,std(0x99a0a3,{roughness:.5,metalness:.3}),cx,top+0.45,cz+d*0.25);
+}
+volume(-4.5,-1.2,7.8,-17,0xece7de,0xa9a39a,0xf1ede6);    // lamelas: concreto cinza
+volume(-1.2,2.6,7.8,-15,0xece7de,0x8f3a3a,0xf1ede6);     // allwell: telha terracota
+volume(2.6,5.3,7.8,-17,0xe4ddd2,0x4a4f58,0xd8d0c4);      // 2º bloco: ardosia
+volume(5.3,12,6.9,-14,0xece7de,0x6f8a63,0xf1ede6);       // coffee: verde sálvia
+// LIVE!: tampa o bloco ripado de frente + ala lateral
+(function(){const top=Y0+GH+0.4+4.9,zf=Z0-1.2+0.55+1.25,zb=ZB;
+  box(7.8,0.2,zf-zb+0.3,std(0x7a5a46,{roughness:.8}),-8.25,top+0.1,(zf+zb)/2);
+  const rim=std(0xcdb9a4,{roughness:.85});
+  box(7.8,0.35,0.16,rim,-8.25,top+0.3,zf);box(7.8,0.35,0.16,rim,-8.25,top+0.3,zb);
+  box(0.16,0.35,zf-zb,rim,-12.15,top+0.3,(zf+zb)/2);box(0.16,0.35,zf-zb,rim,-4.35,top+0.3,(zf+zb)/2);
+  box(1.2,0.6,0.9,std(0xbfc4c6,{roughness:.6,metalness:.3}),-8.25,top+0.5,-12);
+})();
 // vizinhos laterais
 box(14,5.5,6,lat(14,5.5),19.4,2.75,Z0-3.5);
 box(6,6,24,std(0xe3dccf),-8,3,ZB-14);   // prédio vizinho atrás da ala

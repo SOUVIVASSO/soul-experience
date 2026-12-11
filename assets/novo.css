@@ -774,3 +774,13 @@ html,body{touch-action:pan-x pan-y;}
   .hero .hero-support-logos img[alt="AllWell"]{max-height:26px !important;}
   .hero .hero-support-logos img[alt="Vivasso"]{max-height:16px !important;}
 }
+
+/* celular: texto corrido um pouco menor (titulos e subtitulos ficam como estao) */
+@media (max-width:560px){
+  main .lede, main .hero-sub, main .saimos-sub, main .section-head p{font-size:13px !important;line-height:1.55;}
+  main .faq-item .a, main .faq-item p{font-size:13px !important;line-height:1.55;}
+  main .edicoes-card .content p, main .cd-card p, main .aw-txt p, main .porque-card p, main article p{font-size:13px !important;line-height:1.55;}
+  main .testi-text, main .cd-quote, main .sp-foto-cta, main .sp-foto-cta a, main .sp-foto-link{font-size:14px !important;line-height:1.5;}
+  main .price-card li, main .price-list .row, main ul.ck li, main li{font-size:14px;}
+  main .prg-nota, main .ticket-note{font-size:12.5px !important;}
+}

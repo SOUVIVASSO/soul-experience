@@ -43,8 +43,8 @@ const XL=-16,ZB=-20;
 
 const canvas=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xb7d6f0);
 scene.fog=new THREE.Fog(0xcfe3f3,70,170);
@@ -55,7 +55,7 @@ controls.minDistance=2;controls.maxDistance=70;
 
 scene.add(new THREE.HemisphereLight(0xffffff,0xb59f8a,0.95));
 const sun=new THREE.DirectionalLight(0xffe9c8,1.6);
-sun.position.set(-18,24,22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+sun.position.set(-18,24,22);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 const sc=sun.shadow.camera;sc.left=-34;sc.right=34;sc.top=30;sc.bottom=-30;sc.near=1;sc.far=100;
 scene.add(sun);
 
@@ -407,12 +407,17 @@ camera.position.set(...views.foto.p);controls.target.set(...views.foto.t);
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 document.getElementById('load').remove();
-let last=performance.now();
-(function tick(now){
+let last=performance.now(),visivel=true,rodando=true;
+function tick(now){
   now=now||performance.now();const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(auto){tourT=(tourT+dt/TOUR_SECONDS)%1;camera.position.copy(camCurve.getPoint(tourT));controls.target.copy(tgtCurve.getPoint(tourT));}
-  controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);
-})();
+  controls.update();renderer.render(scene,camera);if(visivel)requestAnimationFrame(tick);else rodando=false;
+}
+tick();
+// pausa quando a maquete nao esta na tela (a pagina avisa)
+function retoma(){if(!rodando&&visivel){rodando=true;last=performance.now();requestAnimationFrame(tick);}}
+addEventListener('message',e=>{if(e.data&&e.data.maqVis!==undefined){visivel=!!e.data.maqVis;retoma();}});
+document.addEventListener('visibilitychange',()=>{visivel=!document.hidden&&visivel;});
 </script>
 </body>
 </html>

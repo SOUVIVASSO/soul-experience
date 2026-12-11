@@ -49,7 +49,7 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-novo.png?v=2" as="image">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/novo.css?v=130">
+<link rel="stylesheet" href="assets/novo.css?v=131">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1892,7 +1892,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <h2 class="section-title">Passeie pela AllWell em 3D</h2>
       <p class="lede">Gire, aproxime e conheça o espaço onde a 3ª edição acontece, do terraço até a fachada.</p>
     </div>
-    <div class="maq-frame" id="maqFrame"><iframe src="assets/maquete/" title="Maquete 3D do espaço do Soul Experience" loading="lazy" allowfullscreen></iframe></div>
+    <div class="maq-frame" id="maqFrame"><iframe data-src="assets/maquete/" title="Maquete 3D do espaço do Soul Experience" allowfullscreen></iframe></div>
   </div>
 </section>
 
@@ -3432,6 +3432,13 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   c.addEventListener('click',function(e){ if(e.target.closest('a')) return; vai(); });
   c.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){ e.preventDefault(); vai(); } });
 })();
+</script>
+<script>
+(function(){var f=document.getElementById('maqFrame');if(!f)return;var i=f.querySelector('iframe'),vis=false;
+function send(){try{i.contentWindow.postMessage({maqVis:vis},'*');}catch(e){}}
+i.addEventListener('load',send);
+if(!('IntersectionObserver' in window)){i.src=i.getAttribute('data-src');return;}
+var o=new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!i.src)i.src=i.getAttribute('data-src');send();},{rootMargin:'150px'});o.observe(f);})();
 </script>
 </body>
 </html>

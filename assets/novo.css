@@ -828,3 +828,9 @@ html,body{touch-action:pan-x pan-y;}
 /* limite pela altura: o inicio da pagina precisa caber na tela */
 @media (min-width:2100px) and (max-height:1250px){html{zoom:1.2;}}
 @media (min-width:2600px) and (min-height:1251px) and (max-height:1500px){html{zoom:1.75;}}
+
+/* protecao leve: logos e artes nao podem ser arrastados, selecionados nem salvos pelo clique direito.
+   As fotos e videos do evento (galerias e visualizador) continuam liberados. */
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;}
+img:not(.sp-fotos img):not(.fx-lb img):not(.sp-video img){-webkit-user-select:none;user-select:none;}
+img::selection{background:transparent;}

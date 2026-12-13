@@ -853,3 +853,8 @@ img::selection{background:transparent;}
 .lq-play i{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;}
 .lq-play i::before{content:"";margin-left:5px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #7A1A38;}
 @media (max-width:700px){.leque{--w:24vw;--k:.72;height:calc(var(--w)*2.9);}.lq-card{border-radius:16px;}.lq-play{font-size:11px;gap:6px;}.lq-play i{width:40px;height:40px;}.lq-play i::before{border-width:7px 0 7px 11px;margin-left:3px;}}
+.perola-gallery.com-leque{justify-content:center;}
+.perola-gallery.com-leque .pg-fone-wrap{width:100%;align-items:center;}
+.perola-gallery.com-leque .leque{width:100%;}
+.perola-gallery.com-leque .sp-foto-cta{text-align:center;justify-content:center;}
+.perola-gallery.com-leque .perola-actions{justify-content:center;}

@@ -297,15 +297,38 @@ async function acessos(){
   $('#t-acc').innerHTML=h;$('#selD').onchange=e=>{dias=Number(e.target.value);acessos();};
 }
 
-const NOMES_CLA={Traffic:'Visitas',EngagementTime:'Tempo de engajamento',ScrollDepth:'Rolagem da página',DeadClickCount:'Cliques que não fazem nada',RageClickCount:'Cliques de raiva (vários seguidos)',QuickbackClick:'Voltou logo (saiu rápido)',ExcessiveScroll:'Rolagem excessiva',ScriptErrorCount:'Erros de script',PopularPages:'Páginas mais vistas',Browser:'Navegador',Device:'Aparelho',OS:'Sistema',Country:'País',Source:'Origem',Medium:'Meio',Campaign:'Campanha',Channel:'Canal',ReferrerUrl:'Site de origem'};
-function linhaCla(o){return Object.keys(o).map(k=>'<td>'+esc(o[k])+'</td>').join('');}
-function blocoCla(m){const info=m.information||[];if(!info.length)return '';const cab=Object.keys(info[0]);return '<div class="card"><h2>'+esc(NOMES_CLA[m.metricName]||m.metricName)+'</h2><table><tr>'+cab.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+info.slice(0,10).map(i=>'<tr>'+linhaCla(i)+'</tr>').join('')+'</table></div>';}
+const NOMES_CLA={Traffic:'Visitas',EngagementTime:'Tempo no site',ScrollDepth:'Rolagem da página',DeadClickCount:'Cliques que não fazem nada',RageClickCount:'Cliques de raiva (vários seguidos)',QuickbackClick:'Voltou logo (saiu rápido)',ExcessiveScroll:'Rolagem excessiva',ScriptErrorCount:'Erros de script',ErrorClickCount:'Cliques que dão erro',PopularPages:'Páginas mais vistas',PageTitle:'Páginas (título)',Browser:'Navegador',Device:'Aparelho',OS:'Sistema',Country:'País',Source:'Origem',Medium:'Meio',Campaign:'Campanha',Channel:'Canal',ReferrerUrl:'Site de origem'};
+const SEM_BOT=['Traffic','EngagementTime','ScrollDepth'];
+function dur(s){s=Math.round(s||0);return s>=60?Math.floor(s/60)+'min '+(s%60)+'s':s+'s';}
+function kpi(v,l){return '<div class="card kpi"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';}
+function mapaCla(d){const m={};d.forEach(x=>{m[x.metricName]=(x.information||[])});return m;}
+function resumoCla(d){
+  const m=mapaCla(d),tr=(m.Traffic||[])[0]||{},en=(m.EngagementTime||[])[0]||{},sc=(m.ScrollDepth||[])[0]||{};
+  const ses=Number(tr.totalSessionCount)||0;let h='<div class="grid">';
+  h+=kpi(ses,'sessões (visitas)')+kpi(tr.distinctUserCount||0,'visitantes únicos')+kpi(tr.pagesPerSessionPercentage?Number(tr.pagesPerSessionPercentage).toFixed(1):'-','páginas por sessão');
+  h+=kpi(ses?dur(Number(en.totalTime)/ses):'-','tempo médio por sessão')+kpi(ses?dur(Number(en.activeTime)/ses):'-','tempo ativo por sessão')+kpi(sc.averageScrollDepth?Number(sc.averageScrollDepth).toFixed(0)+'%':'-','rolagem média da página');
+  return h+'</div>';
+}
+function problemasCla(d){
+  const m=mapaCla(d);const itens=['DeadClickCount','RageClickCount','QuickbackClick','ExcessiveScroll','ScriptErrorCount','ErrorClickCount'].filter(k=>m[k]);
+  if(!itens.length)return '';
+  return '<div class="card"><h2>Sinais de dificuldade (sessões afetadas)</h2><table>'+itens.map(k=>{const i=(m[k]||[])[0]||{};const n=Number(i.subTotal!=null?i.subTotal:0);const pct=Number(i.sessionsWithMetricPercentage)||0;return '<tr><td>'+esc(NOMES_CLA[k]||k)+'</td><td style="width:40%"><div class="bar" style="width:'+Math.min(100,Math.round(pct))+'%"></div></td><td style="width:70px;text-align:right"><b>'+pct.toFixed(1).replace('.',',')+'%</b></td></tr>';}).join('')+'</table></div>';
+}
+function listaCla(d){
+  const m=mapaCla(d);let h='';
+  ['Device','Browser','OS','Country','Source','Medium','Channel','Campaign','ReferrerUrl','PageTitle','PopularPages'].forEach(k=>{
+    const info=m[k];if(!info||!info.length)return;
+    const rows=info.map(i=>({n:i.name||i.url||i.pageTitle||'(vazio)',v:Number(i.sessionsCount!=null?i.sessionsCount:i.visitsCount)||0})).sort((a,b)=>b.v-a.v).slice(0,10);
+    h+='<div class="card"><h2>'+esc(NOMES_CLA[k]||k)+'</h2>'+tabela(rows,'n','v')+'</div>';
+  });
+  return h;
+}
 async function clarity(){
   const j=await api('/admin/api/clarity');
   let h='<div style="margin-bottom:12px"><button class="btn" id="cAtu">Atualizar agora</button> <a class="btn sec" style="text-decoration:none;display:inline-block" href="https://clarity.microsoft.com" target="_blank" rel="noopener">Abrir o Clarity (gravações e mapas de calor)</a> <span id="cMsg" style="font-size:13px;margin-left:8px"></span></div>';
   if(!j.configurado)h+='<div class="card">O token do Clarity ainda não foi configurado no servidor.</div>';
   else if(!j.itens.length)h+='<div class="card">Ainda não há dados do Clarity guardados. Clique em Atualizar agora. O servidor também busca sozinho todo dia de manhã.</div>';
-  else{const u=j.itens[0];h+='<div class="vazio">Dados de '+esc(u.dia.split('-').reverse().join('/'))+' (últimas 24h do Clarity). Guardamos '+j.itens.length+' dia(s) de histórico.</div><div class="col2">'+u.dados.map(blocoCla).join('')+'</div>';}
+  else{const u=j.itens[0];h+='<div class="vazio">Dados de '+esc(u.dia.split('-').reverse().join('/'))+' (últimas 24h do Clarity). Guardamos '+j.itens.length+' dia(s) de histórico.</div>'+resumoCla(u.dados)+'<div class="col2">'+problemasCla(u.dados)+listaCla(u.dados)+'</div>';}
   $('#t-cla').innerHTML=h;
   $('#cAtu').onclick=async()=>{$('#cMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/clarity/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)clarity();else $('#cMsg').textContent=x.erro||'Erro';}catch(e){$('#cMsg').textContent='Erro';}};
 }

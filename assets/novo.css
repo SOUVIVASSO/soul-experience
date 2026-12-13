@@ -942,11 +942,11 @@ img::selection{background:transparent;}
  .wf-cards{gap:8px;flex-wrap:wrap;}
  .wf-card{padding:5px;border-radius:12px;}
  .wf-card .wf-t{font-size:12px;}.wf-n{font-size:10px;}.wf-mais{display:none;}
- .wf-cards.aberto .wf-card{flex:1 1 40%;order:3;}
+ .wf-cards.aberto .wf-card{flex:1 1 46%;order:3;}
  .wf-cards.aberto .wf-card .wf-n{display:none;}
  .wf-cards.aberto .wf-card.on{flex:0 0 38%;order:1;}
  .wf-cards.aberto .wf-card.on .wf-n{display:block;}
  .wf-cards.aberto .wf-card.on .wf-t{display:block;}
- .wf-painel{order:2;padding:12px 12px;}
+ .wf-painel{order:2;flex:1 1 50%;padding:12px 12px;}
  .wf-painel h4{font-size:1rem;}.wf-painel p{font-size:12.5px;line-height:1.5;}.wf-painel .wf-linha{font-size:12px;}
 }

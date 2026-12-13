@@ -163,7 +163,7 @@ box(28,0.08,8,light(std(0xffffff,{map:T('concrete_pavement',28/0.7,8/0.7),roughn
 box(4,0.08,16,light(std(0xffffff,{map:T('concrete_pavement',4/0.7,16/0.7),roughness:.8}),1.75),-14,Y0+0.04,-12,scene,false);
 // manchas de pedra irregular (vista nos vídeos), canto direito da frente
 const rr=rnd(7);
-const stoneTex=canvasTex(512,512,(g,w,h)=>{
+const stoneTex=canvasTex(192,192,(g,w,h)=>{
   g.fillStyle='#d8c7a8';g.fillRect(0,0,w,h);
   const pts=[];for(let i=0;i<26;i++)pts.push([rr()*w,rr()*h]);
   for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){
@@ -405,14 +405,13 @@ camera.position.set(...views.foto.p);controls.target.set(...views.foto.t);
 
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
-document.getElementById('load').remove();
 let last=performance.now(),visivel=true,rodando=true;
 function tick(now){
   now=now||performance.now();const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(auto){tourT=(tourT+dt/TOUR_SECONDS)%1;camera.position.copy(camCurve.getPoint(tourT));controls.target.copy(tgtCurve.getPoint(tourT));}
   controls.update();renderer.render(scene,camera);if(visivel)requestAnimationFrame(tick);else rodando=false;
 }
-tick();
+(renderer.compileAsync?renderer.compileAsync(scene,camera):Promise.resolve()).catch(()=>{}).then(()=>{document.getElementById('load')&&document.getElementById('load').remove();tick();});
 // pausa quando a maquete nao esta na tela (a pagina avisa)
 function retoma(){if(!rodando&&visivel){rodando=true;last=performance.now();requestAnimationFrame(tick);}}
 addEventListener('message',e=>{if(e.data&&e.data.maqVis!==undefined){visivel=!!e.data.maqVis;retoma();}});

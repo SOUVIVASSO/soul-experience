@@ -86,9 +86,44 @@ async function buscaClarity(env) {
   return { ok: true, dia };
 }
 
+/* ---------- gravacoes de sessao (replay) ---------- */
+let tabGrav = false;
+async function tabelasGrav(env) {
+  if (tabGrav) return;
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS gravacoes (gid TEXT PRIMARY KEY, sid TEXT, ts INTEGER NOT NULL, fim INTEGER NOT NULL, disp TEXT, caminho TEXT, ref TEXT, pais TEXT, cidade TEXT, dur INTEGER, rage INTEGER, morto INTEGER, scroll INTEGER, larg INTEGER, alt INTEGER, bytes INTEGER NOT NULL DEFAULT 0, partes INTEGER NOT NULL DEFAULT 0)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_grav_ts ON gravacoes(ts)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS gravacoes_partes (gid TEXT NOT NULL, seq INTEGER NOT NULL, dados TEXT NOT NULL, PRIMARY KEY (gid, seq))'),
+  ]);
+  tabGrav = true;
+}
+function paraB64(buf) {
+  const u = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function deB64(t) {
+  const s = atob(t); const u = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return u;
+}
+async function descomprime(u) {
+  const st = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(st).text();
+}
+async function limpaGravacoes(env) {
+  await tabelasGrav(env);
+  const corte = Date.now() - 15 * DIA;
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM gravacoes_partes WHERE gid IN (SELECT gid FROM gravacoes WHERE ts < ?)').bind(corte),
+    env.DB.prepare('DELETE FROM gravacoes WHERE ts < ?').bind(corte),
+  ]);
+}
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(buscaClarity(env).catch(() => {}));
+    ctx.waitUntil(limpaGravacoes(env).catch(() => {}));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -134,6 +169,33 @@ export default {
           .filter((e) => ['pv', 'secao', 'clique', 'tempo'].includes(e.tipo))
           .map((e) => env.DB.prepare('INSERT INTO eventos (ts, sid, tipo, rotulo, caminho, ref, disp, pais, cidade, dur) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(Date.now(), sid, e.tipo, e.rotulo, e.caminho, ref, disp, pais, cidade, e.dur));
         if (stmts.length) await env.DB.batch(stmts);
+        return json(req, { ok: true });
+      }
+
+      if (p === '/api/g' && req.method === 'POST') {
+        const q = url.searchParams;
+        const gid = limpa(q.get('g'), 40);
+        const seq = parseInt(q.get('q'), 10);
+        if (!/^[a-z0-9]{8,40}$/.test(gid) || !(seq >= 0 && seq < 200)) return json(req, { ok: true });
+        const buf = await req.arrayBuffer();
+        if (!buf.byteLength || buf.byteLength > 900000) return json(req, { ok: true });
+        await tabelasGrav(env);
+        const ex = await env.DB.prepare('SELECT bytes, partes FROM gravacoes WHERE gid=?').bind(gid).first();
+        const n = (v, max) => Math.min(Math.max(parseInt(v, 10) || 0, 0), max);
+        const agora = Date.now();
+        if (!ex) {
+          if (seq !== 0) return json(req, { ok: true });
+          if (!(await limite(env, 'g:' + (await sha(ipDe(req))), 12, 3600000))) return json(req, { ok: true });
+          const hoje = await env.DB.prepare('SELECT COUNT(*) n FROM gravacoes WHERE ts>?').bind(agora - DIA).first();
+          if (hoje && hoje.n >= 400) return json(req, { ok: true });
+          await env.DB.prepare('INSERT INTO gravacoes (gid, sid, ts, fim, disp, caminho, ref, pais, cidade, dur, rage, morto, scroll, larg, alt, bytes, partes) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,0)')
+            .bind(gid, limpa(q.get('s'), 40), agora, agora, limpa(q.get('d'), 10), limpa(q.get('c'), 80), limpa(q.get('r'), 80), (req.cf && req.cf.country) || '', (req.cf && req.cf.city) || '', 0, 0, 0, 0, n(q.get('w'), 5000), n(q.get('h'), 5000)).run();
+        } else if (ex.bytes > 3000000 || ex.partes >= 60) return json(req, { ok: true });
+        await env.DB.batch([
+          env.DB.prepare('INSERT OR REPLACE INTO gravacoes_partes (gid, seq, dados) VALUES (?,?,?)').bind(gid, seq, paraB64(buf)),
+          env.DB.prepare('UPDATE gravacoes SET fim=?, dur=MAX(dur,?), rage=MAX(rage,?), morto=MAX(morto,?), scroll=MAX(scroll,?), bytes=bytes+?, partes=partes+1 WHERE gid=?')
+            .bind(agora, n(q.get('du'), 1800000), n(q.get('rc'), 999), n(q.get('dc'), 999), n(q.get('sc'), 100), buf.byteLength, gid),
+        ]);
         return json(req, { ok: true });
       }
 
@@ -192,6 +254,28 @@ export default {
           await env.DB.prepare('CREATE TABLE IF NOT EXISTS clarity (dia TEXT PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL)').run();
           const r = await buscaClarity(env);
           return json(req, r, r.ok ? 200 : 502);
+        }
+
+        if (p === '/admin/api/gravacoes' && req.method === 'GET') {
+          await tabelasGrav(env);
+          const r = await env.DB.prepare('SELECT gid, ts, disp, caminho, ref, pais, cidade, dur, rage, morto, scroll, larg, alt, partes FROM gravacoes WHERE partes>0 ORDER BY ts DESC LIMIT 100').all();
+          return json(req, { itens: r.results || [] });
+        }
+        const mg = p.match(/^\/admin\/api\/gravacoes\/([a-z0-9]+)$/);
+        if (mg && req.method === 'GET') {
+          await tabelasGrav(env);
+          const r = await env.DB.prepare('SELECT dados FROM gravacoes_partes WHERE gid=? ORDER BY seq').bind(mg[1]).all();
+          const eventos = [];
+          for (const x of r.results || []) {
+            try { for (const e of JSON.parse(await descomprime(deB64(x.dados)))) eventos.push(e); } catch (e) {}
+          }
+          eventos.sort((a, b) => a.timestamp - b.timestamp);
+          return json(req, { eventos });
+        }
+        if (mg && req.method === 'POST') {
+          await tabelasGrav(env);
+          await env.DB.batch([env.DB.prepare('DELETE FROM gravacoes_partes WHERE gid=?').bind(mg[1]), env.DB.prepare('DELETE FROM gravacoes WHERE gid=?').bind(mg[1])]);
+          return json(req, { ok: true });
         }
 
         if (p === '/admin/api/stats' && req.method === 'GET') {
@@ -272,6 +356,13 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 #t-cla .cl-row .b{height:8px;background:#edebe9;border-radius:2px;overflow:hidden}
 #t-cla .cl-row .b i{display:block;height:100%;background:#0078d4}
 #t-cla .cl-row b{text-align:right;font-weight:600}
+#t-dic,#t-gra{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#323130}
+#t-dic .cl-top,#t-gra .cl-top{display:flex;margin-bottom:6px}#t-dic h1,#t-gra h1{font-size:20px;font-weight:600;margin:0;color:#201f1e}
+#t-dic .cl-sub,#t-gra .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 16px}
+.dica{background:#fff;border:1px solid #e1dfdd;border-left:5px solid #8a8886;border-radius:4px;padding:12px 16px;margin-bottom:12px}.dica.alto{border-left-color:#d13438}.dica.medio{border-left-color:#f7630c}.dica.baixo{border-left-color:#0078d4}.dica h4{margin:4px 0 6px;font-size:15px}.dica p{margin:4px 0;font-size:13.5px}.dica .d{color:#605e5c}.dica .tag{font-size:11px;font-weight:700;text-transform:uppercase;color:#605e5c}
+.gr-t th{font-size:12px;color:#605e5c;padding:8px}.gr-t td{padding:8px;font-size:13px;vertical-align:middle}.gr-t .btn{padding:6px 12px}
+.selo{display:inline-block;font-size:11px;border-radius:10px;padding:2px 8px;margin:0 4px 2px 0;background:#edebe9}.selo.r{background:#fde7e9;color:#a4262c}.selo.m{background:#fff4ce;color:#835b00}
+.gr-box{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px;overflow:auto}.gr-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}.gr-top b{flex:1;font-size:14px}#grPl{display:flex;justify-content:center}
 #t-cla .cl-vazio{padding:14px;background:#fff;border:1px solid #e1dfdd;border-radius:4px;color:#605e5c}
 
 </style></head><body>
@@ -279,8 +370,8 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 <div id="app" hidden>
 <header><h1>Admin · Soul Experience</h1><span id="agora" style="font-size:13px"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs"><button data-t="com" class="on">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button></div>
-<section id="t-com"></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section>
+<div class="tabs"><button data-t="com" class="on">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button></div>
+<section id="t-com"></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -290,7 +381,7 @@ function mostraLogin(){$('#app').hidden=true;$('#login').hidden=false;}
 $('#entrar').onclick=async()=>{const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});const j=await r.json();if(j.ok){location.reload();}else $('#erro').textContent=j.erro||'Erro';};
 $('#senha').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click();};
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#t-com').hidden=b.dataset.t!=='com';$('#t-acc').hidden=b.dataset.t!=='acc';$('#t-cla').hidden=b.dataset.t!=='cla';if(b.dataset.t==='acc')acessos();else if(b.dataset.t==='cla')clarity();else comentarios();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#t-com').hidden=b.dataset.t!=='com';$('#t-acc').hidden=b.dataset.t!=='acc';$('#t-cla').hidden=b.dataset.t!=='cla';$('#t-dic').hidden=b.dataset.t!=='dic';$('#t-gra').hidden=b.dataset.t!=='gra';if(b.dataset.t==='acc')acessos();else if(b.dataset.t==='cla')clarity();else if(b.dataset.t==='dic')dicas();else if(b.dataset.t==='gra')gravacoes();else comentarios();});
 let filtro='pendente';
 async function comentarios(){
   const j=await api('/admin/api/comentarios?s='+filtro);
@@ -356,6 +447,124 @@ async function clarity(){
   else{const u=j.itens[0];h=h.replace('<span id="cMsg"></span>','Dados de '+esc(u.dia.split('-').reverse().join('/'))+' (últimas 24 horas do Clarity) · '+j.itens.length+' dia(s) de histórico guardado. <span id="cMsg"></span>')+resumoCla(u.dados)+problemasCla(u.dados)+listaCla(u.dados);}
   $('#t-cla').innerHTML=h;
   $('#cAtu').onclick=async()=>{$('#cMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/clarity/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)clarity();else $('#cMsg').textContent=x.erro||'Erro';}catch(e){$('#cMsg').textContent='Erro';}};
+}
+/* ---------- Dicas (mistura Clarity + acessos proprios + gravacoes) ---------- */
+const ORDEM_SEC=['inicio','clube delas','idealizadoras','programacao','local','maquete 3d','edicoes','fotos 2a edicao','fotos 1a edicao','na midia','marcas','depoimentos','duvidas','evento','ingressos','contato'];
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function dicasLista(st,cl,gr){
+  const out=[];const add=(nivel,titulo,dado,fazer)=>out.push({nivel,titulo,dado,fazer});
+  const vis=(st.total&&st.total.visitantes)||0;
+  const sec={};(st.secoes||[]).forEach(x=>sec[x.rotulo]=x.n);
+  const cli={};(st.cliques||[]).forEach(x=>cli[x.rotulo]=x.n);
+  const m=cl?mapaCla(cl):{};
+  const tr=(m.Traffic||[])[0]||{};const sesCl=Number(tr.totalSessionCount)||0;
+  if(vis<30&&sesCl<30)add('info','Ainda há poucos dados','Só '+vis+' visitantes próprios e '+sesCl+' sessões no Clarity.','Trate as dicas abaixo como indícios, não como regra. Quanto mais visitas, mais confiáveis ficam.');
+  // funil de secoes
+  const ordem=ORDEM_SEC.filter(k=>sec[k]);
+  if(vis>=10&&ordem.length>2){
+    const ing=sec['ingressos']||0;
+    if(pct(ing,vis)<35)add('alto','Pouca gente chega na seção de ingressos','Só '+pct(ing,vis)+'% dos visitantes ('+ing+' de '+vis+') chegam até os ingressos.','Coloque um botão de ingresso/lista de espera fixo no topo ou no celular, e repita o botão depois das seções mais vistas.');
+    let pior=null;
+    for(let i=1;i<ordem.length;i++){const a=sec[ordem[i-1]],b=sec[ordem[i]];if(a>=8){const q=1-b/a;if(q>0.3&&(!pior||q>pior.q))pior={q,de:ordem[i-1],para:ordem[i],a,b};}}
+    if(pior)add('medio','Muita gente para de rolar depois de “'+pior.de+'”','De '+pior.a+' pessoas que viram “'+pior.de+'”, só '+pior.b+' chegaram em “'+pior.para+'” (queda de '+Math.round(pior.q*100)+'%).','Veja nas gravações o que acontece ali: se o trecho está longo demais, encurte ou coloque um destaque/botão antes dele.');
+  }
+  const cIng=(cli['ingresso sympla']||0)+(cli['lista de espera']||0);
+  if(vis>=20){
+    if(pct(cIng,vis)<4)add('alto','Poucos cliques para comprar ou entrar na lista','Só '+cIng+' cliques em ingresso/lista de espera para '+vis+' visitantes ('+pct(cIng,vis)+'%).','Deixe o botão mais chamativo (cor, tamanho, texto “Garanta sua vaga”), acima da dobra no celular e repetido no fim da página.');
+    if((cli['whatsapp']||0)>cIng&&cIng>0)add('medio','Mais gente chama no WhatsApp do que clica em ingresso','WhatsApp: '+cli['whatsapp']+' cliques; ingresso/lista: '+cIng+'.','Pode ser dúvida antes da compra. Responda as dúvidas mais comuns perto do botão de ingresso (ou no FAQ) para reduzir o vai-e-volta.');
+  }
+  // aparelho / origem
+  const disp={};(st.disp||[]).forEach(x=>disp[x.disp]=x.n);const td=(disp.celular||0)+(disp.tablet||0)+(disp.desktop||0);
+  if(td>=20&&pct(disp.celular||0,td)>=65)add('medio','A maioria acessa pelo celular','Celular: '+pct(disp.celular||0,td)+'% dos visitantes.','Revise sempre no celular primeiro: botões grandes, textos curtos, imagens leves.');
+  const org=(st.origens||[])[0];
+  if(org&&vis>=20&&pct(org.n,vis)>=40)add('info','Maior parte vem de “'+org.r+'”','Cerca de '+pct(org.n,vis)+'% das visitas.','Faça o link dessa origem abrir direto na seção de ingressos (use um link com utm_source para medir) e alinhe o texto da divulgação ao da página.');
+  // clarity
+  const ins=k=>{const i=(m[k]||[])[0];return i?{pct:Number(i.sessionsWithMetricPercentage)||0,n:Math.round((Number(i.sessionsCount)||0)*(Number(i.sessionsWithMetricPercentage)||0)/100)}:null;};
+  const dead=ins('DeadClickCount'),rage=ins('RageClickCount'),qb=ins('QuickbackClick'),ex=ins('ExcessiveScroll'),er=ins('ScriptErrorCount');
+  if(dead&&dead.pct>=3)add('medio','Pessoas clicam em coisas que não respondem','Clarity: '+dead.pct.toFixed(1).replace('.',',')+'% das sessões ('+dead.n+') têm cliques que não fazem nada.','Veja nas gravações onde clicam. Se for imagem, card ou título, transforme em link ou ajude a pessoa a entender que não é clicável.');
+  if(rage&&rage.pct>=1)add('alto','Cliques de raiva (vários seguidos no mesmo lugar)','Clarity: '+rage.pct.toFixed(1).replace('.',',')+'% das sessões ('+rage.n+').','É sinal de algo travado ou lento. Assista às gravações marcadas com “cliques de raiva” e corrija o elemento.');
+  if(qb&&qb.pct>=10)add('medio','Muita gente volta logo (sai rápido)','Clarity: '+qb.pct.toFixed(1).replace('.',',')+'% das sessões ('+qb.n+').','A primeira tela pode não estar convencendo ou carrega devagar. Reforce título, data e botão no topo e comprima as imagens do início.');
+  if(ex&&ex.pct>=5)add('baixo','Rolagem excessiva','Clarity: '+ex.pct.toFixed(1).replace('.',',')+'% das sessões.','Pessoas rolam para cima e para baixo procurando algo. Coloque um menu/atalhos claros (datas, local, ingressos).');
+  if(er&&er.n>0)add('alto','Erros de script na página','Clarity: '+er.n+' sessões com erro.','Peça uma revisão técnica: erros podem quebrar botões ou formulário.');
+  const sc=(m.ScrollDepth||[])[0];if(sc&&Number(sc.averageScrollDepth)&&Number(sc.averageScrollDepth)<40)add('medio','As pessoas rolam pouco a página','Rolagem média de '+Number(sc.averageScrollDepth).toFixed(1).replace('.',',')+'%.','Traga o mais importante (data, local, valor, botão) para a primeira tela e quebre blocos longos de texto.');
+  const en=(m.EngagementTime||[])[0];if(en&&sesCl>=20){const med=Number(en.activeTime)/sesCl;if(med<20)add('medio','Pouco tempo ativo por sessão','Em média '+dur(med)+' de tempo ativo.','O conteúdo pode estar sem gancho. Teste um vídeo/foto forte no começo e frases curtas.');}
+  // gravacoes
+  if(gr&&gr.length){
+    const r=gr.filter(g=>g.rage>0).length,d=gr.filter(g=>g.morto>=3).length,pouco=gr.filter(g=>g.dur<8000).length;
+    if(r)add('alto',r+' gravação(ões) com cliques de raiva','Das últimas '+gr.length+' sessões gravadas.','Abra a aba Gravações e filtre por “cliques de raiva”: você verá exatamente o ponto em que a pessoa se irritou.');
+    if(d)add('medio',d+' gravação(ões) com vários cliques sem efeito','Das últimas '+gr.length+' sessões gravadas.','Na aba Gravações, veja onde a pessoa tentou clicar e não aconteceu nada.');
+    if(gr.length>=6&&pct(pouco,gr.length)>=40)add('medio','Muitas sessões duram menos de 8 segundos','Cerca de '+pct(pouco,gr.length)+'% das gravações.','Revise o topo da página e a velocidade de carregamento no celular.');
+  }
+  if(!out.length)add('info','Nada preocupante por enquanto','Nenhum dos sinais passou do limite.','Continue acompanhando e confira as gravações para achar detalhes.');
+  const peso={alto:0,medio:1,baixo:2,info:3};out.sort((a,b)=>peso[a.nivel]-peso[b.nivel]);
+  return out;
+}
+async function dicas(){
+  $('#t-dic').innerHTML='<div class="vazio">Analisando...</div>';
+  const [st,cl,gr]=await Promise.all([api('/admin/api/stats?d=7'),api('/admin/api/clarity'),api('/admin/api/gravacoes')]);
+  const u=cl.itens&&cl.itens[0];
+  const l=dicasLista(st,u?u.dados:null,gr.itens||[]);
+  const nome={alto:'Prioridade alta',medio:'Prioridade média',baixo:'Prioridade baixa',info:'Informação'};
+  let h='<div class="cl-top"><h1>Dicas para melhorar o site</h1></div><p class="cl-sub">Misturamos o Clarity (comportamento), os acessos próprios dos últimos 7 dias e as gravações de sessão. As dicas são sugestões automáticas: confirme assistindo às gravações.</p>';
+  h+=l.map(x=>'<div class="dica '+x.nivel+'"><span class="tag">'+nome[x.nivel]+'</span><h4>'+esc(x.titulo)+'</h4><p class="d">'+esc(x.dado)+'</p><p><b>O que fazer:</b> '+esc(x.fazer)+'</p></div>').join('');
+  $('#t-dic').innerHTML=h;
+}
+
+/* ---------- Gravacoes (replay) ---------- */
+let rrOk=null;
+function carregaPlayer(){
+  if(rrOk)return rrOk;
+  const B='https://soulexperience.vivasso.com.br/assets/rr/';
+  rrOk=new Promise((ok,no)=>{
+    const c=document.createElement('link');c.rel='stylesheet';c.href=B+'player.min.css';document.head.appendChild(c);
+    const s=document.createElement('script');s.src=B+'player.min.js';s.onload=ok;s.onerror=()=>{rrOk=null;no(new Error('player'));};document.head.appendChild(s);
+  });
+  return rrOk;
+}
+function achaHead(n){if(!n)return null;if(n.tagName==='head')return n;for(const f of (n.childNodes||[])){const r=achaHead(f);if(r)return r;}return null;}
+function comBase(ev){
+  ev.forEach(e=>{if(e.type===2&&e.data&&e.data.node){const h=achaHead(e.data.node);if(h&&!h.__b){h.__b=1;h.childNodes.unshift({type:2,tagName:'base',attributes:{href:'https://soulexperience.vivasso.com.br/'},childNodes:[],id:900000+Math.floor(Math.random()*90000)});}}});
+  return ev;
+}
+let grFiltro='todas',grPlayer=null;
+function selo(t,c){return '<span class="selo '+c+'">'+esc(t)+'</span>';}
+async function gravacoes(){
+  const j=await api('/admin/api/gravacoes');
+  let it=j.itens||[];
+  const f={todas:()=>true,raiva:g=>g.rage>0,semefeito:g=>g.morto>=3,curtas:g=>g.dur<8000,longas:g=>g.dur>=60000};
+  const fl=it.filter(f[grFiltro]||f.todas);
+  let h='<div class="cl-top"><h1>Gravações de sessão</h1></div><p class="cl-sub">Gravamos cerca de 30% das visitas (campos de texto são mascarados). As gravações são apagadas sozinhas depois de 15 dias. Para não gravar a sua própria visita, abra o site uma vez com ?semmedir.</p>';
+  h+='<div class="tabs" id="grF">'+[['todas','Todas'],['raiva','Cliques de raiva'],['semefeito','Cliques sem efeito'],['curtas','Muito curtas'],['longas','Longas (+1 min)']].map(x=>'<button data-f="'+x[0]+'" class="'+(x[0]===grFiltro?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
+  if(!it.length)h+='<div class="vazio">Ainda não há gravações. Elas aparecem depois que pessoas visitam o site (ou abra o site com ?gravar no endereço para fazer uma gravação de teste).</div>';
+  else{
+    h+='<div id="grBox" class="gr-box" hidden><div class="gr-top"><b id="grTit"></b><button class="btn sec" id="grFecha">Fechar</button><button class="btn ruim" id="grApaga">Apagar</button></div><div id="grPl"></div></div>';
+    h+='<div class="card" style="padding:0;overflow:auto"><table class="gr-t"><tr><th>Quando</th><th>Aparelho</th><th>Local</th><th>Página</th><th>Origem</th><th>Duração</th><th>Sinais</th><th></th></tr>'+fl.map(g=>'<tr><td>'+esc(new Date(g.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+esc(g.disp)+'</td><td>'+esc((g.cidade||'')+' '+(g.pais||''))+'</td><td>'+esc(g.caminho)+'</td><td>'+esc(g.ref||'direto')+'</td><td>'+dur(g.dur/1000)+'</td><td>'+(g.rage?selo('raiva ×'+g.rage,'r'):'')+(g.morto>=3?selo('sem efeito ×'+g.morto,'m'):'')+selo('rolou '+g.scroll+'%','n')+'</td><td><button class="btn" data-g="'+esc(g.gid)+'">Assistir</button></td></tr>').join('')+'</table></div>';
+    if(!fl.length)h+='<div class="vazio">Nenhuma gravação neste filtro.</div>';
+  }
+  $('#t-gra').innerHTML=h;
+  $('#t-gra').querySelectorAll('#grF button').forEach(b=>b.onclick=()=>{grFiltro=b.dataset.f;gravacoes();});
+  $('#t-gra').querySelectorAll('button[data-g]').forEach(b=>b.onclick=()=>assiste(b.dataset.g,it.find(x=>x.gid===b.dataset.g),b));
+}
+async function assiste(gid,g,b){
+  const box=$('#grBox');b.textContent='Carregando...';
+  try{
+    await carregaPlayer();
+    const r=await api('/admin/api/gravacoes/'+gid);
+    if(!r.eventos||r.eventos.length<2){b.textContent='Assistir';alert('Esta gravação está vazia ou incompleta.');return;}
+    const ev=comBase(r.eventos);
+    $('#grPl').innerHTML='';
+    const mob=g.disp==='celular';
+    const largMax=Math.min(box.parentElement.clientWidth-40,mob?380:960);
+    const larg=Math.max(280,largMax);
+    const alt=Math.round(larg*(mob?1.9:0.58));
+    box.hidden=false;
+    $('#grTit').textContent='Sessão de '+new Date(g.ts).toLocaleString('pt-BR')+' · '+g.disp+' · '+g.caminho;
+    grPlayer=new rrwebPlayer({target:$('#grPl'),props:{events:ev,width:larg,height:alt,autoPlay:true,skipInactive:true,speedOption:[1,2,4,8],showController:true}});
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+    $('#grFecha').onclick=()=>{box.hidden=true;$('#grPl').innerHTML='';grPlayer=null;};
+    $('#grApaga').onclick=async()=>{if(!confirm('Apagar esta gravação?'))return;await api('/admin/api/gravacoes/'+gid,{method:'POST'});gravacoes();};
+  }catch(e){alert('Não consegui abrir a gravação.');}
+  b.textContent='Assistir';
 }
 (async()=>{try{await api('/admin/api/comentarios?s=pendente');$('#app').hidden=false;comentarios();}catch(e){mostraLogin();}})();
 </script></body></html>`;

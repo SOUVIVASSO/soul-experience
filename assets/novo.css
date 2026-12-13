@@ -906,8 +906,6 @@ img::selection{background:transparent;}
 
 .wf-steps{margin:30px 0 26px;text-align:left;}
 .wf-h{font-size:1.15rem;text-align:center;margin:0 0 18px;}
-.wf-step{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;}
-.wf-step img{width:100%;height:auto;border-radius:12px;display:block;}
 .wf-n{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--wine,#7A1A38);}
 .wf-txt h3{margin:2px 0 4px;font-size:1.1rem;}
 .wf-sub{margin:0 0 8px;font-size:14px;line-height:1.5;}
@@ -921,3 +919,17 @@ img::selection{background:transparent;}
 
 .wolf-full{display:inline-block;margin-top:6px;padding:7px 16px;border:1px solid var(--line-strong);border-radius:999px;font-weight:700;text-decoration:none;color:var(--ink);}
 .wolf-full:hover{border-color:var(--ink);}
+
+.wf-dica{text-align:center;font-size:13px;color:var(--ink-dim);margin:-8px 0 14px;}
+.wf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.wf-card{font:inherit;color:inherit;text-align:left;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s;}
+.wf-card:hover{transform:translateY(-2px);border-color:var(--line-strong);}
+.wf-card.on{border-color:var(--wine,#7A1A38);box-shadow:0 0 0 2px var(--wine,#7A1A38) inset;}
+.wf-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:11px;display:block;}
+.wf-card .wf-t{font-weight:700;font-size:14px;line-height:1.25;}
+.wf-mais{font-size:12px;color:var(--ink-dim);}
+.wf-card.on .wf-mais{visibility:hidden;}
+.wf-painel{margin-top:12px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:16px 18px;}
+.wf-painel[hidden]{display:none;}
+.wf-painel h4{margin:0 0 6px;font-size:1.05rem;}
+@media (max-width:640px){.wf-cards{gap:8px;}.wf-card{padding:5px;border-radius:12px;}.wf-card .wf-t{font-size:12px;}.wf-n{font-size:10px;}.wf-mais{display:none;}}

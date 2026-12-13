@@ -918,3 +918,6 @@ img::selection{background:transparent;}
 .wf-txt dd:after{content:'';display:block;height:4px;}
 .wf-nota{text-align:center;font-size:12px;color:var(--ink-dim);margin:6px 0 0;}
 @media (max-width:640px){.wf-step{grid-template-columns:1fr;}.wf-step img{max-width:300px;margin:0 auto;}}
+
+.wolf-full{display:inline-block;margin-top:6px;padding:7px 16px;border:1px solid var(--line-strong);border-radius:999px;font-weight:700;text-decoration:none;color:var(--ink);}
+.wolf-full:hover{border-color:var(--ink);}

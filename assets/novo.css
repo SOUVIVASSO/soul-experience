@@ -884,3 +884,10 @@ img::selection{background:transparent;}
 .wolf-txt p{font-size:15px;line-height:1.6;margin:0 0 10px;}
 .wolf-ig{display:inline-block;margin-top:4px;font-weight:700;text-decoration:underline;}
 @media (max-width:640px){.wolf-card{grid-template-columns:1fr;text-align:center;padding:20px;}.wolf-foto{margin:0 auto;}}
+
+.wolf-card{grid-template-columns:240px 1fr;}
+.wolf-fig{position:relative;margin:0;}
+.wolf-fig .wolf-foto{width:240px;height:290px;object-fit:cover;object-position:50% 20%;border-radius:18px;display:block;}
+.wolf-leg{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(42,12,20,.82);color:#fff;border-radius:12px;padding:8px 12px;font-size:12.5px;line-height:1.3;}
+.wolf-leg b{display:block;font-size:15px;}
+@media (max-width:640px){.wolf-card{grid-template-columns:1fr;}.wolf-fig{max-width:240px;margin:0 auto;}}

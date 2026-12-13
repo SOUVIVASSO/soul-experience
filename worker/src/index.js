@@ -248,6 +248,32 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;b
 #login{max-width:340px;margin:12vh auto;text-align:center}#login input{width:100%;padding:12px;border:1px solid #d9c4bd;border-radius:10px;font:inherit;margin:10px 0}
 #erro{color:#a1262b;min-height:20px;font-size:14px}.vazio{color:#7A5A60;padding:10px 0}
 select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
+#t-cla{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#323130;background:#faf9f8;margin:-4px -8px;padding:18px 16px 24px;border-radius:6px}
+#t-cla .cl-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+#t-cla .cl-top h1{font-size:20px;font-weight:600;margin:0;flex:1;color:#201f1e}
+#t-cla .cl-btn{border:1px solid #8a8886;background:#fff;color:#323130;border-radius:2px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+#t-cla .cl-btn.pri{background:#0078d4;border-color:#0078d4;color:#fff;font-weight:600}
+#t-cla .cl-btn:hover{filter:brightness(.95)}
+#t-cla .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 16px}
+#t-cla h3{font-size:14px;font-weight:600;margin:20px 0 10px;color:#201f1e}
+#t-cla .cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#t-cla .cl-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
+#t-cla .cl-card{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#t-cla .cl-card .l{font-size:13px;color:#605e5c;margin-bottom:6px}
+#t-cla .cl-card .v{font-size:30px;font-weight:600;color:#201f1e;line-height:1.1}
+#t-cla .cl-card .s{font-size:12px;color:#605e5c;margin-top:4px}
+#t-cla .cl-ins .v{color:#0078d4}
+#t-cla .cl-trilho{height:6px;background:#edebe9;border-radius:3px;margin-top:10px;overflow:hidden}
+#t-cla .cl-trilho i{display:block;height:100%;background:#0078d4}
+#t-cla .cl-card h4{font-size:14px;font-weight:600;margin:0 0 10px;color:#201f1e}
+#t-cla .cl-row{display:grid;grid-template-columns:minmax(0,1fr) 38% 38px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px;border-top:1px solid #f3f2f1}
+#t-cla .cl-row:first-of-type{border-top:0}
+#t-cla .cl-row span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-cla .cl-row .b{height:8px;background:#edebe9;border-radius:2px;overflow:hidden}
+#t-cla .cl-row .b i{display:block;height:100%;background:#0078d4}
+#t-cla .cl-row b{text-align:right;font-weight:600}
+#t-cla .cl-vazio{padding:14px;background:#fff;border:1px solid #e1dfdd;border-radius:4px;color:#605e5c}
+
 </style></head><body>
 <div id="login" class="card" hidden><h2>Admin · Soul Experience</h2><input id="senha" type="password" placeholder="Senha" autocomplete="current-password"><div id="erro"></div><button class="btn" id="entrar">Entrar</button></div>
 <div id="app" hidden>
@@ -300,35 +326,34 @@ async function acessos(){
 const NOMES_CLA={Traffic:'Visitas',EngagementTime:'Tempo no site',ScrollDepth:'Rolagem da página',DeadClickCount:'Cliques que não fazem nada',RageClickCount:'Cliques de raiva (vários seguidos)',QuickbackClick:'Voltou logo (saiu rápido)',ExcessiveScroll:'Rolagem excessiva',ScriptErrorCount:'Erros de script',ErrorClickCount:'Cliques que dão erro',PopularPages:'Páginas mais vistas',PageTitle:'Páginas (título)',Browser:'Navegador',Device:'Aparelho',OS:'Sistema',Country:'País',Source:'Origem',Medium:'Meio',Campaign:'Campanha',Channel:'Canal',ReferrerUrl:'Site de origem'};
 const SEM_BOT=['Traffic','EngagementTime','ScrollDepth'];
 function dur(s){s=Math.round(s||0);return s>=60?Math.floor(s/60)+'min '+(s%60)+'s':s+'s';}
-function kpi(v,l){return '<div class="card kpi"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';}
+function kpi(v,l,s){return '<div class="cl-card"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div>'+(s?'<div class="s">'+esc(s)+'</div>':'')+'</div>';}
 function mapaCla(d){const m={};d.forEach(x=>{m[x.metricName]=(x.information||[])});return m;}
 function resumoCla(d){
   const m=mapaCla(d),tr=(m.Traffic||[])[0]||{},en=(m.EngagementTime||[])[0]||{},sc=(m.ScrollDepth||[])[0]||{};
-  const ses=Number(tr.totalSessionCount)||0;let h='<div class="grid">';
-  h+=kpi(ses,'sessões (visitas)')+kpi(tr.distinctUserCount||0,'visitantes únicos')+kpi(tr.pagesPerSessionPercentage?Number(tr.pagesPerSessionPercentage).toFixed(1):'-','páginas por sessão');
-  h+=kpi(ses?dur(Number(en.totalTime)/ses):'-','tempo médio por sessão')+kpi(ses?dur(Number(en.activeTime)/ses):'-','tempo ativo por sessão')+kpi(sc.averageScrollDepth?Number(sc.averageScrollDepth).toFixed(0)+'%':'-','rolagem média da página');
-  return h+'</div>';
+  const ses=Number(tr.totalSessionCount)||0;
+  return '<div class="cl-grid">'+kpi(ses,'Sessões',(tr.totalBotSessionCount?tr.totalBotSessionCount+' de robôs':'sem robôs'))+kpi(tr.distinctUserCount||0,'Usuários únicos')+kpi(tr.pagesPerSessionPercentage?Number(tr.pagesPerSessionPercentage).toFixed(2).replace('.',','):'-','Páginas por sessão')+kpi(sc.averageScrollDepth?Number(sc.averageScrollDepth).toFixed(1).replace('.',',')+'%':'-','Profundidade de rolagem')+kpi(ses?dur(Number(en.totalTime)/ses):'-','Tempo médio por sessão')+kpi(ses?dur(Number(en.activeTime)/ses):'-','Tempo ativo por sessão')+'</div>';
 }
 function problemasCla(d){
-  const m=mapaCla(d);const itens=['DeadClickCount','RageClickCount','QuickbackClick','ExcessiveScroll','ScriptErrorCount','ErrorClickCount'].filter(k=>m[k]);
+  const m=mapaCla(d);const itens=['DeadClickCount','RageClickCount','ErrorClickCount','QuickbackClick','ExcessiveScroll','ScriptErrorCount'].filter(k=>m[k]);
   if(!itens.length)return '';
-  return '<div class="card"><h2>Sinais de dificuldade (sessões afetadas)</h2><table>'+itens.map(k=>{const i=(m[k]||[])[0]||{};const n=Number(i.subTotal!=null?i.subTotal:0);const pct=Number(i.sessionsWithMetricPercentage)||0;return '<tr><td>'+esc(NOMES_CLA[k]||k)+'</td><td style="width:40%"><div class="bar" style="width:'+Math.min(100,Math.round(pct))+'%"></div></td><td style="width:70px;text-align:right"><b>'+pct.toFixed(1).replace('.',',')+'%</b></td></tr>';}).join('')+'</table></div>';
+  return '<h3>Insights</h3><div class="cl-grid">'+itens.map(k=>{const i=(m[k]||[])[0]||{};const pct=Number(i.sessionsWithMetricPercentage)||0;const n=Number(i.sessionsCount)||0;return '<div class="cl-card cl-ins"><div class="l">'+esc(NOMES_CLA[k]||k)+'</div><div class="v">'+pct.toFixed(1).replace('.',',')+'%</div><div class="s">'+n+' sessões</div><div class="cl-trilho"><i style="width:'+Math.min(100,Math.round(pct))+'%"></i></div></div>';}).join('')+'</div>';
 }
 function listaCla(d){
   const m=mapaCla(d);let h='';
-  ['Device','Browser','OS','Country','Source','Medium','Channel','Campaign','ReferrerUrl','PageTitle','PopularPages'].forEach(k=>{
+  ['PopularPages','ReferrerUrl','Country','Device','Browser','OS','Source','Medium','Channel','Campaign','PageTitle'].forEach(k=>{
     const info=m[k];if(!info||!info.length)return;
     const rows=info.map(i=>({n:i.name||i.url||i.pageTitle||'(vazio)',v:Number(i.sessionsCount!=null?i.sessionsCount:i.visitsCount)||0})).sort((a,b)=>b.v-a.v).slice(0,10);
-    h+='<div class="card"><h2>'+esc(NOMES_CLA[k]||k)+'</h2>'+tabela(rows,'n','v')+'</div>';
+    const mx=Math.max(...rows.map(r=>r.v))||1;
+    h+='<div class="cl-card"><h4>'+esc(NOMES_CLA[k]||k)+'</h4>'+rows.map(r=>'<div class="cl-row"><span class="n" title="'+esc(r.n)+'">'+esc(r.n)+'</span><div class="b"><i style="width:'+Math.round(r.v/mx*100)+'%"></i></div><b>'+r.v+'</b></div>').join('')+'</div>';
   });
-  return h;
+  return h?'<h3>Detalhes</h3><div class="cl-grid2">'+h+'</div>':'';
 }
 async function clarity(){
   const j=await api('/admin/api/clarity');
-  let h='<div style="margin-bottom:12px"><button class="btn" id="cAtu">Atualizar agora</button> <a class="btn sec" style="text-decoration:none;display:inline-block" href="https://clarity.microsoft.com" target="_blank" rel="noopener">Abrir o Clarity (gravações e mapas de calor)</a> <span id="cMsg" style="font-size:13px;margin-left:8px"></span></div>';
-  if(!j.configurado)h+='<div class="card">O token do Clarity ainda não foi configurado no servidor.</div>';
-  else if(!j.itens.length)h+='<div class="card">Ainda não há dados do Clarity guardados. Clique em Atualizar agora. O servidor também busca sozinho todo dia de manhã.</div>';
-  else{const u=j.itens[0];h+='<div class="vazio">Dados de '+esc(u.dia.split('-').reverse().join('/'))+' (últimas 24h do Clarity). Guardamos '+j.itens.length+' dia(s) de histórico.</div>'+resumoCla(u.dados)+'<div class="col2">'+problemasCla(u.dados)+listaCla(u.dados)+'</div>';}
+  let h='<div class="cl-top"><h1>Painel do Clarity</h1><a class="cl-btn" href="https://clarity.microsoft.com" target="_blank" rel="noopener">Abrir o Clarity (gravações e mapas de calor)</a><button class="cl-btn pri" id="cAtu">Atualizar agora</button></div><p class="cl-sub"><span id="cMsg"></span></p>';
+  if(!j.configurado)h+='<div class="cl-vazio">O token do Clarity ainda não foi configurado no servidor.</div>';
+  else if(!j.itens.length)h+='<div class="cl-vazio">Ainda não há dados do Clarity guardados. Clique em Atualizar agora. O servidor também busca sozinho todo dia de manhã.</div>';
+  else{const u=j.itens[0];h=h.replace('<span id="cMsg"></span>','Dados de '+esc(u.dia.split('-').reverse().join('/'))+' (últimas 24 horas do Clarity) · '+j.itens.length+' dia(s) de histórico guardado. <span id="cMsg"></span>')+resumoCla(u.dados)+problemasCla(u.dados)+listaCla(u.dados);}
   $('#t-cla').innerHTML=h;
   $('#cAtu').onclick=async()=>{$('#cMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/clarity/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)clarity();else $('#cMsg').textContent=x.erro||'Erro';}catch(e){$('#cMsg').textContent='Erro';}};
 }

@@ -49,7 +49,7 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-novo.png?v=3" as="image">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/novo.css?v=138">
+<link rel="stylesheet" href="assets/novo.css?v=139">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -3437,8 +3437,12 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 (function(){var f=document.getElementById('maqFrame');if(!f)return;var i=f.querySelector('iframe'),vis=false;
 function send(){try{i.contentWindow.postMessage({maqVis:vis},'*');}catch(e){}}
 i.addEventListener('load',send);
-if(!('IntersectionObserver' in window)){i.src=i.getAttribute('data-src');return;}
-var o=new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!i.src)i.src=i.getAttribute('data-src');send();},{rootMargin:'150px'});o.observe(f);})();
+function carrega(){if(!i.src)i.src=i.getAttribute('data-src');}
+/* carrega logo depois que a pagina abre (sem travar a entrada), para estar pronta quando a pessoa chegar */
+function agenda(){var go=function(){setTimeout(carrega,900);};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else go();}
+if(document.readyState==='complete')agenda();else addEventListener('load',agenda);
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)carrega();send();},{rootMargin:'150px'});o.observe(f);}
+})();
 </script>
 <script src="assets/protege.js?v=1"></script>
 </body>

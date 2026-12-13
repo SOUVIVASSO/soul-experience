@@ -50,7 +50,7 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-novo.png?v=3" as="image">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/novo.css?v=149">
+<link rel="stylesheet" href="assets/novo.css?v=150">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         if(window.__semmedir)return;
@@ -1756,7 +1756,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <p class="hero-data"><strong>20 de fevereiro de 2027</strong></p>
     <div class="hero-cta">
       <a href="#ingressos" class="btn btn-primary" id="heroCtaBtn">Entrar na lista de espera</a>
-      <button type="button" class="btn btn-ghost" id="heroSponsorBtn" aria-haspopup="dialog">Patrocine este evento</button>
+      <a href="patrocinio/" class="btn btn-ghost" id="heroSponsorBtn">Patrocine este evento</a>
     </div>
     <div class="hero-support">
       <div class="hero-support-group">
@@ -2199,7 +2199,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       </details>
       <details class="faq-item">
         <summary>Sou marca e quero fazer parte. Como faço?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Fale com a nossa equipe pelo <a href="https://wa.me/558597712114?text=Oi%21%20Sou%20uma%20marca%20e%20quero%20fazer%20parte%20do%20Soul%20Experience.%20Como%20funciona%3F" target="_blank" rel="noopener">WhatsApp</a> ou escreva para <a href="mailto:souvivasso@gmail.com">souvivasso@gmail.com</a>. A gente conversa sobre as formas de participar do Soul Experience.</p>
+        <p class="a">Veja as cotas, o que cada uma entrega e os valores (a partir de) na <a href="patrocinio/">página de patrocínio</a>. Se preferir, fale com a nossa equipe pelo <a href="https://wa.me/558597712114?text=Oi%21%20Sou%20uma%20marca%20e%20quero%20fazer%20parte%20do%20Soul%20Experience.%20Como%20funciona%3F" target="_blank" rel="noopener">WhatsApp</a>. Cada evento tem o seu valor de patrocínio.</p>
       </details>
       <details class="faq-item">
         <summary>Quem coordena o evento?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -3377,59 +3377,8 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 </script>
 <script src="assets/protege.js?v=3"></script>
 
-<div class="sp-modal" id="spModal" hidden>
-  <div class="sp-back" data-sp-close></div>
-  <div class="sp-panel" role="dialog" aria-modal="true" aria-labelledby="spTitulo">
-    <button type="button" class="sp-x" id="spClose" aria-label="Fechar" data-sp-close>&times;</button>
-    <div id="spBox">
-      <span class="eyebrow">Para marcas e empresas</span>
-      <h2 id="spTitulo">Patrocine este evento</h2>
-      <p class="sp-lede">Deixe seus dados rápidos. Entraremos em contato com você para enviar os valores e as informações de patrocínio.</p>
-      <form id="spForm" class="sp-form">
-        <input type="text" id="spNome" placeholder="Seu nome" autocomplete="name" required>
-        <input type="text" id="spMarca" placeholder="Marca ou empresa (opcional)" autocomplete="organization">
-        <input type="tel" id="spWhats" placeholder="Seu WhatsApp com DDD" autocomplete="tel" inputmode="tel" required>
-        <input type="email" id="spEmail" placeholder="Seu e-mail" autocomplete="email" required>
-        <input type="text" id="spSite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
-        <button type="submit" class="btn btn-primary" id="spEnviar">Quero receber os valores</button>
-        <p class="ing-lgpd">Usamos seus dados só para falar sobre o patrocínio do Soul Experience. Você pode pedir a exclusão quando quiser.</p>
-        <div class="ing-erro" id="spErro" role="alert" hidden></div>
-      </form>
-    </div>
-    <div class="sp-ok" id="spOk" hidden>
-      <h2>Recebemos seu contato!</h2>
-      <p>Em breve entraremos em contato por WhatsApp ou e-mail para enviar os valores e a proposta de patrocínio.</p>
-      <button type="button" class="btn btn-ghost" data-sp-close>Fechar</button>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var modal = document.getElementById('spModal'), btn = document.getElementById('heroSponsorBtn'), form = document.getElementById('spForm');
-  if(!modal || !btn || !form) return;
-  var box = document.getElementById('spBox'), ok = document.getElementById('spOk'), erro = document.getElementById('spErro'), ultimo = null;
-  function abre(){
-    ultimo = document.activeElement; modal.hidden = false; document.documentElement.style.overflow = 'hidden';
-    try { if(window.soulGa) soulGa('sponsor_proposal_click', {origem:'hero'}); if(window.soulEv) soulEv('clique', 'patrocine'); } catch(x){}
-    setTimeout(function(){ var f = document.getElementById('spNome'); if(f) f.focus(); }, 50);
-  }
-  function fecha(){ modal.hidden = true; document.documentElement.style.overflow = ''; if(ultimo && ultimo.focus) ultimo.focus(); }
-  btn.addEventListener('click', abre);
-  modal.addEventListener('click', function(e){ if(e.target.closest('[data-sp-close]')) fecha(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) fecha(); });
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var b = document.getElementById('spEnviar'); b.disabled = true; erro.hidden = true;
-    soulCadastro('marca', {nome: document.getElementById('spNome').value, email: document.getElementById('spEmail').value, whats: document.getElementById('spWhats').value, site: document.getElementById('spSite').value}, {marca: document.getElementById('spMarca').value, cnpj: '', cota: ''}).then(function(r){
-      b.disabled = false;
-      if(r.ok){ box.hidden = true; ok.hidden = false; form.reset(); try { track('Lead', {content_name:'Patrocinio'}); } catch(x){} }
-      else { erro.textContent = r.erro; erro.hidden = false; }
-    });
-  });
-})();
-</script>
 <script src="assets/api.js?v=2"></script>
-<script src="assets/cadastro.js?v=1"></script>
+<script src="assets/cadastro.js?v=2"></script>
 <script src="assets/comentarios.js?v=1"></script>
 <script src="assets/medir.js?v=2"></script>
 <script src="assets/gravar.js?v=1" defer></script>

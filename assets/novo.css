@@ -867,3 +867,6 @@ img::selection{background:transparent;}
 .sp-x{position:absolute;top:10px;right:14px;border:0;background:transparent;font-size:30px;line-height:1;cursor:pointer;color:var(--ink);padding:4px 8px;}
 .sp-ok p{font-size:14.5px;line-height:1.6;color:var(--ink-dim);margin:0 0 18px;}
 .sp-ok[hidden],#spBox[hidden]{display:none;}
+
+.price .ap{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:2px;}
+.price-evento{max-width:720px;margin:18px auto 6px;padding:14px 18px;border-radius:14px;background:rgba(122,26,56,.08);line-height:1.55;}

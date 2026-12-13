@@ -68,6 +68,7 @@
     if (cota) { ga('sponsor_proposal_click', { cota: cota.getAttribute('data-cota') || '' }); return; }
     var a = t.closest('a'); if (!a) return;
     var h = (a.getAttribute('href') || '').toLowerCase();
+    if (!PATRO && h.indexOf('patrocinio') > -1) { ga('sponsor_page_click', { posicao: posicao(a) }); return; }
     if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) ga('whatsapp_click', { context: parte(), posicao: posicao(a) });
     else if (h.indexOf('sympla.com') > -1) ga('ticket_click', { posicao: posicao(a) });
   }, true);

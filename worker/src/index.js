@@ -336,7 +336,7 @@ function resumoCla(d){
 function problemasCla(d){
   const m=mapaCla(d);const itens=['DeadClickCount','RageClickCount','ErrorClickCount','QuickbackClick','ExcessiveScroll','ScriptErrorCount'].filter(k=>m[k]);
   if(!itens.length)return '';
-  return '<h3>Insights</h3><div class="cl-grid">'+itens.map(k=>{const i=(m[k]||[])[0]||{};const pct=Number(i.sessionsWithMetricPercentage)||0;const n=Number(i.sessionsCount)||0;return '<div class="cl-card cl-ins"><div class="l">'+esc(NOMES_CLA[k]||k)+'</div><div class="v">'+pct.toFixed(1).replace('.',',')+'%</div><div class="s">'+n+' sessões</div><div class="cl-trilho"><i style="width:'+Math.min(100,Math.round(pct))+'%"></i></div></div>';}).join('')+'</div>';
+  return '<h3>Insights</h3><div class="cl-grid">'+itens.map(k=>{const i=(m[k]||[])[0]||{};const pct=Number(i.sessionsWithMetricPercentage)||0;const n=Math.round((Number(i.sessionsCount)||0)*pct/100);return '<div class="cl-card cl-ins"><div class="l">'+esc(NOMES_CLA[k]||k)+'</div><div class="v">'+pct.toFixed(1).replace('.',',')+'%</div><div class="s">'+n+' sessões</div><div class="cl-trilho"><i style="width:'+Math.min(100,Math.round(pct))+'%"></i></div></div>';}).join('')+'</div>';
 }
 function listaCla(d){
   const m=mapaCla(d);let h='';
@@ -351,7 +351,7 @@ function listaCla(d){
 async function clarity(){
   const j=await api('/admin/api/clarity');
   let h='<div class="cl-top"><h1>Painel do Clarity</h1><a class="cl-btn" href="https://clarity.microsoft.com" target="_blank" rel="noopener">Abrir o Clarity (gravações e mapas de calor)</a><button class="cl-btn pri" id="cAtu">Atualizar agora</button></div><p class="cl-sub"><span id="cMsg"></span></p>';
-  if(!j.configurado)h+='<div class="cl-vazio">O token do Clarity ainda não foi configurado no servidor.</div>';
+  if(!j.itens.length&&!j.configurado)h+='<div class="cl-vazio">O token do Clarity ainda não foi configurado no servidor.</div>';
   else if(!j.itens.length)h+='<div class="cl-vazio">Ainda não há dados do Clarity guardados. Clique em Atualizar agora. O servidor também busca sozinho todo dia de manhã.</div>';
   else{const u=j.itens[0];h=h.replace('<span id="cMsg"></span>','Dados de '+esc(u.dia.split('-').reverse().join('/'))+' (últimas 24 horas do Clarity) · '+j.itens.length+' dia(s) de histórico guardado. <span id="cMsg"></span>')+resumoCla(u.dados)+problemasCla(u.dados)+listaCla(u.dados);}
   $('#t-cla').innerHTML=h;

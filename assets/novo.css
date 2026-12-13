@@ -921,7 +921,7 @@ img::selection{background:transparent;}
 .wolf-full:hover{border-color:var(--ink);}
 
 .wf-dica{text-align:center;font-size:13px;color:var(--ink-dim);margin:-8px 0 14px;}
-.wf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.wf-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
 .wf-card{font:inherit;color:inherit;text-align:left;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s;}
 .wf-card:hover{transform:translateY(-2px);border-color:var(--line-strong);}
 .wf-card.on{border-color:var(--wine,#7A1A38);box-shadow:0 0 0 2px var(--wine,#7A1A38) inset;}

@@ -86,6 +86,59 @@ async function buscaClarity(env) {
   return { ok: true, dia };
 }
 
+/* ---------- Google Analytics 4 (Data API, conta de servico) ---------- */
+const GA_PROP = '556224019';
+function b64u(x) {
+  const s = typeof x === 'string' ? btoa(unescape(encodeURIComponent(x))) : paraB64(x);
+  return s.replace(/=+$/, '').replace(/[+]/g, '-').replace(/[/]/g, '_');
+}
+async function gaToken(env) {
+  const c = JSON.parse(env.GA_SERVICE_ACCOUNT);
+  const agora = Math.floor(Date.now() / 1000);
+  const cab = b64u(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const corpo = b64u(JSON.stringify({ iss: c.client_email, scope: 'https://www.googleapis.com/auth/analytics.readonly', aud: 'https://oauth2.googleapis.com/token', iat: agora, exp: agora + 3000 }));
+  const pem = String(c.private_key).split('-----BEGIN PRIVATE KEY-----').join('').split('-----END PRIVATE KEY-----').join('').split('\n').join('').split('\r').join('').split(' ').join('');
+  const chave = await crypto.subtle.importKey('pkcs8', deB64(pem), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', chave, enc.encode(cab + '.' + corpo));
+  const jwt = cab + '.' + corpo + '.' + b64u(sig);
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=' + encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer') + '&assertion=' + jwt });
+  const j = await r.json();
+  if (!j.access_token) throw new Error('token: ' + (j.error_description || j.error || r.status));
+  return j.access_token;
+}
+function linhasGa(rep) {
+  const dh = (rep.dimensionHeaders || []).map((x) => x.name), mh = (rep.metricHeaders || []).map((x) => x.name);
+  return (rep.rows || []).map((r) => {
+    const o = {};
+    dh.forEach((n, i) => (o[n] = r.dimensionValues[i].value));
+    mh.forEach((n, i) => (o[n] = Number(r.metricValues[i].value)));
+    return o;
+  });
+}
+async function buscaGa(env) {
+  if (!env.GA_SERVICE_ACCOUNT) return { ok: false, erro: 'Analytics ainda não configurado no servidor.' };
+  let tok;
+  try { tok = await gaToken(env); } catch (e) { return { ok: false, erro: 'Não consegui entrar no Google: ' + String(e.message || e).slice(0, 160) }; }
+  const dr = [{ startDate: '30daysAgo', endDate: 'today' }];
+  const req = {
+    requests: [
+      { dateRanges: dr, dimensions: [{ name: 'date' }], metrics: [{ name: 'sessions' }, { name: 'totalUsers' }, { name: 'keyEvents' }], orderBys: [{ dimension: { dimensionName: 'date' } }], limit: 40 },
+      { dateRanges: dr, dimensions: [{ name: 'sessionSource' }, { name: 'sessionMedium' }], metrics: [{ name: 'sessions' }, { name: 'engagementRate' }, { name: 'averageSessionDuration' }, { name: 'keyEvents' }], orderBys: [{ metric: { metricName: 'sessions' }, desc: true }], limit: 15 },
+      { dateRanges: dr, dimensions: [{ name: 'deviceCategory' }], metrics: [{ name: 'sessions' }, { name: 'engagementRate' }, { name: 'keyEvents' }] },
+      { dateRanges: dr, dimensions: [{ name: 'eventName' }], metrics: [{ name: 'eventCount' }], orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 25 },
+      { dateRanges: dr, dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }, { name: 'averageSessionDuration' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 10 },
+    ],
+  };
+  const r = await fetch('https://analyticsdata.googleapis.com/v1beta/properties/' + GA_PROP + ':batchRunReports', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
+  const j = await r.json();
+  if (!r.ok) return { ok: false, erro: 'Analytics respondeu ' + r.status + ': ' + String((j.error && j.error.message) || '').slice(0, 160) };
+  const [dia, origem, aparelho, eventos, paginas] = (j.reports || []).map(linhasGa);
+  const dados = { dia, origem, aparelho, eventos, paginas };
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS ga (id INTEGER PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL)').run();
+  await env.DB.prepare('INSERT INTO ga (id, json, criado) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET json=excluded.json, criado=excluded.criado').bind(JSON.stringify(dados), Date.now()).run();
+  return { ok: true };
+}
+
 /* ---------- gravacoes de sessao (replay) ---------- */
 let tabGrav = false;
 async function tabelasGrav(env) {
@@ -124,6 +177,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(buscaClarity(env).catch(() => {}));
     ctx.waitUntil(limpaGravacoes(env).catch(() => {}));
+    ctx.waitUntil(buscaGa(env).catch(() => {}));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -256,6 +310,15 @@ export default {
           return json(req, r, r.ok ? 200 : 502);
         }
 
+        if (p === '/admin/api/ga' && req.method === 'GET') {
+          await env.DB.prepare('CREATE TABLE IF NOT EXISTS ga (id INTEGER PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL)').run();
+          const r = await env.DB.prepare('SELECT json, criado FROM ga WHERE id=1').first();
+          return json(req, { configurado: !!env.GA_SERVICE_ACCOUNT, dados: r ? JSON.parse(r.json) : null, criado: r ? r.criado : 0 });
+        }
+        if (p === '/admin/api/ga/atualizar' && req.method === 'POST') {
+          const r = await buscaGa(env);
+          return json(req, r, r.ok ? 200 : 502);
+        }
         if (p === '/admin/api/gravacoes' && req.method === 'GET') {
           await tabelasGrav(env);
           const r = await env.DB.prepare('SELECT gid, ts, disp, caminho, ref, pais, cidade, dur, rage, morto, scroll, larg, alt, partes FROM gravacoes WHERE partes>0 ORDER BY ts DESC LIMIT 100').all();
@@ -356,6 +419,30 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 #t-cla .cl-row .b{height:8px;background:#edebe9;border-radius:2px;overflow:hidden}
 #t-cla .cl-row .b i{display:block;height:100%;background:#0078d4}
 #t-cla .cl-row b{text-align:right;font-weight:600}
+#t-bal{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#323130}#t-bal .cl-top{display:flex;gap:10px;align-items:center;margin-bottom:6px}#t-bal h1{font-size:20px;font-weight:600;margin:0;flex:1;color:#201f1e}#t-bal .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 16px}#t-bal h3{font-size:14px;margin:20px 0 10px}#t-bal th{text-align:left;font-size:12px;color:#605e5c}
+#t-bal .cl-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+#t-bal .cl-top h1{font-size:20px;font-weight:600;margin:0;flex:1;color:#201f1e}
+#t-bal .cl-btn{border:1px solid #8a8886;background:#fff;color:#323130;border-radius:2px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+#t-bal .cl-btn.pri{background:#0078d4;border-color:#0078d4;color:#fff;font-weight:600}
+#t-bal .cl-btn:hover{filter:brightness(.95)}
+#t-bal .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 16px}
+#t-bal .cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#t-bal .cl-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
+#t-bal .cl-card{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#t-bal .cl-card .l{font-size:13px;color:#605e5c;margin-bottom:6px}
+#t-bal .cl-card .v{font-size:30px;font-weight:600;color:#201f1e;line-height:1.1}
+#t-bal .cl-card .s{font-size:12px;color:#605e5c;margin-top:4px}
+#t-bal .cl-ins .v{color:#0078d4}
+#t-bal .cl-trilho{height:6px;background:#edebe9;border-radius:3px;margin-top:10px;overflow:hidden}
+#t-bal .cl-trilho i{display:block;height:100%;background:#0078d4}
+#t-bal .cl-card h4{font-size:14px;font-weight:600;margin:0 0 10px;color:#201f1e}
+#t-bal .cl-row{display:grid;grid-template-columns:minmax(0,1fr) 38% 38px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px;border-top:1px solid #f3f2f1}
+#t-bal .cl-row:first-of-type{border-top:0}
+#t-bal .cl-row span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-bal .cl-row .b{height:8px;background:#edebe9;border-radius:2px;overflow:hidden}
+#t-bal .cl-row .b i{display:block;height:100%;background:#0078d4}
+#t-bal .cl-row b{text-align:right;font-weight:600}
+#t-bal .cl-vazio{padding:14px;background:#fff;border:1px solid #e1dfdd;border-radius:4px;color:#605e5c}
 #t-dic,#t-gra{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#323130}
 #t-dic .cl-top,#t-gra .cl-top{display:flex;margin-bottom:6px}#t-dic h1,#t-gra h1{font-size:20px;font-weight:600;margin:0;color:#201f1e}
 #t-dic .cl-sub,#t-gra .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 16px}
@@ -370,8 +457,8 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 <div id="app" hidden>
 <header><h1>Admin · Soul Experience</h1><span id="agora" style="font-size:13px"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs"><button data-t="com" class="on">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button></div>
-<section id="t-com"></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section>
+<div class="tabs"><button data-t="com" class="on">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button></div>
+<section id="t-com"></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -381,7 +468,7 @@ function mostraLogin(){$('#app').hidden=true;$('#login').hidden=false;}
 $('#entrar').onclick=async()=>{const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});const j=await r.json();if(j.ok){location.reload();}else $('#erro').textContent=j.erro||'Erro';};
 $('#senha').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click();};
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#t-com').hidden=b.dataset.t!=='com';$('#t-acc').hidden=b.dataset.t!=='acc';$('#t-cla').hidden=b.dataset.t!=='cla';$('#t-dic').hidden=b.dataset.t!=='dic';$('#t-gra').hidden=b.dataset.t!=='gra';if(b.dataset.t==='acc')acessos();else if(b.dataset.t==='cla')clarity();else if(b.dataset.t==='dic')dicas();else if(b.dataset.t==='gra')gravacoes();else comentarios();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#t-com').hidden=b.dataset.t!=='com';$('#t-acc').hidden=b.dataset.t!=='acc';$('#t-cla').hidden=b.dataset.t!=='cla';$('#t-dic').hidden=b.dataset.t!=='dic';$('#t-gra').hidden=b.dataset.t!=='gra';$('#t-bal').hidden=b.dataset.t!=='bal';if(b.dataset.t==='acc')acessos();else if(b.dataset.t==='cla')clarity();else if(b.dataset.t==='dic')dicas();else if(b.dataset.t==='gra')gravacoes();else if(b.dataset.t==='bal')balanco();else comentarios();});
 let filtro='pendente';
 async function comentarios(){
   const j=await api('/admin/api/comentarios?s='+filtro);
@@ -565,6 +652,47 @@ async function assiste(gid,g,b){
     $('#grApaga').onclick=async()=>{if(!confirm('Apagar esta gravação?'))return;await api('/admin/api/gravacoes/'+gid,{method:'POST'});gravacoes();};
   }catch(e){alert('Não consegui abrir a gravação.');}
   b.textContent='Assistir';
+}
+/* ---------- Balanco (Analytics + Clarity + acessos proprios) ---------- */
+function fmtp(x){return (x*100).toFixed(0)+'%';}
+async function balanco(){
+  $('#t-bal').innerHTML='<div class="vazio">Montando o balanço...</div>';
+  const [ga,cl,st]=await Promise.all([api('/admin/api/ga'),api('/admin/api/clarity'),api('/admin/api/stats?d=30')]);
+  let h='<div class="cl-top"><h1>Balanço: Analytics + Clarity + acessos próprios</h1><button class="cl-btn pri" id="gaAtu">Atualizar Analytics</button></div><p class="cl-sub"><span id="gaMsg"></span></p>';
+  if(!ga.configurado){$('#t-bal').innerHTML=h+'<div class="cl-vazio">O Google Analytics ainda não está ligado ao painel. Depois de criar a conta de serviço e guardar a chave no servidor, esta aba mostra tudo sozinha.</div>';$('#gaAtu').onclick=()=>{$('#gaMsg').textContent='Falta configurar o acesso ao Analytics.';};return;}
+  if(!ga.dados){$('#t-bal').innerHTML=h+'<div class="cl-vazio">Ainda sem dados do Analytics. Clique em Atualizar Analytics.</div>';}
+  else{
+    const d=ga.dados;const tot=d.dia.reduce((a,x)=>({s:a.s+x.sessions,k:a.k+x.keyEvents}),{s:0,k:0});
+    const ev={};d.eventos.forEach(e=>ev[e.eventName]=e.eventCount);
+    const mob=d.aparelho.find(x=>x.deviceCategory==='mobile')||{sessions:0,keyEvents:0};
+    const dir=d.origem.filter(x=>x.sessionSource==='(direct)').reduce((a,x)=>a+x.sessions,0);
+    const ig=d.origem.filter(x=>/instagram|^ig$/.test(x.sessionSource));const igS=ig.reduce((a,x)=>a+x.sessions,0),igK=ig.reduce((a,x)=>a+x.keyEvents,0);
+    h=h.replace('<span id="gaMsg"></span>','Analytics: últimos 30 dias, atualizado em '+esc(new Date(ga.criado).toLocaleString('pt-BR'))+'. <span id="gaMsg"></span>');
+    h+='<div class="cl-grid">'+kpi(tot.s,'Sessões (30 dias)')+kpi(tot.k,'Eventos-chave (compras)')+kpi(tot.s?fmtp(mob.sessions/tot.s):'-','Vêm pelo celular')+kpi(tot.s?fmtp(dir/tot.s):'-','Chegam como "direto"')+'</div>';
+    const pontos=[];
+    if(tot.s&&dir/tot.s>0.5)pontos.push('Mais da metade das visitas aparece como "direto": os links não estão rastreados. Use utm nos links da bio, stories e WhatsApp.');
+    if(igS>=30&&igK===0)pontos.push('O Instagram trouxe '+igS+' sessões e nenhum evento-chave no Analytics. Leve para a lista de espera direto e cadastre a lista de espera como evento-chave.');
+    if(mob.sessions&&tot.k&&mob.keyEvents/tot.k>0.7)pontos.push('A maior parte das conversões acontece no celular ('+fmtp(mob.keyEvents/tot.k)+'). Teste tudo primeiro no celular.');
+    if(ev.add_to_cart&&ev.begin_checkout&&ev.begin_checkout/ev.add_to_cart<0.6)pontos.push('Do carrinho ao início da compra só '+fmtp(ev.begin_checkout/ev.add_to_cart)+' avançam ('+ev.add_to_cart+' para '+ev.begin_checkout+'). Simplifique essa etapa.');
+    if(ev.chat_open!=null&&ev.chat_open<10)pontos.push('O assistente virtual foi aberto só '+ev.chat_open+' vezes. Deixe-o mais visível ou troque por perguntas rápidas.');
+    const u=cl.itens&&cl.itens[0];
+    if(u){const m=mapaCla(u.dados),tr=(m.Traffic||[])[0]||{};const ses=Number(tr.totalSessionCount)||0;const pais=(m.Country||[]).slice().sort((a,b)=>b.sessionsCount-a.sessionsCount)[0];
+      if(ses<100||(pais&&pais.name!=='Brazil'&&pais.sessionsCount/ses>0.5))pontos.push('O Clarity ainda tem poucos dados reais ('+ses+' sessões'+(pais?', a maioria de '+pais.name:'')+'). Não decida por ele ainda.');
+      else{const ins=k=>{const i=(m[k]||[])[0];return i?Number(i.sessionsWithMetricPercentage)||0:0;};
+        if(ins('DeadClickCount')>=3)pontos.push('Clarity: '+ins('DeadClickCount').toFixed(1)+'% das sessões têm cliques que não fazem nada. Veja as gravações para achar onde.');
+        if(ins('RageClickCount')>=1)pontos.push('Clarity: '+ins('RageClickCount').toFixed(1)+'% das sessões têm cliques de raiva. Corrija o ponto travado.');}}
+    if(st.total&&st.total.visitantes<30)pontos.push('A medição própria tem só '+st.total.visitantes+' visitantes nos últimos 30 dias: ainda é cedo para as gravações e as dicas.');
+    h+='<h3>Leitura combinada</h3>'+(pontos.length?pontos.map(p=>'<div class="dica baixo"><p>'+esc(p)+'</p></div>').join(''):'<div class="cl-vazio">Nenhum alerta por enquanto.</div>');
+    const tb=(titulo,rows,cols)=>'<div class="cl-card"><h4>'+titulo+'</h4><table style="width:100%;font-size:13px"><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+esc(c[1](r))+'</td>').join('')+'</tr>').join('')+'</table></div>';
+    h+='<h3>Detalhes do Analytics</h3><div class="cl-grid2">'+
+      tb('Origem do público',d.origem.slice(0,10),[['Origem',r=>r.sessionSource+' / '+r.sessionMedium],['Sessões',r=>r.sessions],['Engaj.',r=>fmtp(r.engagementRate)],['Tempo',r=>dur(r.averageSessionDuration)],['Chave',r=>r.keyEvents]])+
+      tb('Aparelho',d.aparelho,[['Aparelho',r=>r.deviceCategory],['Sessões',r=>r.sessions],['Engaj.',r=>fmtp(r.engagementRate)],['Chave',r=>r.keyEvents]])+
+      tb('Eventos',d.eventos.slice(0,14),[['Evento',r=>r.eventName],['Vezes',r=>r.eventCount]])+
+      tb('Páginas',d.paginas,[['Página',r=>r.pagePath],['Views',r=>r.screenPageViews]])+'</div>';
+    $('#t-bal').innerHTML=h;
+  }
+  if(!$('#t-bal').innerHTML.includes('gaAtu'))$('#t-bal').innerHTML=h;
+  $('#gaAtu').onclick=async()=>{$('#gaMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/ga/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)balanco();else $('#gaMsg').textContent=x.erro||'Erro';}catch(e){$('#gaMsg').textContent='Erro';}};
 }
 (async()=>{try{await api('/admin/api/comentarios?s=pendente');$('#app').hidden=false;comentarios();}catch(e){mostraLogin();}})();
 </script></body></html>`;

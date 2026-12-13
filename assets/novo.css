@@ -846,3 +846,5 @@ img::selection{background:transparent;}
 .cm-erro{color:#a1262b;font-size:13.5px;min-height:0;}
 .cm-ok{margin:16px 0 0;font-weight:700;color:#7A1A38;}
 .sec-dark .comentar .cm-form{color:#2A0C14;}
+.footer-admin{display:block;width:100%;margin-top:6px;opacity:.55;font-size:12px;}
+.footer-admin a{color:inherit;text-decoration:underline;}

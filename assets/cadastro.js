@@ -12,6 +12,7 @@
     p = p || {}; p.edition_id = EDICAO; p.dispositivo = disp;
     try { gtag('event', nome, p); } catch (e) {}
   }
+  window.soulGa = function (n, p) { ga(n, p); };
   function ev(t, r) { try { if (window.soulEv) window.soulEv(t, r); } catch (e) {} }
   function utm() {
     var o = { s: '', m: '', c: '', t: '' };

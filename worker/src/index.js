@@ -56,22 +56,54 @@ async function limite(env, chave, max, janelaMs) {
   return true;
 }
 
-/* ---------- sessao do admin (cookie assinado) ---------- */
-async function criaToken(env) {
+/* ---------- usuarios do admin (e-mail + senha, com papeis) ---------- */
+let tabUsu = false;
+async function tabelasUsu(env) {
+  if (tabUsu) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, nome TEXT, papel TEXT NOT NULL, hash TEXT NOT NULL, salt TEXT NOT NULL, ativo INTEGER NOT NULL DEFAULT 1, deve_trocar INTEGER NOT NULL DEFAULT 0, criado INTEGER NOT NULL, ultimo INTEGER)').run();
+  tabUsu = true;
+}
+const PAPEIS = ['admin', 'gestor', 'leitor'];
+function hexDe(u) { return [...new Uint8Array(u)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+function bytesDe(h) { const u = new Uint8Array(h.length / 2); for (let i = 0; i < u.length; i++) u[i] = parseInt(h.substr(i * 2, 2), 16); return u; }
+function aleatorioHex(n) { return hexDe(crypto.getRandomValues(new Uint8Array(n))); }
+async function hashSenha(senha, saltHex) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(senha), 'PBKDF2', false, ['deriveBits']);
+  return hexDe(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: bytesDe(saltHex), iterations: 100000, hash: 'SHA-256' }, k, 256));
+}
+function senhaTemporaria() {
+  const al = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const r = crypto.getRandomValues(new Uint8Array(12));
+  let s = ''; for (const x of r) s += al[x % al.length];
+  return s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8, 12);
+}
+async function criaTokenUsuario(env, u) {
   const exp = Date.now() + 12 * 3600 * 1000;
-  const sig = await hmac(env.ADMIN_PASSWORD + '|sessao', String(exp));
-  return exp + '.' + sig;
+  const sig = await hmac(env.ADMIN_PASSWORD + '|sessao', exp + '.' + u.id + '.' + String(u.hash).slice(0, 16));
+  return exp + '.' + u.id + '.' + sig;
 }
-async function tokenValido(req, env) {
-  if (!env.ADMIN_PASSWORD) return false;
-  const c = req.headers.get('Cookie') || '';
-  const m = c.match(/(?:^|;\s*)adm=([^;]+)/);
-  if (!m) return false;
-  const [exp, sig] = m[1].split('.');
-  if (!exp || !sig || Number(exp) < Date.now()) return false;
-  const esperado = await hmac(env.ADMIN_PASSWORD + '|sessao', exp);
-  return igual(esperado, sig);
+function cookieSessao(t) { return 'adm=' + t + '; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=43200'; }
+async function usuarioDe(req, env) {
+  if (!env.ADMIN_PASSWORD) return null;
+  const m = (req.headers.get('Cookie') || '').match(/(?:^|;\s*)adm=([^;]+)/);
+  if (!m) return null;
+  const [exp, uid, sig] = m[1].split('.');
+  if (!exp || !uid || !sig || Number(exp) < Date.now()) return null;
+  await tabelasUsu(env);
+  const u = await env.DB.prepare('SELECT id, email, nome, papel, hash, deve_trocar FROM usuarios WHERE id=? AND ativo=1').bind(Number(uid)).first();
+  if (!u) return null;
+  const esperado = await hmac(env.ADMIN_PASSWORD + '|sessao', exp + '.' + u.id + '.' + String(u.hash).slice(0, 16));
+  return igual(esperado, sig) ? u : null;
 }
+function permite(papel, method, p) {
+  if (p === '/admin/api/eu' || p === '/admin/api/senha') return true;
+  if (papel === 'admin') return true;
+  if (p.indexOf('/admin/api/usuarios') === 0) return false;
+  if (papel === 'gestor') return true;
+  if (method !== 'GET') return false;
+  return ['/admin/api/painel', '/admin/api/stats', '/admin/api/clarity', '/admin/api/ga'].includes(p);
+}
+const EMAIL_OK = /^[^@ ]+@[^@ ]+[.][^@ ]+$/;
 
 /* ---------- Microsoft Clarity (Data Export API) ---------- */
 async function buscaClarity(env) {
@@ -308,23 +340,98 @@ export default {
         return new Response(PAINEL, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } });
       }
 
+      if (p === '/admin/estado' && req.method === 'GET') {
+        await tabelasUsu(env);
+        const n = await env.DB.prepare('SELECT COUNT(*) n FROM usuarios').first();
+        return json(req, { primeiroAcesso: !n || n.n === 0 });
+      }
+
       if (p === '/admin/login' && req.method === 'POST') {
         if (!env.ADMIN_PASSWORD) return json(req, { erro: 'Senha de admin não configurada.' }, 500);
-        const chave = 'l:' + (await sha(ipDe(req)));
-        if (!(await limite(env, chave, 8, 900000))) return json(req, { erro: 'Muitas tentativas. Espere alguns minutos.' }, 429);
         const b = await req.json().catch(() => ({}));
-        const a = await sha(String(b.senha || ''));
-        const z = await sha(env.ADMIN_PASSWORD);
-        if (!igual(a, z)) return json(req, { erro: 'Senha incorreta.' }, 401);
-        const t = await criaToken(env);
-        return json(req, { ok: true }, 200, { 'Set-Cookie': `adm=${t}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=43200` });
+        const email = limpa(b.email, 120).toLowerCase();
+        const senha = String(b.senha || '').slice(0, 200);
+        if (!(await limite(env, 'l:' + (await sha(ipDe(req))), 10, 900000))) return json(req, { erro: 'Muitas tentativas. Espere alguns minutos.' }, 429);
+        if (!(await limite(env, 'le:' + (await sha(email)), 6, 900000))) return json(req, { erro: 'Muitas tentativas para este e-mail. Espere alguns minutos.' }, 429);
+        if (!EMAIL_OK.test(email) || !senha) return json(req, { erro: 'Digite o e-mail e a senha.' }, 400);
+        await tabelasUsu(env);
+        const cont = await env.DB.prepare('SELECT COUNT(*) n FROM usuarios').first();
+        if (!cont || cont.n === 0) {
+          // primeiro acesso: a senha atual do painel cria o primeiro administrador com o e-mail informado
+          if (!igual(await sha(senha), await sha(env.ADMIN_PASSWORD))) return json(req, { erro: 'E-mail ou senha incorretos.' }, 401);
+          const salt = aleatorioHex(16);
+          await env.DB.prepare("INSERT INTO usuarios (email, nome, papel, hash, salt, ativo, deve_trocar, criado, ultimo) VALUES (?,?,?,?,?,1,0,?,?)").bind(email, email.split('@')[0], 'admin', await hashSenha(senha, salt), salt, Date.now(), Date.now()).run();
+        }
+        const u = await env.DB.prepare('SELECT id, email, papel, hash, salt, deve_trocar FROM usuarios WHERE email=? AND ativo=1').bind(email).first();
+        const calc = await hashSenha(senha, u ? u.salt : aleatorioHex(16));
+        if (!u || !igual(calc, u.hash)) return json(req, { erro: 'E-mail ou senha incorretos.' }, 401);
+        await env.DB.prepare('UPDATE usuarios SET ultimo=? WHERE id=?').bind(Date.now(), u.id).run();
+        return json(req, { ok: true, deve_trocar: !!u.deve_trocar }, 200, { 'Set-Cookie': cookieSessao(await criaTokenUsuario(env, u)) });
       }
       if (p === '/admin/sair' && req.method === 'POST') {
         return json(req, { ok: true }, 200, { 'Set-Cookie': 'adm=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0' });
       }
 
       if (p.startsWith('/admin/api/')) {
-        if (!(await tokenValido(req, env))) return json(req, { erro: 'Não autorizado.' }, 401);
+        const usr = await usuarioDe(req, env);
+        if (!usr) return json(req, { erro: 'Não autorizado.' }, 401);
+        if (!permite(usr.papel, req.method, p)) return json(req, { erro: 'Seu acesso não permite esta área.' }, 403);
+        if (p === '/admin/api/eu' && req.method === 'GET') {
+          return json(req, { email: usr.email, nome: usr.nome, papel: usr.papel, deve_trocar: !!usr.deve_trocar });
+        }
+        if (p === '/admin/api/senha' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const cheio = await env.DB.prepare('SELECT hash, salt FROM usuarios WHERE id=?').bind(usr.id).first();
+          if (!cheio || !igual(await hashSenha(String(b.atual || ''), cheio.salt), cheio.hash)) return json(req, { erro: 'A senha atual está incorreta.' }, 400);
+          const nova = String(b.nova || '');
+          if (nova.length < 10) return json(req, { erro: 'A nova senha precisa ter pelo menos 10 caracteres.' }, 400);
+          if (nova === String(b.atual || '')) return json(req, { erro: 'Escolha uma senha diferente da atual.' }, 400);
+          const salt = aleatorioHex(16);
+          const hash = await hashSenha(nova, salt);
+          await env.DB.prepare('UPDATE usuarios SET hash=?, salt=?, deve_trocar=0 WHERE id=?').bind(hash, salt, usr.id).run();
+          return json(req, { ok: true }, 200, { 'Set-Cookie': cookieSessao(await criaTokenUsuario(env, { id: usr.id, hash })) });
+        }
+        if (p === '/admin/api/usuarios' && req.method === 'GET') {
+          const r = await env.DB.prepare('SELECT id, email, nome, papel, ativo, deve_trocar, criado, ultimo FROM usuarios ORDER BY id').all();
+          return json(req, { itens: r.results || [], eu: usr.id });
+        }
+        if (p === '/admin/api/usuarios' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const email = limpa(b.email, 120).toLowerCase(), nome = limpa(b.nome, 80), papel = limpa(b.papel, 10);
+          if (!EMAIL_OK.test(email)) return json(req, { erro: 'Confira o e-mail.' }, 400);
+          if (!PAPEIS.includes(papel)) return json(req, { erro: 'Escolha o tipo de acesso.' }, 400);
+          const ja = await env.DB.prepare('SELECT id FROM usuarios WHERE email=?').bind(email).first();
+          if (ja) return json(req, { erro: 'Já existe um acesso com este e-mail.' }, 400);
+          const temp = senhaTemporaria(), salt = aleatorioHex(16);
+          await env.DB.prepare('INSERT INTO usuarios (email, nome, papel, hash, salt, ativo, deve_trocar, criado) VALUES (?,?,?,?,?,1,1,?)').bind(email, nome || email.split('@')[0], papel, await hashSenha(temp, salt), salt, Date.now()).run();
+          return json(req, { ok: true, senha_temporaria: temp });
+        }
+        const mu = p.match(/^\/admin\/api\/usuarios\/(\d+)$/);
+        if (mu && req.method === 'POST') {
+          const id = Number(mu[1]);
+          const b = await req.json().catch(() => ({}));
+          const alvo = await env.DB.prepare('SELECT id, papel, ativo FROM usuarios WHERE id=?').bind(id).first();
+          if (!alvo) return json(req, { erro: 'Usuário não encontrado.' }, 404);
+          const admins = await env.DB.prepare("SELECT COUNT(*) n FROM usuarios WHERE papel='admin' AND ativo=1").first();
+          const ultimoAdmin = alvo.papel === 'admin' && alvo.ativo && admins.n <= 1;
+          if (b.acao === 'resetar') {
+            const temp = senhaTemporaria(), salt = aleatorioHex(16);
+            await env.DB.prepare('UPDATE usuarios SET hash=?, salt=?, deve_trocar=1 WHERE id=?').bind(await hashSenha(temp, salt), salt, id).run();
+            return json(req, { ok: true, senha_temporaria: temp });
+          }
+          if (['papel', 'desativar', 'apagar'].includes(b.acao) && id === usr.id) return json(req, { erro: 'Você não pode alterar o seu próprio acesso por aqui.' }, 400);
+          if (['desativar', 'apagar'].includes(b.acao) && ultimoAdmin) return json(req, { erro: 'Precisa sobrar pelo menos um administrador ativo.' }, 400);
+          if (b.acao === 'papel') {
+            if (!PAPEIS.includes(b.papel)) return json(req, { erro: 'Tipo de acesso inválido.' }, 400);
+            if (alvo.papel === 'admin' && b.papel !== 'admin' && ultimoAdmin) return json(req, { erro: 'Precisa sobrar pelo menos um administrador ativo.' }, 400);
+            await env.DB.prepare('UPDATE usuarios SET papel=? WHERE id=?').bind(b.papel, id).run();
+          } else if (b.acao === 'desativar') await env.DB.prepare('UPDATE usuarios SET ativo=0 WHERE id=?').bind(id).run();
+          else if (b.acao === 'ativar') await env.DB.prepare('UPDATE usuarios SET ativo=1 WHERE id=?').bind(id).run();
+          else if (b.acao === 'apagar') await env.DB.prepare('DELETE FROM usuarios WHERE id=?').bind(id).run();
+          else return json(req, { erro: 'Ação inválida.' }, 400);
+          return json(req, { ok: true });
+        }
+
 
         if (p === '/admin/api/comentarios' && req.method === 'GET') {
           const st = ['pendente', 'aprovado', 'rejeitado'].includes(url.searchParams.get('s')) ? url.searchParams.get('s') : 'pendente';
@@ -497,7 +604,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;b
 .col2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .com{border-left:4px solid #C23A5E}.com small{color:#7A5A60}.com textarea,.com input{width:100%;font:inherit;padding:8px;border:1px solid #d9c4bd;border-radius:8px;margin:4px 0}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#login{max-width:340px;margin:12vh auto;text-align:center}#login input{width:100%;padding:12px;border:1px solid #d9c4bd;border-radius:10px;font:inherit;margin:10px 0}
+#t-usu,#t-eu{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#323130;max-width:760px}#t-usu table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}#t-usu th,#t-usu td{padding:8px 10px;border-bottom:1px solid #e1dfdd;text-align:left;vertical-align:middle}#t-usu input,#t-usu select,#t-eu input{padding:8px 10px;border:1px solid #8a8886;border-radius:2px;font:inherit;font-size:14px}#t-eu input{display:block;margin:8px 0;width:100%;max-width:320px}.ub{border:1px solid #8a8886;background:#fff;border-radius:2px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;margin:2px}.ub.pri{background:#0078d4;border-color:#0078d4;color:#fff}.ub.pe{color:#a1262b;border-color:#a1262b}.umsg{padding:10px 12px;border-radius:4px;margin:10px 0;background:#e6f2fb;border:1px solid #b3d6f2}.umsg b{font-family:Consolas,monospace;font-size:16px}#login{max-width:340px;margin:12vh auto;text-align:center}#login input{width:100%;padding:12px;border:1px solid #d9c4bd;border-radius:10px;font:inherit;margin:10px 0}
 #erro{color:#a1262b;min-height:20px;font-size:14px}.vazio{color:#7A5A60;padding:10px 0}
 select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 #t-cla{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#323130;background:#faf9f8;margin:-4px -8px;padding:18px 16px 24px;border-radius:6px}
@@ -585,23 +692,57 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 #t-cla .cl-vazio{padding:14px;background:#fff;border:1px solid #e1dfdd;border-radius:4px;color:#605e5c}
 
 </style></head><body>
-<div id="login" class="card" hidden><h2>Admin · Soul Experience</h2><input id="senha" type="password" placeholder="Senha" autocomplete="current-password"><div id="erro"></div><button class="btn" id="entrar">Entrar</button></div>
+<div id="login" class="card" hidden><h2>Admin · Soul Experience</h2><input id="email" type="email" placeholder="E-mail" autocomplete="username"><input id="senha" type="password" placeholder="Senha" autocomplete="current-password"><div id="erro"></div><button class="btn" id="entrar">Entrar</button></div>
 <div id="app" hidden>
 <header><h1>Admin · Soul Experience</h1><span id="agora" style="font-size:13px"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="cad">Cadastros</button><button data-t="utm">Links (UTM)</button><button data-t="com">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button></div>
-<section id="t-pai"></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-com" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section>
+<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="cad">Cadastros</button><button data-t="utm">Links (UTM)</button><button data-t="com">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
+<section id="t-pai"></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-com" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(u,o){const r=await fetch(u,Object.assign({credentials:'same-origin'},o||{}));if(r.status===401){mostraLogin();throw new Error('401');}return r.json();}
 function mostraLogin(){$('#app').hidden=true;$('#login').hidden=false;}
-$('#entrar').onclick=async()=>{const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});const j=await r.json();if(j.ok){location.reload();}else $('#erro').textContent=j.erro||'Erro';};
-$('#senha').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click();};
+$('#entrar').onclick=async()=>{const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#email').value,senha:$('#senha').value})});const j=await r.json();if(j.ok){location.reload();}else $('#erro').textContent=j.erro||'Erro';};
+$('#senha').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click();};$('#email').onkeydown=e=>{if(e.key==='Enter')$('#senha').focus();};
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
-const ABAS=['pai','cad','utm','com','acc','cla','dic','gra','bal'];
-const ABRE={pai:()=>painel(),cad:()=>cadastros(),utm:()=>utmPage(),com:()=>comentarios(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco()};
+
+let EU=null;
+const PAPEL_NOME={admin:'Administrador (tudo)',gestor:'Gestor (vê e edita, sem usuários)',leitor:'Leitor (só vê números)'};
+async function minhaConta(){
+  const el=$('#t-eu');
+  el.innerHTML='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Minha conta</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">'+esc(EU.email)+' · '+esc(PAPEL_NOME[EU.papel]||EU.papel)+'</p>'+(EU.deve_trocar?'<div class="umsg">Por segurança, defina agora uma senha só sua.</div>':'')+'<h3 style="font-size:15px;margin:16px 0 4px">Trocar senha</h3><input id="sAt" type="password" placeholder="Senha atual" autocomplete="current-password"><input id="sNv" type="password" placeholder="Nova senha (mínimo 10 caracteres)" autocomplete="new-password"><button class="ub pri" id="sGo">Salvar nova senha</button><div id="sMsg" class="umsg" hidden></div>';
+  $('#sGo').onclick=async()=>{const m=$('#sMsg');m.hidden=false;try{const j=await api('/admin/api/senha',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({atual:$('#sAt').value,nova:$('#sNv').value})});m.textContent=j.ok?'Senha alterada com sucesso.':(j.erro||'Erro');if(j.ok){EU.deve_trocar=false;$('#sAt').value='';$('#sNv').value='';}}catch(e){m.textContent='Erro';}};
+}
+async function usuarios(){
+  const el=$('#t-usu');
+  const j=await api('/admin/api/usuarios');
+  const f=t=>t?new Date(t).toLocaleDateString('pt-BR'):'-';
+  let h='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Usuários do admin</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">Cada pessoa entra com o próprio e-mail e senha. Ao criar, o painel mostra uma senha temporária uma única vez: envie para a pessoa, que troca no primeiro acesso.</p>';
+  h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só vê painel, acessos, Clarity e Analytics (sem dados pessoais). Gestor: vê e edita tudo, menos usuários. Administrador: tudo, inclusive criar acessos.</div><div id="nuMsg"></div></div>';
+  h+='<table><tr><th>Pessoa</th><th>Acesso</th><th>Último login</th><th></th></tr>';
+  (j.itens||[]).forEach(u=>{
+    const eu=u.id===j.eu;
+    h+='<tr><td><b>'+esc(u.nome||'')+'</b><br><span style="color:#605e5c;font-size:12.5px">'+esc(u.email)+(u.ativo?'':' · desativado')+(u.deve_trocar?' · aguardando 1º acesso':'')+'</span></td><td>'+(eu?esc(PAPEL_NOME[u.papel]):'<select data-pp="'+u.id+'"><option value="leitor"'+(u.papel==='leitor'?' selected':'')+'>Leitor</option><option value="gestor"'+(u.papel==='gestor'?' selected':'')+'>Gestor</option><option value="admin"'+(u.papel==='admin'?' selected':'')+'>Administrador</option></select>')+'</td><td>'+f(u.ultimo)+'</td><td>'+(eu?'<i style="color:#605e5c">você</i>':'<button class="ub" data-ac="resetar" data-id="'+u.id+'">Nova senha</button><button class="ub" data-ac="'+(u.ativo?'desativar':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Desativar':'Reativar')+'</button><button class="ub pe" data-ac="apagar" data-id="'+u.id+'">Apagar</button>')+'</td></tr>';
+  });
+  h+='</table>';
+  el.innerHTML=h;
+  const post=(id,b)=>api('/admin/api/usuarios/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+  $('#nuGo').onclick=async()=>{const r=await api('/admin/api/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('#nuNome').value,email:$('#nuEmail').value,papel:$('#nuPapel').value})});if(r.ok){await usuarios();$('#nuMsg').innerHTML='<div class="umsg">Acesso criado. Senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';}else $('#nuMsg').innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';};
+  el.querySelectorAll('select[data-pp]').forEach(sl=>sl.onchange=async()=>{const r=await post(sl.dataset.pp,{acao:'papel',papel:sl.value});if(!r.ok)alert(r.erro||'Erro');usuarios();});
+  el.querySelectorAll('button[data-ac]').forEach(b=>b.onclick=async()=>{const ac=b.dataset.ac;if(ac==='apagar'&&!confirm('Apagar este acesso de vez?'))return;if(ac==='desativar'&&!confirm('Desativar este acesso?'))return;const r=await post(b.dataset.id,{acao:ac});if(!r.ok){alert(r.erro||'Erro');return;}await usuarios();if(ac==='resetar')$('#nuMsg').innerHTML='<div class="umsg">Nova senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';});
+}
+async function iniciaUsuario(){
+  EU=await api('/admin/api/eu');
+  const L=EU.papel==='leitor';
+  if(EU.papel==='admin')$('#abaUsu').hidden=false;
+  if(L){['cad','utm','com','dic','gra','bal'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
+  if(EU.deve_trocar){document.querySelector('#mtabs button[data-t="eu"]').click();return false;}
+  return true;
+}
+const ABAS=['pai','cad','utm','com','acc','cla','dic','gra','bal','usu','eu'];
+const ABRE={pai:()=>painel(),cad:()=>cadastros(),utm:()=>utmPage(),com:()=>comentarios(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
 document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);if(e)e.hidden=b.dataset.t!==k;});ABRE[b.dataset.t]();});
 let filtro='pendente';
 async function comentarios(){
@@ -905,5 +1046,5 @@ function utmPage(){
   ['uP','uD','uS','uC','uK'].forEach(i=>{$('#'+i).oninput=gera;$('#'+i).onchange=gera;});gera();
   $('#uCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#uR').value);$('#uCp').textContent='Copiado!';}catch(e){$('#uR').select();}};
 }
-(async()=>{try{const pc=await api('/admin/api/comentarios?s=pendente');$('#app').hidden=false;const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';painel();}catch(e){mostraLogin();}})();
+(async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';painel();}catch(e){mostraLogin();}})();
 </script></body></html>`;

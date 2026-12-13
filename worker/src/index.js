@@ -659,7 +659,7 @@ async function balanco(){
   $('#t-bal').innerHTML='<div class="vazio">Montando o balanço...</div>';
   const [ga,cl,st]=await Promise.all([api('/admin/api/ga'),api('/admin/api/clarity'),api('/admin/api/stats?d=30')]);
   let h='<div class="cl-top"><h1>Balanço: Analytics + Clarity + acessos próprios</h1><button class="cl-btn pri" id="gaAtu">Atualizar Analytics</button></div><p class="cl-sub"><span id="gaMsg"></span></p>';
-  if(!ga.configurado){$('#t-bal').innerHTML=h+'<div class="cl-vazio">O Google Analytics ainda não está ligado ao painel. Depois de criar a conta de serviço e guardar a chave no servidor, esta aba mostra tudo sozinha.</div>';$('#gaAtu').onclick=()=>{$('#gaMsg').textContent='Falta configurar o acesso ao Analytics.';};return;}
+  if(!ga.configurado&&!ga.dados){$('#t-bal').innerHTML=h+'<div class="cl-vazio">O Google Analytics ainda não está ligado ao painel. Depois de criar a conta de serviço e guardar a chave no servidor, esta aba mostra tudo sozinha.</div>';$('#gaAtu').onclick=()=>{$('#gaMsg').textContent='Falta configurar o acesso ao Analytics.';};return;}
   if(!ga.dados){$('#t-bal').innerHTML=h+'<div class="cl-vazio">Ainda sem dados do Analytics. Clique em Atualizar Analytics.</div>';}
   else{
     const d=ga.dados;const tot=d.dia.reduce((a,x)=>({s:a.s+x.sessions,k:a.k+x.keyEvents}),{s:0,k:0});
@@ -692,7 +692,7 @@ async function balanco(){
     $('#t-bal').innerHTML=h;
   }
   if(!$('#t-bal').innerHTML.includes('gaAtu'))$('#t-bal').innerHTML=h;
-  $('#gaAtu').onclick=async()=>{$('#gaMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/ga/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)balanco();else $('#gaMsg').textContent=x.erro||'Erro';}catch(e){$('#gaMsg').textContent='Erro';}};
+  $('#gaAtu').onclick=async()=>{if(!ga.configurado){$('#gaMsg').textContent='Atualização automática não ligada: peça ao Claude para atualizar os números do Analytics.';return;}$('#gaMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/ga/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)balanco();else $('#gaMsg').textContent=x.erro||'Erro';}catch(e){$('#gaMsg').textContent='Erro';}};
 }
 (async()=>{try{await api('/admin/api/comentarios?s=pendente');$('#app').hidden=false;comentarios();}catch(e){mostraLogin();}})();
 </script></body></html>`;

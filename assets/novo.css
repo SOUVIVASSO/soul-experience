@@ -819,3 +819,12 @@ html,body{touch-action:pan-x pan-y;}
   #local .aw-txt .lede{font-size:12.5px !important;line-height:1.55;padding-inline:6px;}
   #local a.aw-addr{white-space:nowrap !important;font-size:clamp(9px,2.75vw,12px) !important;margin:12px auto 14px;}
 }
+
+/* telas muito grandes (ultrawide, TV, monitor 2K/4K): amplia a pagina inteira em vez de deixar tudo pequeno no meio */
+@media (min-width:1700px){html{zoom:1.2;}}
+@media (min-width:2100px){html{zoom:1.5;}}
+@media (min-width:2600px){html{zoom:1.9;}}
+@media (min-width:3200px){html{zoom:2.3;}}
+/* limite pela altura: o inicio da pagina precisa caber na tela */
+@media (min-width:2100px) and (max-height:1250px){html{zoom:1.3;}}
+@media (min-width:2600px) and (min-height:1251px) and (max-height:1500px){html{zoom:1.75;}}

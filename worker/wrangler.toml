@@ -6,4 +6,4 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "soul-comentarios"
-database_id = "COLOQUE_O_ID_AQUI"
+database_id = "0cc581a9-e4c7-4c18-8887-b6c4f37bcc92"

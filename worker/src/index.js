@@ -73,7 +73,23 @@ async function tokenValido(req, env) {
   return igual(esperado, sig);
 }
 
+/* ---------- Microsoft Clarity (Data Export API) ---------- */
+async function buscaClarity(env) {
+  if (!env.CLARITY_TOKEN) return { ok: false, erro: 'Token do Clarity não configurado.' };
+  const r = await fetch('https://www.clarity.ms/export-data/api/v1/project-live-insights?numOfDays=1', {
+    headers: { Authorization: 'Bearer ' + env.CLARITY_TOKEN, 'Content-Type': 'application/json' },
+  });
+  if (!r.ok) return { ok: false, erro: 'Clarity respondeu ' + r.status + (r.status === 429 ? ' (limite diário de consultas)' : '') };
+  const dados = await r.json();
+  const dia = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+  await env.DB.prepare('INSERT INTO clarity (dia, json, criado) VALUES (?,?,?) ON CONFLICT(dia) DO UPDATE SET json=excluded.json, criado=excluded.criado').bind(dia, JSON.stringify(dados), Date.now()).run();
+  return { ok: true, dia };
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(buscaClarity(env).catch(() => {}));
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
@@ -167,6 +183,17 @@ export default {
           return json(req, { ok: true });
         }
 
+        if (p === '/admin/api/clarity' && req.method === 'GET') {
+          await env.DB.prepare('CREATE TABLE IF NOT EXISTS clarity (dia TEXT PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL)').run();
+          const r = await env.DB.prepare('SELECT dia, json, criado FROM clarity ORDER BY dia DESC LIMIT 30').all();
+          return json(req, { configurado: !!env.CLARITY_TOKEN, itens: (r.results || []).map((x) => ({ dia: x.dia, criado: x.criado, dados: JSON.parse(x.json) })) });
+        }
+        if (p === '/admin/api/clarity/atualizar' && req.method === 'POST') {
+          await env.DB.prepare('CREATE TABLE IF NOT EXISTS clarity (dia TEXT PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL)').run();
+          const r = await buscaClarity(env);
+          return json(req, r, r.ok ? 200 : 502);
+        }
+
         if (p === '/admin/api/stats' && req.method === 'GET') {
           const dias = [1, 7, 30, 90].includes(Number(url.searchParams.get('d'))) ? Number(url.searchParams.get('d')) : 7;
           const desde = Date.now() - dias * DIA;
@@ -226,8 +253,8 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 <div id="app" hidden>
 <header><h1>Admin · Soul Experience</h1><span id="agora" style="font-size:13px"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs"><button data-t="com" class="on">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button></div>
-<section id="t-com"></section><section id="t-acc" hidden></section>
+<div class="tabs"><button data-t="com" class="on">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button></div>
+<section id="t-com"></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -237,7 +264,7 @@ function mostraLogin(){$('#app').hidden=true;$('#login').hidden=false;}
 $('#entrar').onclick=async()=>{const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});const j=await r.json();if(j.ok){location.reload();}else $('#erro').textContent=j.erro||'Erro';};
 $('#senha').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click();};
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#t-com').hidden=b.dataset.t!=='com';$('#t-acc').hidden=b.dataset.t!=='acc';if(b.dataset.t==='acc')acessos();else comentarios();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#t-com').hidden=b.dataset.t!=='com';$('#t-acc').hidden=b.dataset.t!=='acc';$('#t-cla').hidden=b.dataset.t!=='cla';if(b.dataset.t==='acc')acessos();else if(b.dataset.t==='cla')clarity();else comentarios();});
 let filtro='pendente';
 async function comentarios(){
   const j=await api('/admin/api/comentarios?s='+filtro);
@@ -268,6 +295,19 @@ async function acessos(){
   h+='<div class="card"><h2>Visitantes por dia</h2>'+tabela(j.porDia.map(x=>({d:x.dia.slice(8)+'/'+x.dia.slice(5,7),n:x.visitantes})),'d','n')+'</div>';
   h+='<div class="col2"><div class="card"><h2>Seções mais vistas (quantas pessoas chegaram até lá)</h2>'+tabela(j.secoes,'rotulo','n')+'</div><div class="card"><h2>Cliques</h2>'+tabela(j.cliques,'rotulo','n')+'</div><div class="card"><h2>De onde vêm</h2>'+tabela(j.origens,'r','n')+'</div><div class="card"><h2>Aparelho</h2>'+tabela(j.disp,'disp','n')+'</div><div class="card"><h2>Cidades</h2>'+tabela(j.cidades,'lugar','n')+'</div><div class="card"><h2>Páginas</h2>'+tabela(j.paginas,'caminho','n')+'</div></div>';
   $('#t-acc').innerHTML=h;$('#selD').onchange=e=>{dias=Number(e.target.value);acessos();};
+}
+
+const NOMES_CLA={Traffic:'Visitas',EngagementTime:'Tempo de engajamento',ScrollDepth:'Rolagem da página',DeadClickCount:'Cliques que não fazem nada',RageClickCount:'Cliques de raiva (vários seguidos)',QuickbackClick:'Voltou logo (saiu rápido)',ExcessiveScroll:'Rolagem excessiva',ScriptErrorCount:'Erros de script',PopularPages:'Páginas mais vistas',Browser:'Navegador',Device:'Aparelho',OS:'Sistema',Country:'País',Source:'Origem',Medium:'Meio',Campaign:'Campanha',Channel:'Canal',ReferrerUrl:'Site de origem'};
+function linhaCla(o){return Object.keys(o).map(k=>'<td>'+esc(o[k])+'</td>').join('');}
+function blocoCla(m){const info=m.information||[];if(!info.length)return '';const cab=Object.keys(info[0]);return '<div class="card"><h2>'+esc(NOMES_CLA[m.metricName]||m.metricName)+'</h2><table><tr>'+cab.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+info.slice(0,10).map(i=>'<tr>'+linhaCla(i)+'</tr>').join('')+'</table></div>';}
+async function clarity(){
+  const j=await api('/admin/api/clarity');
+  let h='<div style="margin-bottom:12px"><button class="btn" id="cAtu">Atualizar agora</button> <a class="btn sec" style="text-decoration:none;display:inline-block" href="https://clarity.microsoft.com" target="_blank" rel="noopener">Abrir o Clarity (gravações e mapas de calor)</a> <span id="cMsg" style="font-size:13px;margin-left:8px"></span></div>';
+  if(!j.configurado)h+='<div class="card">O token do Clarity ainda não foi configurado no servidor.</div>';
+  else if(!j.itens.length)h+='<div class="card">Ainda não há dados do Clarity guardados. Clique em Atualizar agora. O servidor também busca sozinho todo dia de manhã.</div>';
+  else{const u=j.itens[0];h+='<div class="vazio">Dados de '+esc(u.dia.split('-').reverse().join('/'))+' (últimas 24h do Clarity). Guardamos '+j.itens.length+' dia(s) de histórico.</div><div class="col2">'+u.dados.map(blocoCla).join('')+'</div>';}
+  $('#t-cla').innerHTML=h;
+  $('#cAtu').onclick=async()=>{$('#cMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/clarity/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)clarity();else $('#cMsg').textContent=x.erro||'Erro';}catch(e){$('#cMsg').textContent='Erro';}};
 }
 (async()=>{try{await api('/admin/api/comentarios?s=pendente');$('#app').hidden=false;comentarios();}catch(e){mostraLogin();}})();
 </script></body></html>`;

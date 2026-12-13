@@ -7,3 +7,6 @@ workers_dev = true
 binding = "DB"
 database_name = "soul-comentarios"
 database_id = "0cc581a9-e4c7-4c18-8887-b6c4f37bcc92"
+
+[triggers]
+crons = ["0 9 * * *"]

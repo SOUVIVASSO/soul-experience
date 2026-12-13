@@ -2,6 +2,7 @@
 <html lang="pt-BR" data-base="../">
 <head><meta name="robots" content="noindex, nofollow">
 <script>/* BF: tema Black Friday ENCERRADO em 19/11/2026 (era ate 19/11 23:59, Fortaleza). Para estender, mude a data abaixo. */(function(){try{if(Date.now()<Date.parse("2026-11-19T00:00:00-03:00")){document.documentElement.classList.add("bf");}}catch(e){}})();</script>
+<script>(function(){try{var q=location.search;if(/[?&]semmedir/.test(q))localStorage.setItem('soul_semmedir','1');if(/[?&]commedir/.test(q))localStorage.removeItem('soul_semmedir');if(localStorage.getItem('soul_semmedir')){window.__semmedir=1;window['ga-disable-G-2EFNE0SLZ2']=true;window.fbq=function(){};window._fbq=window.fbq;}}catch(e){}})();</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2EFNE0SLZ2"></script>
 <script>
@@ -41,6 +42,7 @@
 <link rel="stylesheet" href="../assets/novo.css?v=146">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
+        if(window.__semmedir)return;
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
@@ -2373,6 +2375,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         'WhatsApp: ' + fd.get('whats'),
         'Cota de interesse: ' + fd.get('cota')
       ];
+      try { soulCadastro('marca', {nome: fd.get('nome'), email: fd.get('email'), whats: fd.get('whats')}, {marca: fd.get('marca'), cnpj: fd.get('cnpj'), cota: fd.get('cota')}); } catch(x){}
       var text = encodeURIComponent(lines.join('\n'));
       if(leadSuccess) leadSuccess.classList.add('show');
       window.open('https://wa.me/558597712114?text=' + text, '_blank');
@@ -2820,20 +2823,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 <script>
 (function(){
-  var GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeDPx0ghe4Kn49hrm58mXAK8gUo_u9ienov3yjK0STcVHPLww/formResponse';
-
-  function submitNewsletter(nome, email){
-    var body = new URLSearchParams();
-    body.append('entry.1277141619', nome);
-    body.append('entry.727345929', email);
-    fetch(GOOGLE_FORM_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-      body: body.toString()
-    }).catch(function(){});
-  }
-
   var footerForm = document.getElementById('newsletterForm');
   var footerSuccess = document.getElementById('newsletterSuccess');
   var newsletterCoupon = document.getElementById('newsletterCoupon');
@@ -2849,9 +2838,12 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   if(footerForm){
     footerForm.addEventListener('submit', function(e){
       e.preventDefault();
-      submitNewsletter(document.getElementById('newsletterNome').value, document.getElementById('newsletterEmail').value);
-      footerForm.style.display = 'none';
-      if(footerSuccess) footerSuccess.classList.add('show');
+      var nb = footerForm.querySelector('button[type=submit]'); if(nb) nb.disabled = true;
+      soulCadastro('newsletter', {nome: document.getElementById('newsletterNome').value, email: document.getElementById('newsletterEmail').value}).then(function(r){
+        if(nb) nb.disabled = false;
+        if(r.ok){ footerForm.style.display = 'none'; if(footerSuccess) footerSuccess.classList.add('show'); }
+        else { alert(r.erro); }
+      });
     });
   }
 
@@ -2875,96 +2867,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 })();
 </script>
 
-<script>
-(function(){
-  var WAITLIST_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSepdhDxOD4idFK-hhr3MW1d41aY7YFCdXKgJGltp-8ofM254g/formResponse';
 
-  function submitWaitlist(extra){
-    var body = new URLSearchParams();
-    body.append('entry.1753345178', document.getElementById('waitlistNome').value);
-    body.append('entry.1711305997', document.getElementById('waitlistEmail').value);
-    body.append('entry.398197312', document.getElementById('waitlistWhats').value);
-    if(extra){
-      body.append('entry.882802161', document.getElementById('waitlistQ1').value);
-      body.append('entry.402148569', document.getElementById('waitlistQ2').value);
-      var q3 = document.querySelector('input[name="q3"]:checked');
-      if(q3){
-        body.append('entry.1099729154', q3.value);
-        if(q3.value === '__other_option__'){
-          body.append('entry.1099729154.other_option_response', document.getElementById('waitlistQ3Other').value);
-        }
-      }
-    }
-    fetch(WAITLIST_FORM_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-      body: body.toString()
-    }).catch(function(){});
-  }
-
-  var waitlistOpenBtn = document.getElementById('waitlistOpenBtn');
-  var waitlistForm = document.getElementById('waitlistForm');
-  var waitlistStep2 = document.getElementById('waitlistStep2');
-  var waitlistFormExtra = document.getElementById('waitlistFormExtra');
-  var waitlistSkipBtn = document.getElementById('waitlistSkipBtn');
-  var waitlistMoreBtn = document.getElementById('waitlistMoreBtn');
-  var waitlistQ3Other = document.getElementById('waitlistQ3Other');
-  var waitlistQ3OtherRadio = document.getElementById('waitlistQ3OtherRadio');
-  var waitlistSuccess = document.getElementById('waitlistSuccess');
-
-  function showSuccess(){
-    if(waitlistOpenBtn) waitlistOpenBtn.style.display = 'none';
-    if(waitlistForm) waitlistForm.style.display = 'none';
-    if(waitlistStep2) waitlistStep2.classList.remove('show');
-    if(waitlistFormExtra) waitlistFormExtra.style.display = 'none';
-    if(waitlistSuccess) waitlistSuccess.classList.add('show');
-  }
-
-  if(waitlistOpenBtn){
-    waitlistOpenBtn.addEventListener('click', function(){
-      waitlistOpenBtn.style.display = 'none';
-      if(waitlistForm) waitlistForm.style.display = 'flex';
-    });
-  }
-
-  if(waitlistForm){
-    waitlistForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      waitlistForm.style.display = 'none';
-      if(waitlistStep2) waitlistStep2.classList.add('show');
-    });
-  }
-
-  if(waitlistSkipBtn){
-    waitlistSkipBtn.addEventListener('click', function(){
-      submitWaitlist(false);
-      showSuccess();
-    });
-  }
-
-  if(waitlistMoreBtn){
-    waitlistMoreBtn.addEventListener('click', function(){
-      if(waitlistStep2) waitlistStep2.classList.remove('show');
-      if(waitlistFormExtra) waitlistFormExtra.style.display = 'flex';
-    });
-  }
-
-  if(waitlistQ3Other){
-    waitlistQ3Other.addEventListener('input', function(){
-      if(waitlistQ3OtherRadio) waitlistQ3OtherRadio.checked = true;
-    });
-  }
-
-  if(waitlistFormExtra){
-    waitlistFormExtra.addEventListener('submit', function(e){
-      e.preventDefault();
-      submitWaitlist(true);
-      showSuccess();
-    });
-  }
-})();
-</script>
 
 <script>
 (function(){
@@ -3360,8 +3263,9 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 </script>
 <script src="../assets/protege.js?v=3"></script>
 <script src="../assets/api.js?v=2"></script>
+<script src="../assets/cadastro.js?v=1"></script>
 <script src="../assets/comentarios.js?v=1"></script>
-<script src="../assets/medir.js?v=1"></script>
+<script src="../assets/medir.js?v=2"></script>
 <script src="../assets/gravar.js?v=1" defer></script>
 </body>
 </html>

@@ -81,6 +81,12 @@ async function buscaClarity(env) {
   });
   if (!r.ok) return { ok: false, erro: 'Clarity respondeu ' + r.status + (r.status === 429 ? ' (limite diário de consultas)' : '') };
   const dados = await r.json();
+  try {
+    const pa = (dados.find((x) => x.metricName === 'Country') || {}).information || [];
+    const totp = pa.reduce((a, x) => a + (Number(x.sessionsCount) || 0), 0);
+    const es = pa.filter((x) => x.name === 'Spain').reduce((a, x) => a + (Number(x.sessionsCount) || 0), 0);
+    if (totp && es / totp > 0.5) return { ok: false, erro: 'Os dados do Clarity são quase todos da Espanha (testes técnicos) e foram ignorados.' };
+  } catch (e) {}
   const dia = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
   await env.DB.prepare('INSERT INTO clarity (dia, json, criado) VALUES (?,?,?) ON CONFLICT(dia) DO UPDATE SET json=excluded.json, criado=excluded.criado').bind(dia, JSON.stringify(dados), Date.now()).run();
   return { ok: true, dia };
@@ -138,6 +144,18 @@ async function buscaGa(env) {
   await env.DB.prepare('INSERT INTO ga (id, json, criado) VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET json=excluded.json, criado=excluded.criado').bind(JSON.stringify(dados), Date.now()).run();
   return { ok: true };
 }
+
+/* ---------- cadastros (lista de espera, newsletter, marcas) ---------- */
+let tabCad = false;
+async function tabelasCad(env) {
+  if (tabCad) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS cadastros (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, tipo TEXT NOT NULL, nome TEXT, email TEXT, whats TEXT, extra TEXT, origem TEXT, utm TEXT, disp TEXT, pais TEXT, cidade TEXT, caminho TEXT)"),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_cad ON cadastros(tipo, ts)'),
+  ]);
+  tabCad = true;
+}
+const TIPOS_CAD = ['espera', 'newsletter', 'marca'];
 
 /* ---------- gravacoes de sessao (replay) ---------- */
 let tabGrav = false;
@@ -215,12 +233,13 @@ export default {
         const chave = 'e:' + (await sha(ipDe(req)));
         if (!(await limite(env, chave, 400, 3600000))) return json(req, { ok: true });
         const pais = (req.cf && req.cf.country) || '';
+        if (pais === 'ES') return json(req, { ok: true }); // testes tecnicos, nao contam
         const cidade = (req.cf && req.cf.city) || '';
         const disp = limpa(b.d, 10);
         const ref = limpa(b.ref, 80);
         const stmts = itens
           .map((e) => ({ tipo: limpa(e.t, 10), rotulo: limpa(e.r, 60), caminho: limpa(e.c, 80), dur: Math.min(Math.max(parseInt(e.d, 10) || 0, 0), 1800000) }))
-          .filter((e) => ['pv', 'secao', 'clique', 'tempo'].includes(e.tipo))
+          .filter((e) => ['pv', 'secao', 'clique', 'tempo', 'form'].includes(e.tipo))
           .map((e) => env.DB.prepare('INSERT INTO eventos (ts, sid, tipo, rotulo, caminho, ref, disp, pais, cidade, dur) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(Date.now(), sid, e.tipo, e.rotulo, e.caminho, ref, disp, pais, cidade, e.dur));
         if (stmts.length) await env.DB.batch(stmts);
         return json(req, { ok: true });
@@ -233,6 +252,7 @@ export default {
         if (!/^[a-z0-9]{8,40}$/.test(gid) || !(seq >= 0 && seq < 200)) return json(req, { ok: true });
         const buf = await req.arrayBuffer();
         if (!buf.byteLength || buf.byteLength > 900000) return json(req, { ok: true });
+        if (req.cf && req.cf.country === 'ES') return json(req, { ok: true });
         await tabelasGrav(env);
         const ex = await env.DB.prepare('SELECT bytes, partes FROM gravacoes WHERE gid=?').bind(gid).first();
         const n = (v, max) => Math.min(Math.max(parseInt(v, 10) || 0, 0), max);
@@ -250,6 +270,36 @@ export default {
           env.DB.prepare('UPDATE gravacoes SET fim=?, dur=MAX(dur,?), rage=MAX(rage,?), morto=MAX(morto,?), scroll=MAX(scroll,?), bytes=bytes+?, partes=partes+1 WHERE gid=?')
             .bind(agora, n(q.get('du'), 1800000), n(q.get('rc'), 999), n(q.get('dc'), 999), n(q.get('sc'), 100), buf.byteLength, gid),
         ]);
+        return json(req, { ok: true });
+      }
+
+      if (p === '/api/cadastro' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (b.site) return json(req, { ok: true }); // isca anti-robo
+        const tipo = limpa(b.tipo, 12);
+        if (!TIPOS_CAD.includes(tipo)) return json(req, { erro: 'Pedido inválido.' }, 400);
+        const nome = limpa(b.nome, 80);
+        const email = limpa(b.email, 120).toLowerCase();
+        const whats = limpa(b.whats, 25);
+        if (nome.length < 2) return json(req, { erro: 'Digite seu nome.' }, 400);
+        if (!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(email)) return json(req, { erro: 'Confira o e-mail.', campo: 'email' }, 400);
+        if (whats && whats.replace(/[^0-9]/g, '').length < 10) return json(req, { erro: 'Confira o WhatsApp (com DDD).', campo: 'whats' }, 400);
+        if (!(await limite(env, 'w:' + (await sha(ipDe(req))), 8, 3600000))) return json(req, { erro: 'Muitos envios. Tente de novo mais tarde.' }, 429);
+        await tabelasCad(env);
+        const u = b.utm || {};
+        const origem = limpa(u.s || b.ref, 60).toLowerCase();
+        const utm = [limpa(u.s, 40), limpa(u.m, 40), limpa(u.c, 60), limpa(u.t, 60)].join('|');
+        const extra = b.extra && typeof b.extra === 'object' ? JSON.stringify({ marca: limpa(b.extra.marca, 80), cnpj: limpa(b.extra.cnpj, 30), cota: limpa(b.extra.cota, 40) }) : '';
+        const disp = limpa(b.d, 10), caminho = limpa(b.c, 80);
+        const pais = (req.cf && req.cf.country) || '', cidade = (req.cf && req.cf.city) || '';
+        if (tipo !== 'marca') {
+          const ex = await env.DB.prepare('SELECT id FROM cadastros WHERE tipo=? AND email=?').bind(tipo, email).first();
+          if (ex) {
+            await env.DB.prepare('UPDATE cadastros SET nome=?, whats=CASE WHEN ?<>\'\' THEN ? ELSE whats END WHERE id=?').bind(nome, whats, whats, ex.id).run();
+            return json(req, { ok: true, repetido: true });
+          }
+        }
+        await env.DB.prepare('INSERT INTO cadastros (ts, tipo, nome, email, whats, extra, origem, utm, disp, pais, cidade, caminho) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(Date.now(), tipo, nome, email, whats, extra, origem, utm, disp, pais, cidade, caminho).run();
         return json(req, { ok: true });
       }
 
@@ -308,6 +358,61 @@ export default {
           await env.DB.prepare('CREATE TABLE IF NOT EXISTS clarity (dia TEXT PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL)').run();
           const r = await buscaClarity(env);
           return json(req, r, r.ok ? 200 : 502);
+        }
+
+        if (p === '/admin/api/cadastros' && req.method === 'GET') {
+          await tabelasCad(env);
+          const tp = TIPOS_CAD.includes(url.searchParams.get('t')) ? url.searchParams.get('t') : 'espera';
+          const r = await env.DB.prepare('SELECT id, ts, tipo, nome, email, whats, extra, origem, utm, disp, cidade FROM cadastros WHERE tipo=? ORDER BY ts DESC LIMIT 2000').bind(tp).all();
+          const c = await env.DB.prepare("SELECT tipo, COUNT(*) n, SUM(CASE WHEN ts>? THEN 1 ELSE 0 END) hoje, SUM(CASE WHEN ts>? THEN 1 ELSE 0 END) sete FROM cadastros GROUP BY tipo").bind(Date.now() - DIA, Date.now() - 7 * DIA).all();
+          return json(req, { itens: r.results || [], contagem: c.results || [] });
+        }
+        const mc = p.match(/^\/admin\/api\/cadastros\/(\d+)$/);
+        if (mc && req.method === 'POST') {
+          await tabelasCad(env);
+          await env.DB.prepare('DELETE FROM cadastros WHERE id=?').bind(Number(mc[1])).run();
+          return json(req, { ok: true });
+        }
+
+        if (p === '/admin/api/painel' && req.method === 'GET') {
+          await tabelasCad(env);
+          const d = [1, 7, 30, 90].includes(Number(url.searchParams.get('d'))) ? Number(url.searchParams.get('d')) : 7;
+          const dispF = ['celular', 'desktop'].includes(url.searchParams.get('disp')) ? url.searchParams.get('disp') : '';
+          const fim = Date.now(), ini = fim - d * DIA, ant = ini - d * DIA;
+          const wd = dispF ? ' AND disp=?' : '';
+          const q1 = (sql, a, b) => env.DB.prepare(sql).bind(a, b, ...(dispF ? [dispF] : [])).first().then((r) => (r && r.n) || 0);
+          const PART = " AND caminho NOT LIKE '/patrocinio%'";
+          const periodo = async (a, b) => {
+            const [vis, ing, cli, ini2, env2, err, cad, pat, wapat, prop, cadm] = await Promise.all([
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='pv' AND ts>=? AND ts<?" + PART + wd, a, b),
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='secao' AND rotulo='ingressos' AND ts>=? AND ts<?" + PART + wd, a, b),
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='clique' AND rotulo='lista de espera' AND ts>=? AND ts<?" + PART + wd, a, b),
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='form' AND rotulo='lista_inicio' AND ts>=? AND ts<?" + PART + wd, a, b),
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='form' AND rotulo='lista_envio' AND ts>=? AND ts<?" + PART + wd, a, b),
+              q1("SELECT COUNT(*) n FROM eventos WHERE tipo='form' AND rotulo='lista_erro' AND ts>=? AND ts<?" + PART + wd, a, b),
+              q1("SELECT COUNT(*) n FROM cadastros WHERE tipo='espera' AND ts>=? AND ts<?" + wd, a, b),
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='pv' AND caminho LIKE '/patrocinio%' AND ts>=? AND ts<?" + wd, a, b),
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='clique' AND rotulo='whatsapp comercial' AND ts>=? AND ts<?" + wd, a, b),
+              q1("SELECT COUNT(DISTINCT sid) n FROM eventos WHERE tipo='form' AND rotulo='proposta_envio' AND ts>=? AND ts<?" + wd, a, b),
+              q1("SELECT COUNT(*) n FROM cadastros WHERE tipo='marca' AND ts>=? AND ts<?" + wd, a, b),
+            ]);
+            return { visitantes: vis, viram: ing, cliques: cli, comecaram: ini2, concluiram: env2, erros: err, cadastros: cad, patVisitas: pat, patWhats: wapat, patPropostas: prop, patCadastros: cadm };
+          };
+          const [atual, anterior] = await Promise.all([periodo(ini, fim), periodo(ant, ini)]);
+          const bind = (sql) => env.DB.prepare(sql).bind(ini, fim, ...(dispF ? [dispF] : [])).all().then((r) => r.results || []);
+          const [porDia, visOrig, cadOrig, patOrig, tot, sinais] = await Promise.all([
+            bind("SELECT strftime('%Y-%m-%d', ts/1000, 'unixepoch', '-3 hours') dia, COUNT(*) n FROM cadastros WHERE tipo='espera' AND ts>=? AND ts<?" + wd + ' GROUP BY dia ORDER BY dia'),
+            bind("SELECT CASE WHEN ref='' OR ref IS NULL THEN 'direto' ELSE ref END r, COUNT(DISTINCT sid) n FROM eventos WHERE tipo='pv' AND ts>=? AND ts<?" + PART + wd + ' GROUP BY r'),
+            bind("SELECT CASE WHEN origem='' OR origem IS NULL THEN 'direto' ELSE origem END r, COUNT(*) n FROM cadastros WHERE tipo='espera' AND ts>=? AND ts<?" + wd + ' GROUP BY r'),
+            bind("SELECT CASE WHEN ref='' OR ref IS NULL THEN 'direto' ELSE ref END r, COUNT(DISTINCT sid) n FROM eventos WHERE tipo='pv' AND caminho LIKE '/patrocinio%' AND ts>=? AND ts<?" + wd + ' GROUP BY r ORDER BY n DESC LIMIT 8'),
+            env.DB.prepare('SELECT tipo, COUNT(*) n FROM cadastros GROUP BY tipo').all().then((r) => r.results || []),
+            bind("SELECT rotulo, COUNT(*) n FROM eventos WHERE tipo='form' AND rotulo='lista_erro' AND ts>=? AND ts<?" + wd + ' GROUP BY rotulo'),
+          ]);
+          const mp = {};
+          visOrig.forEach((x) => (mp[x.r] = { origem: x.r, visitantes: x.n, cadastros: 0 }));
+          cadOrig.forEach((x) => { (mp[x.r] = mp[x.r] || { origem: x.r, visitantes: 0, cadastros: 0 }).cadastros = x.n; });
+          const origens = Object.values(mp).sort((a, b) => b.cadastros - a.cadastros || b.visitantes - a.visitantes).slice(0, 12);
+          return json(req, { d, disp: dispF, atual, anterior, porDia, origens, patOrig, totais: tot, sinais });
         }
 
         if (p === '/admin/api/ga' && req.method === 'GET') {
@@ -443,6 +548,33 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 #t-bal .cl-row .b i{display:block;height:100%;background:#0078d4}
 #t-bal .cl-row b{text-align:right;font-weight:600}
 #t-bal .cl-vazio{padding:14px;background:#fff;border:1px solid #e1dfdd;border-radius:4px;color:#605e5c}
+#t-pai,#t-cad,#t-utm{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#323130}#t-pai .cl-top h1,#t-cad .cl-top h1,#t-utm .cl-top h1{font-size:20px;font-weight:600;margin:0 0 6px;color:#201f1e}#t-pai .cl-sub,#t-cad .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 14px}#t-pai h3{font-size:14px;margin:22px 0 10px}#t-pai th,#t-cad th{text-align:left;font-size:12px;color:#605e5c}#t-pai td{padding:6px 4px;border-top:1px solid #f3f2f1}
+.pfil{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}.pfil select,.pfil input{font:inherit;padding:8px;border:1px solid #d9c4bd;border-radius:8px}.pfil label{font-size:12.5px;color:#605e5c}
+.var{display:block;font-size:12px;margin-top:4px;color:#605e5c}.var.up{color:#107c10}.var.down{color:#a4262c}
+#t-pai .cl-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+#t-pai .cl-top h1{font-size:20px;font-weight:600;margin:0;flex:1;color:#201f1e}
+#t-pai .cl-btn{border:1px solid #8a8886;background:#fff;color:#323130;border-radius:2px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+#t-pai .cl-btn.pri{background:#0078d4;border-color:#0078d4;color:#fff;font-weight:600}
+#t-pai .cl-btn:hover{filter:brightness(.95)}
+#t-pai .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 16px}
+#t-pai .cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#t-pai .cl-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
+#t-pai .cl-card{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#t-pai .cl-card .l{font-size:13px;color:#605e5c;margin-bottom:6px}
+#t-pai .cl-card .v{font-size:30px;font-weight:600;color:#201f1e;line-height:1.1}
+#t-pai .cl-card .s{font-size:12px;color:#605e5c;margin-top:4px}
+#t-pai .cl-ins .v{color:#0078d4}
+#t-pai .cl-trilho{height:6px;background:#edebe9;border-radius:3px;margin-top:10px;overflow:hidden}
+#t-pai .cl-trilho i{display:block;height:100%;background:#0078d4}
+#t-pai .cl-card h4{font-size:14px;font-weight:600;margin:0 0 10px;color:#201f1e}
+#t-pai .cl-row{display:grid;grid-template-columns:minmax(0,1fr) 38% 38px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px;border-top:1px solid #f3f2f1}
+#t-pai .cl-row:first-of-type{border-top:0}
+#t-pai .cl-row span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-pai .cl-row .b{height:8px;background:#edebe9;border-radius:2px;overflow:hidden}
+#t-pai .cl-row .b i{display:block;height:100%;background:#0078d4}
+#t-pai .cl-row b{text-align:right;font-weight:600}
+#t-pai .cl-vazio{padding:14px;background:#fff;border:1px solid #e1dfdd;border-radius:4px;color:#605e5c}
+#t-cad .cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}#t-cad .cl-card,#t-utm .cl-card{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:14px 16px}#t-cad .cl-card .v{font-size:30px;font-weight:600}#t-cad .cl-btn,#t-pai .cl-btn{border:1px solid #8a8886;background:#fff;color:#323130;border-radius:2px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}#t-cad .cl-btn.pri{background:#0078d4;border-color:#0078d4;color:#fff}
 #t-dic,#t-gra{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#323130}
 #t-dic .cl-top,#t-gra .cl-top{display:flex;margin-bottom:6px}#t-dic h1,#t-gra h1{font-size:20px;font-weight:600;margin:0;color:#201f1e}
 #t-dic .cl-sub,#t-gra .cl-sub{font-size:12.5px;color:#605e5c;margin:0 0 16px}
@@ -457,8 +589,8 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 <div id="app" hidden>
 <header><h1>Admin · Soul Experience</h1><span id="agora" style="font-size:13px"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs"><button data-t="com" class="on">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button></div>
-<section id="t-com"></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section>
+<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="cad">Cadastros</button><button data-t="utm">Links (UTM)</button><button data-t="com">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button></div>
+<section id="t-pai"></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-com" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -468,7 +600,9 @@ function mostraLogin(){$('#app').hidden=true;$('#login').hidden=false;}
 $('#entrar').onclick=async()=>{const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});const j=await r.json();if(j.ok){location.reload();}else $('#erro').textContent=j.erro||'Erro';};
 $('#senha').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click();};
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#t-com').hidden=b.dataset.t!=='com';$('#t-acc').hidden=b.dataset.t!=='acc';$('#t-cla').hidden=b.dataset.t!=='cla';$('#t-dic').hidden=b.dataset.t!=='dic';$('#t-gra').hidden=b.dataset.t!=='gra';$('#t-bal').hidden=b.dataset.t!=='bal';if(b.dataset.t==='acc')acessos();else if(b.dataset.t==='cla')clarity();else if(b.dataset.t==='dic')dicas();else if(b.dataset.t==='gra')gravacoes();else if(b.dataset.t==='bal')balanco();else comentarios();});
+const ABAS=['pai','cad','utm','com','acc','cla','dic','gra','bal'];
+const ABRE={pai:()=>painel(),cad:()=>cadastros(),utm:()=>utmPage(),com:()=>comentarios(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco()};
+document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);if(e)e.hidden=b.dataset.t!==k;});ABRE[b.dataset.t]();});
 let filtro='pendente';
 async function comentarios(){
   const j=await api('/admin/api/comentarios?s='+filtro);
@@ -694,5 +828,82 @@ async function balanco(){
   if(!$('#t-bal').innerHTML.includes('gaAtu'))$('#t-bal').innerHTML=h;
   $('#gaAtu').onclick=async()=>{if(!ga.configurado){$('#gaMsg').textContent='Atualização automática não ligada: peça ao Claude para atualizar os números do Analytics.';return;}$('#gaMsg').textContent='Buscando...';try{const r=await fetch('/admin/api/ga/atualizar',{method:'POST',credentials:'same-origin'});const x=await r.json();if(x.ok)balanco();else $('#gaMsg').textContent=x.erro||'Erro';}catch(e){$('#gaMsg').textContent='Erro';}};
 }
-(async()=>{try{await api('/admin/api/comentarios?s=pendente');$('#app').hidden=false;comentarios();}catch(e){mostraLogin();}})();
+/* ---------- Painel de decisao ---------- */
+let pDias=7,pDisp='';
+function varp(a,b){if(!b)return a?'<small class="var">novo (antes: 0)</small>':'<small class="var">sem comparação</small>';const v=Math.round((a-b)/b*100);return '<small class="var '+(v>=0?'up':'down')+'">'+(v>=0?'▲ ':'▼ ')+Math.abs(v)+'% (antes: '+b+')</small>';}
+function kp(v,l,cmp){return '<div class="cl-card"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div>'+(cmp||'')+'</div>';}
+function taxa(a,b){return b?Math.round(a/b*1000)/10:0;}
+function fx(n){return String(n).replace('.',',');}
+async function painel(){
+  const j=await api('/admin/api/painel?d='+pDias+'&disp='+pDisp);
+  const a=j.atual,b=j.anterior;
+  const tot={};(j.totais||[]).forEach(x=>tot[x.tipo]=x.n);
+  const dd={1:'Hoje (24 h)',7:'Últimos 7 dias',30:'Últimos 30 dias',90:'Últimos 90 dias'};
+  let h='<div class="cl-top"><h1>Painel de decisões</h1></div><p class="cl-sub">Quantas pessoas chegam, quantas querem ir e onde desistem. Cada número vem com o período anterior ao lado.</p>';
+  h+='<div class="pfil"><select id="pD">'+[1,7,30,90].map(d=>'<option value="'+d+'"'+(d===pDias?' selected':'')+'>'+dd[d]+'</option>').join('')+'</select><select id="pP"><option value="">Todos os aparelhos</option><option value="celular"'+(pDisp==='celular'?' selected':'')+'>Só celular</option><option value="desktop"'+(pDisp==='desktop'?' selected':'')+'>Só computador</option></select></div>';
+  // alertas
+  const al=[];
+  const t1=taxa(a.concluiram||a.cadastros,a.visitantes),t0=taxa(b.concluiram||b.cadastros,b.visitantes);
+  if(a.visitantes>=30&&b.visitantes>=30&&t1<t0*0.6)al.push(['alto','A conversão da lista de espera caiu: de '+fx(t0)+'% para '+fx(t1)+'% dos visitantes. Confira o formulário e o topo da página.']);
+  if(a.visitantes>=30&&b.visitantes>0&&a.visitantes>=b.visitantes*2)al.push(['medio','Pico de visitas: '+a.visitantes+' contra '+b.visitantes+' no período anterior. Confira se o botão e o formulário funcionam.']);
+  if(a.erros>=3)al.push(['alto',a.erros+' tentativas de cadastro com erro no formulário. Teste o envio no celular.']);
+  al.push(['info','As suas visitas e as da Espanha (testes) não entram. O aparelho precisa ter aberto o site uma vez com ?semmedir. O filtro de rede interna do Analytics ainda não está ativo.']);
+  h+=al.map(x=>'<div class="dica '+(x[0]==='alto'?'alto':x[0]==='medio'?'medio':'baixo')+'"><p>'+esc(x[1])+'</p></div>').join('');
+  // bloco 1
+  h+='<h3>Resultado</h3><div class="cl-grid">'+kp(a.cadastros,'Entraram na lista de espera',varp(a.cadastros,b.cadastros))+kp(tot.espera||0,'Total na lista de espera (desde o início)')+kp(a.visitantes?fx(taxa(a.cadastros,a.visitantes))+'%':'-','Visitantes que entram na lista')+kp(a.visitantes,'Visitantes',varp(a.visitantes,b.visitantes))+'</div>';
+  h+='<p class="cl-sub" style="margin-top:8px">Ingressos vendidos, receita e vagas restantes aparecem aqui quando as vendas abrirem (as vendas ainda não abriram, por isso não mostramos “0 ingressos”).</p>';
+  const pd=j.porDia||[];
+  if(pd.length){const mx=Math.max(...pd.map(x=>x.n))||1;h+='<div class="cl-card" style="margin-top:12px"><h4>Cadastros por dia</h4>'+pd.map(x=>'<div class="cl-row"><span class="n">'+x.dia.slice(8)+'/'+x.dia.slice(5,7)+'</span><div class="b"><i style="width:'+Math.round(x.n/mx*100)+'%"></i></div><b>'+x.n+'</b></div>').join('')+'</div>';}
+  // bloco 2 funil
+  const et=[['Visitaram o site',a.visitantes,b.visitantes],['Viram a parte da lista de espera',a.viram,b.viram],['Começaram a preencher',a.comecaram,b.comecaram],['Concluíram o cadastro',a.concluiram,b.concluiram]];
+  h+='<h3>Funil: onde desistem</h3><div class="cl-card"><table style="width:100%;font-size:13.5px"><tr><th>Etapa</th><th>Pessoas</th><th>% da etapa anterior</th><th>Perdidas</th><th>Período anterior</th></tr>'+et.map((e,i)=>{const p=i?et[i-1][1]:0;return '<tr><td>'+esc(e[0])+'</td><td><b>'+e[1]+'</b></td><td>'+(i?fx(taxa(e[1],p))+'%':'-')+'</td><td>'+(i?(p-e[1]>0?'−'+(p-e[1])+' ('+fx(taxa(p-e[1],p))+'%)':'0'):'-')+'</td><td>'+e[2]+'</td></tr>';}).join('')+'</table><p class="cl-sub" style="margin:8px 0 0">Também clicaram em “Entrar na lista de espera”: '+a.cliques+' pessoas. Cadastros salvos de fato: '+a.cadastros+'. Com poucas visitas, leia o número absoluto antes da porcentagem.</p></div>';
+  // bloco 3 origem
+  h+='<h3>De onde vem quem entra na lista</h3><div class="cl-card"><table style="width:100%;font-size:13.5px"><tr><th>Origem</th><th>Visitantes</th><th>Cadastros</th><th>Taxa</th></tr>'+((j.origens||[]).length?j.origens.map(o=>'<tr><td>'+esc(o.origem)+'</td><td>'+o.visitantes+'</td><td><b>'+o.cadastros+'</b></td><td>'+(o.visitantes?fx(taxa(o.cadastros,o.visitantes))+'%':'-')+'</td></tr>').join(''):'<tr><td colspan="4">Ainda sem dados.</td></tr>')+'</table><p class="cl-sub" style="margin:8px 0 0">Ordenado por cadastros. “direto” = link sem rastreio: use a aba Links (UTM) para criar links rastreados.</p></div>';
+  // bloco 4 clarity
+  const cl=await api('/admin/api/clarity');const u=cl.itens&&cl.itens[0];
+  h+='<h3>Comportamento e fricção (Clarity)</h3><p class="cl-sub">Abra o Clarity para ver mapa de cliques, até onde rolam e gravações com problema, filtrando pela página inicial do site.</p><div class="pfil"><a class="cl-btn" target="_blank" rel="noopener" href="https://clarity.microsoft.com">Ver mapa de cliques</a><a class="cl-btn" target="_blank" rel="noopener" href="https://clarity.microsoft.com">Ver até onde rolam</a><a class="cl-btn" target="_blank" rel="noopener" href="https://clarity.microsoft.com">Ver gravações com fricção</a><button class="cl-btn" id="pGr">Gravações do painel</button></div>';
+  h+=u?problemasCla(u.dados):'<div class="cl-vazio">Sem dados do Clarity ainda (os dados de teste foram ignorados).</div>';
+  // bloco 5 patrocinio
+  h+='<h3>Patrocínio (marcas, separado dos participantes)</h3><div class="cl-grid">'+kp(a.patVisitas,'Visitas à página de patrocínio',varp(a.patVisitas,b.patVisitas))+kp(a.patPropostas,'Pedidos de proposta enviados',varp(a.patPropostas,b.patPropostas))+kp(a.patWhats,'Cliques no WhatsApp comercial',varp(a.patWhats,b.patWhats))+kp(tot.marca||0,'Marcas cadastradas (desde o início)')+'</div>';
+  if((j.patOrig||[]).length)h+='<div class="cl-card" style="margin-top:12px"><h4>Origem das visitas de marcas</h4>'+j.patOrig.map(x=>'<div class="cl-row"><span class="n">'+esc(x.r)+'</span><div class="b"><i style="width:'+Math.round(x.n/j.patOrig[0].n*100)+'%"></i></div><b>'+x.n+'</b></div>').join('')+'</div>';
+  $('#t-pai').innerHTML=h;
+  $('#pD').onchange=e=>{pDias=Number(e.target.value);painel();};$('#pP').onchange=e=>{pDisp=e.target.value;painel();};
+  $('#pGr').onclick=()=>document.querySelector('.tabs button[data-t="gra"]').click();
+}
+/* ---------- Cadastros ---------- */
+let cadTipo='espera',cadBusca='';
+function csvEsc(x){x=String(x==null?'':x);return '"'+x.split('"').join('""')+'"';}
+async function cadastros(){
+  const j=await api('/admin/api/cadastros?t='+cadTipo);
+  const c={};(j.contagem||[]).forEach(x=>c[x.tipo]=x);
+  const nomes={espera:'Lista de espera',newsletter:'Newsletter',marca:'Marcas (patrocínio)'};
+  let h='<div class="cl-top"><h1>Cadastros</h1></div><p class="cl-sub">Os cadastros feitos no site chegam aqui. Dados pessoais: não compartilhe esta tela.</p>';
+  h+='<div class="tabs" id="cdT">'+Object.keys(nomes).map(k=>'<button data-t="'+k+'" class="'+(k===cadTipo?'on':'')+'">'+nomes[k]+' ('+((c[k]&&c[k].n)||0)+')</button>').join('')+'</div>';
+  const cc=c[cadTipo]||{n:0,hoje:0,sete:0};
+  h+='<div class="cl-grid">'+kp(cc.n,'Total')+kp(cc.hoje||0,'Nas últimas 24 h')+kp(cc.sete||0,'Nos últimos 7 dias')+'</div>';
+  const itens=j.itens.filter(x=>!cadBusca||(x.nome+' '+x.email+' '+x.whats).toLowerCase().includes(cadBusca.toLowerCase()));
+  h+='<div class="pfil" style="margin-top:12px"><input id="cdB" placeholder="Buscar por nome, e-mail ou WhatsApp" value="'+esc(cadBusca)+'" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px;min-width:260px"><button class="cl-btn" id="cdE">Copiar e-mails</button><button class="cl-btn pri" id="cdC">Baixar planilha (CSV)</button></div>';
+  if(!itens.length)h+='<div class="vazio">Nenhum cadastro aqui ainda.</div>';
+  else h+='<div class="card" style="padding:0;overflow:auto"><table class="gr-t"><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th>'+(cadTipo==='marca'?'<th>Marca / cota</th>':'')+'<th>Origem</th><th>Aparelho</th><th></th></tr>'+itens.map(x=>{let ex={};try{ex=x.extra?JSON.parse(x.extra):{};}catch(e){}return '<tr><td>'+esc(new Date(x.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+esc(x.nome)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.whats)+'</td>'+(cadTipo==='marca'?'<td>'+esc((ex.marca||'')+' · '+(ex.cota||''))+'</td>':'')+'<td>'+esc(x.origem||'direto')+'</td><td>'+esc(x.disp)+'</td><td><button class="btn ruim" data-id="'+x.id+'" style="padding:5px 10px">Apagar</button></td></tr>';}).join('')+'</table></div>';
+  $('#t-cad').innerHTML=h;
+  $('#cdT').querySelectorAll('button').forEach(b=>b.onclick=()=>{cadTipo=b.dataset.t;cadBusca='';cadastros();});
+  $('#cdB').onchange=e=>{cadBusca=e.target.value;cadastros();};
+  $('#cdE').onclick=async()=>{try{await navigator.clipboard.writeText(itens.map(x=>x.email).join(', '));$('#cdE').textContent='Copiado!';}catch(e){$('#cdE').textContent='Não consegui copiar';}};
+  $('#cdC').onclick=()=>{const nl=String.fromCharCode(13,10);const lin=[['Data','Nome','E-mail','WhatsApp','Origem','UTM','Aparelho','Cidade','Detalhes'].map(csvEsc).join(';')].concat(itens.map(x=>[new Date(x.ts).toLocaleString('pt-BR'),x.nome,x.email,x.whats,x.origem,x.utm,x.disp,x.cidade,x.extra].map(csvEsc).join(';')));const bl=new Blob([String.fromCharCode(65279)+lin.join(nl)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='cadastros-'+cadTipo+'.csv';a.click();};
+  $('#t-cad').querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar este cadastro de vez?'))return;await api('/admin/api/cadastros/'+b.dataset.id,{method:'POST'});cadastros();});
+}
+/* ---------- Links com UTM ---------- */
+const PRESETS_UTM={bio:['instagram','bio','Link da bio do Instagram'],stories:['instagram','stories','Stories do Instagram'],feed:['instagram','post','Post do feed do Instagram'],whatsapp:['whatsapp','mensagem','Mensagem de WhatsApp'],parceiro:['','parceiro','Parceiro ou patrocinador'],anuncio:['instagram','cpc','Anúncio pago'],email:['email','newsletter','E-mail']};
+function slug(t){const n=String(t||'').normalize('NFD');let o='';for(const ch of n){const c=ch.charCodeAt(0);if(c>=768&&c<=879)continue;o+=ch;}o=o.toLowerCase();let r='',ult='';for(const ch of o){const ok=(ch>='a'&&ch<='z')||(ch>='0'&&ch<='9');const x=ok?ch:'-';if(x==='-'&&ult==='-')continue;r+=x;ult=x;}return r.split('-').filter(Boolean).join('-');}
+function utmPage(){
+  $('#t-utm').innerHTML='<div class="cl-top"><h1>Links com UTM</h1></div><div class="dica baixo"><p><b>O que é UTM?</b> É um “carimbo” colocado no final de um link. Quando alguém clica nele, o Analytics e este painel sabem de onde a pessoa veio (por exemplo, o link da bio ou um story). Sem o carimbo, a visita aparece como “direto” e não dá para saber o que funcionou. O link continua abrindo a mesma página.</p></div>'+
+  '<div class="card"><div class="pfil"><label>Onde vai divulgar<br><select id="uP">'+Object.keys(PRESETS_UTM).map(k=>'<option value="'+k+'">'+PRESETS_UTM[k][2]+'</option>').join('')+'</select></label><label>Página<br><select id="uD"><option value="https://soulexperience.vivasso.com.br/">Site principal</option><option value="https://soulexperience.vivasso.com.br/patrocinio/">Patrocínio</option></select></label></div>'+
+  '<div class="pfil"><label>Nome do parceiro (só se escolheu Parceiro)<br><input id="uS" placeholder="ex.: allwell" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px"></label><label>Detalhe da peça (opcional)<br><input id="uC" placeholder="ex.: story-lista-de-espera" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px"></label><label>Campanha<br><input id="uK" value="soul-clube-delas-2027-02" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px;min-width:230px"></label></div>'+
+  '<p class="cl-sub" style="margin-bottom:6px">Seu link pronto:</p><textarea id="uR" readonly rows="3" style="width:100%;padding:10px;border:1px solid #d9c4bd;border-radius:8px;font:inherit"></textarea><div class="pfil" style="margin-top:8px"><button class="cl-btn pri" id="uCp">Copiar link</button></div></div>'+
+  '<p class="cl-sub">Regras: tudo em minúsculas, sem acento, palavras separadas por hífen. Nunca coloque nome, e-mail ou telefone de pessoa no link.</p>';
+  const gera=()=>{const p=PRESETS_UTM[$('#uP').value];const src=p[0]||slug($('#uS').value)||'parceiro';const q=['utm_source='+src,'utm_medium='+p[1],'utm_campaign='+(slug($('#uK').value)||'soul-clube-delas-2027-02')];const c=slug($('#uC').value);if(c)q.push('utm_content='+c);$('#uR').value=$('#uD').value+'?'+q.join('&');};
+  ['uP','uD','uS','uC','uK'].forEach(i=>{$('#'+i).oninput=gera;$('#'+i).onchange=gera;});gera();
+  $('#uCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#uR').value);$('#uCp').textContent='Copiado!';}catch(e){$('#uR').select();}};
+}
+(async()=>{try{const pc=await api('/admin/api/comentarios?s=pendente');$('#app').hidden=false;const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';painel();}catch(e){mostraLogin();}})();
 </script></body></html>`;

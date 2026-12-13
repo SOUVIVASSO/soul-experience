@@ -1,6 +1,7 @@
 /* Medicao de acessos propria (sem cookies, sem dados pessoais): visitas, secoes vistas, cliques e tempo no site. */
 (function () {
   var API = window.SOUL_API;
+  window.soulEv = function () {};
   if (!API) return;
   try {
     if (location.search.indexOf('semmedir') > -1) localStorage.setItem('soul_semmedir', '1');
@@ -30,6 +31,7 @@
     } catch (e) {}
   }
   function ev(t, r, d) { fila.push({ t: t, r: r || '', c: caminho, d: d || 0 }); }
+  window.soulEv = function (t, r) { ev(t, r); envia(); };
 
   ev('pv');
   setTimeout(function () { envia(); }, 1500);
@@ -51,7 +53,7 @@
     var h = (a.getAttribute('href') || '').toLowerCase();
     var t = (a.textContent || '').toLowerCase();
     if (h.indexOf('sympla.com') > -1) return 'ingresso sympla';
-    if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) return 'whatsapp';
+    if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) return location.pathname.indexOf('/patrocinio') > -1 ? 'whatsapp comercial' : 'whatsapp';
     if (h.indexOf('instagram.com') > -1) return 'instagram';
     if (h.indexOf('mailto:') === 0) return 'email';
     if (h.indexOf('maps') > -1) return 'como chegar';

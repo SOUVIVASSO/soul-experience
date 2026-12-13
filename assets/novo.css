@@ -832,5 +832,24 @@ html,body{touch-action:pan-x pan-y;}
 /* protecao leve: logos e artes nao podem ser arrastados, selecionados nem salvos pelo clique direito.
    As fotos e videos do evento (galerias e visualizador) continuam liberados. */
 img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;}
-img:not(.sp-fotos img):not(.fx-lb img):not(.sp-video img){-webkit-user-select:none;user-select:none;}
+img:not(.sp-fotos img):not(.fx-lb img):not(.sp-video img):not(.leque img){-webkit-user-select:none;user-select:none;}
 img::selection{background:transparent;}
+
+/* ===== LEQUE de fotos (teste na 1ª edição, estilo RUN'T). Para voltar ao formato antigo: tirar a classe "com-leque" de .perola-gallery ===== */
+.perola-gallery.com-leque .sp-fotos-wrap{display:none;}
+.leque{position:relative;--w:clamp(120px,15vw,200px);--k:1;height:calc(var(--w)*2.8);max-width:1100px;margin:30px auto 6px;}
+.lq-card{position:absolute;left:50%;top:22px;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:9/16;border:0;padding:0;border-radius:26px;overflow:hidden;cursor:pointer;background:#3D0816;box-shadow:0 24px 50px -22px rgba(15,15,20,.55);
+  transform:translate(calc(var(--w)*var(--tx)*var(--k)),calc(var(--w)*var(--ty) - var(--up,0px))) rotate(var(--r)) scale(var(--s,1));transition:transform .35s ease,box-shadow .35s ease;z-index:var(--z);}
+.lq-card:hover,.lq-card:focus-visible{--up:16px;box-shadow:0 30px 60px -20px rgba(15,15,20,.65);z-index:20;outline:none;}
+.lq-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.lq-card[data-p="-3"]{--tx:-2.113;--ty:.585;--r:-22.5deg;--z:7;}
+.lq-card[data-p="-2"]{--tx:-1.409;--ty:.26;--r:-15deg;--z:8;}
+.lq-card[data-p="-1"]{--tx:-.704;--ty:.065;--r:-7.5deg;--z:9;}
+.lq-card[data-p="0"]{--tx:0;--ty:0;--r:0deg;--s:1.12;--z:10;}
+.lq-card[data-p="1"]{--tx:.704;--ty:.065;--r:7.5deg;--z:9;}
+.lq-card[data-p="2"]{--tx:1.409;--ty:.26;--r:15deg;--z:8;}
+.lq-card[data-p="3"]{--tx:2.113;--ty:.585;--r:22.5deg;--z:7;}
+.lq-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(rgba(61,8,22,.25),rgba(61,8,22,.65));color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;}
+.lq-play i{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;}
+.lq-play i::before{content:"";margin-left:5px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #7A1A38;}
+@media (max-width:700px){.leque{--w:24vw;--k:.72;height:calc(var(--w)*2.9);}.lq-card{border-radius:16px;}.lq-play{font-size:11px;gap:6px;}.lq-play i{width:40px;height:40px;}.lq-play i::before{border-width:7px 0 7px 11px;margin-left:3px;}}

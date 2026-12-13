@@ -1,0 +1,9 @@
+name = "soul-comentarios"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "soul-comentarios"
+database_id = "COLOQUE_O_ID_AQUI"

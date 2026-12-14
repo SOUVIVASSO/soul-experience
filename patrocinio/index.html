@@ -42,7 +42,7 @@
 <link rel="preload" href="../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/logo-soul-novo-m.webp?v=5" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="../assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="../assets/novo.css?v=172">
+<link rel="stylesheet" href="../assets/novo.css?v=173">
 <script type="text/javascript">
     /* Clarity entra 3s depois da pagina abrir, para nao competir com o carregamento */
     window.__clarityGo=function(){(function(c,l,a,r,i,t,y){
@@ -921,6 +921,27 @@
   .saimos-modal-box{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--bg-alt);border-radius:22px;padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
   .saimos-modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .saimos-modal-close:hover{border-color:var(--ink);}
+
+  .cond-cta{display:flex;justify-content:center;margin-top:26px;}
+  .cond-cta .btn{width:auto;}
+  .cond-modal{position:fixed;inset:0;z-index:2600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,8,.62);backdrop-filter:blur(3px);}
+  .cond-modal[hidden]{display:none;}
+  .cond-box{position:relative;width:100%;max-width:680px;max-height:88vh;overflow:auto;background:var(--bg-alt);color:var(--ink);border-radius:22px;padding:28px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
+  .cond-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .cond-close:hover{border-color:var(--ink);}
+  .cond-eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);}
+  .cond-box h2{margin:4px 44px 6px 0;font-family:'Unbounded',sans-serif;font-size:20px;font-weight:800;line-height:1.2;color:var(--ink);}
+  .cond-intro{margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-dim);}
+  .cond-box details{border-top:1px solid var(--line);padding:2px 0;}
+  .cond-box summary{cursor:pointer;list-style:none;padding:13px 28px 13px 0;font-weight:700;font-size:15px;position:relative;color:var(--ink);}
+  .cond-box summary::-webkit-details-marker{display:none;}
+  .cond-box summary::after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:600;color:var(--violet);}
+  .cond-box details[open] summary::after{content:'−';}
+  .cond-box details ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.6;color:var(--ink);}
+  .cond-box details li{margin:0 0 6px;}
+  .cond-fim{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--panel-lav);font-size:13px;line-height:1.55;color:var(--ink);}
+  .cond-acoes{display:flex;justify-content:center;margin-top:16px;}
+  @media (max-width:560px){.cond-box{padding:24px 18px 20px;max-height:92vh;}.cond-box h2{font-size:17px;}}
   .saimos-modal-head{display:flex;align-items:center;gap:14px;padding-right:44px;}
   .saimos-modal-head .saimos-logo{width:132px;height:56px;flex-shrink:0;}
   .saimos-modal-head .saimos-logo img{max-height:34px;}
@@ -1179,7 +1200,7 @@
     font-size:32px;
     color:var(--violet);
   }
-  .price-card .price small{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink-dim);}
+  .price-card .price small{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink-dim);display:block;margin-top:4px;}
   .price-list{margin-top:24px;display:flex;flex-direction:column;gap:12px;flex-grow:1;}
   .price-list .row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-dim);text-wrap:balance;}
   .price-list .row svg{flex-shrink:0;margin-top:2px;color:var(--violet);}
@@ -1940,7 +1961,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <div class="price-card">
         <div class="quota">Apenas 5 cotas</div>
         <div class="tier-name">Apoio</div>
-        <div class="price"><em class="ap">a partir de</em> R$ 1.650 <small>+ kit</small></div>
+        <div class="price"><em class="ap">a partir de</em> R$ 1.650 <small>+ itens para o kit</small></div>
         <div class="disc-note"><b>R$ 1.485</b> para patrocinadores da 2ª edição <span>(10% de desconto)</span></div>
         <div class="price-list">
           <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação ambulante da sua marca<br>(sampling, sem estande)</div>
@@ -1955,7 +1976,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <div class="price-card featured">
         <div class="quota">Apenas 3 cotas</div>
         <div class="tier-name">Master</div>
-        <div class="price"><em class="ap">a partir de</em> R$ 3.300 <small>+ kit</small></div>
+        <div class="price"><em class="ap">a partir de</em> R$ 3.300 <small>+ itens para o kit</small></div>
         <div class="disc-note"><b>R$ 2.970</b> para patrocinadores da 2ª edição <span>(10% de desconto)</span></div>
         <div class="price-list">
           <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação com estande da sua marca no evento</div>
@@ -1968,9 +1989,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <div class="cota-fill"><div class="cf-top"><span>1 de 3 já confirmadas</span><span>2 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i></i><i></i></div></div>
       </div>
     </div>
-    <p class="price-note price-evento"><b>Cada evento tem o seu valor.</b> Os valores acima são <b>a partir de</b> e valem para a 3ª edição (Soul Experience × Clube Delas). O preço da cota não é fixo para todo o Soul Experience: pode variar conforme o evento, o formato, o local e o público de cada edição. Fale com a gente para receber a proposta do evento que interessa à sua marca.</p>
-    <p class="price-note price-cond"><b>Condições:</b> os valores são de referência e servem para orientar a sua decisão. Eles não constituem oferta fechada: valem somente após proposta comercial por escrito, enviada pela Vivasso, que traz o valor final, as entregas e a disponibilidade da cota para o evento escolhido. Valores, entregas e quantidade de cotas podem ser alterados sem aviso prévio até o aceite da proposta, e a reserva da cota só é garantida depois de formalizada. Descontos e condições especiais não são cumulativos e dependem de confirmação na proposta.</p>
-    <p class="price-note">Cada marca é responsável por seu próprio material de ativação (estande, utensílios e ferramentas).</p>
+    <div class="cond-cta"><button type="button" class="btn btn-ghost" id="condAbrir" aria-haspopup="dialog" aria-controls="condModal">Ler as condições de patrocínio</button></div>
   </div>
 </section>
 
@@ -2927,6 +2946,27 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 
 <!-- Modal: todas as matérias de um veículo -->
+<div class="cond-modal" id="condModal" hidden role="dialog" aria-modal="true" aria-labelledby="condTitulo">
+  <div class="cond-box">
+    <button type="button" class="cond-close" id="condFechar" aria-label="Fechar">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <span class="cond-eyebrow">Patrocínio Soul Experience</span>
+    <h2 id="condTitulo">Condições de patrocínio</h2>
+    <p class="cond-intro">Um resumo do que você precisa saber antes de pedir a proposta. Os detalhes de cada patrocínio ficam no contrato, enviado depois.</p>
+      <details open><summary>Como funciona a cota</summary><ul><li>Os valores são <b>a partir de</b> e valem para a 3ª edição. Cada evento tem o seu valor, que pode mudar conforme o formato, o local e o público.</li><li>Os valores orientam a sua decisão e não são uma oferta fechada. Valem após a <b>proposta comercial por escrito</b>, enviada pela Vivasso, com valor final, entregas e disponibilidade.</li><li>A cota só está reservada depois do <b>contrato assinado</b> e do pagamento da primeira parcela, quando houver parcelamento.</li><li>As cotas são limitadas e preenchidas por ordem de confirmação e pagamento.</li></ul></details>
+      <details><summary>O que está incluído</summary><ul><li>Somente as contrapartidas listadas na sua proposta (anexo do contrato). O que não estiver listado não é devido.</li><li>Itens extras podem ser contratados à parte, com valor próprio.</li><li>Não há garantia de número de participantes, vendas ou resultado comercial. Estimativas de público são projeções.</li></ul></details>
+      <details><summary>Desconto de 10% na próxima edição</summary><ul><li>Quem patrocina uma edição tem <b>10% de desconto</b> em qualquer cota da edição seguinte, inclusive uma cota maior. Patrocinadores da 2ª edição têm esse desconto na 3ª: Apoio por R$ 1.485 e Master por R$ 2.970.</li><li>O desconto é da empresa (CNPJ) e não pode ser transferido.</li><li>Vale só para a edição imediatamente seguinte e só sobre o valor em dinheiro da cota (não incide sobre kit, permuta ou serviços extras).</li><li>Para garantir, confirme a cota e pague (ou a primeira parcela) até a data limite divulgada na abertura das cotas.</li><li>Não se acumula com outras promoções e não garante vaga nem exclusividade.</li></ul></details>
+      <details><summary>Pagamento e nota fiscal</summary><ul><li>Valor final, forma de pagamento e vencimentos constam na proposta. Também é possível combinar parte em produtos ou serviços (permuta).</li><li>O pagamento é condição para reservar a cota e começar a produção das contrapartidas.</li><li>A Vivasso emite nota fiscal ou recibo do valor recebido. Em caso de atraso, valem multa e juros definidos no contrato.</li></ul></details>
+      <details><summary>Kit e material da marca</summary><ul><li>O valor da cota é em dinheiro <b>mais itens para o kit</b> das participantes: a marca entrega os itens (não precisa montar um kit completo), na quantidade combinada na proposta.</li><li>Os produtos devem chegar em bom estado, dentro da validade e com rotulagem regular, até a data combinada.</li><li>Cada marca cuida da sua ativação: estande, utensílios, ferramentas, equipe, transporte, montagem e desmontagem.</li><li>Logotipo em alta resolução e artes devem ser enviados nos prazos da proposta. Atrasos podem reduzir a exposição da marca, sem reembolso.</li></ul></details>
+      <details><summary>Produtos permitidos</summary><ul><li>O evento é de bem-estar. Não são permitidos bebidas alcoólicas, tabaco ou vape, apostas, conteúdo adulto e produtos sem o registro exigido.</li><li>Cada marca responde pela qualidade, segurança e rotulagem do que distribui ou vende, e segue as normas sanitárias em degustações.</li></ul></details>
+      <details><summary>Marca, imagem e exclusividade</summary><ul><li>Cada parte pode usar o nome e o logotipo da outra apenas para divulgar o patrocínio e o evento.</li><li>Sua marca pode usar as fotos e vídeos do evento em que ela aparece, com crédito ao evento. Imagem de participantes em publicidade própria depende de autorização.</li><li>Exclusividade de categoria só existe quando estiver escrita na proposta.</li></ul></details>
+      <details><summary>Dados das participantes (LGPD)</summary><ul><li>Dados de participantes só são compartilhados quando isso estiver previsto na proposta e houver consentimento.</li><li>Quem recebe os dados responde pelo uso e deve respeitar pedidos de descadastro e eliminação.</li></ul></details>
+      <details><summary>Mudança, adiamento e cancelamento</summary><ul><li>Se data, horário ou local mudarem por motivo operacional, de segurança, de autoridade ou força maior, o patrocínio continua na nova configuração.</li><li>Se o evento for cancelado pela organização, você escolhe entre crédito para a edição seguinte (mantido o desconto) ou reembolso, descontados custos já realizados e comprovados.</li><li>Se a marca cancelar, parte do valor fica retida conforme a antecedência. As faixas estão no contrato.</li></ul></details>
+      <p class="cond-fim"><b>Importante:</b> este é um resumo para orientação. Vale o contrato assinado, com a proposta da sua cota. O contrato é assinado por meio eletrônico e o foro é Fortaleza-CE.</p>
+      <div class="cond-acoes"><a class="btn btn-primary" href="#interesse" id="condQuero">Quero fazer parte</a></div>
+  </div>
+</div>
 <div class="saimos-modal" id="saimosModal" hidden role="dialog" aria-modal="true" aria-labelledby="saimosModalTitle">
   <div class="saimos-modal-box">
     <button type="button" class="saimos-modal-close" id="saimosModalClose" aria-label="Fechar">
@@ -3056,5 +3096,18 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 <script src="../assets/comentarios.js?v=1"></script>
 <script src="../assets/medir.js?v=2"></script>
 <script src="../assets/gravar.js?v=2" defer></script>
+<script>
+(function(){
+  var m=document.getElementById('condModal'),ab=document.getElementById('condAbrir'),fe=document.getElementById('condFechar'),q=document.getElementById('condQuero');
+  if(!m||!ab)return;
+  function abrir(){m.hidden=false;document.body.style.overflow='hidden';fe.focus();}
+  function fechar(){m.hidden=true;document.body.style.overflow='';ab.focus();}
+  ab.addEventListener('click',abrir);
+  fe.addEventListener('click',fechar);
+  m.addEventListener('click',function(e){if(e.target===m)fechar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)fechar();});
+  if(q)q.addEventListener('click',function(){m.hidden=true;document.body.style.overflow='';});
+})();
+</script>
 </body>
 </html>

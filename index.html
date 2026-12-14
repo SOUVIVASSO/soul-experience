@@ -1716,6 +1716,30 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   ['gesturestart','gesturechange','gestureend'].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }); });
 })();
 </script>
+<style>
+.dm-abrir{display:block;margin-top:6px;padding:0;background:none;border:0;font:inherit;font-size:12px;color:#8a6f76;cursor:pointer;text-align:left}
+.dm-abrir u{text-underline-offset:2px}
+.dm-modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(40,8,18,.55)}
+.dm-modal.on{display:flex}
+.dm-fone{position:relative;width:min(320px,100%);background:#111;border-radius:42px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.dm-tela{background:#fff;color:#000;border-radius:33px;overflow:hidden;padding-bottom:16px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.dm-topo{display:flex;align-items:center;gap:10px;padding:16px 14px 10px;border-bottom:1px solid #efefef}
+.dm-av{width:34px;height:34px;border-radius:50%;background-size:cover;background-position:center;flex:none}
+.dm-av.p{width:24px;height:24px}
+.dm-nome{font-size:14px;font-weight:600;line-height:1.15}
+.dm-nome small{display:block;font-weight:400;color:#8e8e8e;font-size:11px;margin-top:2px}
+.dm-msgs{padding:16px 12px 6px;display:flex;flex-direction:column;gap:3px}
+.dm-dia{text-align:center;font-size:11px;color:#8e8e8e;margin-bottom:8px}
+.dm-lin{display:flex;align-items:flex-end;gap:6px;padding-left:30px}
+.dm-lin.com{padding-left:0}
+.dm-lin.com .dm-av.p{margin-right:0}
+.dm-b{max-width:100%;background:#efefef;color:#000;padding:9px 14px;border-radius:20px;font-size:14px;line-height:1.35}
+.dm-lin:not(.com) .dm-b{border-radius:6px 20px 20px 6px}
+.dm-lin.prim .dm-b{border-top-left-radius:20px}
+.dm-lin.com .dm-b{border-radius:6px 20px 20px 20px}
+.dm-barra{margin:14px 12px 0;padding:10px 16px;background:#efefef;border-radius:24px;font-size:13px;color:#8e8e8e;display:flex;justify-content:space-between}
+.dm-x{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#5a0f24;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+</style>
 </head>
 <body>
 
@@ -2203,6 +2227,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
         <p class="testi-text">O melhor evento que já fui na vida! Muitas ativações, muitos exercícios, tudo muito organizado. O kit muito bom. E eu sou muito exigente, mas vocês estão de parabéns de verdade! 👏👏👏</p>
         <div class="testi-author">Debora Silva</div>
+        <button type="button" class="dm-abrir" data-dm="dmDebora">Mensagem recebida no Instagram · <u>ver conversa</u></button>
       </div>
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
@@ -3461,5 +3486,34 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 <script src="assets/comentarios.js?v=1"></script>
 <script src="assets/medir.js?v=2"></script>
 <script src="assets/gravar.js?v=2" defer></script>
+<div class="dm-modal" id="dmDebora" role="dialog" aria-modal="true" aria-label="Conversa com Debora Silva no Instagram">
+  <div class="dm-fone">
+    <button type="button" class="dm-x" aria-label="Fechar">×</button>
+    <div class="dm-tela">
+      <div class="dm-topo"><div class="dm-av" style="background-image:url(assets/depoimentos/debora-silva.jpg)"></div><div class="dm-nome">Debora Silva<small>deborasilvac_</small></div></div>
+      <div class="dm-msgs">
+        <div class="dm-dia">Mensagem recebida no Instagram</div>
+        <div class="dm-lin prim"><div class="dm-b">Adorei o ultimo</div></div>
+        <div class="dm-lin"><div class="dm-b">Melhor evento que ja fui na vida</div></div>
+        <div class="dm-lin"><div class="dm-b">Mts ativações mt exercícios mt organizado</div></div>
+        <div class="dm-lin"><div class="dm-b">O kit mt bom</div></div>
+        <div class="dm-lin"><div class="dm-b">E sou mt exigente</div></div>
+        <div class="dm-lin com"><div class="dm-av p" style="background-image:url(assets/depoimentos/debora-silva.jpg)"></div><div class="dm-b">Mas vcs tao de parabéns de vdd 👏👏👏</div></div>
+      </div>
+      <div class="dm-barra"><span>Mensagem...</span><span>🎤 🖼️ ➕</span></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.dm-abrir').forEach(function(b){
+    b.addEventListener('click',function(){var m=document.getElementById(b.getAttribute('data-dm'));if(m)m.classList.add('on');});
+  });
+  document.querySelectorAll('.dm-modal').forEach(function(m){
+    m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('dm-x'))m.classList.remove('on');});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.dm-modal.on').forEach(function(m){m.classList.remove('on');});});
+})();
+</script>
 </body>
 </html>

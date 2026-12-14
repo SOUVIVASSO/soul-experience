@@ -97,6 +97,6 @@
     addEventListener('pagehide', function () { envia(true); });
   }
   function arranca() { carrega(base + 'rr/record.min.js?v=1', inicia); }
-  if (document.readyState === 'complete') setTimeout(arranca, 1500);
-  else addEventListener('load', function () { setTimeout(arranca, 1500); });
+  if (document.readyState === 'complete') setTimeout(arranca, 4000);
+  else addEventListener('load', function () { setTimeout(arranca, 4000); });
 })();

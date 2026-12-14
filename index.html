@@ -48,16 +48,18 @@
 </script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/logo-soul-novo.png?v=3" as="image">
+<link rel="preload" href="assets/logo-soul-novo.webp?v=4" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
 <link rel="stylesheet" href="assets/novo.css?v=165">
 <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+    /* Clarity entra 3s depois da pagina abrir, para nao competir com o carregamento */
+    window.__clarityGo=function(){(function(c,l,a,r,i,t,y){
         if(window.__semmedir)return;
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ylof0bpew7");
+    })(window, document, "clarity", "script", "ylof0bpew7");};
+    (function(){var d=function(){setTimeout(window.__clarityGo,3000);};if(document.readyState==="complete")d();else addEventListener("load",d);})();
 </script>
 <style>
   @font-face{
@@ -1718,7 +1720,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <div class="sticky-head">
 <header class="nav" id="siteNav">
   <div class="wrap nav-inner">
-    <a href="#top" class="nav-brand"><img decoding="async" src="assets/logo-soul-novo-nav.png?v=2" alt="Soul Experience"></a>
+    <a href="#top" class="nav-brand"><img decoding="async" src="assets/logo-soul-novo-nav.webp?v=3" alt="Soul Experience" width="320" height="174"></a>
     <nav class="nav-links">
       <a href="#top">Início</a>
       <a href="#clube-delas">Clube Delas</a>
@@ -1750,7 +1752,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
   <div class="wrap hero-inner">
-    <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="assets/logo-soul-novo.png?v=3" alt="Soul Experience: uma pausa, um respiro, um encontro" width="1400" height="853"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="assets/clube-delas-escuro.png?v=3" alt="Clube Delas: voz, corpo e prazer" width="1400" height="786"></div>
+    <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="assets/logo-soul-novo.webp?v=4" alt="Soul Experience: uma pausa, um respiro, um encontro" width="700" height="426" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="assets/clube-delas-escuro.webp?v=4" alt="Clube Delas: voz, corpo e prazer" width="700" height="393"></div>
     <h1 class="hero-tagline">Vem aí a 3ª edição</h1>
     <p class="hero-sub">Uma edição pocket do Soul Experience em collab com o Clube Delas: uma manhã para mulheres se moverem, conversarem de verdade e cuidarem de si.</p>
     <p class="hero-data"><strong>Sábado, 20 de fevereiro de 2027</strong></p>
@@ -3439,10 +3441,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 function send(){try{i.contentWindow.postMessage({maqVis:vis},'*');}catch(e){}}
 i.addEventListener('load',send);
 function carrega(){if(!i.src)i.src=i.getAttribute('data-src');}
-/* carrega logo depois que a pagina abre (sem travar a entrada), para estar pronta quando a pessoa chegar */
-function agenda(){var go=function(){setTimeout(carrega,900);};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else go();}
-if(document.readyState==='complete')agenda();else addEventListener('load',agenda);
-if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)carrega();send();},{rootMargin:'150px'});o.observe(f);}
+/* a maquete 3D so carrega quando a pessoa se aproxima dela (pesa ~800 KB e trava o celular no inicio) */
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)carrega();send();},{rootMargin:'600px'});o.observe(f);}
 })();
 </script>
 <script src="assets/protege.js?v=3"></script>
@@ -3451,6 +3451,6 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 <script src="assets/cadastro.js?v=2"></script>
 <script src="assets/comentarios.js?v=1"></script>
 <script src="assets/medir.js?v=2"></script>
-<script src="assets/gravar.js?v=1" defer></script>
+<script src="assets/gravar.js?v=2" defer></script>
 </body>
 </html>

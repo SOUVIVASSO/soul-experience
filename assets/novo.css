@@ -950,3 +950,6 @@ img::selection{background:transparent;}
  .wf-painel{order:2;flex:1 1 50%;padding:12px 12px;}
  .wf-painel h4{font-size:1rem;}.wf-painel p{font-size:12.5px;line-height:1.5;}.wf-painel .wf-linha{font-size:12px;}
 }
+
+.wf-cards.aberto{align-items:flex-start;}
+.wf-cards.aberto .wf-painel{align-self:stretch;}

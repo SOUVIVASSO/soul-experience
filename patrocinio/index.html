@@ -937,9 +937,9 @@
 
   .cond-cta{display:flex;justify-content:center;margin-top:26px;}
   .cond-cta .btn{width:auto;}
-  .cond-modal{position:fixed;inset:0;z-index:2600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,8,.62);backdrop-filter:blur(3px);}
+  .cond-modal{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:2600;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;overflow-y:auto;background:rgba(20,12,8,.62);backdrop-filter:blur(3px);}
   .cond-modal[hidden]{display:none;}
-  .cond-box{position:relative;width:100%;max-width:680px;max-height:88vh;overflow:auto;background:var(--bg-alt);color:var(--ink);border-radius:22px;padding:28px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
+  .cond-box{position:relative;width:100%;max-width:680px;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);margin:auto;overflow:auto;background:var(--bg-alt);color:var(--ink);border-radius:22px;padding:28px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
   .cond-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .cond-close:hover{border-color:var(--ink);}
   .cond-eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);}
@@ -954,7 +954,7 @@
   .cond-box details li{margin:0 0 6px;}
   .cond-fim{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--panel-lav);font-size:13px;line-height:1.55;color:var(--ink);}
   .cond-acoes{display:flex;justify-content:center;margin-top:16px;}
-  @media (max-width:560px){.cond-box{padding:24px 18px 20px;max-height:92vh;}.cond-box h2{font-size:17px;}}
+  @media (max-width:560px){.cond-modal{padding:20px 12px;}.cond-box{padding:24px 18px 20px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);}.cond-box h2{font-size:17px;}}
   .saimos-modal-head{display:flex;align-items:center;gap:14px;padding-right:44px;}
   .saimos-modal-head .saimos-logo{width:132px;height:56px;flex-shrink:0;}
   .saimos-modal-head .saimos-logo img{max-height:34px;}
@@ -1961,8 +1961,32 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <p class="inf-seg-num">35,9 mil<small>seguidores no Instagram</small></p>
         <a class="inf-ig" href="https://www.instagram.com/camilasantos.psi/" target="_blank" rel="noopener">@camilasantos.psi</a>
       </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/labios-livres.jpg" alt="Lábios Livres" width="96" height="96" loading="lazy">
+        <h3>Lábios Livres</h3>
+        <span class="inf-seg">Educação e inspiração para mulheres</span>
+        <p class="inf-seg-desc">Perfil de inspiração e educação para um mundo livre, feito de mulheres para mulheres.</p>
+        <p class="inf-seg-num">44,3 mil<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/labioslivres/" target="_blank" rel="noopener">@labioslivres</a>
+      </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/monica-pinto.jpg" alt="Mônica Pinto" width="96" height="96" loading="lazy">
+        <h3>Mônica Pinto</h3>
+        <span class="inf-seg">Mercado imobiliário</span>
+        <p class="inf-seg-desc">Corretora de imóveis em Fortaleza, com conteúdo sobre o mercado imobiliário e o dia a dia.</p>
+        <p class="inf-seg-num">88,7 mil<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/monicapinto/" target="_blank" rel="noopener">@monicapinto</a>
+      </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/liana-souto.jpg" alt="Liana Souto" width="96" height="96" loading="lazy">
+        <h3>Liana Souto</h3>
+        <span class="inf-seg">Psicologia e neurociência</span>
+        <p class="inf-seg-desc">Psicóloga que fala de neurociência e terapias contextuais para a vida real.</p>
+        <p class="inf-seg-num">7.079<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/lianasouto/" target="_blank" rel="noopener">@lianasouto</a>
+      </article>
     </div>
-    <p class="inf-nota">Seguidores conforme o perfil público do Instagram em 14 de dezembro de 2026. Lista em atualização.</p>
+    <p class="inf-nota">Seguidores conforme o perfil público do Instagram em 14 de dezembro de 2026.</p>
   </div>
 </section>
 

@@ -2322,6 +2322,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     photoLightbox.classList.add('open');
   }
   function closeLightbox(){
+    if(!photoLightbox) return;
     photoLightbox.classList.remove('open');
     photoLightboxImg.src = '';
   }

@@ -953,3 +953,7 @@ img::selection{background:transparent;}
 
 .wf-cards.aberto{align-items:flex-start;}
 .wf-cards.aberto .wf-painel{align-self:stretch;}
+
+/* mais espaco entre os cards de realizacao/apoio e as tiras */
+.pk-tapes{margin-top:-14px;}
+@media (max-width:640px){.pk-tapes{margin-top:-10px;}}

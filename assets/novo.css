@@ -505,11 +505,11 @@ a.post-foto{display:block;}
 @media (max-width:640px){.trab-box .btn{width:auto;}}
 
 /* ---------- 1a edicao (Perola Tropical): fundo terracota com folhagem ---------- */
-#perola-galeria.perola{background:linear-gradient(rgba(74,22,22,.28),rgba(74,22,22,.28)),url('edicoes/bg-perola.webp') center/cover no-repeat;border-color:rgba(255,255,255,.12);}
+#perola-galeria.perola{background:linear-gradient(rgba(74,22,22,.28),rgba(74,22,22,.28)),url('edicoes/bg-perola-m.webp') center/cover no-repeat;border-color:rgba(255,255,255,.12);}
 #perola-galeria .p1-marcas{border-top-color:rgba(255,255,255,.22);}
 
 /* ---------- 2a edicao (Circuito das Estacoes): fundo holografico azul ---------- */
-#circuito-galeria.perola{background:url('edicoes/bg-circuito.webp') center top/cover no-repeat;border-color:rgba(255,255,255,.4);color:#1c2559;}
+#circuito-galeria.perola{background:url('edicoes/bg-circuito-m.webp') center top/cover no-repeat;border-color:rgba(255,255,255,.4);color:#1c2559;}
 #circuito-galeria .eyebrow{color:#4b3fd1;}
 #circuito-galeria .eyebrow::before{background:linear-gradient(135deg,#7a5cff,#2fb4ff);}
 #circuito-galeria .lede{color:rgba(28,37,89,.88);}

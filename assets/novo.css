@@ -967,3 +967,9 @@ img::selection{background:transparent;}
  #local .aw-btns .btn{flex:1 1 0;min-width:0;padding:12px 8px;font-size:13px;white-space:nowrap;}
 }
 @media (max-width:380px){.wf-card .wf-t{font-size:9.5px;}}
+
+/* mobile: textos mais afastados da borda dos cards */
+@media (max-width:640px){
+  .wf-card .wf-t,.wf-card .wf-n{padding-inline:5px;}
+  .saimos-card,#midia .saimos-card{padding:15px;}
+}

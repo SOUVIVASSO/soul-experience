@@ -103,6 +103,8 @@ let tabUsu = false;
 async function tabelasUsu(env) {
   if (tabUsu) return;
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, nome TEXT, papel TEXT NOT NULL, hash TEXT NOT NULL, salt TEXT NOT NULL, ativo INTEGER NOT NULL DEFAULT 1, deve_trocar INTEGER NOT NULL DEFAULT 0, criado INTEGER NOT NULL, ultimo INTEGER)').run();
+  try { await env.DB.prepare('ALTER TABLE usuarios ADD COLUMN abas TEXT').run(); } catch (e) {}
+  try { await env.DB.prepare('ALTER TABLE usuarios ADD COLUMN foto TEXT').run(); } catch (e) {}
   tabUsu = true;
 }
 const PAPEIS = ['admin', 'gestor', 'leitor'];
@@ -132,15 +134,32 @@ async function usuarioDe(req, env) {
   const [exp, uid, sig] = m[1].split('.');
   if (!exp || !uid || !sig || Number(exp) < Date.now()) return null;
   await tabelasUsu(env);
-  const u = await env.DB.prepare('SELECT id, email, nome, papel, hash, deve_trocar FROM usuarios WHERE id=? AND ativo=1').bind(Number(uid)).first();
+  const u = await env.DB.prepare('SELECT id, email, nome, papel, hash, deve_trocar, abas, foto FROM usuarios WHERE id=? AND ativo=1').bind(Number(uid)).first();
   if (!u) return null;
   const esperado = await hmac(env.ADMIN_PASSWORD + '|sessao', exp + '.' + u.id + '.' + String(u.hash).slice(0, 16));
   return igual(esperado, sig) ? u : null;
 }
-function permite(papel, method, p) {
-  if (p === '/admin/api/eu' || p === '/admin/api/senha') return true;
+const ABAS_OK = ['pai', 'ven', 'acc', 'gra'];
+function abasDe(txt) { return String(txt || '').split(',').filter((x) => ABAS_OK.includes(x)); }
+function abaDoCaminho(p) {
+  if (p === '/admin/api/painel') return ['pai'];
+  if (['/admin/api/stats', '/admin/api/clarity', '/admin/api/ga', '/admin/api/aovivo'].includes(p)) return ['pai', 'acc'];
+  if (p.indexOf('/admin/api/vendas') === 0) return ['ven'];
+  if (p.indexOf('/admin/api/gravacoes') === 0) return ['gra'];
+  return [];
+}
+function permite(usr, method, p) {
+  const papel = usr.papel;
+  if (p === '/admin/api/eu' || p === '/admin/api/senha' || p === '/admin/api/perfil') return true;
   if (papel === 'admin') return true;
   if (p.indexOf('/admin/api/usuarios') === 0) return false;
+  if (usr.abas !== null && usr.abas !== undefined && usr.abas !== '') {
+    // acesso por areas: so o que foi marcado (cadastros, comentarios e links ficam so para o administrador)
+    const ab = abasDe(usr.abas);
+    if (!abaDoCaminho(p).some((x) => ab.includes(x))) return false;
+    if (papel === 'gestor') return true;
+    return method === 'GET';
+  }
   if (papel === 'gestor') return true;
   if (method !== 'GET') return false;
   return ['/admin/api/painel', '/admin/api/stats', '/admin/api/clarity', '/admin/api/ga', '/admin/api/aovivo'].includes(p);
@@ -491,9 +510,30 @@ export default {
       if (p.startsWith('/admin/api/')) {
         const usr = await usuarioDe(req, env);
         if (!usr) return json(req, { erro: 'Não autorizado.' }, 401);
-        if (!permite(usr.papel, req.method, p)) return json(req, { erro: 'Seu acesso não permite esta área.' }, 403);
+        if (!permite(usr, req.method, p)) return json(req, { erro: 'Seu acesso não permite esta área.' }, 403);
         if (p === '/admin/api/eu' && req.method === 'GET') {
-          return json(req, { email: usr.email, nome: usr.nome, papel: usr.papel, deve_trocar: !!usr.deve_trocar });
+          return json(req, { email: usr.email, nome: usr.nome, papel: usr.papel, deve_trocar: !!usr.deve_trocar, foto: usr.foto || '', abas: usr.papel === 'admin' ? null : (usr.abas ? abasDe(usr.abas) : null) });
+        }
+        if (p === '/admin/api/perfil' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const nome = limpa(b.nome, 80);
+          const email = limpa(b.email, 120).toLowerCase();
+          if (nome.length < 2) return json(req, { erro: 'Digite o seu nome.' }, 400);
+          if (!EMAIL_OK.test(email)) return json(req, { erro: 'Confira o e-mail.' }, 400);
+          let foto = usr.foto || '';
+          if (typeof b.foto === 'string') {
+            if (b.foto === '') foto = '';
+            else if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.foto) && b.foto.length <= 90000) foto = b.foto;
+            else return json(req, { erro: 'A foto não é válida. Use uma imagem menor.' }, 400);
+          }
+          if (email !== String(usr.email).toLowerCase()) {
+            const cheio = await env.DB.prepare('SELECT hash, salt FROM usuarios WHERE id=?').bind(usr.id).first();
+            if (!cheio || !igual(await hashSenha(String(b.senha || ''), cheio.salt), cheio.hash)) return json(req, { erro: 'Para trocar o e-mail, digite a sua senha atual.', campo: 'senha' }, 400);
+            const ja = await env.DB.prepare('SELECT id FROM usuarios WHERE email=? AND id<>?').bind(email, usr.id).first();
+            if (ja) return json(req, { erro: 'Já existe um acesso com este e-mail.' }, 400);
+          }
+          await env.DB.prepare('UPDATE usuarios SET nome=?, email=?, foto=? WHERE id=?').bind(nome, email, foto, usr.id).run();
+          return json(req, { ok: true, nome, email, foto });
         }
         if (p === '/admin/api/senha' && req.method === 'POST') {
           const b = await req.json().catch(() => ({}));
@@ -508,7 +548,7 @@ export default {
           return json(req, { ok: true }, 200, { 'Set-Cookie': cookieSessao(await criaTokenUsuario(env, { id: usr.id, hash })) });
         }
         if (p === '/admin/api/usuarios' && req.method === 'GET') {
-          const r = await env.DB.prepare('SELECT id, email, nome, papel, ativo, deve_trocar, criado, ultimo FROM usuarios ORDER BY id').all();
+          const r = await env.DB.prepare('SELECT id, email, nome, papel, ativo, deve_trocar, criado, ultimo, abas FROM usuarios ORDER BY id').all();
           return json(req, { itens: r.results || [], eu: usr.id });
         }
         if (p === '/admin/api/usuarios' && req.method === 'POST') {
@@ -518,8 +558,10 @@ export default {
           if (!PAPEIS.includes(papel)) return json(req, { erro: 'Escolha o tipo de acesso.' }, 400);
           const ja = await env.DB.prepare('SELECT id FROM usuarios WHERE email=?').bind(email).first();
           if (ja) return json(req, { erro: 'Já existe um acesso com este e-mail.' }, 400);
+          const abasNovo = papel === 'admin' ? '' : abasDe(Array.isArray(b.abas) ? b.abas.join(',') : '').join(',');
+          if (papel !== 'admin' && !abasNovo) return json(req, { erro: 'Marque pelo menos uma área que a pessoa pode ver.' }, 400);
           const temp = senhaTemporaria(), salt = aleatorioHex(16);
-          await env.DB.prepare('INSERT INTO usuarios (email, nome, papel, hash, salt, ativo, deve_trocar, criado) VALUES (?,?,?,?,?,1,1,?)').bind(email, nome || email.split('@')[0], papel, await hashSenha(temp, salt), salt, Date.now()).run();
+          await env.DB.prepare('INSERT INTO usuarios (email, nome, papel, hash, salt, ativo, deve_trocar, criado, abas) VALUES (?,?,?,?,?,1,1,?,?)').bind(email, nome || email.split('@')[0], papel, await hashSenha(temp, salt), salt, Date.now(), abasNovo).run();
           return json(req, { ok: true, senha_temporaria: temp });
         }
         const mu = p.match(/^\/admin\/api\/usuarios\/(\d+)$/);
@@ -541,6 +583,10 @@ export default {
             if (!PAPEIS.includes(b.papel)) return json(req, { erro: 'Tipo de acesso inválido.' }, 400);
             if (alvo.papel === 'admin' && b.papel !== 'admin' && ultimoAdmin) return json(req, { erro: 'Precisa sobrar pelo menos um administrador ativo.' }, 400);
             await env.DB.prepare('UPDATE usuarios SET papel=? WHERE id=?').bind(b.papel, id).run();
+          } else if (b.acao === 'abas') {
+            const ab = abasDe(Array.isArray(b.abas) ? b.abas.join(',') : '').join(',');
+            if (!ab) return json(req, { erro: 'Marque pelo menos uma área.' }, 400);
+            await env.DB.prepare('UPDATE usuarios SET abas=? WHERE id=?').bind(ab, id).run();
           } else if (b.acao === 'desativar') await env.DB.prepare('UPDATE usuarios SET ativo=0 WHERE id=?').bind(id).run();
           else if (b.acao === 'ativar') await env.DB.prepare('UPDATE usuarios SET ativo=1 WHERE id=?').bind(id).run();
           else if (b.acao === 'apagar') await env.DB.prepare('DELETE FROM usuarios WHERE id=?').bind(id).run();
@@ -652,13 +698,19 @@ export default {
           const r = await env.DB.prepare("SELECT ts, sid, tipo, rotulo, caminho, ref, disp, pais, cidade FROM eventos WHERE ts>=? ORDER BY ts ASC LIMIT 1500").bind(agoraTs - 30 * 60000).all();
           const m = {};
           for (const e of (r.results || [])) {
-            const v = m[e.sid] || (m[e.sid] = { ini: e.ts, fim: e.ts, pagina: '', disp: '', ref: '', cidade: '', pais: '', secoes: [], cliques: [] });
+            const v = m[e.sid] || (m[e.sid] = { sid: e.sid, gid: '', ini: e.ts, fim: e.ts, pagina: '', disp: '', ref: '', cidade: '', pais: '', secoes: [], cliques: [] });
             v.fim = e.ts; v.disp = e.disp || v.disp; v.ref = v.ref || e.ref || ''; v.cidade = e.cidade || v.cidade; v.pais = e.pais || v.pais;
             if (e.caminho) v.pagina = e.caminho;
             if (e.tipo === 'secao' && e.rotulo && !v.secoes.includes(e.rotulo)) v.secoes.push(e.rotulo);
             if (e.tipo === 'clique' && e.rotulo && !v.cliques.includes(e.rotulo)) v.cliques.push(e.rotulo);
           }
           const lista = Object.values(m).sort((a, b) => b.fim - a.fim).slice(0, 60);
+          if (lista.length) {
+            await tabelasGrav(env);
+            const ph = lista.map(() => '?').join(',');
+            const gr = await env.DB.prepare('SELECT gid, sid, fim FROM gravacoes WHERE sid IN (' + ph + ') AND partes>0 ORDER BY fim DESC').bind(...lista.map((v) => v.sid)).all();
+            for (const g of (gr.results || [])) { const v = lista.find((x) => x.sid === g.sid); if (v && !v.gid) v.gid = g.gid; }
+          }
           const ativos = lista.filter((v) => agoraTs - v.fim <= 5 * 60000).length;
           return json(req, { agora: agoraTs, ativos, visitantes: lista });
         }
@@ -690,13 +742,17 @@ export default {
         const mg = p.match(/^\/admin\/api\/gravacoes\/([a-z0-9]+)$/);
         if (mg && req.method === 'GET') {
           await tabelasGrav(env);
-          const r = await env.DB.prepare('SELECT dados FROM gravacoes_partes WHERE gid=? ORDER BY seq').bind(mg[1]).all();
+          const apos = Number(url.searchParams.get('apos'));
+          const r = await env.DB.prepare('SELECT seq, dados FROM gravacoes_partes WHERE gid=? AND seq>? ORDER BY seq').bind(mg[1], Number.isFinite(apos) && url.searchParams.has('apos') ? apos : -1).all();
           const eventos = [];
+          let ultimo = url.searchParams.has('apos') ? apos : -1;
           for (const x of r.results || []) {
+            if (x.seq > ultimo) ultimo = x.seq;
             try { for (const e of JSON.parse(await descomprime(deB64(x.dados)))) eventos.push(e); } catch (e) {}
           }
           eventos.sort((a, b) => a.timestamp - b.timestamp);
-          return json(req, { eventos });
+          const g0 = await env.DB.prepare('SELECT fim FROM gravacoes WHERE gid=?').bind(mg[1]).first();
+          return json(req, { eventos, ultimo, fim: g0 ? g0.fim : 0, agora: Date.now() });
         }
         if (mg && req.method === 'POST') {
           await tabelasGrav(env);
@@ -938,10 +994,35 @@ $('#agora').onclick=()=>document.querySelector('#mtabs button[data-t="acc"]').cl
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
 
 let EU=null;
+const AREAS_OPC=[['pai','Painel'],['ven','Vendas'],['acc','Acessos'],['gra','Gravações']];
 const PAPEL_NOME={admin:'Administrador (tudo)',gestor:'Gestor (vê e edita, sem usuários)',leitor:'Leitor (só vê números)'};
+function fotoDe(u){return (u&&u.foto)||(u&&u.papel==='admin'?'https://soulexperience.vivasso.com.br/assets/admin/joao.webp?v=1':'');}
+function pintaCabecalho(){
+  const nome=(EU.nome||'').trim().split(' ')[0]||'';const h=new Date().getHours();const sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';$('#hdOla').textContent=sd+(nome?', '+nome:'');
+  const ini=(nome||EU.email||'S').charAt(0).toUpperCase();const f=fotoDe(EU);
+  if(f){$('#hdAvatar').innerHTML='<img class="hd-foto" alt="" src="'+esc(f)+'">';$('#hdAvatar img').onerror=()=>{$('#hdAvatar').innerHTML='<span class="hd-ini">'+esc(ini)+'</span>';};}
+  else $('#hdAvatar').innerHTML='<span class="hd-ini">'+esc(ini)+'</span>';
+}
+function reduzFoto(file){
+  return new Promise((ok,no)=>{
+    const img=new Image();const url=URL.createObjectURL(file);
+    img.onload=()=>{const L=240;const c=document.createElement('canvas');c.width=L;c.height=L;const x=c.getContext('2d');const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,L,L);URL.revokeObjectURL(url);let d=c.toDataURL('image/webp',0.82);if(d.indexOf('data:image/webp')!==0)d=c.toDataURL('image/jpeg',0.82);ok(d);};
+    img.onerror=()=>{URL.revokeObjectURL(url);no(new Error('img'));};
+    img.src=url;
+  });
+}
 async function minhaConta(){
   const el=$('#t-eu');
-  el.innerHTML='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Minha conta</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">'+esc(EU.email)+' · '+esc(PAPEL_NOME[EU.papel]||EU.papel)+'</p>'+(EU.deve_trocar?'<div class="umsg">Por segurança, defina agora uma senha só sua.</div>':'')+'<h3 style="font-size:15px;margin:16px 0 4px">Trocar senha</h3><input id="sAt" type="password" placeholder="Senha atual" autocomplete="current-password"><input id="sNv" type="password" placeholder="Nova senha (mínimo 10 caracteres)" autocomplete="new-password"><button class="ub pri" id="sGo">Salvar nova senha</button><div id="sMsg" class="umsg" hidden></div>';
+  let fotoNova=null;
+  const f0=fotoDe(EU);
+  el.innerHTML='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Minha conta</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">'+esc(PAPEL_NOME[EU.papel]||EU.papel)+'</p>'+(EU.deve_trocar?'<div class="umsg">Por segurança, defina agora uma senha só sua.</div>':'')+
+  '<h3 style="font-size:15px;margin:16px 0 8px">Meus dados</h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><span id="pfFoto">'+(f0?'<img class="hd-foto" style="border-color:#e3cfc8" src="'+esc(f0)+'" alt="">':'<span class="hd-ini">'+esc((EU.nome||EU.email||'S').charAt(0).toUpperCase())+'</span>')+'</span><div><input type="file" id="pfArq" accept="image/*" hidden><button class="ub" id="pfTroca" type="button">Trocar foto</button> <button class="ub" id="pfTira" type="button">Remover foto</button><div style="font-size:12px;color:#605e5c;margin-top:4px">Uma foto quadrada funciona melhor.</div></div></div>'+
+  '<input id="pfNome" placeholder="Nome" value="'+esc(EU.nome||'')+'" autocomplete="name"><input id="pfEmail" type="email" placeholder="E-mail" value="'+esc(EU.email||'')+'" autocomplete="username"><input id="pfSenha" type="password" placeholder="Senha atual (só preencha se for trocar o e-mail)" autocomplete="current-password"><button class="ub pri" id="pfGo">Salvar meus dados</button><div id="pfMsg" class="umsg" hidden></div>'+
+  '<h3 style="font-size:15px;margin:22px 0 4px">Trocar senha</h3><input id="sAt" type="password" placeholder="Senha atual" autocomplete="current-password"><input id="sNv" type="password" placeholder="Nova senha (mínimo 10 caracteres)" autocomplete="new-password"><button class="ub pri" id="sGo">Salvar nova senha</button><div id="sMsg" class="umsg" hidden></div>';
+  $('#pfTroca').onclick=()=>$('#pfArq').click();
+  $('#pfTira').onclick=()=>{fotoNova='';$('#pfFoto').innerHTML='<span class="hd-ini">'+esc((EU.nome||EU.email||'S').charAt(0).toUpperCase())+'</span>';};
+  $('#pfArq').onchange=async()=>{const fl=$('#pfArq').files[0];if(!fl)return;try{fotoNova=await reduzFoto(fl);$('#pfFoto').innerHTML='<img class="hd-foto" style="border-color:#e3cfc8" src="'+fotoNova+'" alt="">';}catch(e){alert('Não consegui ler essa imagem.');}};
+  $('#pfGo').onclick=async()=>{const m=$('#pfMsg');m.hidden=false;m.style.background='';m.textContent='Salvando...';try{const body={nome:$('#pfNome').value,email:$('#pfEmail').value,senha:$('#pfSenha').value};if(fotoNova!==null)body.foto=fotoNova;const j=await api('/admin/api/perfil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(j.ok){EU.nome=j.nome;EU.email=j.email;EU.foto=j.foto;fotoNova=null;$('#pfSenha').value='';pintaCabecalho();m.textContent='Dados salvos.';}else m.textContent=j.erro||'Erro';}catch(e){m.textContent='Erro ao salvar.';}};
   $('#sGo').onclick=async()=>{const m=$('#sMsg');m.hidden=false;try{const j=await api('/admin/api/senha',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({atual:$('#sAt').value,nova:$('#sNv').value})});m.textContent=j.ok?'Senha alterada com sucesso.':(j.erro||'Erro');if(j.ok){EU.deve_trocar=false;$('#sAt').value='';$('#sNv').value='';}}catch(e){m.textContent='Erro';}};
 }
 async function usuarios(){
@@ -949,16 +1030,18 @@ async function usuarios(){
   const j=await api('/admin/api/usuarios');
   const f=t=>t?new Date(t).toLocaleDateString('pt-BR'):'-';
   let h='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Usuários do admin</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">Cada pessoa entra com o próprio e-mail e senha. Ao criar, o painel mostra uma senha temporária uma única vez: envie para a pessoa, que troca no primeiro acesso.</p>';
-  h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só vê painel, acessos, Clarity e Analytics (sem dados pessoais). Gestor: vê e edita tudo, menos usuários. Administrador: tudo, inclusive criar acessos.</div><div id="nuMsg"></div></div>';
-  h+='<table><tr><th>Pessoa</th><th>Acesso</th><th>Último login</th><th></th></tr>';
+  h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div id="nuAreas" style="margin-top:10px"><b style="font-size:13px">O que a pessoa pode ver:</b><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">'+AREAS_OPC.map(a=>'<label style="font-size:14px;cursor:pointer"><input type="checkbox" class="nuA" value="'+a[0]+'" checked> '+a[1]+'</label>').join('')+'</div></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só olha, sem mudar nada. Gestor: olha e pode alterar o que enxerga. Administrador: tudo, inclusive criar acessos (as áreas marcadas não valem para ele). Cadastros, links e dicas ficam só com o administrador.</div><div id="nuMsg"></div></div>';
+  h+='<table><tr><th>Pessoa</th><th>Acesso</th><th>Áreas</th><th>Último login</th><th></th></tr>';
   (j.itens||[]).forEach(u=>{
     const eu=u.id===j.eu;
-    h+='<tr><td><b>'+esc(u.nome||'')+'</b><br><span style="color:#605e5c;font-size:12.5px">'+esc(u.email)+(u.ativo?'':' · desativado')+(u.deve_trocar?' · aguardando 1º acesso':'')+'</span></td><td>'+(eu?esc(PAPEL_NOME[u.papel]):'<select data-pp="'+u.id+'"><option value="leitor"'+(u.papel==='leitor'?' selected':'')+'>Leitor</option><option value="gestor"'+(u.papel==='gestor'?' selected':'')+'>Gestor</option><option value="admin"'+(u.papel==='admin'?' selected':'')+'>Administrador</option></select>')+'</td><td>'+f(u.ultimo)+'</td><td>'+(eu?'<i style="color:#605e5c">você</i>':'<button class="ub" data-ac="resetar" data-id="'+u.id+'">Nova senha</button><button class="ub" data-ac="'+(u.ativo?'desativar':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Desativar':'Reativar')+'</button><button class="ub pe" data-ac="apagar" data-id="'+u.id+'">Apagar</button>')+'</td></tr>';
+    h+='<tr><td><b>'+esc(u.nome||'')+'</b><br><span style="color:#605e5c;font-size:12.5px">'+esc(u.email)+(u.ativo?'':' · desativado')+(u.deve_trocar?' · aguardando 1º acesso':'')+'</span></td><td>'+(eu?esc(PAPEL_NOME[u.papel]):'<select data-pp="'+u.id+'"><option value="leitor"'+(u.papel==='leitor'?' selected':'')+'>Leitor</option><option value="gestor"'+(u.papel==='gestor'?' selected':'')+'>Gestor</option><option value="admin"'+(u.papel==='admin'?' selected':'')+'>Administrador</option></select>')+'</td><td>'+(u.papel==='admin'?'<span style="color:#605e5c;font-size:12.5px">tudo</span>':(u.abas?'<span class="ar-edit" data-id="'+u.id+'" data-abas="'+esc(u.abas)+'" style="cursor:pointer;font-size:12.5px">'+u.abas.split(',').map(x=>(AREAS_OPC.find(a=>a[0]===x)||[0,x])[1]).join(', ')+' ✎</span>':'<span class="ar-edit" data-id="'+u.id+'" data-abas="" style="cursor:pointer;font-size:12.5px;color:#a1262b">sem área definida ✎</span>'))+'</td><td>'+f(u.ultimo)+'</td><td>'+(eu?'<i style="color:#605e5c">você</i>':'<button class="ub" data-ac="resetar" data-id="'+u.id+'">Nova senha</button><button class="ub" data-ac="'+(u.ativo?'desativar':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Desativar':'Reativar')+'</button><button class="ub pe" data-ac="apagar" data-id="'+u.id+'">Apagar</button>')+'</td></tr>';
   });
   h+='</table>';
   el.innerHTML=h;
   const post=(id,b)=>api('/admin/api/usuarios/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-  $('#nuGo').onclick=async()=>{const r=await api('/admin/api/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('#nuNome').value,email:$('#nuEmail').value,papel:$('#nuPapel').value})});if(r.ok){await usuarios();$('#nuMsg').innerHTML='<div class="umsg">Acesso criado. Senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';}else $('#nuMsg').innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';};
+  $('#nuGo').onclick=async()=>{const r=await api('/admin/api/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('#nuNome').value,email:$('#nuEmail').value,papel:$('#nuPapel').value,abas:[...document.querySelectorAll('.nuA:checked')].map(x=>x.value)})});if(r.ok){await usuarios();$('#nuMsg').innerHTML='<div class="umsg">Acesso criado. Senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';}else $('#nuMsg').innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';};
+  const pa=()=>{$('#nuAreas').style.opacity=$('#nuPapel').value==='admin'?'.4':'1';};$('#nuPapel').onchange=pa;pa();
+  el.querySelectorAll('.ar-edit').forEach(sp=>sp.onclick=async()=>{const atual=(sp.dataset.abas||'').split(',');const lista=AREAS_OPC.map(a=>a[1]+' ('+(atual.includes(a[0])?'marcada':'desmarcada')+')').join(', ');const t=prompt('Digite as áreas separadas por vírgula entre: Painel, Vendas, Acessos, Gravações.\\nAtual: '+lista,AREAS_OPC.filter(a=>atual.includes(a[0])).map(a=>a[1]).join(', '));if(t===null)return;const ab=AREAS_OPC.filter(a=>t.toLowerCase().split(',').map(x=>x.trim()).includes(a[1].toLowerCase())).map(a=>a[0]);const r=await post(sp.dataset.id,{acao:'abas',abas:ab});if(!r.ok)alert(r.erro||'Erro');usuarios();});
   el.querySelectorAll('select[data-pp]').forEach(sl=>sl.onchange=async()=>{const r=await post(sl.dataset.pp,{acao:'papel',papel:sl.value});if(!r.ok)alert(r.erro||'Erro');usuarios();});
   el.querySelectorAll('button[data-ac]').forEach(b=>b.onclick=async()=>{const ac=b.dataset.ac;if(ac==='apagar'&&!confirm('Apagar este acesso de vez?'))return;if(ac==='desativar'&&!confirm('Desativar este acesso?'))return;const r=await post(b.dataset.id,{acao:ac});if(!r.ok){alert(r.erro||'Erro');return;}await usuarios();if(ac==='resetar')$('#nuMsg').innerHTML='<div class="umsg">Nova senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';});
 }
@@ -966,11 +1049,9 @@ async function iniciaUsuario(){
   EU=await api('/admin/api/eu');
   const L=EU.papel==='leitor';
   if(EU.papel==='admin')$('#abaUsu').hidden=false;
-  (function(){const nome=(EU.nome||'').trim().split(' ')[0]||'';const h=new Date().getHours();const sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';$('#hdOla').textContent=sd+(nome?', '+nome:'');
-    const ini=(nome||EU.email||'S').charAt(0).toUpperCase();
-    if(EU.papel==='admin'){$('#hdAvatar').innerHTML='<img class="hd-foto" alt="" src="https://soulexperience.vivasso.com.br/assets/admin/joao.webp?v=1">';const im=$('#hdAvatar img');im.onerror=()=>{$('#hdAvatar').innerHTML='<span class="hd-ini">'+esc(ini)+'</span>';};}
-    else $('#hdAvatar').innerHTML='<span class="hd-ini">'+esc(ini)+'</span>';})();
-  if(L){['ven','cad','utm','com','dic','gra','bal'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
+  pintaCabecalho();
+  if(EU.papel!=='admin'&&Array.isArray(EU.abas)){['pai','ven','acc','gra'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=!EU.abas.includes(k);});['cad','utm','dic'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
+  else if(L){['ven','cad','utm','com','dic','gra','bal'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
   if(EU.deve_trocar){document.querySelector('#mtabs button[data-t="eu"]').click();return false;}
   return true;
 }
@@ -979,7 +1060,38 @@ const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPag
 document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);const t=b.dataset.t;if(e)e.hidden=!(k===t||(t==='acc'&&(k==='vivo'||k==='cla'||(k==='bal'&&EU.papel!=='leitor'))));});ABRE[b.dataset.t]();});
 
 
-let avTimer=null;
+let avTimer=null,avLive=null,avPlayer=null;
+const PODE_GRAVACAO=()=>EU&&(EU.papel==='admin'||!Array.isArray(EU.abas)||EU.abas.includes('gra'));
+function fechaVivo(){if(avLive&&avLive.timer)clearInterval(avLive.timer);avLive=null;avPlayer=null;const b=$('#avBox');if(b)b.hidden=true;const p=$('#avPl');if(p)p.innerHTML='';}
+async function verAoVivo(gid,v){
+  fechaVivo();
+  const box=$('#avBox');box.hidden=false;$('#avTit').textContent='Carregando a tela da pessoa...';$('#avSt').textContent='';
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+  try{
+    await carregaPlayer();
+    const r=await api('/admin/api/gravacoes/'+gid);
+    if(!r.eventos||r.eventos.length<2){$('#avTit').textContent='Ainda sem imagem desta pessoa';$('#avSt').textContent='A gravação começa alguns segundos depois que ela entra. Tente de novo em instantes.';return;}
+    const ev=comBase(r.eventos);
+    const mob=v&&v.disp==='celular';
+    const largMax=Math.min(box.parentElement.clientWidth-40,mob?380:960);
+    const larg=Math.max(280,largMax);
+    const alt=Math.round(larg*(mob?1.9:0.58));
+    $('#avPl').innerHTML='';
+    avPlayer=new rrwebPlayer({target:$('#avPl'),props:{events:ev,width:larg,height:alt,autoPlay:true,skipInactive:false,speedOption:[1,2,4],showController:true}});
+    $('#avTit').textContent='Ao vivo · '+(v?NOME_PAG(v.pagina)+' · '+(v.disp||''):'');
+    avLive={gid,ultimo:r.ultimo,vazio:0,timer:null};
+    const st=$('#avSt');
+    avLive.timer=setInterval(async()=>{
+      if(!avLive||avLive.gid!==gid)return;
+      try{
+        const n=await api('/admin/api/gravacoes/'+gid+'?apos='+avLive.ultimo);
+        avLive.ultimo=n.ultimo;
+        if(n.eventos&&n.eventos.length){avLive.vazio=0;const rp=avPlayer.getReplayer();n.eventos.forEach(e=>{try{rp.addEvent(e);}catch(x){}});const fim=n.eventos[n.eventos.length-1].timestamp;try{const t=fim-rp.getMetaData().startTime;avPlayer.goto&&avPlayer.goto(Math.max(0,t-1500),true);}catch(x){}st.textContent='ao vivo, atualizando';}
+        else{avLive.vazio++;const parado=n.fim&&n.agora-n.fim>30000;if(parado||avLive.vazio>8){st.textContent='A pessoa saiu do site (ou parou de interagir). Gravação mantida na aba Gravações.';clearInterval(avLive.timer);}else st.textContent='aguardando novas ações...';}
+      }catch(x){}
+    },4000);
+  }catch(e){$('#avTit').textContent='Não consegui abrir a tela ao vivo.';}
+}
 const NOME_PAG=p=>{p=String(p||'/');return p.indexOf('/patrocinio')===0?'Página de patrocínio':p.indexOf('/termos')===0?'Termos de uso':'Página principal';};
 const ATRAS=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?'agora mesmo':s<3600?'há '+Math.round(s/60)+' min':'há '+Math.round(s/3600)+' h';};
 async function aoVivo(){
@@ -989,13 +1101,15 @@ async function aoVivo(){
   try{j=await api('/admin/api/aovivo');}catch(e){return;}
   const ativos=(j.visitantes||[]).filter(v=>j.agora-v.fim<=300000);
   const saiu=(j.visitantes||[]).filter(v=>j.agora-v.fim>300000).slice(0,8);
-  const linha=(v,sai)=>'<div class="av-v'+(sai?' sai':'')+'"><span class="av-dot'+(sai?' off':'')+'" style="margin:0"></span><div><b>'+esc(NOME_PAG(v.pagina))+' · '+esc(v.disp||'?')+'</b><small>'+esc(v.cidade?v.cidade+(v.pais?' ('+v.pais+')':''):(v.pais||'local não informado'))+' · veio de '+esc(v.ref||'acesso direto')+(v.secoes.length?' · viu: '+esc(v.secoes.slice(-4).join(', ')):'')+(v.cliques.length?' · clicou: '+esc(v.cliques.join(', ')):'')+'</small></div><div class="av-t">'+esc(ATRAS(j.agora-v.fim))+'<br>entrou '+esc(new Date(v.ini).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))+'</div></div>';
+  const linha=(v,sai)=>'<div class="av-v'+(sai?' sai':'')+'"><span class="av-dot'+(sai?' off':'')+'" style="margin:0"></span><div><b>'+esc(NOME_PAG(v.pagina))+' · '+esc(v.disp||'?')+'</b><small>'+esc(v.cidade?v.cidade+(v.pais?' ('+v.pais+')':''):(v.pais||'local não informado'))+' · veio de '+esc(v.ref||'acesso direto')+(v.secoes.length?' · viu: '+esc(v.secoes.slice(-4).join(', ')):'')+(v.cliques.length?' · clicou: '+esc(v.cliques.join(', ')):'')+'</small></div><div class="av-t">'+esc(ATRAS(j.agora-v.fim))+'<br>entrou '+esc(new Date(v.ini).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))+'</div>'+(v.gid&&PODE_GRAVACAO()?'<button class="btn" style="grid-column:1/-1;justify-self:start" data-live="'+esc(v.gid)+'">'+(sai?'Ver gravação':'▶ Ver ao vivo')+'</button>':'')+'</div>';
   let h='<div class="av-box"><div class="av-head"><div class="av-n">'+ativos.length+'</div><div><div class="av-top"><h1><span class="av-dot'+(ativos.length?'':' off')+'"></span>No site agora</h1></div></div><p>Pessoas com o site aberto neste momento (quem fez alguma ação nos últimos 5 minutos). A tela se atualiza sozinha a cada 10 segundos. Não aparece nome nem dado pessoal, só o comportamento.</p></div>';
   if(ativos.length)h+='<div class="av-lista">'+ativos.map(v=>linha(v,false)).join('')+'</div>';
   else h+='<p class="vazio" style="margin:12px 0 0">Ninguém no site neste instante.</p>';
   if(saiu.length)h+='<h2 style="font-size:13px;margin:16px 0 8px;color:#7A5A60">Saíram nos últimos 30 minutos</h2><div class="av-lista">'+saiu.map(v=>linha(v,true)).join('')+'</div>';
   h+='</div>';
-  el.innerHTML=h;
+  if(!$('#avCont')){el.innerHTML='<div id="avBox" class="gr-box" hidden><div class="gr-top"><b id="avTit"></b><span id="avSt" style="font-size:12.5px;color:#7A5A60"></span><button class="btn sec" id="avFecha">Fechar</button></div><div id="avPl"></div></div><div id="avCont"></div>';$('#avFecha').onclick=fechaVivo;}
+  $('#avCont').innerHTML=h;
+  $('#avCont').querySelectorAll('button[data-live]').forEach(b=>b.onclick=()=>verAoVivo(b.dataset.live,(j.visitantes||[]).find(x=>x.gid===b.dataset.live)));
   $('#agora').textContent=ativos.length+(ativos.length===1?' pessoa no site agora':' pessoas no site agora');
   if(!avTimer)avTimer=setInterval(()=>{const e=$('#t-vivo');if(e&&!e.hidden&&!document.hidden)aoVivo();},10000);
 }
@@ -1217,7 +1331,7 @@ async function gravacoes(){
   let it=j.itens||[];
   const f={todas:()=>true,raiva:g=>g.rage>0,semefeito:g=>g.morto>=3,curtas:g=>g.dur<8000,longas:g=>g.dur>=60000};
   const fl=it.filter(f[grFiltro]||f.todas);
-  let h='<div class="cl-top"><h1>Gravações de sessão</h1></div><p class="cl-sub">Gravamos cerca de 30% das visitas (campos de texto são mascarados). As gravações são apagadas sozinhas depois de 15 dias. Para não gravar a sua própria visita, abra o site uma vez com ?semmedir.</p>';
+  let h='<div class="cl-top"><h1>Gravações de sessão</h1></div><p class="cl-sub">Gravamos as visitas de quem aceitou os cookies (campos de texto são mascarados). Para ver alguém no site agora, use o botão “Ver ao vivo” na aba Acessos. As gravações são apagadas sozinhas depois de 15 dias. Para não gravar a sua própria visita, abra o site uma vez com ?semmedir.</p>';
   h+='<div class="tabs" id="grF">'+[['todas','Todas'],['raiva','Cliques de raiva'],['semefeito','Cliques sem efeito'],['curtas','Muito curtas'],['longas','Longas (+1 min)']].map(x=>'<button data-f="'+x[0]+'" class="'+(x[0]===grFiltro?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
   if(!it.length)h+='<div class="vazio">Ainda não há gravações. Elas aparecem depois que pessoas visitam o site (ou abra o site com ?gravar no endereço para fazer uma gravação de teste).</div>';
   else{
@@ -1375,5 +1489,5 @@ function utmPage(){
   ['uP','uD','uS','uC','uK'].forEach(i=>{$('#'+i).oninput=gera;$('#'+i).onchange=gera;});gera();
   $('#uCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#uR').value);$('#uCp').textContent='Copiado!';}catch(e){$('#uR').select();}};
 }
-(async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');window.__pendCom=pc.pend||{};const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';painel();}catch(e){mostraLogin();}})();
+(async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');window.__pendCom=pc.pend||{};const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';const pb=[...document.querySelectorAll('#mtabs button')].find(b=>!b.hidden&&b.dataset.t!=='eu');if(Array.isArray(EU.abas)&&EU.papel!=='admin'&&pb)pb.click();else painel();}catch(e){mostraLogin();}})();
 </script></body></html>`;

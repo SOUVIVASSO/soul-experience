@@ -143,7 +143,7 @@ function permite(papel, method, p) {
   if (p.indexOf('/admin/api/usuarios') === 0) return false;
   if (papel === 'gestor') return true;
   if (method !== 'GET') return false;
-  return ['/admin/api/painel', '/admin/api/stats', '/admin/api/clarity', '/admin/api/ga'].includes(p);
+  return ['/admin/api/painel', '/admin/api/stats', '/admin/api/clarity', '/admin/api/ga', '/admin/api/aovivo'].includes(p);
 }
 const EMAIL_OK = /^[^@ ]+@[^@ ]+[.][^@ ]+$/;
 
@@ -647,6 +647,21 @@ export default {
           const r = await env.DB.prepare('SELECT json, criado FROM ga WHERE id=1').first();
           return json(req, { configurado: !!env.GA_SERVICE_ACCOUNT, dados: r ? JSON.parse(r.json) : null, criado: r ? r.criado : 0 });
         }
+        if (p === '/admin/api/aovivo' && req.method === 'GET') {
+          const agoraTs = Date.now();
+          const r = await env.DB.prepare("SELECT ts, sid, tipo, rotulo, caminho, ref, disp, pais, cidade FROM eventos WHERE ts>=? ORDER BY ts ASC LIMIT 1500").bind(agoraTs - 30 * 60000).all();
+          const m = {};
+          for (const e of (r.results || [])) {
+            const v = m[e.sid] || (m[e.sid] = { ini: e.ts, fim: e.ts, pagina: '', disp: '', ref: '', cidade: '', pais: '', secoes: [], cliques: [] });
+            v.fim = e.ts; v.disp = e.disp || v.disp; v.ref = v.ref || e.ref || ''; v.cidade = e.cidade || v.cidade; v.pais = e.pais || v.pais;
+            if (e.caminho) v.pagina = e.caminho;
+            if (e.tipo === 'secao' && e.rotulo && !v.secoes.includes(e.rotulo)) v.secoes.push(e.rotulo);
+            if (e.tipo === 'clique' && e.rotulo && !v.cliques.includes(e.rotulo)) v.cliques.push(e.rotulo);
+          }
+          const lista = Object.values(m).sort((a, b) => b.fim - a.fim).slice(0, 60);
+          const ativos = lista.filter((v) => agoraTs - v.fim <= 5 * 60000).length;
+          return json(req, { agora: agoraTs, ativos, visitantes: lista });
+        }
         if (p === '/admin/api/vendas' && req.method === 'GET') {
           let aviso = '';
           if (env.SYMPLA_KEY) {
@@ -888,13 +903,29 @@ main{max-width:1180px;padding:22px 22px 40px}
 .vn-setup code{display:block;background:#2A0C14;color:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13px;overflow:auto;white-space:pre}
 @media (max-width:640px){header{padding:14px 16px}.hd-foto,.hd-ini{width:46px;height:46px}.hd-id h1{font-size:18px}main{padding:16px 12px 30px}.vn-k b{font-size:26px}}
 
+.av-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.av-top h1{font-size:22px;margin:0;font-weight:700}
+.av-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#1faa4b;box-shadow:0 0 0 0 rgba(31,170,75,.6);animation:avp 1.6s infinite;margin-right:8px;vertical-align:middle}
+.av-dot.off{background:#b9a9ad;animation:none}
+@keyframes avp{0%{box-shadow:0 0 0 0 rgba(31,170,75,.55)}70%{box-shadow:0 0 0 12px rgba(31,170,75,0)}100%{box-shadow:0 0 0 0 rgba(31,170,75,0)}}
+.av-n{font-size:44px;font-weight:800;color:#7A1A38;line-height:1}
+.av-box{background:#fff;border:1px solid #f0dfd8;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 8px 24px -16px rgba(42,12,20,.35)}
+.av-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.av-head p{margin:0;font-size:13px;color:#7A5A60;flex:1;min-width:220px}
+.av-lista{margin-top:14px;display:grid;gap:8px}
+.av-v{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#FBF3EC}
+.av-v.sai{opacity:.55}
+.av-v b{font-size:14px}.av-v small{display:block;color:#7A5A60;font-size:12px;margin-top:2px}
+.av-t{font-size:12px;color:#7A5A60;text-align:right;white-space:nowrap}
+#agora{cursor:pointer}
+
 </style></head><body>
 <div id="login" class="card" hidden><h2>Admin · Soul Experience</h2><input id="email" type="email" placeholder="E-mail" autocomplete="username"><input id="senha" type="password" placeholder="Senha" autocomplete="current-password"><div id="erro"></div><button class="btn" id="entrar">Entrar</button></div>
 <div id="app" hidden>
 <header><div class="hd-id"><span id="hdAvatar"><span class="hd-ini">S</span></span><div><h1 id="hdOla">Admin</h1><small>Painel de gestão · Soul Experience</small></div></div><span id="agora"></span><button id="sair">Sair</button></header>
 <main>
 <div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros <span id="nPend"></span></button><button data-t="utm">Links (UTM)</button><button data-t="acc">Acessos</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
-<section id="t-pai"></section><section id="t-ven" hidden></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
+<section id="t-pai"></section><section id="t-ven" hidden></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-vivo" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -903,6 +934,7 @@ async function api(u,o){const r=await fetch(u,Object.assign({credentials:'same-o
 function mostraLogin(){$('#app').hidden=true;$('#login').hidden=false;}
 $('#entrar').onclick=async()=>{const r=await fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#email').value,senha:$('#senha').value})});const j=await r.json();if(j.ok){location.reload();}else $('#erro').textContent=j.erro||'Erro';};
 $('#senha').onkeydown=e=>{if(e.key==='Enter')$('#entrar').click();};$('#email').onkeydown=e=>{if(e.key==='Enter')$('#senha').focus();};
+$('#agora').onclick=()=>document.querySelector('#mtabs button[data-t="acc"]').click();
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
 
 let EU=null;
@@ -942,10 +974,31 @@ async function iniciaUsuario(){
   if(EU.deve_trocar){document.querySelector('#mtabs button[data-t="eu"]').click();return false;}
   return true;
 }
-const ABAS=['pai','ven','cad','utm','acc','cla','dic','gra','bal','usu','eu'];
-const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),acc:()=>{acessos();clarity();if(EU.papel!=='leitor')balanco();},cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
-document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);const t=b.dataset.t;if(e)e.hidden=!(k===t||(t==='acc'&&(k==='cla'||(k==='bal'&&EU.papel!=='leitor'))));});ABRE[b.dataset.t]();});
+const ABAS=['pai','ven','cad','utm','vivo','acc','cla','dic','gra','bal','usu','eu'];
+const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),acc:()=>{aoVivo();acessos();clarity();if(EU.papel!=='leitor')balanco();},cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
+document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);const t=b.dataset.t;if(e)e.hidden=!(k===t||(t==='acc'&&(k==='vivo'||k==='cla'||(k==='bal'&&EU.papel!=='leitor'))));});ABRE[b.dataset.t]();});
 
+
+let avTimer=null;
+const NOME_PAG=p=>{p=String(p||'/');return p.indexOf('/patrocinio')===0?'Página de patrocínio':p.indexOf('/termos')===0?'Termos de uso':'Página principal';};
+const ATRAS=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?'agora mesmo':s<3600?'há '+Math.round(s/60)+' min':'há '+Math.round(s/3600)+' h';};
+async function aoVivo(){
+  const el=$('#t-vivo');
+  if(!el)return;
+  let j;
+  try{j=await api('/admin/api/aovivo');}catch(e){return;}
+  const ativos=(j.visitantes||[]).filter(v=>j.agora-v.fim<=300000);
+  const saiu=(j.visitantes||[]).filter(v=>j.agora-v.fim>300000).slice(0,8);
+  const linha=(v,sai)=>'<div class="av-v'+(sai?' sai':'')+'"><span class="av-dot'+(sai?' off':'')+'" style="margin:0"></span><div><b>'+esc(NOME_PAG(v.pagina))+' · '+esc(v.disp||'?')+'</b><small>'+esc(v.cidade?v.cidade+(v.pais?' ('+v.pais+')':''):(v.pais||'local não informado'))+' · veio de '+esc(v.ref||'acesso direto')+(v.secoes.length?' · viu: '+esc(v.secoes.slice(-4).join(', ')):'')+(v.cliques.length?' · clicou: '+esc(v.cliques.join(', ')):'')+'</small></div><div class="av-t">'+esc(ATRAS(j.agora-v.fim))+'<br>entrou '+esc(new Date(v.ini).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))+'</div></div>';
+  let h='<div class="av-box"><div class="av-head"><div class="av-n">'+ativos.length+'</div><div><div class="av-top"><h1><span class="av-dot'+(ativos.length?'':' off')+'"></span>No site agora</h1></div></div><p>Pessoas com o site aberto neste momento (quem fez alguma ação nos últimos 5 minutos). A tela se atualiza sozinha a cada 10 segundos. Não aparece nome nem dado pessoal, só o comportamento.</p></div>';
+  if(ativos.length)h+='<div class="av-lista">'+ativos.map(v=>linha(v,false)).join('')+'</div>';
+  else h+='<p class="vazio" style="margin:12px 0 0">Ninguém no site neste instante.</p>';
+  if(saiu.length)h+='<h2 style="font-size:13px;margin:16px 0 8px;color:#7A5A60">Saíram nos últimos 30 minutos</h2><div class="av-lista">'+saiu.map(v=>linha(v,true)).join('')+'</div>';
+  h+='</div>';
+  el.innerHTML=h;
+  $('#agora').textContent=ativos.length+(ativos.length===1?' pessoa no site agora':' pessoas no site agora');
+  if(!avTimer)avTimer=setInterval(()=>{const e=$('#t-vivo');if(e&&!e.hidden&&!document.hidden)aoVivo();},10000);
+}
 let vEv=null,vBusca='';
 const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const fdia=d=>{const a=String(d||'').slice(0,10).split('-');return a.length===3?a[2]+'/'+a[1]:'';};

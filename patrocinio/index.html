@@ -1785,6 +1785,47 @@
   .kit-marcas{margin-top:10px;font-size:11.5px;line-height:1.45;color:var(--ink-dim);text-align:center;}
   @media (max-width:520px){.kits{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}.kit-marcas{font-size:10.5px;}}
 
+  /* retencao de patrocinadores */
+  .kit-rot{margin-bottom:12px;text-align:center;}
+  .kit-rot b{display:block;font-family:'Unbounded',sans-serif;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.01em;}
+  .kit-rot span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-dim);}
+  .kit-rot span em{font-style:normal;font-weight:700;color:var(--ink);}
+  .ret{max-width:880px;margin:48px auto 0;border-radius:26px;padding:clamp(26px,4.5vw,44px) clamp(20px,4vw,40px) clamp(22px,3.5vw,32px);background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);color:rgba(250,240,225,.82);overflow:hidden;box-shadow:0 18px 44px rgba(42,12,20,.22);}
+  .ret-head{text-align:center;}
+  .ret-head .eyebrow{color:#F4C9D3;}
+  .ret-head .eyebrow::before{background:#F4C9D3;}
+  .ret-head h3{margin:8px 0 0;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,3.6vw,30px);line-height:1.15;color:#fff;}
+  .ret-head p{margin:12px auto 0;max-width:520px;font-size:15px;line-height:1.55;}
+  .ret-head p b{color:#FFD9A0;}
+  .ret-bars{margin-top:30px;display:grid;gap:22px;}
+  .ret-lbl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;}
+  .ret-lbl b{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+  .ret-lbl b small{font-family:inherit;font-weight:500;font-size:12.5px;color:rgba(250,240,225,.7);margin-left:6px;}
+  .ret-lbl em{font-style:normal;font-weight:700;color:#fff;font-size:14px;}
+  .ret-track{display:flex;height:44px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06);}
+  .ret-seg{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;font-style:normal;font-weight:700;font-size:13px;width:var(--w);transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+  .ret-seg.volta{background:#F2B866;color:#3A0A18;}
+  .ret-seg.outras{background:rgba(255,255,255,.2);color:#fff;border-left:2px solid rgba(46,6,16,.55);}
+  .ret-seg.volta + .ret-seg.outras{border-left:2px solid #5C0B20;}
+  .ret.pre .ret-seg{width:0;}
+  .ret.pre.go .ret-seg{width:var(--w);}
+  .ret-leg{margin-top:16px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:12.5px;}
+  @media (max-width:600px){.ret-leg{flex-direction:column;align-items:flex-start;gap:8px;width:max-content;max-width:100%;margin-inline:auto;}}
+  .ret-leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:#F2B866;}
+  .ret-leg span + span::before{background:rgba(255,255,255,.28);}
+  .ret-marq-t{margin:30px 0 4px;text-align:center;font-size:13px;color:rgba(250,240,225,.78);}
+  .ret .marquee-row{margin-top:14px;margin-inline:calc(clamp(20px,4vw,40px) * -1);width:auto;}
+  .marquee-row.left.ret-row .marquee-track{animation-duration:320s;}
+  .ret .marquee-track{gap:38px;}
+  .ret .ret-logo{flex-shrink:0;width:104px;height:50px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;cursor:pointer;}
+  .ret .ret-logo img{width:100%;height:100%;object-fit:contain;opacity:.92;transition:opacity .2s,transform .2s;}
+  .ret .ret-logo:hover img{opacity:1;transform:scale(1.06);}
+  .ret-ver{display:block;margin:14px auto 0;}
+  @media (max-width:600px){.ret .ret-logo{width:84px;height:40px;}.ret .marquee-track{gap:26px;}.ret-seg{font-size:12px;}}
+  .pk-vtit{margin:0 0 12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;line-height:1.35;color:var(--ink);}
+  .ml-lista{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:22px;}
+  .ml-lista li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);}
+  @media (max-width:520px){.ml-lista{columns:1;}}
   .pk-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:center;max-width:960px;margin:44px auto 0;}
   .pk-video{max-width:300px;width:100%;}
   .pk-video video{width:100%;display:block;border-radius:18px;box-shadow:0 14px 40px rgba(42,12,20,.22);background:#000;}
@@ -1886,8 +1927,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <a href="#top">Início</a>
       <a href="../">O evento completo</a>
       <a href="#porque">Por que patrocinar</a>
-      <a href="#cotas">Cotas</a>
       <a href="#faq">Dúvidas</a>
+      <a href="#cotas">Cotas</a>
     </nav>
     <div class="nav-right">
       <a class="nav-cta" href="#interesse">Quero patrocinar</a>
@@ -1901,8 +1942,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <a href="#top">Início</a>
     <a href="../">O evento completo</a>
     <a href="#porque">Por que patrocinar</a>
-    <a href="#cotas">Cotas</a>
     <a href="#faq">Dúvidas</a>
+    <a href="#cotas">Cotas</a>
     <a href="#interesse">Quero patrocinar</a>
   </div>
 </header>
@@ -2045,11 +2086,38 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <h2 class="section-title">Sua marca dentro da experiência</h2>
     </div>
     <div class="kits">
-      <div class="kit-item"><img src="../assets/kit/kit-1a-edicao.webp" alt="Kit das participantes da 1ª edição, Pérola Tropical" width="1100" height="1374" loading="lazy"><p class="kit-marcas">Mundo Verde, Powerade, Le Loyn, Bodytech, Moura Dubeux, Francis, Qvino, CURC · Colflex, Shake 2Go, Love Nuts, Supplements, Cherry Glow</p></div>
-      <div class="kit-item"><img src="../assets/kit/kit-2a-edicao.webp" alt="Kit das participantes da 2ª edição, Circuito das Estações" width="1100" height="1451" loading="lazy"><p class="kit-marcas">Sport Glue, Powerade, Mundo Verde, Leão Fica de Boa, Francis, CURC · Colflex, Love Nuts, Monte Carmo, Bodytech, MadNutz, Essential, Frütbiss</p></div>
+      <div class="kit-item"><div class="kit-rot"><b>1ª edição</b><span>Pérola Tropical<br><em>22 marcas</em></span></div><img src="../assets/kit/kit-1a-edicao.webp" alt="Kit das participantes da 1ª edição, Pérola Tropical" width="1100" height="1374" loading="lazy"><p class="kit-marcas">Mundo Verde, Powerade, Le Loyn, Bodytech, Moura Dubeux, Francis, Qvino, CURC · Colflex, Shake 2Go, Love Nuts, Supplements, Cherry Glow</p></div>
+      <div class="kit-item"><div class="kit-rot"><b>2ª edição</b><span>Circuito das Estações<br><em>34 marcas</em></span></div><img src="../assets/kit/kit-2a-edicao.webp" alt="Kit das participantes da 2ª edição, Circuito das Estações" width="1100" height="1451" loading="lazy"><p class="kit-marcas">Sport Glue, Powerade, Mundo Verde, Leão Fica de Boa, Francis, CURC · Colflex, Love Nuts, Monte Carmo, Bodytech, MadNutz, Essential, Frütbiss</p></div>
+    </div>
+    <div class="ret" id="retencao">
+      <div class="ret-head">
+        <span class="eyebrow">Retenção de patrocinadores</span>
+        <h3>Quem patrocina volta</h3>
+        <p>Das <b>22 marcas</b> da 1ª edição, <b>10 continuaram com a gente</b> na 2ª. A 2ª edição fechou com <b>34 marcas</b>.</p>
+      </div>
+      <div class="ret-bars">
+        <div class="ret-bar">
+          <div class="ret-lbl"><b>1ª edição<small>Pérola Tropical</small></b><em>22 marcas</em></div>
+          <div class="ret-track"><i class="ret-seg volta" style="--w:29.41%">10 voltaram</i><i class="ret-seg outras" style="--w:35.29%">12</i></div>
+        </div>
+        <div class="ret-bar">
+          <div class="ret-lbl"><b>2ª edição<small>Circuito das Estações</small></b><em>34 marcas</em></div>
+          <div class="ret-track"><i class="ret-seg volta" style="--w:29.41%">10 da 1ª</i><i class="ret-seg outras" style="--w:70.59%">24 novas</i></div>
+        </div>
+      </div>
+      <div class="ret-leg"><span>Marcas que continuaram da 1ª para a 2ª edição</span><span>Demais marcas da edição</span></div>
+      <p class="ret-marq-t">Marcas que já passaram por aqui. Toque em uma para ver a lista completa.</p>
+      <div class="marquee-row left ret-row">
+        <div class="marquee-track">
+          <button type="button" class="ret-logo" data-n="Cherry Glow" title="Cherry Glow" aria-label="Cherry Glow: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/cherry-glow.webp" alt="Cherry Glow"></button><button type="button" class="ret-logo" data-n="JD Cirurgia Plástica" title="JD Cirurgia Plástica" aria-label="JD Cirurgia Plástica: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/jd-cirurgia.webp" alt="JD Cirurgia Plástica"></button><button type="button" class="ret-logo" data-n="Love Nuts" title="Love Nuts" aria-label="Love Nuts: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/love-nuts.webp" alt="Love Nuts"></button><button type="button" class="ret-logo" data-n="CURC Creatina e Colflex Whey" title="CURC Creatina e Colflex Whey" aria-label="CURC Creatina e Colflex Whey: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/curc-colflex.webp" alt="CURC Creatina e Colflex Whey"></button><button type="button" class="ret-logo" data-n="Qvino" title="Qvino" aria-label="Qvino: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/qvino.webp" alt="Qvino"></button><button type="button" class="ret-logo" data-n="Breno Diniz Imóveis" title="Breno Diniz Imóveis" aria-label="Breno Diniz Imóveis: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/breno-diniz.webp" alt="Breno Diniz Imóveis"></button><button type="button" class="ret-logo" data-n="Saladex" title="Saladex" aria-label="Saladex: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/saladex.webp" alt="Saladex"></button><button type="button" class="ret-logo" data-n="Shake 2Go" title="Shake 2Go" aria-label="Shake 2Go: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/shake2go.webp" alt="Shake 2Go"></button><button type="button" class="ret-logo" data-n="Jatobá Estofados" title="Jatobá Estofados" aria-label="Jatobá Estofados: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/jatoba.webp" alt="Jatobá Estofados"></button><button type="button" class="ret-logo" data-n="Bodytech" title="Bodytech" aria-label="Bodytech: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/bodytech.webp" alt="Bodytech"></button><button type="button" class="ret-logo" data-n="Moura Dubeux" title="Moura Dubeux" aria-label="Moura Dubeux: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/moura-dubeux.webp" alt="Moura Dubeux"></button><button type="button" class="ret-logo" data-n="Naturalle Iceup" title="Naturalle Iceup" aria-label="Naturalle Iceup: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/naturalle-iceup.webp" alt="Naturalle Iceup"></button><button type="button" class="ret-logo" data-n="MadNutz" title="MadNutz" aria-label="MadNutz: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/madnutz.webp" alt="MadNutz"></button><button type="button" class="ret-logo" data-n="União Vegetal" title="União Vegetal" aria-label="União Vegetal: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/uniao-vegetal.webp" alt="União Vegetal"></button><button type="button" class="ret-logo" data-n="J. Simões" title="J. Simões" aria-label="J. Simões: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/j-simoes.webp" alt="J. Simões"></button><button type="button" class="ret-logo" data-n="Emape" title="Emape" aria-label="Emape: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/emape.webp" alt="Emape"></button><button type="button" class="ret-logo" data-n="Essential" title="Essential" aria-label="Essential: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/essential.webp" alt="Essential"></button><button type="button" class="ret-logo" data-n="Mandala Spa" title="Mandala Spa" aria-label="Mandala Spa: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/mandala-spa.webp" alt="Mandala Spa"></button><button type="button" class="ret-logo" data-n="Vision Áudio, Luz e Imagem" title="Vision Áudio, Luz e Imagem" aria-label="Vision Áudio, Luz e Imagem: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/vision.webp" alt="Vision Áudio, Luz e Imagem"></button><button type="button" class="ret-logo" data-n="Speciale Pães Artesanais" title="Speciale Pães Artesanais" aria-label="Speciale Pães Artesanais: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/speciale.webp" alt="Speciale Pães Artesanais"></button><button type="button" class="ret-logo" data-n="Viva Fruit" title="Viva Fruit" aria-label="Viva Fruit: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/viva-fruit.webp" alt="Viva Fruit"></button><button type="button" class="ret-logo" data-n="Vovó Branca Pão de Queijo" title="Vovó Branca Pão de Queijo" aria-label="Vovó Branca Pão de Queijo: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/vovo-branca.webp" alt="Vovó Branca Pão de Queijo"></button><button type="button" class="ret-logo" data-n="Bufo Snacks" title="Bufo Snacks" aria-label="Bufo Snacks: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/bufo-snacks.webp" alt="Bufo Snacks"></button><button type="button" class="ret-logo" data-n="Beija-flor Livre" title="Beija-flor Livre" aria-label="Beija-flor Livre: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/beija-flor-livre.webp" alt="Beija-flor Livre"></button><button type="button" class="ret-logo" data-n="Rovee" title="Rovee" aria-label="Rovee: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/rovee.webp" alt="Rovee"></button><button type="button" class="ret-logo" data-n="BrigaZero" title="BrigaZero" aria-label="BrigaZero: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/brigazero.webp" alt="BrigaZero"></button><button type="button" class="ret-logo" data-n="Complexo Vivaz" title="Complexo Vivaz" aria-label="Complexo Vivaz: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/complexo-vivaz.webp" alt="Complexo Vivaz"></button><button type="button" class="ret-logo" data-n="Aquaclara" title="Aquaclara" aria-label="Aquaclara: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/aquaclara.webp" alt="Aquaclara"></button><button type="button" class="ret-logo" data-n="Pesō Carnes Especiais" title="Pesō Carnes Especiais" aria-label="Pesō Carnes Especiais: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/peso-carnes.webp" alt="Pesō Carnes Especiais"></button><button type="button" class="ret-logo" data-n="TS Health Center" title="TS Health Center" aria-label="TS Health Center: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/ts-health.webp" alt="TS Health Center"></button><button type="button" class="ret-logo" data-n="Artcenic Eventos" title="Artcenic Eventos" aria-label="Artcenic Eventos: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/artcenic.webp" alt="Artcenic Eventos"></button><button type="button" class="ret-logo" data-n="doTERRA" title="doTERRA" aria-label="doTERRA: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/doterra.webp" alt="doTERRA"></button><button type="button" class="ret-logo" data-n="Subli Mídia" title="Subli Mídia" aria-label="Subli Mídia: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/subli-midia.webp" alt="Subli Mídia"></button><button type="button" class="ret-logo" data-n="Hits Produções" title="Hits Produções" aria-label="Hits Produções: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/hits-producoes.webp" alt="Hits Produções"></button><button type="button" class="ret-logo" data-n="S4 Soluções Visuais" title="S4 Soluções Visuais" aria-label="S4 Soluções Visuais: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/s4-solucoes.webp" alt="S4 Soluções Visuais"></button><button type="button" class="ret-logo" data-n="Supplements Sports Nutrition" title="Supplements Sports Nutrition" aria-label="Supplements Sports Nutrition: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/supplements.webp" alt="Supplements Sports Nutrition"></button><button type="button" class="ret-logo" data-n="Imua Ceará Vaca" title="Imua Ceará Vaca" aria-label="Imua Ceará Vaca: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/imua-ceara.webp" alt="Imua Ceará Vaca"></button><button type="button" class="ret-logo" data-n="Le'Loyn" title="Le'Loyn" aria-label="Le'Loyn: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/leloyn.webp" alt="Le'Loyn"></button><button type="button" class="ret-logo" data-n="awe" title="awe" aria-label="awe: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/awe.webp" alt="awe"></button><button type="button" class="ret-logo" data-n="Sport Glue" title="Sport Glue" aria-label="Sport Glue: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/sport-glue.webp" alt="Sport Glue"></button><button type="button" class="ret-logo" data-n="Frütbiss" title="Frütbiss" aria-label="Frütbiss: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/frutbiss.webp" alt="Frütbiss"></button><button type="button" class="ret-logo" data-n="Soo Deli" title="Soo Deli" aria-label="Soo Deli: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/soo-deli.webp" alt="Soo Deli"></button><button type="button" class="ret-logo" data-n="Soul Dreams" title="Soul Dreams" aria-label="Soul Dreams: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/soul-dreams.webp" alt="Soul Dreams"></button><button type="button" class="ret-logo" data-n="Monte Carmo Cafés Especiais" title="Monte Carmo Cafés Especiais" aria-label="Monte Carmo Cafés Especiais: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/monte-carmo.webp" alt="Monte Carmo Cafés Especiais"></button><button type="button" class="ret-logo" data-n="Luiza Barcelos" title="Luiza Barcelos" aria-label="Luiza Barcelos: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/luiza-barcelos.webp" alt="Luiza Barcelos"></button><button type="button" class="ret-logo" data-n="Spresh" title="Spresh" aria-label="Spresh: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/spresh.webp" alt="Spresh"></button><button type="button" class="ret-logo" data-n="Gleysão Fotógrafo" title="Gleysão Fotógrafo" aria-label="Gleysão Fotógrafo: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/gleysao-fotografo.webp" alt="Gleysão Fotógrafo"></button><button type="button" class="ret-logo" data-n="Opção Wine" title="Opção Wine" aria-label="Opção Wine: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/opcao-wine.webp" alt="Opção Wine"></button><button type="button" class="ret-logo" data-n="Coconut Beach Residence" title="Coconut Beach Residence" aria-label="Coconut Beach Residence: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/coconut.webp" alt="Coconut Beach Residence"></button><button type="button" class="ret-logo" data-n="Speed Films" title="Speed Films" aria-label="Speed Films: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/speed-films.webp" alt="Speed Films"></button><button type="button" class="ret-logo" data-n="Labshoes" title="Labshoes" aria-label="Labshoes: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/labshoes.webp" alt="Labshoes"></button><button type="button" class="ret-logo" data-n="Leão Fica de Boa" title="Leão Fica de Boa" aria-label="Leão Fica de Boa: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/leao.webp" alt="Leão Fica de Boa"></button><button type="button" class="ret-logo" data-n="Power Ade" title="Power Ade" aria-label="Power Ade: ver lista completa"><img decoding="async" loading="lazy" src="../assets/brands/power-ade.webp" alt="Power Ade"></button>
+          <button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Cherry Glow"><img decoding="async" loading="lazy" src="../assets/brands/cherry-glow.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="JD Cirurgia Plástica"><img decoding="async" loading="lazy" src="../assets/brands/jd-cirurgia.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Love Nuts"><img decoding="async" loading="lazy" src="../assets/brands/love-nuts.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="CURC Creatina e Colflex Whey"><img decoding="async" loading="lazy" src="../assets/brands/curc-colflex.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Qvino"><img decoding="async" loading="lazy" src="../assets/brands/qvino.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Breno Diniz Imóveis"><img decoding="async" loading="lazy" src="../assets/brands/breno-diniz.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Saladex"><img decoding="async" loading="lazy" src="../assets/brands/saladex.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Shake 2Go"><img decoding="async" loading="lazy" src="../assets/brands/shake2go.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Jatobá Estofados"><img decoding="async" loading="lazy" src="../assets/brands/jatoba.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Bodytech"><img decoding="async" loading="lazy" src="../assets/brands/bodytech.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Moura Dubeux"><img decoding="async" loading="lazy" src="../assets/brands/moura-dubeux.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Naturalle Iceup"><img decoding="async" loading="lazy" src="../assets/brands/naturalle-iceup.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="MadNutz"><img decoding="async" loading="lazy" src="../assets/brands/madnutz.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="União Vegetal"><img decoding="async" loading="lazy" src="../assets/brands/uniao-vegetal.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="J. Simões"><img decoding="async" loading="lazy" src="../assets/brands/j-simoes.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Emape"><img decoding="async" loading="lazy" src="../assets/brands/emape.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Essential"><img decoding="async" loading="lazy" src="../assets/brands/essential.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Mandala Spa"><img decoding="async" loading="lazy" src="../assets/brands/mandala-spa.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Vision Áudio, Luz e Imagem"><img decoding="async" loading="lazy" src="../assets/brands/vision.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Speciale Pães Artesanais"><img decoding="async" loading="lazy" src="../assets/brands/speciale.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Viva Fruit"><img decoding="async" loading="lazy" src="../assets/brands/viva-fruit.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Vovó Branca Pão de Queijo"><img decoding="async" loading="lazy" src="../assets/brands/vovo-branca.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Bufo Snacks"><img decoding="async" loading="lazy" src="../assets/brands/bufo-snacks.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Beija-flor Livre"><img decoding="async" loading="lazy" src="../assets/brands/beija-flor-livre.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Rovee"><img decoding="async" loading="lazy" src="../assets/brands/rovee.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="BrigaZero"><img decoding="async" loading="lazy" src="../assets/brands/brigazero.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Complexo Vivaz"><img decoding="async" loading="lazy" src="../assets/brands/complexo-vivaz.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Aquaclara"><img decoding="async" loading="lazy" src="../assets/brands/aquaclara.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Pesō Carnes Especiais"><img decoding="async" loading="lazy" src="../assets/brands/peso-carnes.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="TS Health Center"><img decoding="async" loading="lazy" src="../assets/brands/ts-health.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Artcenic Eventos"><img decoding="async" loading="lazy" src="../assets/brands/artcenic.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="doTERRA"><img decoding="async" loading="lazy" src="../assets/brands/doterra.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Subli Mídia"><img decoding="async" loading="lazy" src="../assets/brands/subli-midia.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Hits Produções"><img decoding="async" loading="lazy" src="../assets/brands/hits-producoes.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="S4 Soluções Visuais"><img decoding="async" loading="lazy" src="../assets/brands/s4-solucoes.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Supplements Sports Nutrition"><img decoding="async" loading="lazy" src="../assets/brands/supplements.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Imua Ceará Vaca"><img decoding="async" loading="lazy" src="../assets/brands/imua-ceara.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Le'Loyn"><img decoding="async" loading="lazy" src="../assets/brands/leloyn.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="awe"><img decoding="async" loading="lazy" src="../assets/brands/awe.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Sport Glue"><img decoding="async" loading="lazy" src="../assets/brands/sport-glue.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Frütbiss"><img decoding="async" loading="lazy" src="../assets/brands/frutbiss.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Soo Deli"><img decoding="async" loading="lazy" src="../assets/brands/soo-deli.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Soul Dreams"><img decoding="async" loading="lazy" src="../assets/brands/soul-dreams.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Monte Carmo Cafés Especiais"><img decoding="async" loading="lazy" src="../assets/brands/monte-carmo.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Luiza Barcelos"><img decoding="async" loading="lazy" src="../assets/brands/luiza-barcelos.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Spresh"><img decoding="async" loading="lazy" src="../assets/brands/spresh.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Gleysão Fotógrafo"><img decoding="async" loading="lazy" src="../assets/brands/gleysao-fotografo.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Opção Wine"><img decoding="async" loading="lazy" src="../assets/brands/opcao-wine.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Coconut Beach Residence"><img decoding="async" loading="lazy" src="../assets/brands/coconut.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Speed Films"><img decoding="async" loading="lazy" src="../assets/brands/speed-films.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Labshoes"><img decoding="async" loading="lazy" src="../assets/brands/labshoes.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Leão Fica de Boa"><img decoding="async" loading="lazy" src="../assets/brands/leao.webp" alt=""></button><button type="button" tabindex="-1" aria-hidden="true" class="ret-logo" data-n="Power Ade"><img decoding="async" loading="lazy" src="../assets/brands/power-ade.webp" alt=""></button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost ret-ver" id="retVer" aria-haspopup="dialog" aria-controls="marcasModal">Ver a lista completa</button>
     </div>
     <div class="pk-layout">
       <div class="pk-video">
+        <p class="pk-vtit">Veja como as influenciadoras recebem e mostram o kit</p>
         <video controls playsinline preload="none" poster="../assets/video/press-kit-poster.jpg?v=20261215d" aria-label="Influenciadoras abrindo o kit da Soul Experience"><source src="../assets/video/press-kit-influenciadoras.mp4?v=20261215d" type="video/mp4"></video>
       </div>
       <div class="pk-quem">
@@ -2078,69 +2146,34 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<section id="cotas" class="sec-dark">
+<section id="faq">
   <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">Modelo de patrocínio</span>
-      <h2 class="section-title">Duas formas de fazer parte da 3ª edição</h2>
-      <p class="lede">Cotas limitadas. Quanto antes sua marca entrar, maior o espaço de protagonismo.</p>
+    <div class="section-head">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 class="section-title">Dúvidas de quem quer patrocinar</h2>
     </div>
-    <div class="pricing">
-      <div class="price-card">
-        <div class="quota">Apenas 5 cotas</div>
-        <div class="tier-name">Apoio</div>
-        <div class="price-list">
-          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação ambulante da sua marca<br>(sampling, sem estande)</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Destaque nas mídias digitais</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Presença no backdrop do evento</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Produtos da sua marca no Welcome Kit</div>
-        </div>
-        <button type="button" class="btn btn-ghost cota-btn" data-cota="Apoio">Quero essa cota</button>
-        <div class="cota-fill"><div class="cf-top"><span>2 de 5 já confirmadas</span><span>3 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
-      </div>
-      <div class="price-card featured">
-        <div class="quota">Apenas 3 cotas</div>
-        <div class="tier-name">Master</div>
-        <div class="price-list">
-          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação com estande da sua marca no evento</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Benefícios da cota Apoio</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mala direta para os leads do evento</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Possibilidade de venda de um produto no site dos ingressos<br>(taxa de 10% do Sympla)</div>
-        </div>
-        <button type="button" class="btn btn-primary cota-btn" data-cota="Master">Quero essa cota</button>
-        <div class="cota-fill"><div class="cf-top"><span>1 de 3 já confirmadas</span><span>2 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i></i><i></i></div></div>
-      </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Quando e onde será a 3ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">No sábado, 20 de fevereiro de 2027, das 6h às 9h30, na AllWell Studio, espaço de wellness na Av. Virgílio Távora, 1677, Meireles, em Fortaleza.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quantas pessoas participam?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">É uma edição pocket, com 50 vagas. Um formato próximo, em que cada marca é vista e lembrada.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como funciona a ativação da minha marca?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Há um momento da programação dedicado às marcas, com as ativações abertas durante todo o evento. Cada marca é responsável pelo seu próprio material de ativação, como estande, utensílios e ferramentas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso colocar produtos no Welcome Kit?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Sim. Todas as cotas incluem participação no Welcome Kit entregue às convidadas. Combinamos os itens e as quantidades com você.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como fecho minha cota?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Escolha a cota, preencha o formulário nesta página e a equipe da Vivasso continua a conversa com você pelo <a href="https://wa.me/558597712114?text=Oi%21%20Tenho%20interesse%20em%20patrocinar%20o%20Soul%20Experience." target="_blank" rel="noopener">WhatsApp</a>.</p>
+      </details>
     </div>
-    <div class="cond-cta"><button type="button" class="btn btn-ghost" id="condAbrir" aria-haspopup="dialog" aria-controls="condModal">Ler as condições de patrocínio</button></div>
-  </div>
-</section>
-
-<section id="interesse">
-  <div class="wrap interesse-grid">
-    <div>
-      <span class="eyebrow">Fale com a gente</span>
-      <h2 class="section-title">Quero fazer parte</h2>
-      <p class="lede">Preencha os dados da sua marca. Ao enviar, você é direcionado ao WhatsApp da Vivasso com tudo já preenchido.</p>
-    </div>
-    <form id="leadForm" class="lead-form">
-      <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" required></div>
-      <div class="field"><label for="f-marca">Marca / empresa</label><input id="f-marca" name="marca" type="text" required></div>
-      <div class="field"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text"></div>
-      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required></div>
-      <div class="field"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whats" type="tel" required></div>
-      <div class="field"><label for="f-cota">Cota de interesse</label>
-        <select id="f-cota" name="cota">
-          <option value="Apoio">Apoio</option>
-          <option value="Master">Master</option>
-        </select>
-      </div>
-      <div class="field full">
-        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse pelo WhatsApp</button>
-        <div class="lead-success" id="leadSuccess">Prontinho! Abrindo o WhatsApp com os seus dados preenchidos.</div>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -2261,34 +2294,69 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<section id="faq">
+<section id="cotas" class="sec-dark">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Perguntas frequentes</span>
-      <h2 class="section-title">Dúvidas de quem quer patrocinar</h2>
+    <div class="section-head center">
+      <span class="eyebrow">Modelo de patrocínio</span>
+      <h2 class="section-title">Duas formas de fazer parte da 3ª edição</h2>
+      <p class="lede">Cotas limitadas. Quanto antes sua marca entrar, maior o espaço de protagonismo.</p>
     </div>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Quando e onde será a 3ª edição?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">No sábado, 20 de fevereiro de 2027, das 6h às 9h30, na AllWell Studio, espaço de wellness na Av. Virgílio Távora, 1677, Meireles, em Fortaleza.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Quantas pessoas participam?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">É uma edição pocket, com 50 vagas. Um formato próximo, em que cada marca é vista e lembrada.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Como funciona a ativação da minha marca?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Há um momento da programação dedicado às marcas, com as ativações abertas durante todo o evento. Cada marca é responsável pelo seu próprio material de ativação, como estande, utensílios e ferramentas.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Posso colocar produtos no Welcome Kit?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Sim. Todas as cotas incluem participação no Welcome Kit entregue às convidadas. Combinamos os itens e as quantidades com você.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Como fecho minha cota?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Escolha a cota, preencha o formulário nesta página e a equipe da Vivasso continua a conversa com você pelo <a href="https://wa.me/558597712114?text=Oi%21%20Tenho%20interesse%20em%20patrocinar%20o%20Soul%20Experience." target="_blank" rel="noopener">WhatsApp</a>.</p>
-      </details>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="quota">Apenas 5 cotas</div>
+        <div class="tier-name">Apoio</div>
+        <div class="price-list">
+          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação ambulante da sua marca<br>(sampling, sem estande)</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Destaque nas mídias digitais</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Presença no backdrop do evento</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Produtos da sua marca no Welcome Kit</div>
+        </div>
+        <button type="button" class="btn btn-ghost cota-btn" data-cota="Apoio">Quero essa cota</button>
+        <div class="cota-fill"><div class="cf-top"><span>2 de 5 já confirmadas</span><span>3 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="price-card featured">
+        <div class="quota">Apenas 3 cotas</div>
+        <div class="tier-name">Master</div>
+        <div class="price-list">
+          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação com estande da sua marca no evento</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Benefícios da cota Apoio</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mala direta para os leads do evento</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Possibilidade de venda de um produto no site dos ingressos<br>(taxa de 10% do Sympla)</div>
+        </div>
+        <button type="button" class="btn btn-primary cota-btn" data-cota="Master">Quero essa cota</button>
+        <div class="cota-fill"><div class="cf-top"><span>1 de 3 já confirmadas</span><span>2 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i></i><i></i></div></div>
+      </div>
     </div>
+    <div class="cond-cta"><button type="button" class="btn btn-ghost" id="condAbrir" aria-haspopup="dialog" aria-controls="condModal">Ler as condições de patrocínio</button></div>
+  </div>
+</section>
+
+<section id="interesse">
+  <div class="wrap interesse-grid">
+    <div>
+      <span class="eyebrow">Fale com a gente</span>
+      <h2 class="section-title">Quero fazer parte</h2>
+      <p class="lede">Preencha os dados da sua marca. Ao enviar, você é direcionado ao WhatsApp da Vivasso com tudo já preenchido.</p>
+    </div>
+    <form id="leadForm" class="lead-form">
+      <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" required></div>
+      <div class="field"><label for="f-marca">Marca / empresa</label><input id="f-marca" name="marca" type="text" required></div>
+      <div class="field"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text"></div>
+      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required></div>
+      <div class="field"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whats" type="tel" required></div>
+      <div class="field"><label for="f-cota">Cota de interesse</label>
+        <select id="f-cota" name="cota">
+          <option value="Apoio">Apoio</option>
+          <option value="Master">Master</option>
+        </select>
+      </div>
+      <div class="field full">
+        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse pelo WhatsApp</button>
+        <div class="lead-success" id="leadSuccess">Prontinho! Abrindo o WhatsApp com os seus dados preenchidos.</div>
+      </div>
+    </form>
   </div>
 </section>
 </main>
@@ -3208,6 +3276,38 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <div class="cond-acoes"><a class="btn btn-primary" href="#interesse" id="condQuero">Quero fazer parte</a></div>
   </div>
 </div>
+<div class="saimos-modal" id="marcasModal" hidden role="dialog" aria-modal="true" aria-labelledby="marcasModalTitle">
+  <div class="saimos-modal-box">
+    <button type="button" class="saimos-modal-close" id="marcasModalClose" aria-label="Fechar">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="saimos-modal-head"><div><span class="saimos-modal-eyebrow">Soul Experience</span><h3 id="marcasModalTitle">Marcas que já passaram por aqui</h3></div></div>
+    <ul class="ml-lista" id="marcasLista"></ul>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('marcasModal'); if(!modal) return;
+  var ul=document.getElementById('marcasLista'), closeB=document.getElementById('marcasModalClose'), last=null;
+  var seen={}, nomes=[];
+  document.querySelectorAll('#retencao .ret-logo[data-n]').forEach(function(b){var n=b.getAttribute('data-n'); if(!seen[n]){seen[n]=1;nomes.push(n);}});
+  nomes.sort(function(a,b){return a.localeCompare(b,'pt-BR');});
+  nomes.forEach(function(n){var li=document.createElement('li'); li.textContent=n; ul.appendChild(li);});
+  function abre(btn){last=btn||null; modal.hidden=false; document.body.style.overflow='hidden'; closeB.focus();}
+  function fecha(){modal.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus();}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('#retencao .ret-logo, #retVer'); if(b){abre(b);return;}
+    if(e.target===modal||e.target.closest('#marcasModalClose')) fecha();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden) fecha();});
+  // barras crescem quando aparecem na tela
+  var ret=document.getElementById('retencao');
+  if(ret&&'IntersectionObserver' in window){
+    ret.classList.add('pre');
+    new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){ret.classList.add('go');o.disconnect();}});},{threshold:.25}).observe(ret);
+  }
+})();
+</script>
 <div class="saimos-modal" id="saimosModal" hidden role="dialog" aria-modal="true" aria-labelledby="saimosModalTitle">
   <div class="saimos-modal-box">
     <button type="button" class="saimos-modal-close" id="saimosModalClose" aria-label="Fechar">

@@ -1765,7 +1765,15 @@
   .pk-video{max-width:300px;width:100%;}
   .pk-video video{width:100%;display:block;border-radius:18px;box-shadow:0 14px 40px rgba(42,12,20,.22);background:#000;}
   .pk-quem h3{font-family:'Unbounded',sans-serif;font-size:clamp(17px,2.4vw,22px);margin:6px 0 14px;color:var(--ink);}
-  .pk-lista{display:flex;flex-direction:column;gap:9px;}
+  .pk-car{position:relative;display:flex;gap:10px;align-items:stretch;}
+  .pk-lista{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px;height:282px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:auto;padding:2px 2px 0;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 78%,transparent 100%);}
+  .pk-lista::-webkit-scrollbar{display:none;}
+  .pk-lista.mid{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 78%,transparent 100%);}
+  .pk-lista.fim{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%);}
+  .pk-lista .pk-pessoa{scroll-snap-align:start;flex:0 0 auto;min-height:74px;box-sizing:border-box;}
+  .pk-dots{display:flex;flex-direction:column;justify-content:center;gap:8px;}
+  .pk-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(122,26,56,.25);cursor:pointer;transition:background .2s,transform .2s;}
+  .pk-dots button.on{background:var(--pink);transform:scale(1.35);}
   .pk-pessoa{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px 9px 9px;background:var(--bg-alt);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s;}
   .pk-pessoa:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(42,12,20,.12);}
   .pk-pessoa img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block;}
@@ -1965,7 +1973,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <div class="pk-quem">
         <span class="eyebrow">Quem recebeu o kit</span>
         <h3>As influenciadoras do Press Kit</h3>
-        <div class="pk-lista">
+        <div class="pk-car">
+        <div class="pk-lista" id="pkLista">
         <a class="pk-pessoa" href="https://www.instagram.com/natachafraga.psi/" target="_blank" rel="noopener"><img src="../assets/influenciadoras/pk-natacha.jpg" alt="Natacha Fraga" width="52" height="52" loading="lazy"><div><strong>Natacha Fraga</strong><em>Psicóloga e terapeuta sexual</em><small>@natachafraga.psi</small></div><div class="n">11,9 mil<span>seguidores</span></div></a>
         <a class="pk-pessoa" href="https://www.instagram.com/luanaribeirobraga/" target="_blank" rel="noopener"><img src="../assets/influenciadoras/pk-luana.jpg" alt="Luana Braga" width="52" height="52" loading="lazy"><div><strong>Luana Braga</strong><em>Moda, fitness e lifestyle; corrida para todo corpo</em><small>@luanaribeirobraga</small></div><div class="n">14,1 mil<span>seguidores</span></div></a>
         <a class="pk-pessoa" href="https://www.instagram.com/victorbluhmm/" target="_blank" rel="noopener"><img src="../assets/influenciadoras/pk-victor.jpg" alt="Victor Bluhm" width="52" height="52" loading="lazy"><div><strong>Victor Bluhm</strong><em>Nutricionista “sem frescura”, em Fortaleza e online</em><small>@victorbluhmm</small></div><div class="n">202 mil<span>seguidores</span></div></a>
@@ -1973,6 +1982,8 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <a class="pk-pessoa" href="https://www.instagram.com/marinadopecem/" target="_blank" rel="noopener"><img src="../assets/influenciadoras/pk-marina.jpg" alt="Marina do Pecém" width="52" height="52" loading="lazy"><div><strong>Marina do Pecém</strong><em>Empresária e blogueira, de Pecém/CE</em><small>@marinadopecem</small></div><div class="n">9.475<span>seguidores</span></div></a>
         <a class="pk-pessoa" href="https://www.instagram.com/draianadiascirurgiaplastica/" target="_blank" rel="noopener"><img src="../assets/influenciadoras/pk-iana.jpg" alt="Dra. Iana Dias" width="52" height="52" loading="lazy"><div><strong>Dra. Iana Dias</strong><em>Médica cirurgiã plástica em Fortaleza, criadora do Soft Lifting</em><small>@draianadiascirurgiaplastica</small></div><div class="n">22,8 mil<span>seguidores</span></div></a>
         <a class="pk-pessoa" href="https://www.instagram.com/nutricamilaragao/" target="_blank" rel="noopener"><img src="../assets/influenciadoras/pk-camila.jpg" alt="Camila Aragão" width="52" height="52" loading="lazy"><div><strong>Camila Aragão</strong><em>Nutrição funcional e saúde da mulher</em><small>@nutricamilaragao</small></div><div class="n">8.490<span>seguidores</span></div></a>
+        </div>
+          <div class="pk-dots" id="pkDots" aria-hidden="true"></div>
         </div>
         <p class="pk-nota">Toque em uma delas para abrir o Instagram. Seguidores conforme o perfil público em 15 de dezembro de 2026.</p>
       </div>
@@ -3325,6 +3336,24 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
   m.addEventListener('click',function(e){if(e.target===m)fechar();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)fechar();});
   if(q)q.addEventListener('click',function(){m.hidden=true;document.body.style.overflow='';});
+})();
+</script>
+<script>
+(function(){
+  var l=document.getElementById('pkLista'),d=document.getElementById('pkDots');
+  if(!l||!d)return;
+  var it=l.children,n=it.length,dots=[];
+  for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',function(){l.scrollTo({top:it[i].offsetTop-it[0].offsetTop,behavior:'smooth'});});d.appendChild(b);dots.push(b);})(i);}
+  function up(){
+    var st=l.scrollTop,max=l.scrollHeight-l.clientHeight;
+    var step=it.length>1?it[1].offsetTop-it[0].offsetTop:1;
+    var idx=Math.min(n-1,Math.round(st/step));
+    for(var i=0;i<n;i++)dots[i].className=(i===idx?'on':'');
+    var fim=st>=max-3,topo=st<=3;
+    l.classList.toggle('mid',!topo&&!fim);
+    l.classList.toggle('fim',fim&&!topo);
+  }
+  l.addEventListener('scroll',up,{passive:true});up();
 })();
 </script>
 </body>

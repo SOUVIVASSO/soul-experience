@@ -1799,6 +1799,17 @@
   .pk-num .destaque b,.pk-num .destaque span{color:#fff;}
   .pk-nota{margin-top:14px;font-size:11.5px;color:var(--ink-dim);}
   @media (max-width:640px){.pk-num{grid-template-columns:repeat(2,1fr);}}
+  .pk-metricas{max-width:940px;}
+  .pk-met-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;align-items:start;text-align:left;}
+  .pk-graf-t{margin:22px 0 8px;font-size:13px;font-weight:700;color:var(--ink);}
+  .pk-graf{display:flex;align-items:flex-end;gap:5px;height:130px;padding-top:16px;border-bottom:1px solid var(--line);}
+  .pk-graf i{flex:1;min-width:0;background:var(--cyan);border-radius:4px 4px 0 0;position:relative;display:block;}
+  .pk-graf i.top{background:var(--pink);}
+  .pk-graf i b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:9px;font-weight:700;color:var(--ink-dim);font-style:normal;white-space:nowrap;margin-bottom:2px;}
+  .pk-print{margin:0;}
+  .pk-print img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(42,12,20,.16);}
+  .pk-print figcaption{margin-top:8px;font-size:11.5px;color:var(--ink-dim);text-align:center;line-height:1.4;}
+  @media (max-width:760px){.pk-met-grid{grid-template-columns:1fr;gap:24px;}.pk-print{max-width:260px;margin:0 auto;}.pk-graf i b{display:none;}.pk-graf{gap:3px;}}
 </style>
 <!-- Meta Pixel (Soul Experience) -->
 <script>
@@ -1990,15 +2001,24 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       </div>
     </div>
     <div class="pk-metricas">
-      <span class="eyebrow">Alcance dos vídeos do Press Kit</span>
+      <span class="eyebrow">Alcance dos vídeos de divulgação do kit</span>
       <h3>Quanta gente viu o kit nos stories</h3>
-      <p class="sub">Somando os stories das influenciadoras que já enviaram os números.</p>
-      <div class="pk-pessoas"><figure><img src="../assets/influenciadoras/pk-luana.jpg" alt="Luana, influenciadora" width="68" height="68" loading="lazy">Luana</figure></div>
-      <div class="pk-num">
-        <div class="destaque"><b>1.704</b><span>visualizações nos stories</span></div>
-        <div><b>5</b><span>stories publicados</span></div>
-        <div><b>31</b><span>interações</span></div>
-        <div><b>393</b><span>visualizações no melhor story</span></div>
+      <p class="sub">Soma dos stories que as influenciadoras publicaram mostrando o Press Kit.</p>
+      <div class="pk-met-grid">
+        <div class="pk-met-esq">
+          <div class="pk-num">
+            <div class="destaque"><b>5.735</b><span>visualizações somadas</span></div>
+            <div><b>20</b><span>stories publicados</span></div>
+            <div><b>287</b><span>visualizações por story, em média</span></div>
+            <div><b>675</b><span>no story de maior alcance</span></div>
+          </div>
+          <p class="pk-graf-t">Visualizações de cada story, do maior para o menor</p>
+          <div class="pk-graf" role="img" aria-label="Gráfico de colunas com as visualizações de cada um dos 20 stories, de 675 a 106"><i style="height:100%" class=top title="675 visualizações"><b>675</b></i><i style="height:73%" title="494 visualizações"><b>494</b></i><i style="height:68%" title="457 visualizações"><b>457</b></i><i style="height:62%" title="416 visualizações"><b>416</b></i><i style="height:58%" title="393 visualizações"><b>393</b></i><i style="height:56%" title="375 visualizações"><b>375</b></i><i style="height:48%" title="325 visualizações"><b>325</b></i><i style="height:48%" title="321 visualizações"><b>321</b></i><i style="height:43%" title="290 visualizações"><b>290</b></i><i style="height:39%" title="260 visualizações"><b>260</b></i><i style="height:34%" title="231 visualizações"><b>231</b></i><i style="height:32%" title="219 visualizações"><b>219</b></i><i style="height:30%" title="200 visualizações"><b>200</b></i><i style="height:25%" title="170 visualizações"><b>170</b></i><i style="height:25%" title="169 visualizações"><b>169</b></i><i style="height:24%" title="165 visualizações"><b>165</b></i><i style="height:24%" title="163 visualizações"><b>163</b></i><i style="height:23%" title="158 visualizações"><b>158</b></i><i style="height:22%" title="148 visualizações"><b>148</b></i><i style="height:16%" title="106 visualizações"><b>106</b></i></div>
+        </div>
+        <figure class="pk-print">
+          <img src="../assets/print-melhor-story.webp" alt="Print real do Instagram Insights do story de maior alcance: 675 visualizações" width="560" height="1173" loading="lazy">
+          <figcaption>Print real do Instagram Insights do story de maior alcance, sem edição de números.</figcaption>
+        </figure>
       </div>
       <p class="pk-nota">Números do Instagram Insights, enviados pelas próprias influenciadoras. O painel cresce a cada envio.</p>
     </div>

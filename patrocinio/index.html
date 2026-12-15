@@ -1825,9 +1825,10 @@
   .ret .marquee-row{margin-bottom:6px;}
   @media (max-width:600px){.ret .ret-logo{width:84px;height:40px;}.ret .marquee-track{gap:26px;}.ret-seg{font-size:12px;}}
   .pk-vtit{margin:0 0 12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;line-height:1.35;color:var(--ink);}
-  .ml-lista{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:22px;}
-  .ml-lista li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);}
-  @media (max-width:520px){.ml-lista{columns:1;}}
+  .ml-lista{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .ml-lista li{display:flex;align-items:center;justify-content:center;height:76px;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);}
+  .ml-lista img{max-width:100%;max-height:100%;object-fit:contain;opacity:.95;}
+  @media (max-width:520px){.ml-lista{grid-template-columns:repeat(2,minmax(0,1fr));}.ml-lista li{height:68px;}}
   .pk-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:center;max-width:960px;margin:44px auto 0;}
   .pk-video{max-width:300px;width:100%;}
   .pk-video video{width:100%;display:block;border-radius:18px;box-shadow:0 14px 40px rgba(42,12,20,.22);background:#000;}
@@ -3290,10 +3291,10 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 (function(){
   var modal=document.getElementById('marcasModal'); if(!modal) return;
   var ul=document.getElementById('marcasLista'), closeB=document.getElementById('marcasModalClose'), last=null;
-  var seen={}, nomes=[];
-  document.querySelectorAll('#retencao .ret-logo[data-n]').forEach(function(b){var n=b.getAttribute('data-n'); if(!seen[n]){seen[n]=1;nomes.push(n);}});
-  nomes.sort(function(a,b){return a.localeCompare(b,'pt-BR');});
-  nomes.forEach(function(n){var li=document.createElement('li'); li.textContent=n; ul.appendChild(li);});
+  var seen={}, itens=[];
+  document.querySelectorAll('#retencao .ret-logo[data-n]').forEach(function(b){var n=b.getAttribute('data-n'); if(!seen[n]){seen[n]=1;var im=b.querySelector('img');itens.push({n:n,src:im?im.getAttribute('src'):''});}});
+  itens.sort(function(a,b){return a.n.localeCompare(b.n,'pt-BR');});
+  itens.forEach(function(o){var li=document.createElement('li'); var im=document.createElement('img'); im.src=o.src; im.alt=o.n; im.loading='lazy'; im.decoding='async'; li.appendChild(im); ul.appendChild(li);});
   function abre(btn){last=btn||null; modal.hidden=false; document.body.style.overflow='hidden'; closeB.focus();}
   function fecha(){modal.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus();}
   document.addEventListener('click',function(e){

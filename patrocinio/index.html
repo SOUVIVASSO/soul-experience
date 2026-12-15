@@ -42,7 +42,7 @@
 <link rel="preload" href="../assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/logo-soul-novo-m.webp?v=5" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="../assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="../assets/novo.css?v=175">
+<link rel="stylesheet" href="../assets/novo.css?v=176">
 <script type="text/javascript">
     /* Clarity entra 3s depois da pagina abrir, para nao competir com o carregamento */
     window.__clarityGo=function(){(function(c,l,a,r,i,t,y){
@@ -2462,7 +2462,14 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         menu.classList.remove('open');
         burger.setAttribute('aria-expanded', 'false');
       });
+    });    // fecha ao tocar fora do menu (ou ao apertar Esc)
+    function fechaMenu(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+    document.addEventListener('click', function(e){
+      if(!menu.classList.contains('open')) return;
+      if(menu.contains(e.target) || burger.contains(e.target)) return;
+      fechaMenu();
     });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fechaMenu(); });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
@@ -3390,7 +3397,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </script>
 <script src="../assets/fotos1/lista.js?v=1" defer></script>
 <script src="../assets/fotos2/lista.js?v=3" defer></script>
-<script src="../assets/faixa.js?v=10" defer></script>
+<script src="../assets/faixa.js?v=11" defer></script>
 <script>
 (function(){
   var box=document.getElementById('cdAlcance'),num=document.getElementById('cdAlcanceNum'); if(!box||!num) return;

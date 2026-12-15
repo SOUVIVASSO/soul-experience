@@ -36,7 +36,8 @@
       var fechaYt = function () { m.hidden = true; box.innerHTML = ''; document.body.style.overflow = ''; };
       yt.addEventListener('click', function (e) {
         if (!e.target.closest('.sp-yt-play')) return;
-        box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + video.yt + '?autoplay=1&playsinline=1&rel=0" title="' + video.label + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen frameborder="0"></iframe>';
+        if (video.src) box.innerHTML = '<video src="' + video.src + '" poster="' + video.poster + '" controls autoplay playsinline></video>';
+        else box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + video.yt + '?autoplay=1&playsinline=1&rel=0" title="' + video.label + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen frameborder="0"></iframe>';
         m.hidden = false; document.body.style.overflow = 'hidden';
       });
       m.querySelector('.fx-x').onclick = fechaYt;
@@ -93,6 +94,6 @@
       if (Math.abs(dx) > 60) mostra(at + (dx < 0 ? 1 : -1));
     }, { passive: true });
   }
-  monta(document.getElementById('faixa2'), window.FOTOS_2ED, BASE + 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { yt: '1cQD2lAC5hA', wide: true, label: 'vídeo oficial da 2ª edição', poster: BASE + 'assets/video/aftermovie-circuito.jpg' });
+  monta(document.getElementById('faixa2'), window.FOTOS_2ED, BASE + 'assets/fotos2/', 'e2-', 'soul-experience-2a-edicao-', 'Foto do Circuito das Estações', { yt: 'local', src: BASE + 'assets/video/aftermovie-circuito.mp4?v=20261215', wide: true, label: 'vídeo oficial da 2ª edição', poster: BASE + 'assets/video/aftermovie-circuito.jpg?v=20261215' });
   monta(document.getElementById('faixa1'), window.FOTOS_1ED, BASE + 'assets/fotos1/', 'e1-', 'soul-experience-1a-edicao-', 'Foto da Pérola Tropical', { yt: 'dmipirNU0xA', label: 'vídeo da 1ª edição', poster: BASE + 'assets/video/short-1a-edicao.jpg?v=1' });
 })();

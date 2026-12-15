@@ -6,6 +6,37 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2E0610">
 <title>Página não encontrada · Soul Experience</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soul Experience">
+<meta property="og:title" content="Soul Experience × Clube Delas · 3ª edição | Fortaleza">
+<meta property="og:description" content="Soul Experience × Clube Delas, 20/02/2027 em Fortaleza: atividade física, roda de conversa e bem-estar. Ingressos a partir de R$ 119,90.">
+<meta property="og:image" content="https://soulexperience.vivasso.com.br/assets/og-3a-clube-delas.png">
+<script src="/assets/api.js"></script>
+<script>
+/* Link curto (ex.: /a56ux671e): pergunta ao servidor para onde ele leva, conta o clique e abre a pagina ja com a origem (utm). Se nao for um link curto, mostra o erro normal. */
+(function(){
+  var m=location.pathname.match(/^\/([a-z0-9]{6,12})\/?$/);
+  if(!m||!window.SOUL_API)return;
+  var h=document.documentElement,feito=false;
+  h.style.visibility='hidden';
+  function mostra(){if(!feito){feito=true;h.style.visibility='';}}
+  setTimeout(mostra,4000);
+  fetch(window.SOUL_API.replace(/\/$/,'')+'/api/l/'+m[1]+'?w='+innerWidth,{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){
+      if(!j||!j.ok||typeof j.destino!=='string'||j.destino.charAt(0)!=='/'||j.destino.charAt(1)==='/'){mostra();return;}
+      var q=new URLSearchParams(location.search),u=j.utm||{};
+      if(u.s)q.set('utm_source',u.s);
+      if(u.m)q.set('utm_medium',u.m);
+      if(u.c)q.set('utm_campaign',u.c);
+      if(u.t)q.set('utm_content',u.t);
+      feito=true;
+      var qs=q.toString();
+      location.replace(j.destino+(qs?'?'+qs:''));
+    })
+    .catch(mostra);
+})();
+</script>
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=8">
 <style>
   @font-face{font-family:'Unbounded';src:url('/assets/fonts/unbounded.woff2') format('woff2');font-weight:200 900;font-display:swap;}

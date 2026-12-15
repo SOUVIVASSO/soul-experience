@@ -153,6 +153,7 @@ function permite(usr, method, p) {
   if (p === '/admin/api/eu' || p === '/admin/api/senha' || p === '/admin/api/perfil') return true;
   if (papel === 'admin') return true;
   if (p.indexOf('/admin/api/usuarios') === 0) return false;
+  if (p.indexOf('/admin/api/links') === 0) return false; // links curtos: so o administrador
   if (usr.abas !== null && usr.abas !== undefined && usr.abas !== '') {
     // acesso por areas: so o que foi marcado (cadastros, comentarios e links ficam so para o administrador)
     const ab = abasDe(usr.abas);
@@ -301,6 +302,31 @@ async function tabelasCad(env) {
 }
 const TIPOS_CAD = ['espera', 'newsletter', 'marca'];
 
+/* ---------- links curtos (origem de cada divulgacao) ---------- */
+let tabLnk = false;
+async function tabelasLnk(env) {
+  if (tabLnk) return;
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS links (id INTEGER PRIMARY KEY AUTOINCREMENT, codigo TEXT UNIQUE NOT NULL, nome TEXT, destino TEXT NOT NULL, s TEXT, m TEXT, c TEXT, t TEXT, ativo INTEGER NOT NULL DEFAULT 1, criado INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS link_cliques (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, codigo TEXT NOT NULL, disp TEXT, pais TEXT, cidade TEXT)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_lc ON link_cliques(codigo, ts)'),
+  ]);
+  tabLnk = true;
+}
+const DESTINOS_LNK = ['/', '/patrocinio/']; // so paginas do proprio site (evita redirecionar para fora)
+const ALF_LNK = 'abcdefghjkmnpqrstuvwxyz23456789';
+function codigoLink() {
+  for (;;) {
+    const r = crypto.getRandomValues(new Uint8Array(8));
+    let s = '';
+    for (const x of r) s += ALF_LNK[x % ALF_LNK.length];
+    if (/[0-9]/.test(s) && /[a-z]/.test(s)) return s; // sempre letras e numeros: nunca vira uma palavra ou pasta do site
+  }
+}
+function slugLnk(t, max) {
+  return String(t == null ? '' : t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max);
+}
+
 /* ---------- gravacoes de sessao (replay) ---------- */
 let tabGrav = false;
 async function tabelasGrav(env) {
@@ -379,6 +405,21 @@ export default {
         if (!(await limite(env, chave, 3, 3600000))) return json(req, { erro: 'Muitos envios. Tente de novo mais tarde.' }, 429);
         await env.DB.prepare("INSERT INTO comentarios (nome, edicao, texto, instagram, cargo, marca, empresa, status, criado) VALUES (?,?,?,?,?,?,?, 'pendente', ?)").bind(nome, edicao, texto, instagram, cargo, marca, empresa, Date.now()).run();
         return json(req, { ok: true });
+      }
+
+      // link curto: a pagina 404 do site chama aqui, conta o clique e devolve para onde ir (com a origem)
+      const ml = p.match(/^\/api\/l\/([a-z0-9]{4,16})$/);
+      if (ml && req.method === 'GET') {
+        await tabelasLnk(env);
+        const l = await env.DB.prepare('SELECT codigo, destino, s, m, c, t FROM links WHERE codigo=? AND ativo=1').bind(ml[1]).first();
+        if (!l || !DESTINOS_LNK.includes(l.destino)) return json(req, { ok: false }, 404, { 'Cache-Control': 'no-store' });
+        const pais = (req.cf && req.cf.country) || '';
+        if (pais !== 'ES' && (await limite(env, 'lk:' + (await sha(ipDe(req))) + ':' + l.codigo, 20, 3600000))) { // testes da Espanha e repeticoes em massa nao contam
+          const w = parseInt(url.searchParams.get('w'), 10) || 0;
+          const disp = w && w < 700 ? 'celular' : w && w < 1100 ? 'tablet' : 'desktop';
+          await env.DB.prepare('INSERT INTO link_cliques (ts, codigo, disp, pais, cidade) VALUES (?,?,?,?,?)').bind(Date.now(), l.codigo, disp, pais, (req.cf && req.cf.city) || '').run();
+        }
+        return json(req, { ok: true, destino: l.destino, utm: { s: l.s || '', m: l.m || '', c: l.c || '', t: l.t || '' } }, 200, { 'Cache-Control': 'no-store' });
       }
 
       if (p === '/api/e' && req.method === 'POST') {
@@ -645,6 +686,56 @@ export default {
           await tabelasCad(env);
           await env.DB.prepare('DELETE FROM cadastros WHERE id=?').bind(Number(mc[1])).run();
           return json(req, { ok: true });
+        }
+
+        /* ---- links curtos ---- */
+        if (p === '/admin/api/links' && req.method === 'GET') {
+          await tabelasLnk(env);
+          await tabelasCad(env);
+          const ls = await env.DB.prepare('SELECT id, codigo, nome, destino, s, m, c, t, ativo, criado FROM links ORDER BY criado DESC LIMIT 500').all();
+          const cq = await env.DB.prepare('SELECT codigo, COUNT(*) n, SUM(CASE WHEN ts>? THEN 1 ELSE 0 END) sete, MAX(ts) ult FROM link_cliques GROUP BY codigo').bind(Date.now() - 7 * DIA).all();
+          const cd = await env.DB.prepare("SELECT utm, COUNT(*) n FROM cadastros WHERE utm<>'' AND utm<>'|||' GROUP BY utm").all();
+          const mq = {}; (cq.results || []).forEach((x) => { mq[x.codigo] = x; });
+          const md = {}; (cd.results || []).forEach((x) => { md[x.utm] = x.n; });
+          const itens = (ls.results || []).map((l) => {
+            const q = mq[l.codigo] || {};
+            return { id: l.id, codigo: l.codigo, nome: l.nome || '', destino: l.destino, s: l.s || '', m: l.m || '', c: l.c || '', t: l.t || '', ativo: !!l.ativo, criado: l.criado, cliques: q.n || 0, sete: q.sete || 0, ultimo: q.ult || 0, cadastros: md[[l.s, l.m, l.c, l.t].join('|')] || 0 };
+          });
+          return json(req, { itens, base: ORIGENS[0] + '/' });
+        }
+        if (p === '/admin/api/links' && req.method === 'POST') {
+          await tabelasLnk(env);
+          const b = await req.json().catch(() => ({}));
+          const destino = String(b.destino || '');
+          const s = slugLnk(b.s, 40), m = slugLnk(b.m, 40), c = slugLnk(b.c, 60), t = slugLnk(b.t, 60);
+          const nome = limpa(b.nome, 80);
+          if (!DESTINOS_LNK.includes(destino)) return json(req, { erro: 'Escolha a página.' }, 400);
+          if (!s || !m) return json(req, { erro: 'Escolha de onde o link vai ser divulgado.' }, 400);
+          if (!c) return json(req, { erro: 'Digite a campanha.' }, 400);
+          for (let i = 0; i < 6; i++) {
+            const codigo = codigoLink();
+            try {
+              await env.DB.prepare('INSERT INTO links (codigo, nome, destino, s, m, c, t, ativo, criado) VALUES (?,?,?,?,?,?,?,1,?)').bind(codigo, nome, destino, s, m, c, t, Date.now()).run();
+              return json(req, { ok: true, codigo, url: ORIGENS[0] + '/' + codigo });
+            } catch (e) { /* codigo repetido: tenta outro */ }
+          }
+          return json(req, { erro: 'Não consegui gerar o código. Tente de novo.' }, 500);
+        }
+        const mlk = p.match(/^\/admin\/api\/links\/(\d+)$/);
+        if (mlk && req.method === 'POST') {
+          await tabelasLnk(env);
+          const b = await req.json().catch(() => ({}));
+          const id = Number(mlk[1]);
+          if (b.acao === 'apagar') {
+            const l = await env.DB.prepare('SELECT codigo FROM links WHERE id=?').bind(id).first();
+            if (l) await env.DB.batch([env.DB.prepare('DELETE FROM link_cliques WHERE codigo=?').bind(l.codigo), env.DB.prepare('DELETE FROM links WHERE id=?').bind(id)]);
+            return json(req, { ok: true });
+          }
+          if (b.acao === 'ativar' || b.acao === 'desativar') {
+            await env.DB.prepare('UPDATE links SET ativo=? WHERE id=?').bind(b.acao === 'ativar' ? 1 : 0, id).run();
+            return json(req, { ok: true });
+          }
+          return json(req, { erro: 'Ação inválida.' }, 400);
         }
 
         if (p === '/admin/api/painel' && req.method === 'GET') {
@@ -980,7 +1071,7 @@ main{max-width:1180px;padding:22px 22px 40px}
 <div id="app" hidden>
 <header><div class="hd-id"><span id="hdAvatar"><span class="hd-ini">S</span></span><div><h1 id="hdOla">Admin</h1><small>Painel de gestão · Soul Experience</small></div></div><span id="agora"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros <span id="nPend"></span></button><button data-t="utm">Links (UTM)</button><button data-t="acc">Acessos</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
+<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros <span id="nPend"></span></button><button data-t="utm">Links curtos</button><button data-t="acc">Acessos</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
 <section id="t-pai"></section><section id="t-ven" hidden></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-vivo" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
 </main></div>
 <script>
@@ -1381,7 +1472,7 @@ async function balanco(){
     h=h.replace('<span id="gaMsg"></span>','Analytics: últimos 30 dias, atualizado em '+esc(new Date(ga.criado).toLocaleString('pt-BR'))+'. <span id="gaMsg"></span>');
     h+='<div class="cl-grid">'+kpi(tot.s,'Sessões (30 dias)')+kpi(tot.k,'Eventos-chave (compras)')+kpi(tot.s?fmtp(mob.sessions/tot.s):'-','Vêm pelo celular')+kpi(tot.s?fmtp(dir/tot.s):'-','Chegam como "direto"')+'</div>';
     const pontos=[];
-    if(tot.s&&dir/tot.s>0.5)pontos.push('Mais da metade das visitas aparece como "direto": os links não estão rastreados. Use utm nos links da bio, stories e WhatsApp.');
+    if(tot.s&&dir/tot.s>0.5)pontos.push('Mais da metade das visitas aparece como "direto": os links não estão rastreados. Crie links curtos (aba Links curtos) para a bio, stories e WhatsApp.');
     if(igS>=30&&igK===0)pontos.push('O Instagram trouxe '+igS+' sessões e nenhum evento-chave no Analytics. Leve para a lista de espera direto e cadastre a lista de espera como evento-chave.');
     if(mob.sessions&&tot.k&&mob.keyEvents/tot.k>0.7)pontos.push('A maior parte das conversões acontece no celular ('+fmtp(mob.keyEvents/tot.k)+'). Teste tudo primeiro no celular.');
     if(ev.add_to_cart&&ev.begin_checkout&&ev.begin_checkout/ev.add_to_cart<0.6)pontos.push('Do carrinho ao início da compra só '+fmtp(ev.begin_checkout/ev.add_to_cart)+' avançam ('+ev.add_to_cart+' para '+ev.begin_checkout+'). Simplifique essa etapa.');
@@ -1435,7 +1526,7 @@ async function painel(){
   const et=[['Visitaram o site',a.visitantes,b.visitantes],['Viram a parte da lista de espera',a.viram,b.viram],['Começaram a preencher',a.comecaram,b.comecaram],['Concluíram o cadastro',a.concluiram,b.concluiram]];
   h+='<h3>Funil: onde desistem</h3><div class="cl-card"><table style="width:100%;font-size:13.5px"><tr><th>Etapa</th><th>Pessoas</th><th>% da etapa anterior</th><th>Perdidas</th><th>Período anterior</th></tr>'+et.map((e,i)=>{const p=i?et[i-1][1]:0;return '<tr><td>'+esc(e[0])+'</td><td><b>'+e[1]+'</b></td><td>'+(i?fx(taxa(e[1],p))+'%':'-')+'</td><td>'+(i?(p-e[1]>0?'−'+(p-e[1])+' ('+fx(taxa(p-e[1],p))+'%)':'0'):'-')+'</td><td>'+e[2]+'</td></tr>';}).join('')+'</table><p class="cl-sub" style="margin:8px 0 0">Também clicaram em “Entrar na lista de espera”: '+a.cliques+' pessoas. Cadastros salvos de fato: '+a.cadastros+'. Com poucas visitas, leia o número absoluto antes da porcentagem.</p></div>';
   // bloco 3 origem
-  h+='<h3>De onde vem quem entra na lista</h3><div class="cl-card"><table style="width:100%;font-size:13.5px"><tr><th>Origem</th><th>Visitantes</th><th>Cadastros</th><th>Taxa</th></tr>'+((j.origens||[]).length?j.origens.map(o=>'<tr><td>'+esc(o.origem)+'</td><td>'+o.visitantes+'</td><td><b>'+o.cadastros+'</b></td><td>'+(o.visitantes?fx(taxa(o.cadastros,o.visitantes))+'%':'-')+'</td></tr>').join(''):'<tr><td colspan="4">Ainda sem dados.</td></tr>')+'</table><p class="cl-sub" style="margin:8px 0 0">Ordenado por cadastros. “direto” = link sem rastreio: use a aba Links (UTM) para criar links rastreados.</p></div>';
+  h+='<h3>De onde vem quem entra na lista</h3><div class="cl-card"><table style="width:100%;font-size:13.5px"><tr><th>Origem</th><th>Visitantes</th><th>Cadastros</th><th>Taxa</th></tr>'+((j.origens||[]).length?j.origens.map(o=>'<tr><td>'+esc(o.origem)+'</td><td>'+o.visitantes+'</td><td><b>'+o.cadastros+'</b></td><td>'+(o.visitantes?fx(taxa(o.cadastros,o.visitantes))+'%':'-')+'</td></tr>').join(''):'<tr><td colspan="4">Ainda sem dados.</td></tr>')+'</table><p class="cl-sub" style="margin:8px 0 0">Ordenado por cadastros. “direto” = link sem rastreio: use a aba Links curtos para criar links rastreados.</p></div>';
   // bloco 4 clarity
   const cl=await api('/admin/api/clarity');const u=cl.itens&&cl.itens[0];
   h+='<h3>Comportamento e fricção (Clarity)</h3><p class="cl-sub">Abra o Clarity para ver mapa de cliques, até onde rolam e gravações com problema, filtrando pela página inicial do site.</p><div class="pfil"><a class="cl-btn" target="_blank" rel="noopener" href="https://clarity.microsoft.com">Ver mapa de cliques</a><a class="cl-btn" target="_blank" rel="noopener" href="https://clarity.microsoft.com">Ver até onde rolam</a><a class="cl-btn" target="_blank" rel="noopener" href="https://clarity.microsoft.com">Ver gravações com fricção</a><button class="cl-btn" id="pGr">Gravações do painel</button></div>';
@@ -1476,18 +1567,43 @@ async function cadastros(){
   $('#cdC').onclick=()=>{const nl=String.fromCharCode(13,10);const lin=[['Data','Nome','E-mail','WhatsApp','Origem','UTM','Aparelho','Cidade','Detalhes'].map(csvEsc).join(';')].concat(itens.map(x=>[new Date(x.ts).toLocaleString('pt-BR'),x.nome,x.email,x.whats,x.origem,x.utm,x.disp,x.cidade,x.extra].map(csvEsc).join(';')));const bl=new Blob([String.fromCharCode(65279)+lin.join(nl)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='cadastros-'+cadTipo+'.csv';a.click();};
   $('#t-cad').querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar este cadastro de vez?'))return;await api('/admin/api/cadastros/'+b.dataset.id,{method:'POST'});cadastros();});
 }
-/* ---------- Links com UTM ---------- */
+/* ---------- Links curtos (com UTM por tras) ---------- */
 const PRESETS_UTM={bio:['instagram','bio','Link da bio do Instagram'],stories:['instagram','stories','Stories do Instagram'],feed:['instagram','post','Post do feed do Instagram'],whatsapp:['whatsapp','mensagem','Mensagem de WhatsApp'],parceiro:['','parceiro','Parceiro ou patrocinador'],anuncio:['instagram','cpc','Anúncio pago'],email:['email','newsletter','E-mail']};
 function slug(t){const n=String(t||'').normalize('NFD');let o='';for(const ch of n){const c=ch.charCodeAt(0);if(c>=768&&c<=879)continue;o+=ch;}o=o.toLowerCase();let r='',ult='';for(const ch of o){const ok=(ch>='a'&&ch<='z')||(ch>='0'&&ch<='9');const x=ok?ch:'-';if(x==='-'&&ult==='-')continue;r+=x;ult=x;}return r.split('-').filter(Boolean).join('-');}
+const BASE_LNK='https://soulexperience.vivasso.com.br/';
+const DEST_LNK={'/':'Site principal','/patrocinio/':'Patrocínio'};
+function copiaTxt(t,btn){const ok=()=>{if(btn){const o=btn.textContent;btn.textContent='Copiado!';setTimeout(()=>{btn.textContent=o;},1500);}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{prompt('Copie o link:',t);});}else prompt('Copie o link:',t);}
 function utmPage(){
-  $('#t-utm').innerHTML='<div class="cl-top"><h1>Links com UTM</h1></div><div class="dica baixo"><p><b>O que é UTM?</b> É um “carimbo” colocado no final de um link. Quando alguém clica nele, o Analytics e este painel sabem de onde a pessoa veio (por exemplo, o link da bio ou um story). Sem o carimbo, a visita aparece como “direto” e não dá para saber o que funcionou. O link continua abrindo a mesma página.</p></div>'+
-  '<div class="card"><div class="pfil"><label>Onde vai divulgar<br><select id="uP">'+Object.keys(PRESETS_UTM).map(k=>'<option value="'+k+'">'+PRESETS_UTM[k][2]+'</option>').join('')+'</select></label><label>Página<br><select id="uD"><option value="https://soulexperience.vivasso.com.br/">Site principal</option><option value="https://soulexperience.vivasso.com.br/patrocinio/">Patrocínio</option></select></label></div>'+
-  '<div class="pfil"><label>Nome do parceiro (só se escolheu Parceiro)<br><input id="uS" placeholder="ex.: allwell" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px"></label><label>Detalhe da peça (opcional)<br><input id="uC" placeholder="ex.: story-lista-de-espera" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px"></label><label>Campanha<br><input id="uK" value="soul-clube-delas-2027-02" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px;min-width:230px"></label></div>'+
-  '<p class="cl-sub" style="margin-bottom:6px">Seu link pronto:</p><textarea id="uR" readonly rows="3" style="width:100%;padding:10px;border:1px solid #d9c4bd;border-radius:8px;font:inherit"></textarea><div class="pfil" style="margin-top:8px"><button class="cl-btn pri" id="uCp">Copiar link</button></div></div>'+
+  const iS='padding:8px;border:1px solid #d9c4bd;border-radius:8px';
+  $('#t-utm').innerHTML='<div class="cl-top"><h1>Links curtos</h1></div><div class="dica baixo"><p><b>Como funciona:</b> você escolhe de onde o link vai ser divulgado (story, bio, parceiro...) e o painel cria um link curto. Quando alguém clica, o site já sabe a origem, conta o clique e abre a página certa. A origem continua aparecendo em Acessos e Cadastros. Cliques feitos da Espanha não contam, como no resto do painel.</p></div>'+
+  '<div class="card"><div class="pfil"><label>Onde vai divulgar<br><select id="uP">'+Object.keys(PRESETS_UTM).map(k=>'<option value="'+k+'">'+PRESETS_UTM[k][2]+'</option>').join('')+'</select></label><label>Página<br><select id="uD">'+Object.keys(DEST_LNK).map(k=>'<option value="'+k+'">'+DEST_LNK[k]+'</option>').join('')+'</select></label></div>'+
+  '<div class="pfil"><label>Nome do parceiro (só se escolheu Parceiro)<br><input id="uS" placeholder="ex.: allwell" style="'+iS+'"></label><label>Detalhe da peça (opcional)<br><input id="uC" placeholder="ex.: story-lista-de-espera" style="'+iS+'"></label><label>Campanha<br><input id="uK" value="soul-clube-delas-2027-02" style="'+iS+';min-width:230px"></label><label>Nome para você lembrar (opcional)<br><input id="uN" placeholder="ex.: Story de 15/12 para a Prohospital" style="'+iS+';min-width:260px"></label></div>'+
+  '<div class="pfil" style="margin-top:8px"><button class="cl-btn pri" id="uGo">Criar link curto</button></div><div id="uMsg" style="margin-top:10px"></div></div>'+
+  '<h3 style="margin:18px 0 8px">Seus links</h3><div id="lkLista"><p class="cl-sub">Carregando...</p></div>'+
   '<p class="cl-sub">Regras: tudo em minúsculas, sem acento, palavras separadas por hífen. Nunca coloque nome, e-mail ou telefone de pessoa no link.</p>';
-  const gera=()=>{const p=PRESETS_UTM[$('#uP').value];const src=p[0]||slug($('#uS').value)||'parceiro';const q=['utm_source='+src,'utm_medium='+p[1],'utm_campaign='+(slug($('#uK').value)||'soul-clube-delas-2027-02')];const c=slug($('#uC').value);if(c)q.push('utm_content='+c);$('#uR').value=$('#uD').value+'?'+q.join('&');};
-  ['uP','uD','uS','uC','uK'].forEach(i=>{$('#'+i).oninput=gera;$('#'+i).onchange=gera;});gera();
-  $('#uCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#uR').value);$('#uCp').textContent='Copiado!';}catch(e){$('#uR').select();}};
+  $('#uGo').onclick=async()=>{
+    const p=PRESETS_UTM[$('#uP').value];const m=$('#uMsg');
+    const s=p[0]||slug($('#uS').value);
+    if(!s){m.innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">Digite o nome do parceiro.</div>';return;}
+    $('#uGo').disabled=true;
+    try{
+      const r=await api('/admin/api/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({destino:$('#uD').value,s:s,m:p[1],c:$('#uK').value,t:$('#uC').value,nome:$('#uN').value||(p[2]+($('#uC').value?' · '+$('#uC').value:''))})});
+      if(r.ok){m.innerHTML='<div class="umsg">Link criado: <b id="uLink">'+esc(r.url)+'</b> <button class="cl-btn" id="uCp">Copiar link</button></div>';$('#uCp').onclick=()=>copiaTxt(r.url,$('#uCp'));copiaTxt(r.url,$('#uCp'));$('#uC').value='';$('#uN').value='';lkLista();}
+      else m.innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';
+    }catch(e){if(String(e.message)!=='401')m.innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">Não consegui criar agora.</div>';}
+    $('#uGo').disabled=false;
+  };
+  lkLista();
+}
+async function lkLista(){
+  const el=$('#lkLista');if(!el)return;
+  let j;try{j=await api('/admin/api/links');}catch(e){if(String(e.message)!=='401')el.innerHTML='<p class="vazio">Não foi possível carregar os links agora.</p>';return;}
+  const it=j.itens||[];
+  if(!it.length){el.innerHTML='<div class="vazio">Nenhum link criado ainda.</div>';return;}
+  const dt=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';
+  el.innerHTML='<div class="card" style="padding:0;overflow:auto"><table class="gr-t"><tr><th>Link</th><th>Nome</th><th>Origem</th><th>Página</th><th>Cliques</th><th>7 dias</th><th>Cadastros</th><th>Último clique</th><th>Criado</th><th></th></tr>'+it.map(l=>{const u=j.base+l.codigo;return '<tr'+(l.ativo?'':' style="opacity:.5"')+'><td><b>'+esc(l.codigo)+'</b><br><button class="cl-btn" data-cp="'+esc(u)+'">Copiar</button></td><td>'+esc(l.nome||'-')+(l.ativo?'':' <i>(desativado)</i>')+'</td><td>'+esc([l.s,l.m,l.c,l.t].filter(Boolean).join(' · '))+'</td><td>'+esc(DEST_LNK[l.destino]||l.destino)+'</td><td><b>'+l.cliques+'</b></td><td>'+l.sete+'</td><td>'+l.cadastros+'</td><td>'+dt(l.ultimo)+'</td><td>'+dt(l.criado)+'</td><td><button class="cl-btn" data-id="'+l.id+'" data-ac="'+(l.ativo?'desativar':'ativar')+'">'+(l.ativo?'Desativar':'Ativar')+'</button> <button class="cl-btn" data-id="'+l.id+'" data-ac="apagar">Apagar</button></td></tr>';}).join('')+'</table></div>';
+  el.querySelectorAll('button[data-cp]').forEach(b=>b.onclick=()=>copiaTxt(b.dataset.cp,b));
+  el.querySelectorAll('button[data-ac]').forEach(b=>b.onclick=async()=>{const ac=b.dataset.ac;if(ac==='apagar'&&!confirm('Apagar este link e o histórico de cliques dele? Quem clicar nele depois cai na página de erro.'))return;if(ac==='desativar'&&!confirm('Desativar este link? Quem clicar nele cai na página de erro.'))return;await api('/admin/api/links/'+b.dataset.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:ac})});lkLista();});
 }
 (async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');window.__pendCom=pc.pend||{};const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';const pb=[...document.querySelectorAll('#mtabs button')].find(b=>!b.hidden&&b.dataset.t!=='eu');if(Array.isArray(EU.abas)&&EU.papel!=='admin'&&pb)pb.click();else painel();}catch(e){mostraLogin();}})();
 </script></body></html>`;

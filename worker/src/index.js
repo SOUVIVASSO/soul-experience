@@ -552,9 +552,12 @@ export default {
         if (p === '/admin/api/comentarios' && req.method === 'GET') {
           const st = ['pendente', 'aprovado', 'rejeitado'].includes(url.searchParams.get('s')) ? url.searchParams.get('s') : 'pendente';
           await colsCom(env);
-          const r = await env.DB.prepare('SELECT id, nome, edicao, texto, instagram, cargo, marca, empresa, status, criado FROM comentarios WHERE status=? ORDER BY criado DESC LIMIT 200').bind(st).all();
-          const c = await env.DB.prepare('SELECT status, COUNT(*) n FROM comentarios GROUP BY status').all();
-          return json(req, { itens: r.results || [], contagem: c.results || [] });
+          const g = url.searchParams.get('g');
+          const fg = g === 'marca' ? " AND (COALESCE(cargo,'')<>'' OR COALESCE(marca,'')<>'')" : g === 'part' ? " AND COALESCE(cargo,'')='' AND COALESCE(marca,'')=''" : '';
+          const r = await env.DB.prepare('SELECT id, nome, edicao, texto, instagram, cargo, marca, empresa, status, criado FROM comentarios WHERE status=?' + fg + ' ORDER BY criado DESC LIMIT 200').bind(st).all();
+          const c = await env.DB.prepare('SELECT status, COUNT(*) n FROM comentarios WHERE 1=1' + fg + ' GROUP BY status').all();
+          const pm = await env.DB.prepare("SELECT SUM(CASE WHEN COALESCE(cargo,'')<>'' OR COALESCE(marca,'')<>'' THEN 1 ELSE 0 END) m, SUM(CASE WHEN COALESCE(cargo,'')='' AND COALESCE(marca,'')='' THEN 1 ELSE 0 END) p FROM comentarios WHERE status='pendente'").first();
+          return json(req, { itens: r.results || [], contagem: c.results || [], pend: { marca: (pm && pm.m) || 0, part: (pm && pm.p) || 0 } });
         }
 
         const m = p.match(/^\/admin\/api\/comentarios\/(\d+)$/);
@@ -890,8 +893,8 @@ main{max-width:1180px;padding:22px 22px 40px}
 <div id="app" hidden>
 <header><div class="hd-id"><span id="hdAvatar"><span class="hd-ini">S</span></span><div><h1 id="hdOla">Admin</h1><small>Painel de gestão · Soul Experience</small></div></div><span id="agora"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros</button><button data-t="utm">Links (UTM)</button><button data-t="com">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
-<section id="t-pai"></section><section id="t-ven" hidden></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-com" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
+<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros <span id="nPend"></span></button><button data-t="utm">Links (UTM)</button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
+<section id="t-pai"></section><section id="t-ven" hidden></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -939,8 +942,8 @@ async function iniciaUsuario(){
   if(EU.deve_trocar){document.querySelector('#mtabs button[data-t="eu"]').click();return false;}
   return true;
 }
-const ABAS=['pai','ven','cad','utm','com','acc','cla','dic','gra','bal','usu','eu'];
-const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),com:()=>comentarios(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
+const ABAS=['pai','ven','cad','utm','acc','cla','dic','gra','bal','usu','eu'];
+const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
 document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);if(e)e.hidden=b.dataset.t!==k;});ABRE[b.dataset.t]();});
 
 let vEv=null,vBusca='';
@@ -1006,17 +1009,23 @@ async function vendas(){
 }
 let filtro='pendente';
 async function comentarios(){
-  const j=await api('/admin/api/comentarios?s='+filtro);
+  const grupo=cadTipo==='cmarca'?'marca':'part';
+  const [j,cx]=await Promise.all([api('/admin/api/comentarios?s='+filtro+'&g='+grupo),api('/admin/api/cadastros?t=espera')]);
   const c=Object.fromEntries((j.contagem||[]).map(x=>[x.status,x.n]));
-  $('#nPend').textContent=c.pendente?'('+c.pendente+')':'';
-  let h='<div class="tabs">'+['pendente','aprovado','rejeitado'].map(s=>'<button data-s="'+s+'" class="'+(s===filtro?'on':'')+'">'+({pendente:'Pendentes',aprovado:'Aprovados',rejeitado:'Rejeitados'}[s])+' ('+(c[s]||0)+')</button>').join('')+'</div>';
+  const pend=j.pend||{};
+  const np=(pend.part||0)+(pend.marca||0);
+  $('#nPend').textContent=np?'('+np+')':'';
+  const cc={};(cx.contagem||[]).forEach(x=>cc[x.tipo]=x);
+  let h='<div class="cl-top"><h1>Cadastros</h1></div><p class="cl-sub">Cadastros e comentários feitos no site chegam aqui. Dados pessoais: não compartilhe esta tela.</p>'+cadTabsHtml(cc,pend);
+  h+='<div class="tabs" id="cmT">'+['pendente','aprovado','rejeitado'].map(s=>'<button data-s="'+s+'" class="'+(s===filtro?'on':'')+'">'+({pendente:'Aguardando aprovação',aprovado:'Aprovados',rejeitado:'Rejeitados'}[s])+' ('+(c[s]||0)+')</button>').join('')+'</div>';
   if(!j.itens.length)h+='<div class="vazio">Nenhum comentário aqui.</div>';
   j.itens.forEach(x=>{h+='<div class="card com" data-id="'+x.id+'"><small>'+esc(new Date(x.criado).toLocaleString('pt-BR'))+' · '+esc(x.edicao)+(x.marca?' · Marca: '+esc(x.marca):'')+(x.empresa?' · Empresa: '+esc(x.empresa):'')+(x.cargo?' · Cargo: '+esc(x.cargo):'')+(x.instagram?' · @'+esc(x.instagram):'')+'</small><input class="n" value="'+esc(x.nome)+'"><textarea class="t" rows="3">'+esc(x.texto)+'</textarea><div class="acoes">'+
     (x.status!=='aprovado'?'<button class="btn" data-a="aprovar">Aprovar e publicar</button>':'<button class="btn sec" data-a="pendente">Tirar do ar</button>')+
     '<button class="btn sec" data-a="editar">Salvar edição</button>'+(x.status!=='rejeitado'?'<button class="btn sec" data-a="rejeitar">Rejeitar</button>':'')+'<button class="btn ruim" data-a="apagar">Apagar</button></div></div>';});
-  $('#t-com').innerHTML=h;
-  $('#t-com').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filtro=b.dataset.s;comentarios();});
-  $('#t-com').querySelectorAll('.card .acoes button').forEach(b=>b.onclick=async()=>{
+  $('#t-cad').innerHTML=h;
+  ligaCadTabs();
+  $('#cmT').querySelectorAll('button').forEach(b=>b.onclick=()=>{filtro=b.dataset.s;comentarios();});
+  $('#t-cad').querySelectorAll('.card .acoes button').forEach(b=>b.onclick=async()=>{
     const card=b.closest('.card');const a=b.dataset.a;
     if(a==='apagar'&&!confirm('Apagar de vez este comentário?'))return;
     await api('/admin/api/comentarios/'+card.dataset.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:a,nome:card.querySelector('.n').value,texto:card.querySelector('.t').value})});
@@ -1274,12 +1283,19 @@ async function painel(){
 /* ---------- Cadastros ---------- */
 let cadTipo='espera',cadBusca='';
 function csvEsc(x){x=String(x==null?'':x);return '"'+x.split('"').join('""')+'"';}
+const CAD_NOMES={espera:'Lista de espera',cpart:'Comentários dos participantes',cmarca:'Comentários das marcas',marca:'Marcas de patrocínio'};
+function cadTabsHtml(c,pend){
+  const nv=q=>q?' ('+q+(q===1?' novo':' novos')+')':'';const n=k=>k==='cpart'?nv(pend&&pend.part):k==='cmarca'?nv(pend&&pend.marca):' ('+((c[k]&&c[k].n)||0)+')';
+  return '<div class="tabs" id="cdT">'+Object.keys(CAD_NOMES).map(k=>'<button data-t="'+k+'" class="'+(k===cadTipo?'on':'')+'">'+CAD_NOMES[k]+n(k)+'</button>').join('')+'</div>';
+}
+function ligaCadTabs(){$('#cdT').querySelectorAll('button').forEach(b=>b.onclick=()=>{cadTipo=b.dataset.t;cadBusca='';cadastros();});}
 async function cadastros(){
+  if(cadTipo==='cpart'||cadTipo==='cmarca'){return comentarios();}
+  if(cadTipo!=='espera'&&cadTipo!=='marca')cadTipo='espera';
   const j=await api('/admin/api/cadastros?t='+cadTipo);
   const c={};(j.contagem||[]).forEach(x=>c[x.tipo]=x);
-  const nomes={espera:'Lista de espera',newsletter:'Newsletter',marca:'Marcas (patrocínio)'};
   let h='<div class="cl-top"><h1>Cadastros</h1></div><p class="cl-sub">Os cadastros feitos no site chegam aqui. Dados pessoais: não compartilhe esta tela.</p>';
-  h+='<div class="tabs" id="cdT">'+Object.keys(nomes).map(k=>'<button data-t="'+k+'" class="'+(k===cadTipo?'on':'')+'">'+nomes[k]+' ('+((c[k]&&c[k].n)||0)+')</button>').join('')+'</div>';
+  h+=cadTabsHtml(c,window.__pendCom);
   const cc=c[cadTipo]||{n:0,hoje:0,sete:0};
   h+='<div class="cl-grid">'+kp(cc.n,'Total')+kp(cc.hoje||0,'Nas últimas 24 h')+kp(cc.sete||0,'Nos últimos 7 dias')+'</div>';
   const itens=j.itens.filter(x=>!cadBusca||(x.nome+' '+x.email+' '+x.whats).toLowerCase().includes(cadBusca.toLowerCase()));
@@ -1287,7 +1303,7 @@ async function cadastros(){
   if(!itens.length)h+='<div class="vazio">Nenhum cadastro aqui ainda.</div>';
   else h+='<div class="card" style="padding:0;overflow:auto"><table class="gr-t"><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th>'+(cadTipo==='marca'?'<th>Marca / cota</th>':'')+'<th>Origem</th><th>Aparelho</th><th></th></tr>'+itens.map(x=>{let ex={};try{ex=x.extra?JSON.parse(x.extra):{};}catch(e){}return '<tr><td>'+esc(new Date(x.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+esc(x.nome)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.whats)+'</td>'+(cadTipo==='marca'?'<td>'+esc((ex.marca||'(sem marca)')+(ex.cota?' · '+ex.cota:''))+'<br><small style="color:#605e5c">'+esc((ex.razao?ex.razao+' · ':'')+(ex.cnpj?'CNPJ '+ex.cnpj:'')+(ex.situacao?' · '+ex.situacao:'')+(ex.verificado==='nao'?' · não conferido na Receita':''))+'</small></td>':'')+'<td>'+esc(x.origem||'direto')+'</td><td>'+esc(x.disp)+'</td><td><button class="btn ruim" data-id="'+x.id+'" style="padding:5px 10px">Apagar</button></td></tr>';}).join('')+'</table></div>';
   $('#t-cad').innerHTML=h;
-  $('#cdT').querySelectorAll('button').forEach(b=>b.onclick=()=>{cadTipo=b.dataset.t;cadBusca='';cadastros();});
+  ligaCadTabs();
   $('#cdB').onchange=e=>{cadBusca=e.target.value;cadastros();};
   $('#cdE').onclick=async()=>{try{await navigator.clipboard.writeText(itens.map(x=>x.email).join(', '));$('#cdE').textContent='Copiado!';}catch(e){$('#cdE').textContent='Não consegui copiar';}};
   $('#cdC').onclick=()=>{const nl=String.fromCharCode(13,10);const lin=[['Data','Nome','E-mail','WhatsApp','Origem','UTM','Aparelho','Cidade','Detalhes'].map(csvEsc).join(';')].concat(itens.map(x=>[new Date(x.ts).toLocaleString('pt-BR'),x.nome,x.email,x.whats,x.origem,x.utm,x.disp,x.cidade,x.extra].map(csvEsc).join(';')));const bl=new Blob([String.fromCharCode(65279)+lin.join(nl)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='cadastros-'+cadTipo+'.csv';a.click();};
@@ -1306,5 +1322,5 @@ function utmPage(){
   ['uP','uD','uS','uC','uK'].forEach(i=>{$('#'+i).oninput=gera;$('#'+i).onchange=gera;});gera();
   $('#uCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#uR').value);$('#uCp').textContent='Copiado!';}catch(e){$('#uR').select();}};
 }
-(async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';painel();}catch(e){mostraLogin();}})();
+(async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');window.__pendCom=pc.pend||{};const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';painel();}catch(e){mostraLogin();}})();
 </script></body></html>`;

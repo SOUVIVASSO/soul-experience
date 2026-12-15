@@ -893,7 +893,7 @@ main{max-width:1180px;padding:22px 22px 40px}
 <div id="app" hidden>
 <header><div class="hd-id"><span id="hdAvatar"><span class="hd-ini">S</span></span><div><h1 id="hdOla">Admin</h1><small>Painel de gestão · Soul Experience</small></div></div><span id="agora"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros <span id="nPend"></span></button><button data-t="utm">Links (UTM)</button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
+<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros <span id="nPend"></span></button><button data-t="utm">Links (UTM)</button><button data-t="acc">Acessos</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
 <section id="t-pai"></section><section id="t-ven" hidden></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
 </main></div>
 <script>
@@ -943,8 +943,8 @@ async function iniciaUsuario(){
   return true;
 }
 const ABAS=['pai','ven','cad','utm','acc','cla','dic','gra','bal','usu','eu'];
-const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
-document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);if(e)e.hidden=b.dataset.t!==k;});ABRE[b.dataset.t]();});
+const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),acc:()=>{acessos();clarity();if(EU.papel!=='leitor')balanco();},cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
+document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);const t=b.dataset.t;if(e)e.hidden=!(k===t||(t==='acc'&&(k==='cla'||(k==='bal'&&EU.papel!=='leitor'))));});ABRE[b.dataset.t]();});
 
 let vEv=null,vBusca='';
 const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});

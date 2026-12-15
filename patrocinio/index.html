@@ -1829,6 +1829,11 @@
   .ml-lista li{display:flex;align-items:center;justify-content:center;height:76px;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);}
   .ml-lista img{max-width:100%;max-height:100%;object-fit:contain;opacity:.95;}
   @media (max-width:520px){.ml-lista{grid-template-columns:repeat(2,minmax(0,1fr));}.ml-lista li{height:68px;}}
+  /* alternancia claro/escuro das secoes */
+  #audiencia .cd-alcance,#audiencia .aud{background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);border-color:transparent;box-shadow:0 18px 44px rgba(42,12,20,.2);}
+  .sec-dark .inf-card{--ink:#2A0C14;--ink-dim:#7A5A60;--line:rgba(42,12,20,.10);}
+  .sec-dark .inf-dots button{background:rgba(255,255,255,.35);}
+  .sec-dark .inf-dots button.on{background:#F4C9D3;}
   .pk-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:center;max-width:960px;margin:44px auto 0;}
   .pk-video{max-width:300px;width:100%;}
   .pk-video video{width:100%;display:block;border-radius:18px;box-shadow:0 14px 40px rgba(42,12,20,.22);background:#000;}
@@ -1992,7 +1997,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 
 
-<section id="audiencia" class="sec-dark cd-ideal">
+<section id="audiencia" class="cd-ideal">
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">Quem está por trás do Clube Delas</span>
@@ -2021,7 +2026,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<section id="influenciadoras">
+<section id="influenciadoras" class="sec-dark">
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">Presença no evento</span>
@@ -2148,7 +2153,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="sec-dark">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Perguntas frequentes</span>

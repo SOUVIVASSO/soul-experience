@@ -649,7 +649,7 @@ export default {
 /* ---------- painel de admin (pagina unica) ---------- */
 const PAINEL = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Admin · Soul Experience</title>
+<meta name="robots" content="noindex,nofollow"><title>Admin · Soul Experience</title><link rel="icon" type="image/png" href="https://soulexperience.vivasso.com.br/assets/favicon.png?v=8"><link rel="apple-touch-icon" href="https://soulexperience.vivasso.com.br/assets/favicon.png?v=8">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FBF3EC;color:#2A0C14;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
 header{background:#3D0816;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}

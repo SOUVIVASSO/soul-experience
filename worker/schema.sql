@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS comentarios (
   nome TEXT NOT NULL,
   edicao TEXT NOT NULL,
   texto TEXT NOT NULL,
+  instagram TEXT,
   status TEXT NOT NULL DEFAULT 'pendente',
   criado INTEGER NOT NULL
 );
@@ -27,3 +28,5 @@ CREATE TABLE IF NOT EXISTS limites (
 );
 CREATE INDEX IF NOT EXISTS idx_lim ON limites(chave, ts);
 CREATE TABLE IF NOT EXISTS clarity (dia TEXT PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL);
+
+-- Migracao (banco ja existente): ALTER TABLE comentarios ADD COLUMN instagram TEXT;

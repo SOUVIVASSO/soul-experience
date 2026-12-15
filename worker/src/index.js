@@ -42,6 +42,12 @@ function igual(a, b) {
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
 }
+// @ do Instagram: aceita @nome, link do perfil ou so o nome; devolve so o usuario ('' se vazio/invalido)
+function insta(v) {
+  let t = String(v == null ? '' : v).trim();
+  t = t.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[/?#\s]/)[0];
+  return /^[A-Za-z0-9._]{1,30}$/.test(t) ? t : '';
+}
 function limpa(s, max) {
   return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
 }
@@ -238,7 +244,7 @@ export default {
     try {
       /* ======== publico ======== */
       if (p === '/api/comentarios' && req.method === 'GET') {
-        const r = await env.DB.prepare("SELECT nome, edicao, texto FROM comentarios WHERE status='aprovado' ORDER BY criado DESC LIMIT 60").all();
+        const r = await env.DB.prepare("SELECT nome, edicao, texto, instagram FROM comentarios WHERE status='aprovado' ORDER BY criado DESC LIMIT 60").all();
         return json(req, { itens: r.results || [] }, 200, { 'Cache-Control': 'public, max-age=60' });
       }
 
@@ -248,12 +254,14 @@ export default {
         const nome = limpa(b.nome, 60);
         const edicao = limpa(b.edicao, 60);
         const texto = limpa(b.texto, 600);
+        const instagram = insta(b.instagram);
+        if (String(b.instagram || '').trim() && !instagram) return json(req, { erro: 'Digite o seu Instagram, por exemplo @seunome.' }, 400);
         if (nome.length < 2) return json(req, { erro: 'Digite seu nome.' }, 400);
         if (!EDICOES.includes(edicao)) return json(req, { erro: 'Escolha a edição.' }, 400);
         if (texto.length < 10) return json(req, { erro: 'Escreva um pouco mais no comentário.' }, 400);
         const chave = 'c:' + (await sha(ipDe(req)));
         if (!(await limite(env, chave, 3, 3600000))) return json(req, { erro: 'Muitos envios. Tente de novo mais tarde.' }, 429);
-        await env.DB.prepare("INSERT INTO comentarios (nome, edicao, texto, status, criado) VALUES (?,?,?, 'pendente', ?)").bind(nome, edicao, texto, Date.now()).run();
+        await env.DB.prepare("INSERT INTO comentarios (nome, edicao, texto, instagram, status, criado) VALUES (?,?,?,?, 'pendente', ?)").bind(nome, edicao, texto, instagram, Date.now()).run();
         return json(req, { ok: true });
       }
 
@@ -435,7 +443,7 @@ export default {
 
         if (p === '/admin/api/comentarios' && req.method === 'GET') {
           const st = ['pendente', 'aprovado', 'rejeitado'].includes(url.searchParams.get('s')) ? url.searchParams.get('s') : 'pendente';
-          const r = await env.DB.prepare('SELECT id, nome, edicao, texto, status, criado FROM comentarios WHERE status=? ORDER BY criado DESC LIMIT 200').bind(st).all();
+          const r = await env.DB.prepare('SELECT id, nome, edicao, texto, instagram, status, criado FROM comentarios WHERE status=? ORDER BY criado DESC LIMIT 200').bind(st).all();
           const c = await env.DB.prepare('SELECT status, COUNT(*) n FROM comentarios GROUP BY status').all();
           return json(req, { itens: r.results || [], contagem: c.results || [] });
         }
@@ -751,7 +759,7 @@ async function comentarios(){
   $('#nPend').textContent=c.pendente?'('+c.pendente+')':'';
   let h='<div class="tabs">'+['pendente','aprovado','rejeitado'].map(s=>'<button data-s="'+s+'" class="'+(s===filtro?'on':'')+'">'+({pendente:'Pendentes',aprovado:'Aprovados',rejeitado:'Rejeitados'}[s])+' ('+(c[s]||0)+')</button>').join('')+'</div>';
   if(!j.itens.length)h+='<div class="vazio">Nenhum comentário aqui.</div>';
-  j.itens.forEach(x=>{h+='<div class="card com" data-id="'+x.id+'"><small>'+esc(new Date(x.criado).toLocaleString('pt-BR'))+' · '+esc(x.edicao)+'</small><input class="n" value="'+esc(x.nome)+'"><textarea class="t" rows="3">'+esc(x.texto)+'</textarea><div class="acoes">'+
+  j.itens.forEach(x=>{h+='<div class="card com" data-id="'+x.id+'"><small>'+esc(new Date(x.criado).toLocaleString('pt-BR'))+' · '+esc(x.edicao)+(x.instagram?' · @'+esc(x.instagram):'')+'</small><input class="n" value="'+esc(x.nome)+'"><textarea class="t" rows="3">'+esc(x.texto)+'</textarea><div class="acoes">'+
     (x.status!=='aprovado'?'<button class="btn" data-a="aprovar">Aprovar e publicar</button>':'<button class="btn sec" data-a="pendente">Tirar do ar</button>')+
     '<button class="btn sec" data-a="editar">Salvar edição</button>'+(x.status!=='rejeitado'?'<button class="btn sec" data-a="rejeitar">Rejeitar</button>':'')+'<button class="btn ruim" data-a="apagar">Apagar</button></div></div>';});
   $('#t-com').innerHTML=h;

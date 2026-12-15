@@ -955,3 +955,15 @@ img::selection{background:transparent;}
 /* mais espaco entre os cards de realizacao/apoio e as tiras */
 .pk-tapes{margin-top:-14px;}
 @media (max-width:640px){.pk-tapes{margin-top:-10px;}}
+
+/* mobile: ajustes pedidos */
+@media (max-width:640px){
+ .wf-card .wf-t{font-size:10.5px;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:auto;}
+ #local .aw-card{padding:26px 16px;}
+ #local .section-title{font-size:19px;}
+ #local .lede{font-size:13px;line-height:1.55;}
+ #local .aw-addr{font-size:13px;}
+ #local .aw-btns{flex-wrap:nowrap;gap:8px;}
+ #local .aw-btns .btn{flex:1 1 0;min-width:0;padding:12px 8px;font-size:13px;white-space:nowrap;}
+}
+@media (max-width:380px){.wf-card .wf-t{font-size:9.5px;}}

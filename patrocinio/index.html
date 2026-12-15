@@ -936,6 +936,18 @@
   .inf-nota{margin:16px 0 0;text-align:center;font-size:12.5px;color:var(--ink-dim);}
   @media (max-width:860px){.inf-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;}}
 
+  .inf-carrossel{position:relative;}
+  .inf-grid{display:flex !important;grid-template-columns:none !important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 2px 14px;max-width:none !important;margin:8px 0 0 !important;}
+  .inf-grid::-webkit-scrollbar{display:none;}
+  .inf-grid .inf-card{flex:0 0 min(250px,74vw);scroll-snap-align:start;padding:20px 16px 18px;}
+  .inf-foto{width:78px;height:78px;}
+  .inf-card h3{font-size:15px;}
+  .inf-seg-desc{font-size:13px;line-height:1.5;}
+  .inf-seg-num{font-size:24px;}
+  .inf-seta{position:absolute;top:50%;transform:translateY(-60%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--pink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(42,12,20,.14);}
+  .inf-ant{left:-8px;}.inf-prox{right:-8px;}
+  @media (max-width:760px){.inf-seta{display:none;}.inf-grid{max-width:none !important;}}
+
   .cond-cta{display:flex;justify-content:center;margin-top:26px;}
   .cond-cta .btn{width:auto;}
   .cond-modal{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:2600;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;overflow-y:auto;background:rgba(20,12,8,.62);backdrop-filter:blur(3px);}
@@ -1968,6 +1980,67 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
+<section id="influenciadoras">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Presença no evento</span>
+      <h2 class="section-title">Influenciadoras convidadas</h2>
+      <p class="lede">Criadoras de conteúdo convidadas para viver a manhã e compartilhar a experiência com as suas audiências.</p>
+    </div>
+    <div class="inf-carrossel"><button type="button" class="inf-seta inf-ant" aria-label="Anterior">‹</button><div class="inf-grid" id="infTrilho">
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/sarah-cidrack.jpg" alt="Sarah Cidrack" width="96" height="96" loading="lazy">
+        <h3>Sarah Cidrack</h3>
+        <span class="inf-seg">Psicologia e terapia ACT</span>
+        <p class="inf-seg-desc">Psicóloga e criadora de conteúdo sobre clínica, carreira e uma rotina mais leve. Fundou uma comunidade para psicólogas.</p>
+        <p class="inf-seg-num">26,2 mil<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/psi.sarahemanuelli/" target="_blank" rel="noopener">@psi.sarahemanuelli</a>
+      </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/rayanne-fernandes.jpg" alt="Rayanne Fernandes" width="96" height="96" loading="lazy">
+        <h3>Rayanne Fernandes</h3>
+        <span class="inf-seg">Moda, viagens e lifestyle</span>
+        <p class="inf-seg-desc">Conteúdo de moda, viagens, vida real, treinos e achados do dia a dia.</p>
+        <p class="inf-seg-num">64 mil<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/rayannefernandes/" target="_blank" rel="noopener">@rayannefernandes</a>
+      </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/camila-santos.jpg" alt="Camila Santos" width="96" height="96" loading="lazy">
+        <h3>Camila Santos</h3>
+        <span class="inf-seg">Neuropsicologia</span>
+        <p class="inf-seg-desc">Neuropsicóloga que transforma infâncias e carreiras de profissionais da área, com foco em desenvolvimento infantil.</p>
+        <p class="inf-seg-num">35,9 mil<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/camilasantos.psi/" target="_blank" rel="noopener">@camilasantos.psi</a>
+      </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/labios-livres.jpg" alt="Lábios Livres" width="96" height="96" loading="lazy">
+        <h3>Lábios Livres</h3>
+        <span class="inf-seg">Educação e inspiração para mulheres</span>
+        <p class="inf-seg-desc">Perfil de inspiração e educação para um mundo livre, feito de mulheres para mulheres.</p>
+        <p class="inf-seg-num">44,3 mil<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/labioslivres/" target="_blank" rel="noopener">@labioslivres</a>
+      </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/monica-pinto.jpg" alt="Mônica Pinto" width="96" height="96" loading="lazy">
+        <h3>Mônica Pinto</h3>
+        <span class="inf-seg">Mercado imobiliário</span>
+        <p class="inf-seg-desc">Corretora de imóveis em Fortaleza, com conteúdo sobre o mercado imobiliário e o dia a dia.</p>
+        <p class="inf-seg-num">88,7 mil<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/monicapinto/" target="_blank" rel="noopener">@monicapinto</a>
+      </article>
+      <article class="inf-card">
+        <img class="inf-foto" src="../assets/influenciadoras/liana-souto.jpg" alt="Liana Souto" width="96" height="96" loading="lazy">
+        <h3>Liana Souto</h3>
+        <span class="inf-seg">Psicologia e neurociência</span>
+        <p class="inf-seg-desc">Psicóloga que fala de neurociência e terapias contextuais para a vida real.</p>
+        <p class="inf-seg-num">7.079<small>seguidores no Instagram</small></p>
+        <a class="inf-ig" href="https://www.instagram.com/lianasouto/" target="_blank" rel="noopener">@lianasouto</a>
+      </article>
+    </div><button type="button" class="inf-seta inf-prox" aria-label="Próximo">›</button></div>
+    <p class="inf-nota">Seguidores conforme o perfil público do Instagram em 14 de dezembro de 2026.</p>
+  </div>
+</section>
+
 <section id="porque">
   <div class="wrap">
     <div class="section-head center">
@@ -2025,64 +2098,69 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   </div>
 </section>
 
-<section id="influenciadoras">
+<section id="cotas" class="sec-dark">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">Presença no evento</span>
-      <h2 class="section-title">Influenciadoras convidadas</h2>
-      <p class="lede">Criadoras de conteúdo convidadas para viver a manhã e compartilhar a experiência com as suas audiências.</p>
+      <span class="eyebrow">Modelo de patrocínio</span>
+      <h2 class="section-title">Duas formas de fazer parte da 3ª edição</h2>
+      <p class="lede">Cotas limitadas. Quanto antes sua marca entrar, maior o espaço de protagonismo.</p>
     </div>
-    <div class="inf-grid">
-      <article class="inf-card">
-        <img class="inf-foto" src="../assets/influenciadoras/sarah-cidrack.jpg" alt="Sarah Cidrack" width="96" height="96" loading="lazy">
-        <h3>Sarah Cidrack</h3>
-        <span class="inf-seg">Psicologia e terapia ACT</span>
-        <p class="inf-seg-desc">Psicóloga e criadora de conteúdo sobre clínica, carreira e uma rotina mais leve. Fundou uma comunidade para psicólogas.</p>
-        <p class="inf-seg-num">26,2 mil<small>seguidores no Instagram</small></p>
-        <a class="inf-ig" href="https://www.instagram.com/psi.sarahemanuelli/" target="_blank" rel="noopener">@psi.sarahemanuelli</a>
-      </article>
-      <article class="inf-card">
-        <img class="inf-foto" src="../assets/influenciadoras/rayanne-fernandes.jpg" alt="Rayanne Fernandes" width="96" height="96" loading="lazy">
-        <h3>Rayanne Fernandes</h3>
-        <span class="inf-seg">Moda, viagens e lifestyle</span>
-        <p class="inf-seg-desc">Conteúdo de moda, viagens, vida real, treinos e achados do dia a dia.</p>
-        <p class="inf-seg-num">64 mil<small>seguidores no Instagram</small></p>
-        <a class="inf-ig" href="https://www.instagram.com/rayannefernandes/" target="_blank" rel="noopener">@rayannefernandes</a>
-      </article>
-      <article class="inf-card">
-        <img class="inf-foto" src="../assets/influenciadoras/camila-santos.jpg" alt="Camila Santos" width="96" height="96" loading="lazy">
-        <h3>Camila Santos</h3>
-        <span class="inf-seg">Neuropsicologia</span>
-        <p class="inf-seg-desc">Neuropsicóloga que transforma infâncias e carreiras de profissionais da área, com foco em desenvolvimento infantil.</p>
-        <p class="inf-seg-num">35,9 mil<small>seguidores no Instagram</small></p>
-        <a class="inf-ig" href="https://www.instagram.com/camilasantos.psi/" target="_blank" rel="noopener">@camilasantos.psi</a>
-      </article>
-      <article class="inf-card">
-        <img class="inf-foto" src="../assets/influenciadoras/labios-livres.jpg" alt="Lábios Livres" width="96" height="96" loading="lazy">
-        <h3>Lábios Livres</h3>
-        <span class="inf-seg">Educação e inspiração para mulheres</span>
-        <p class="inf-seg-desc">Perfil de inspiração e educação para um mundo livre, feito de mulheres para mulheres.</p>
-        <p class="inf-seg-num">44,3 mil<small>seguidores no Instagram</small></p>
-        <a class="inf-ig" href="https://www.instagram.com/labioslivres/" target="_blank" rel="noopener">@labioslivres</a>
-      </article>
-      <article class="inf-card">
-        <img class="inf-foto" src="../assets/influenciadoras/monica-pinto.jpg" alt="Mônica Pinto" width="96" height="96" loading="lazy">
-        <h3>Mônica Pinto</h3>
-        <span class="inf-seg">Mercado imobiliário</span>
-        <p class="inf-seg-desc">Corretora de imóveis em Fortaleza, com conteúdo sobre o mercado imobiliário e o dia a dia.</p>
-        <p class="inf-seg-num">88,7 mil<small>seguidores no Instagram</small></p>
-        <a class="inf-ig" href="https://www.instagram.com/monicapinto/" target="_blank" rel="noopener">@monicapinto</a>
-      </article>
-      <article class="inf-card">
-        <img class="inf-foto" src="../assets/influenciadoras/liana-souto.jpg" alt="Liana Souto" width="96" height="96" loading="lazy">
-        <h3>Liana Souto</h3>
-        <span class="inf-seg">Psicologia e neurociência</span>
-        <p class="inf-seg-desc">Psicóloga que fala de neurociência e terapias contextuais para a vida real.</p>
-        <p class="inf-seg-num">7.079<small>seguidores no Instagram</small></p>
-        <a class="inf-ig" href="https://www.instagram.com/lianasouto/" target="_blank" rel="noopener">@lianasouto</a>
-      </article>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="quota">Apenas 5 cotas</div>
+        <div class="tier-name">Apoio</div>
+        <div class="price-list">
+          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação ambulante da sua marca<br>(sampling, sem estande)</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Destaque nas mídias digitais</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Presença no backdrop do evento</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Produtos da sua marca no Welcome Kit</div>
+        </div>
+        <button type="button" class="btn btn-ghost cota-btn" data-cota="Apoio">Quero essa cota</button>
+        <div class="cota-fill"><div class="cf-top"><span>2 de 5 já confirmadas</span><span>3 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="price-card featured">
+        <div class="quota">Apenas 3 cotas</div>
+        <div class="tier-name">Master</div>
+        <div class="price-list">
+          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação com estande da sua marca no evento</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Benefícios da cota Apoio</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mala direta para os leads do evento</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Possibilidade de venda de um produto no site dos ingressos<br>(taxa de 10% do Sympla)</div>
+        </div>
+        <button type="button" class="btn btn-primary cota-btn" data-cota="Master">Quero essa cota</button>
+        <div class="cota-fill"><div class="cf-top"><span>1 de 3 já confirmadas</span><span>2 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i></i><i></i></div></div>
+      </div>
     </div>
-    <p class="inf-nota">Seguidores conforme o perfil público do Instagram em 14 de dezembro de 2026.</p>
+    <div class="cond-cta"><button type="button" class="btn btn-ghost" id="condAbrir" aria-haspopup="dialog" aria-controls="condModal">Ler as condições de patrocínio</button></div>
+  </div>
+</section>
+
+<section id="interesse">
+  <div class="wrap interesse-grid">
+    <div>
+      <span class="eyebrow">Fale com a gente</span>
+      <h2 class="section-title">Quero fazer parte</h2>
+      <p class="lede">Preencha os dados da sua marca. Ao enviar, você é direcionado ao WhatsApp da Vivasso com tudo já preenchido.</p>
+    </div>
+    <form id="leadForm" class="lead-form">
+      <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" required></div>
+      <div class="field"><label for="f-marca">Marca / empresa</label><input id="f-marca" name="marca" type="text" required></div>
+      <div class="field"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text"></div>
+      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required></div>
+      <div class="field"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whats" type="tel" required></div>
+      <div class="field"><label for="f-cota">Cota de interesse</label>
+        <select id="f-cota" name="cota">
+          <option value="Apoio">Apoio</option>
+          <option value="Master">Master</option>
+        </select>
+      </div>
+      <div class="field full">
+        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse pelo WhatsApp</button>
+        <div class="lead-success" id="leadSuccess">Prontinho! Abrindo o WhatsApp com os seus dados preenchidos.</div>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -2202,73 +2280,6 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
   </div>
 </section>
-
-<section id="cotas" class="sec-dark">
-  <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">Modelo de patrocínio</span>
-      <h2 class="section-title">Duas formas de fazer parte da 3ª edição</h2>
-      <p class="lede">Cotas limitadas. Quanto antes sua marca entrar, maior o espaço de protagonismo.</p>
-    </div>
-    <div class="pricing">
-      <div class="price-card">
-        <div class="quota">Apenas 5 cotas</div>
-        <div class="tier-name">Apoio</div>
-        <div class="price-list">
-          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação ambulante da sua marca<br>(sampling, sem estande)</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Destaque nas mídias digitais</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Presença no backdrop do evento</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Produtos da sua marca no Welcome Kit</div>
-        </div>
-        <button type="button" class="btn btn-ghost cota-btn" data-cota="Apoio">Quero essa cota</button>
-        <div class="cota-fill"><div class="cf-top"><span>2 de 5 já confirmadas</span><span>3 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
-      </div>
-      <div class="price-card featured">
-        <div class="quota">Apenas 3 cotas</div>
-        <div class="tier-name">Master</div>
-        <div class="price-list">
-          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Ativação com estande da sua marca no evento</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Desconto de 10% garantido no patrocínio da 4ª edição</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Benefícios da cota Apoio</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mala direta para os leads do evento</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Possibilidade de venda de um produto no site dos ingressos<br>(taxa de 10% do Sympla)</div>
-        </div>
-        <button type="button" class="btn btn-primary cota-btn" data-cota="Master">Quero essa cota</button>
-        <div class="cota-fill"><div class="cf-top"><span>1 de 3 já confirmadas</span><span>2 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i></i><i></i></div></div>
-      </div>
-    </div>
-    <div class="cond-cta"><button type="button" class="btn btn-ghost" id="condAbrir" aria-haspopup="dialog" aria-controls="condModal">Ler as condições de patrocínio</button></div>
-  </div>
-</section>
-
-<section id="interesse">
-  <div class="wrap interesse-grid">
-    <div>
-      <span class="eyebrow">Fale com a gente</span>
-      <h2 class="section-title">Quero fazer parte</h2>
-      <p class="lede">Preencha os dados da sua marca. Ao enviar, você é direcionado ao WhatsApp da Vivasso com tudo já preenchido.</p>
-    </div>
-    <form id="leadForm" class="lead-form">
-      <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" required></div>
-      <div class="field"><label for="f-marca">Marca / empresa</label><input id="f-marca" name="marca" type="text" required></div>
-      <div class="field"><label for="f-cnpj">CNPJ</label><input id="f-cnpj" name="cnpj" type="text"></div>
-      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required></div>
-      <div class="field"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whats" type="tel" required></div>
-      <div class="field"><label for="f-cota">Cota de interesse</label>
-        <select id="f-cota" name="cota">
-          <option value="Apoio">Apoio</option>
-          <option value="Master">Master</option>
-        </select>
-      </div>
-      <div class="field full">
-        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse pelo WhatsApp</button>
-        <div class="lead-success" id="leadSuccess">Prontinho! Abrindo o WhatsApp com os seus dados preenchidos.</div>
-      </div>
-    </form>
-  </div>
-</section>
-
 
 <section id="faq">
   <div class="wrap">
@@ -3376,6 +3387,10 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
   }
   l.addEventListener('scroll',up,{passive:true});up();
 })();
+</script>
+<script>
+(function(){var g=document.getElementById('infTrilho');if(!g)return;var a=document.querySelector('.inf-ant'),n=document.querySelector('.inf-prox');function st(){return (g.firstElementChild?g.firstElementChild.offsetWidth:250)+16;}
+a&&a.addEventListener('click',function(){g.scrollBy({left:-st()*2,behavior:'smooth'});});n&&n.addEventListener('click',function(){g.scrollBy({left:st()*2,behavior:'smooth'});});})();
 </script>
 </body>
 </html>

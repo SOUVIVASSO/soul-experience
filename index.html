@@ -1696,6 +1696,15 @@
   .canal-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;padding:15px 30px;border-radius:999px;background:#25D366;color:#06301A;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 12px 30px rgba(37,211,102,.32);transition:transform .2s,box-shadow .2s;}
   .canal-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(37,211,102,.42);}
   .canal-nota{margin:14px 0 0;font-size:12.5px;color:rgba(250,240,225,.62);}
+  /* alternancia claro/escuro: WolfFit escuro, Evento claro */
+  .sec-dark .wf-card,.sec-dark .wf-painel{--ink:#2A0C14;--ink-dim:#7A5A60;--line:rgba(42,12,20,.10);--line-strong:rgba(42,12,20,.20);color:#2A0C14;}
+  #evento.evento-claro .eq-mini{border-top-color:var(--line);}
+  #evento.evento-claro .eq-mini-titulo,#evento.evento-claro .eq-bolas b{color:var(--ink);}
+  #evento.evento-claro .eq-bolas li > span:not(.eq-bola){color:var(--ink-dim);}
+  #evento.evento-claro .eq-bolas li a.eq-ig-mini{color:var(--violet);}
+  #evento.evento-claro .eq-bolas li a.eq-ig-mini:hover{color:var(--ink);}
+  #evento.evento-claro .eq-bola{border-color:rgba(42,12,20,.18);}
+  #evento.evento-claro .eq-dica{color:var(--ink-dim);}
 </style>
 <!-- Meta Pixel (Soul Experience) -->
 <script>
@@ -1947,7 +1956,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </section>
 
 <!-- ================= WOLFFIT ================= -->
-<section id="wolffit" class="wolf">
+<section id="wolffit" class="wolf sec-dark">
   <div class="wrap">
     <div class="section-head center">
       <span class="eyebrow">Atividade física · 07h50</span>
@@ -2439,7 +2448,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 
 <!-- ================= EVENTO / GRAO ================= -->
-<section id="evento" class="grao">
+<section id="evento" class="evento-claro">
   <div class="wrap">
     <div class="grao-head">
       <div>

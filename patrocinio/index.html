@@ -837,6 +837,10 @@
   .aud-kpis-s span{font-size:10.5px;letter-spacing:.03em;}
   .aud-ages{margin-top:10px;}
   .aud-nota{margin:16px 0 0;font-size:11.5px;color:rgba(250,240,225,.55);text-align:center;}
+
+  .aud-kpis-4{grid-template-columns:repeat(4,1fr);}
+  .aud-ages-j{max-width:420px;margin:18px auto 0;text-align:left;}
+  @media (max-width:760px){.aud>.aud-kpis.aud-kpis-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.aud-kpis-4 div{padding:12px 6px;}.aud-kpis-4 b{font-size:20px;}.aud-kpis-4 span{font-size:10px;letter-spacing:.02em;}.aud-fonte{font-size:11.5px;}}
   @media (max-width:760px){.aud-duo{grid-template-columns:1fr;}.aud>.aud-kpis{grid-template-columns:1fr;}}
   @media (max-width:760px){.aud{padding:20px 14px;}.aud-duo{grid-template-columns:minmax(0,1fr);}.aud-duo>*,.aud-kpis>*{min-width:0;}.aud-pessoa{padding:16px 12px 6px;}.aud-kpis-s{gap:6px;}.aud-kpis-s div{padding:10px 4px;}.aud-kpis-s b{font-size:15px;}.aud-kpis-s span{font-size:8.5px;letter-spacing:0;overflow-wrap:anywhere;}.aud>.aud-kpis b{font-size:24px;}.aud-bar{grid-template-columns:54px minmax(0,1fr) auto;gap:8px;font-size:12px;}.aud-pessoa h4{font-size:14px;}}
   #heroSection .hero-tagline{white-space:normal !important;text-wrap:balance;text-align:center;margin-inline:auto;max-width:18ch !important;font-size:clamp(26px,5.4vw,44px) !important;line-height:1.12;}
@@ -1953,29 +1957,15 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
     <div class="aud" id="aud">
       <p class="aud-eyebrow">A audiência por trás do Clube Delas</p>
-      <p class="aud-fonte">Instagram das duas · últimos 30 dias, entre 5 de nov e 6 de dez de 2026</p>
-      <div class="aud-kpis">
-        <div><b>514 mil</b><span>contas alcançadas*</span><em>238 mil + 276 mil</em></div>
-        <div><b>75%</b><span>têm de 25 a 44 anos</span><em>público adulto e decisor</em></div>
-        <div><b>86%</b><span>são mulheres</span><em>média das duas audiências</em></div>
+      <p class="aud-fonte">Instagram de Lívia Nádia (@nomundopsi) e Natacha Fraga (@natachafraga.psi) juntas · últimos 30 dias, de 5 de nov a 6 de dez de 2026</p>
+      <div class="aud-kpis aud-kpis-4">
+        <div><b>514 mil</b><span>contas alcançadas*</span></div>
+        <div><b>1,4 mi</b><span>visualizações*</span></div>
+        <div><b>86%</b><span>são mulheres</span></div>
+        <div><b>75%</b><span>têm de 25 a 44 anos</span></div>
       </div>
-      <div class="aud-duo">
-        <article class="aud-pessoa">
-          <h4>Lívia Nádia <em>@nomundopsi</em></h4>
-          <div class="aud-kpis aud-kpis-s"><div><b>809 mil</b><span>visualizações</span></div><div><b>238 mil</b><span>alcançadas</span></div><div><b>+656</b><span>novos seguidores</span></div></div>
-          <p class="aud-big"><b>90%</b> mulheres</p>
-          <div class="aud-bar aud-gen"><i style="--w:90%"></i></div>
-          <div class="aud-ages"><div class="aud-bar"><span>18 a 24</span><i style="--w:13.1%"></i><b>13%</b></div><div class="aud-bar hi"><span>25 a 34</span><i style="--w:56%"></i><b>56%</b></div><div class="aud-bar hi"><span>35 a 44</span><i style="--w:20.4%"></i><b>20%</b></div></div>
-        </article>
-        <article class="aud-pessoa">
-          <h4>Natacha Fraga <em>@natachafraga.psi</em></h4>
-          <div class="aud-kpis aud-kpis-s"><div><b>618 mil</b><span>views de reels</span></div><div><b>276 mil</b><span>alcançadas</span></div><div><b>11 mil</b><span>salvamentos</span></div></div>
-          <p class="aud-big"><b>81%</b> mulheres</p>
-          <div class="aud-bar aud-gen"><i style="--w:81%"></i></div>
-          <div class="aud-ages"><div class="aud-bar"><span>18 a 24</span><i style="--w:5%"></i><b>5%</b></div><div class="aud-bar hi"><span>25 a 34</span><i style="--w:36.5%"></i><b>37%</b></div><div class="aud-bar hi"><span>35 a 44</span><i style="--w:36.2%"></i><b>36%</b></div></div>
-        </article>
-      </div>
-      <p class="aud-nota">*Soma dos visualizadores de cada perfil; uma mesma pessoa pode seguir as duas. Dados do Instagram Insights de cada idealizadora.</p>
+      <div class="aud-ages aud-ages-j"><div class="aud-bar"><span>18 a 24</span><i style="--w:9%"></i><b>9%</b></div><div class="aud-bar hi"><span>25 a 34</span><i style="--w:46%"></i><b>46%</b></div><div class="aud-bar hi"><span>35 a 44</span><i style="--w:28%"></i><b>28%</b></div></div>
+      <p class="aud-nota">*Soma das duas contas; uma mesma pessoa pode seguir as duas. Visualizações somam as da Lívia e as de reels da Natacha. Percentuais são a média das duas audiências. Dados do Instagram Insights de cada idealizadora.</p>
     </div>
   </div>
 </section>

@@ -1750,12 +1750,22 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 .testi-fone .dm-fone{box-shadow:0 14px 34px rgba(42,12,20,.28)}
 .testi-fone .dm-tela{width:100%}
 .testi-fone .dm-msgs{min-height:330px;flex:1;justify-content:flex-end}
+.lote-aviso{margin:12px 0 18px;padding:10px 14px;border-radius:12px;background:rgba(201,162,76,.14);border:1px solid rgba(201,162,76,.45);text-align:center;font-size:14px;line-height:1.4}
+.lote-aviso .lote-t{font-weight:600}
+.lote-aviso b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lote-aviso .lote-d{display:block;font-size:12px;opacity:.8;margin-top:2px}
+#ingressos .countdown{margin-top:40px}
+#loteBar[hidden],#loteAviso[hidden]{display:none !important}
 </style>
 </head>
 <body>
 
 <!-- ================= NAV ================= -->
 <div class="sticky-head">
+  <div class="countdown-bar" id="countdownBar">
+    <span>O Soul Experience chega em <span class="countdown-bar-time" id="countdownBarTime">--d --h --m --s</span></span>
+    <span class="countdown-bar-urgency" id="loteBar"><i class="urg-dot"></i>1º lote termina em <span class="countdown-bar-time" id="loteBarTime">--d --h --m --s</span></span>
+  </div>
 <header class="nav" id="siteNav">
   <div class="wrap nav-inner">
     <a href="#top" class="nav-brand"><img decoding="async" src="assets/logo-soul-novo-nav.webp?v=3" alt="Soul Experience" width="320" height="174"></a>
@@ -2434,7 +2444,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <div class="section-head center">
       <span class="eyebrow">Terceira edição · Clube Delas</span>
       <h2 class="section-title">O ingresso</h2>
-      <p class="lede">Uma edição pocket, com poucas vagas. O valor do 1º lote já está definido. Ingressos à venda no Sympla.</p>
+      <p class="lede">Uma edição pocket, com poucas vagas. Garanta o valor do 1º lote até 10 de janeiro. Ingressos à venda no Sympla.</p>
     </div>
 
     <div class="pricing single">
@@ -2442,6 +2452,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <div class="quota">1º lote</div>
         <div class="tier-name">Ingresso · Soul Experience × Clube Delas</div>
         <div class="price">R$ 119,90</div>
+        <div class="lote-aviso" id="loteAviso"><span class="lote-t">1º lote termina em</span> <b id="loteCard">--d --h --m --s</b><span class="lote-d">até 10 de janeiro · depois entra o 2º lote</span></div>
         <div class="price-list">
           <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Edição pocket: só 50 vagas, para uma manhã intimista</div>
           <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Participação na atividade física (WolfFit), com apoio da Bodytech</div>
@@ -2455,10 +2466,18 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
           <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> AllWell Studio · Av. Virgílio Távora, 1677, Meireles · Fortaleza</div>
           <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.2a3.2 3.2 0 0 1 0 6.2M20.5 20c0-3-1.9-5.5-4.5-6.3"/></svg> Edição pocket · só 50 vagas</div>
         </div>
-        <span class="ticket-note" style="display:block;margin-top:10px;">Valor do 1º lote. Ingressos à venda no Sympla.</span>
+        <span class="ticket-note" style="display:block;margin-top:10px;">Valor do 1º lote, até 10 de janeiro. Ingressos à venda no Sympla.</span>
         <p class="espera-regra">Cancelamento e reembolso são feitos pela Sympla, conforme as regras dela. <a href="https://ajuda.sympla.com.br/hc/pt-br/articles/6484108930580-Como-cancelar-ingressos-e-solicitar-reembolso" target="_blank" rel="noopener">Veja como funciona</a>.</p>
       </div>
     </div>
+
+    <div class="countdown" id="eventCountdown">
+      <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">dias</span></div>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">horas</span></div>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">min</span></div>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">seg</span></div>
+    </div>
+    <p class="countdown-caption">até a 3ª edição do Soul Experience, 20 de fevereiro</p>
   </div>
 </section>
 
@@ -2573,6 +2592,43 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 
 <script>
 (function(){
+  var EVENT_START = new Date('2027-02-20T06:00:00-03:00').getTime();
+  var LOTE_FIM = new Date('2027-01-10T23:59:59-03:00').getTime();
+  var cdWrap = document.getElementById('eventCountdown');
+  var cdD = document.getElementById('cd-days'), cdH = document.getElementById('cd-hours'), cdM = document.getElementById('cd-mins'), cdS = document.getElementById('cd-secs');
+  var cdBar = document.getElementById('countdownBar'), cdBarTime = document.getElementById('countdownBarTime');
+  var loteBar = document.getElementById('loteBar'), loteBarTime = document.getElementById('loteBarTime');
+  var loteAviso = document.getElementById('loteAviso'), loteCard = document.getElementById('loteCard');
+  var cdTimer;
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function fmt(diff){
+    var d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+    return { d:d, h:h, m:m, s:s, txt:d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's' };
+  }
+  function cdTick(){
+    var diff = EVENT_START - Date.now();
+    if(diff <= 0){
+      if(cdWrap) cdWrap.innerHTML = '<div class="countdown-ended">O Soul Experience começou!</div>';
+      if(cdBar) cdBar.hidden = true;
+      if(nav) nav.style.top = '0px';
+      clearInterval(cdTimer);
+      return;
+    }
+    var t = fmt(diff);
+    if(cdWrap && cdD){ cdD.textContent = pad(t.d); cdH.textContent = pad(t.h); cdM.textContent = pad(t.m); cdS.textContent = pad(t.s); }
+    if(cdBarTime) cdBarTime.textContent = t.txt;
+    var ld = LOTE_FIM - Date.now();
+    if(ld > 0){
+      var l = fmt(ld);
+      if(loteBarTime) loteBarTime.textContent = l.txt;
+      if(loteCard) loteCard.textContent = l.txt;
+    } else {
+      if(loteBar) loteBar.hidden = true;
+      if(loteAviso) loteAviso.hidden = true;
+    }
+  }
+  cdTick();
+  cdTimer = setInterval(cdTick, 1000);
 
   var nav = document.getElementById('siteNav');
   var countdownBarEl = document.getElementById('countdownBar');

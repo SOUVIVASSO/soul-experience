@@ -3459,8 +3459,7 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
   for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',function(){l.scrollTo({top:it[i].offsetTop-it[0].offsetTop,behavior:'smooth'});});d.appendChild(b);dots.push(b);})(i);}
   function up(){
     var st=l.scrollTop,max=l.scrollHeight-l.clientHeight;
-    var step=it.length>1?it[1].offsetTop-it[0].offsetTop:1;
-    var idx=Math.min(n-1,Math.round(st/step));
+    var idx=max>0?Math.min(n-1,Math.max(0,Math.round(st/max*(n-1)))):0;
     for(var i=0;i<n;i++)dots[i].className=(i===idx?'on':'');
     var fim=st>=max-3,topo=st<=3;
     l.classList.toggle('mid',!topo&&!fim);

@@ -219,6 +219,57 @@ async function buscaGa(env) {
   return { ok: true };
 }
 
+
+/* ---------- Sympla (vendas) ---------- */
+const SYMPLA_EVENTOS = [
+  { id: 3676287, nome: '3ª edição · Soul × Clube Delas', data: '2027-02-20', vagas: 50, atual: true },
+  { id: 3587190, nome: '2ª edição · Circuito das Estações', data: '2026-11-28', vagas: 0 },
+  { id: 3468643, nome: '1ª edição', data: '2026-08-21', vagas: 0 },
+];
+async function tabelaSympla(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS sympla (ev INTEGER PRIMARY KEY, json TEXT NOT NULL, criado INTEGER NOT NULL)').run();
+}
+async function buscaSympla(env, todos) {
+  if (!env.SYMPLA_KEY) return { ok: false, erro: 'A chave do Sympla ainda não foi configurada no servidor.' };
+  await tabelaSympla(env);
+  const agora = Date.now();
+  let falhas = [];
+  for (const e of SYMPLA_EVENTOS) {
+    if (!e.atual && !todos) {
+      const c = await env.DB.prepare('SELECT criado FROM sympla WHERE ev=?').bind(e.id).first();
+      if (c && agora - c.criado < 86400000) continue;
+    }
+    try {
+      const itens = [];
+      for (let pg = 1; pg <= 25; pg++) {
+        const r = await fetch('https://api.sympla.com.br/public/v3/events/' + e.id + '/participants?page_size=200&page=' + pg, { headers: { s_token: env.SYMPLA_KEY, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+        if (!r.ok) throw new Error('Sympla respondeu ' + r.status);
+        const j = await r.json();
+        for (const x of (j.data || [])) {
+          const cupom = x.order_discount ? String(x.order_discount).replace(/^[0-9.,]+% - /, '').trim() : '';
+          itens.push({
+            o: x.order_id || '', d: String(x.order_date || '').slice(0, 19), n: (String(x.first_name || '') + ' ' + String(x.last_name || '')).trim(),
+            e: String(x.email || '').toLowerCase(), t: String(x.ticket_name || ''), p: Number(x.ticket_sale_price) || 0, c: cupom,
+            s: String(x.order_status || ''), ck: x.checkin && (Array.isArray(x.checkin) ? x.checkin.length > 0 : !!x.checkin) ? 1 : 0,
+          });
+        }
+        if (!(j.pagination && j.pagination.has_next)) break;
+      }
+      await env.DB.prepare('INSERT INTO sympla (ev, json, criado) VALUES (?,?,?) ON CONFLICT(ev) DO UPDATE SET json=excluded.json, criado=excluded.criado').bind(e.id, JSON.stringify(itens), agora).run();
+    } catch (err) {
+      falhas.push(e.nome + ': ' + String(err && err.message || err).slice(0, 120));
+    }
+  }
+  return falhas.length ? { ok: false, erro: falhas.join(' | ') } : { ok: true };
+}
+async function lerSympla(env) {
+  await tabelaSympla(env);
+  const r = await env.DB.prepare('SELECT ev, json, criado FROM sympla').all();
+  const m = {};
+  (r.results || []).forEach((x) => { m[x.ev] = x; });
+  return SYMPLA_EVENTOS.map((e) => ({ id: e.id, nome: e.nome, data: e.data, vagas: e.vagas, atual: !!e.atual, criado: m[e.id] ? m[e.id].criado : 0, itens: m[e.id] ? JSON.parse(m[e.id].json) : [] }));
+}
+
 /* ---------- cadastros (lista de espera, newsletter, marcas) ---------- */
 let tabCad = false;
 async function tabelasCad(env) {
@@ -270,6 +321,7 @@ export default {
     ctx.waitUntil(buscaClarity(env).catch(() => {}));
     ctx.waitUntil(limpaGravacoes(env).catch(() => {}));
     ctx.waitUntil(buscaGa(env).catch(() => {}));
+    ctx.waitUntil(buscaSympla(env, true).catch(() => {}));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -592,6 +644,22 @@ export default {
           const r = await env.DB.prepare('SELECT json, criado FROM ga WHERE id=1').first();
           return json(req, { configurado: !!env.GA_SERVICE_ACCOUNT, dados: r ? JSON.parse(r.json) : null, criado: r ? r.criado : 0 });
         }
+        if (p === '/admin/api/vendas' && req.method === 'GET') {
+          let aviso = '';
+          if (env.SYMPLA_KEY) {
+            await tabelaSympla(env);
+            const c = await env.DB.prepare('SELECT criado FROM sympla WHERE ev=?').bind(SYMPLA_EVENTOS[0].id).first();
+            if (!c || Date.now() - c.criado > 600000) {
+              const r = await buscaSympla(env, false);
+              if (!r.ok) aviso = r.erro;
+            }
+          }
+          return json(req, { configurado: !!env.SYMPLA_KEY, aviso, eventos: await lerSympla(env) });
+        }
+        if (p === '/admin/api/vendas/atualizar' && req.method === 'POST') {
+          const r = await buscaSympla(env, true);
+          return json(req, r, r.ok ? 200 : 502);
+        }
         if (p === '/admin/api/ga/atualizar' && req.method === 'POST') {
           const r = await buscaGa(env);
           return json(req, r, r.ok ? 200 : 502);
@@ -756,13 +824,74 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9c4bd}
 .gr-box{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px;overflow:auto}.gr-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}.gr-top b{flex:1;font-size:14px}#grPl{display:flex;justify-content:center}
 #t-cla .cl-vazio{padding:14px;background:#fff;border:1px solid #e1dfdd;border-radius:4px;color:#605e5c}
 
+/* ===== visual novo do admin ===== */
+body{background:radial-gradient(1200px 500px at 90% -10%,#F6DCE3 0%,transparent 60%),#FBF3EC;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#2E0610 0%,#5C0B20 55%,#7A1A38 100%);padding:18px 26px;gap:16px;box-shadow:0 10px 30px -14px rgba(42,12,20,.55)}
+.hd-id{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.hd-foto{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);box-shadow:0 6px 18px -6px rgba(0,0,0,.5);background:#7A1A38;flex:none}
+.hd-ini{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;background:linear-gradient(135deg,#C23A5E,#7A1A38);border:3px solid rgba(255,255,255,.9);flex:none}
+.hd-id h1{font-size:21px;margin:0;font-weight:700;letter-spacing:-.01em;flex:none}
+.hd-id small{display:block;font-size:12.5px;color:#F4C9D3;margin-top:2px}
+#agora{font-size:12.5px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+#agora:empty{display:none}
+header button{background:rgba(255,255,255,.16);backdrop-filter:blur(4px)}
+header button:hover{background:rgba(255,255,255,.28)}
+main{max-width:1180px;padding:22px 22px 40px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(251,243,236,.92);backdrop-filter:blur(8px);padding:10px 0;margin:0 0 18px;gap:6px}
+.tabs button{border:0;background:#fff;color:#5a3a42;box-shadow:0 1px 3px rgba(42,12,20,.1);border-radius:12px;padding:10px 16px;font-weight:600;transition:all .15s}
+.tabs button:hover{background:#F6E4E8;color:#7A1A38}
+.tabs button.on{background:linear-gradient(135deg,#7A1A38,#A3264A);color:#fff;box-shadow:0 8px 18px -8px rgba(122,26,56,.7)}
+#app section .cl-card,#app section .card,.card{border-radius:18px;border:1px solid #f0dfd8;box-shadow:0 8px 24px -16px rgba(42,12,20,.35);background:#fff}
+#app section .cl-card .v{color:#7A1A38}
+#app section .cl-ins .v{color:#7A1A38}
+#app section .cl-card .l{text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;font-weight:700}
+#app section .cl-trilho{background:#f3e4e4;border-radius:6px;height:8px}
+#app section .cl-trilho i,#app section .cl-row .b i{background:linear-gradient(90deg,#C23A5E,#7A1A38)}
+#app section .cl-row .b{border-radius:6px;background:#f3e4e4}
+#app section .cl-btn{border-radius:10px;border:1px solid #d9c4bd}
+#app section .cl-btn.pri{background:linear-gradient(135deg,#7A1A38,#A3264A);border-color:#7A1A38}
+#app section h1{color:#2A0C14;letter-spacing:-.01em}
+#app section .gr-box,#app section .dica,#app section .cl-vazio{border-radius:16px;border-color:#f0dfd8}
+#app section table th{color:#7A5A60;text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+.vn-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.vn-top h1{font-size:22px;margin:0;flex:1;min-width:200px;font-weight:700}
+.vn-sub{font-size:12.5px;color:#7A5A60;margin:0 0 16px}
+.vn-eds{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.vn-eds button{border:1px solid #e3cfc8;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#5a3a42}
+.vn-eds button.on{background:#2A0C14;color:#fff;border-color:#2A0C14}
+.vn-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.vn-k{background:#fff;border:1px solid #f0dfd8;border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px -16px rgba(42,12,20,.35);position:relative;overflow:hidden}
+.vn-k:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#C23A5E,#7A1A38)}
+.vn-k span{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#7A5A60}
+.vn-k b{display:block;font-size:30px;line-height:1.15;color:#2A0C14;margin-top:4px}
+.vn-k small{display:block;font-size:12px;color:#7A5A60;margin-top:3px}
+.vn-box{background:#fff;border:1px solid #f0dfd8;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 8px 24px -16px rgba(42,12,20,.35);overflow:auto}
+.vn-box h2{font-size:15px;margin:0 0 12px}
+.vn-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
+.vn-2 .vn-box{margin:0}
+.vn-chart{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:10px}
+.vn-col{flex:1;min-width:8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.vn-col i{display:block;width:100%;background:linear-gradient(#C23A5E,#7A1A38);border-radius:5px 5px 2px 2px;min-height:3px}
+.vn-col em{font-style:normal;font-size:10px;color:#7A5A60;margin-top:4px;white-space:nowrap}
+.vn-col u{text-decoration:none;font-size:11px;font-weight:700;color:#2A0C14;margin-bottom:2px}
+.vn-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.vn-t td,.vn-t th{padding:8px 6px;border-bottom:1px solid #f5ebe6;text-align:left;vertical-align:middle}
+.vn-t td.r,.vn-t th.r{text-align:right}
+.vn-pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:#F6E4E8;color:#7A1A38}
+.vn-pill.g{background:#e3f3e6;color:#1d6b2e}.vn-pill.c{background:#fff1cf;color:#8a5a00}
+.vn-busca{font:inherit;padding:9px 12px;border:1px solid #e3cfc8;border-radius:10px;min-width:220px}
+.vn-aviso{background:#FFF4D6;border:1px solid #f0d58a;color:#6b4b00;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:13.5px}
+.vn-setup{background:#fff;border:1px dashed #C23A5E;border-radius:18px;padding:20px 22px;max-width:760px}
+.vn-setup code{display:block;background:#2A0C14;color:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13px;overflow:auto;white-space:pre}
+@media (max-width:640px){header{padding:14px 16px}.hd-foto,.hd-ini{width:46px;height:46px}.hd-id h1{font-size:18px}main{padding:16px 12px 30px}.vn-k b{font-size:26px}}
+
 </style></head><body>
 <div id="login" class="card" hidden><h2>Admin · Soul Experience</h2><input id="email" type="email" placeholder="E-mail" autocomplete="username"><input id="senha" type="password" placeholder="Senha" autocomplete="current-password"><div id="erro"></div><button class="btn" id="entrar">Entrar</button></div>
 <div id="app" hidden>
-<header><h1>Admin · Soul Experience</h1><span id="agora" style="font-size:13px"></span><button id="sair">Sair</button></header>
+<header><div class="hd-id"><span id="hdAvatar"><span class="hd-ini">S</span></span><div><h1 id="hdOla">Admin</h1><small>Painel de gestão · Soul Experience</small></div></div><span id="agora"></span><button id="sair">Sair</button></header>
 <main>
-<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="cad">Cadastros</button><button data-t="utm">Links (UTM)</button><button data-t="com">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
-<section id="t-pai"></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-com" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
+<div class="tabs" id="mtabs"><button data-t="pai" class="on">Painel</button><button data-t="ven">Vendas</button><button data-t="cad">Cadastros</button><button data-t="utm">Links (UTM)</button><button data-t="com">Comentários <span id="nPend"></span></button><button data-t="acc">Acessos</button><button data-t="cla">Clarity</button><button data-t="dic">Dicas</button><button data-t="gra">Gravações</button><button data-t="bal">Balanço</button><button data-t="usu" id="abaUsu" hidden>Usuários</button><button data-t="eu">Minha conta</button></div>
+<section id="t-pai"></section><section id="t-ven" hidden></section><section id="t-cad" hidden></section><section id="t-utm" hidden></section><section id="t-com" hidden></section><section id="t-acc" hidden></section><section id="t-cla" hidden></section><section id="t-dic" hidden></section><section id="t-gra" hidden></section><section id="t-bal" hidden></section><section id="t-usu" hidden></section><section id="t-eu" hidden></section>
 </main></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -802,13 +931,79 @@ async function iniciaUsuario(){
   EU=await api('/admin/api/eu');
   const L=EU.papel==='leitor';
   if(EU.papel==='admin')$('#abaUsu').hidden=false;
-  if(L){['cad','utm','com','dic','gra','bal'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
+  (function(){const nome=(EU.nome||'').trim().split(' ')[0]||'';const h=new Date().getHours();const sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';$('#hdOla').textContent=sd+(nome?', '+nome:'');
+    const ini=(nome||EU.email||'S').charAt(0).toUpperCase();
+    if(EU.papel==='admin'){$('#hdAvatar').innerHTML='<img class="hd-foto" alt="" src="https://soulexperience.vivasso.com.br/assets/admin/joao.webp?v=1">';const im=$('#hdAvatar img');im.onerror=()=>{$('#hdAvatar').innerHTML='<span class="hd-ini">'+esc(ini)+'</span>';};}
+    else $('#hdAvatar').innerHTML='<span class="hd-ini">'+esc(ini)+'</span>';})();
+  if(L){['ven','cad','utm','com','dic','gra','bal'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
   if(EU.deve_trocar){document.querySelector('#mtabs button[data-t="eu"]').click();return false;}
   return true;
 }
-const ABAS=['pai','cad','utm','com','acc','cla','dic','gra','bal','usu','eu'];
-const ABRE={pai:()=>painel(),cad:()=>cadastros(),utm:()=>utmPage(),com:()=>comentarios(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
+const ABAS=['pai','ven','cad','utm','com','acc','cla','dic','gra','bal','usu','eu'];
+const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),com:()=>comentarios(),acc:()=>acessos(),cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
 document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);if(e)e.hidden=b.dataset.t!==k;});ABRE[b.dataset.t]();});
+
+let vEv=null,vBusca='';
+const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fdia=d=>{const a=String(d||'').slice(0,10).split('-');return a.length===3?a[2]+'/'+a[1]:'';};
+const fhora=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'nunca';
+async function vendas(){
+  const el=$('#t-ven');
+  el.innerHTML='<p class="vazio">Carregando vendas do Sympla...</p>';
+  let j;
+  try{j=await api('/admin/api/vendas');}catch(e){if(String(e.message)!=='401')el.innerHTML='<p class="vazio">Não foi possível carregar as vendas agora.</p>';return;}
+  if(!j.configurado){
+    el.innerHTML='<div class="vn-top"><h1>Vendas</h1></div><div class="vn-setup"><b>Falta um passo para ligar o Sympla</b><p style="margin:8px 0 0;font-size:14px">A chave de acesso do Sympla precisa ficar guardada no servidor deste painel. Só você pode colocá-la lá. Abra o PowerShell na pasta do projeto e rode:</p><code>cd worker\\nnpx wrangler secret put SYMPLA_KEY</code><p style="margin:0;font-size:13px;color:#7A5A60">O terminal vai pedir o valor: cole a chave do Sympla e dê Enter. Depois, volte aqui e atualize esta página.</p></div>';
+    return;
+  }
+  const eds=j.eventos||[];
+  if(vEv===null||!eds.find(e=>e.id===vEv))vEv=(eds.find(e=>e.atual)||eds[0]).id;
+  const ed=eds.find(e=>e.id===vEv);
+  const it=(ed.itens||[]).filter(x=>!/cancel/i.test(x.s||''));
+  const pagos=it.filter(x=>x.p>0),cort=it.filter(x=>x.p<=0);
+  const receita=pagos.reduce((a,x)=>a+x.p,0);
+  const pedidos=new Set(it.map(x=>x.o)).size;
+  let h='<div class="vn-top"><h1>Vendas · Sympla</h1><button class="btn" id="vnAtu">Atualizar agora</button></div>';
+  h+='<p class="vn-sub">Atualizado em '+esc(fhora(ed.criado))+'. Os dados vêm do Sympla e se renovam sozinhos a cada 10 minutos enquanto você usa o painel.</p>';
+  if(j.aviso)h+='<div class="vn-aviso">O Sympla não respondeu para alguma edição: '+esc(j.aviso)+'</div>';
+  h+='<div class="vn-eds">'+eds.map(e=>'<button data-ev="'+e.id+'" class="'+(e.id===vEv?'on':'')+'">'+esc(e.nome)+'</button>').join('')+'</div>';
+  if(!ed.criado){h+='<p class="vazio">Ainda não há dados desta edição. Toque em Atualizar agora.</p>';el.innerHTML=h;lig();return;}
+  const emitidos=it.length;
+  h+='<div class="vn-kpis">';
+  h+='<div class="vn-k"><span>Ingressos pagos</span><b>'+pagos.length+'</b><small>'+(pedidos?pedidos+' pedidos':'')+'</small></div>';
+  h+='<div class="vn-k"><span>Valor vendido</span><b>'+esc(brl(receita))+'</b><small>preço de venda, antes das taxas</small></div>';
+  h+='<div class="vn-k"><span>Ticket médio</span><b>'+esc(brl(pagos.length?receita/pagos.length:0))+'</b><small>por ingresso pago</small></div>';
+  h+='<div class="vn-k"><span>Cortesias</span><b>'+cort.length+'</b><small>ingressos sem pagamento</small></div>';
+  if(ed.vagas){const rest=Math.max(ed.vagas-emitidos,0);h+='<div class="vn-k"><span>Vagas</span><b>'+emitidos+' de '+ed.vagas+'</b><small>'+rest+' restantes</small><div class="cl-trilho" style="margin-top:8px"><i style="width:'+Math.min(100,Math.round(emitidos/ed.vagas*100))+'%"></i></div></div>';}
+  h+='</div>';
+  // vendas por dia
+  const pd={};pagos.forEach(x=>{const d=String(x.d||'').slice(0,10);if(d)pd[d]=(pd[d]||0)+1;});
+  const dias=Object.keys(pd).sort();
+  let graf='<p class="vazio">Sem vendas pagas ainda.</p>';
+  if(dias.length){const ini=new Date(dias[0]+'T12:00:00'),fim=new Date(dias[dias.length-1]+'T12:00:00');const ar=[];for(let d=new Date(ini);d<=fim&&ar.length<60;d.setDate(d.getDate()+1)){const k=d.toISOString().slice(0,10);ar.push([k,pd[k]||0]);}
+    const mx=Math.max.apply(null,ar.map(x=>x[1]))||1;
+    graf='<div class="vn-chart">'+ar.map((x,i)=>'<div class="vn-col" title="'+esc(fdia(x[0]))+': '+x[1]+'">'+(x[1]?'<u>'+x[1]+'</u>':'')+'<i style="height:'+Math.max(3,Math.round(x[1]/mx*100))+'%;'+(x[1]?'':'opacity:.15')+'"></i><em>'+(i%Math.ceil(ar.length/10)===0?esc(fdia(x[0])):'&nbsp;')+'</em></div>').join('')+'</div>';}
+  h+='<div class="vn-box"><h2>Ingressos pagos por dia</h2>'+graf+'</div>';
+  // cupons e lotes
+  const grp=(arr,f)=>{const m={};arr.forEach(x=>{const k=f(x);(m[k]=m[k]||{q:0,p:0,r:0});m[k].q++;if(x.p>0){m[k].p++;m[k].r+=x.p;}});return Object.entries(m).sort((a,b)=>b[1].q-a[1].q);};
+  const cup=grp(it,x=>x.c||(x.p<=0?'Cortesia sem cupom':'Sem cupom'));
+  const lot=grp(it,x=>x.t||'Ingresso');
+  const tab=(rows,tit)=>'<div class="vn-box"><h2>'+tit+'</h2><table class="vn-t"><tr><th>Nome</th><th class="r">Qtd</th><th class="r">Pagos</th><th class="r">Valor</th></tr>'+rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1].q+'</td><td class="r">'+r[1].p+'</td><td class="r">'+esc(brl(r[1].r))+'</td></tr>').join('')+'</table></div>';
+  h+='<div class="vn-2">'+tab(cup,'Cupons usados')+tab(lot,'Tipos de ingresso')+'</div>';
+  // lista de compradores
+  const q=vBusca.toLowerCase();
+  const lista=it.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))).filter(x=>!q||(x.n+' '+x.e+' '+x.c+' '+x.t).toLowerCase().indexOf(q)>-1);
+  h+='<div class="vn-box"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0;flex:1">Quem comprou ('+lista.length+')</h2><input class="vn-busca" id="vnBusca" placeholder="Buscar nome, e-mail ou cupom" value="'+esc(vBusca)+'"><button class="btn sec" id="vnCsv">Baixar planilha</button></div>';
+  h+='<table class="vn-t"><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>Ingresso</th><th>Cupom</th><th class="r">Valor</th></tr>'+lista.map(x=>'<tr><td>'+esc(fdia(x.d))+'</td><td>'+esc(x.n)+'</td><td style="color:#7A5A60">'+esc(x.e)+'</td><td>'+esc(x.t)+'</td><td>'+(x.c?'<span class="vn-pill">'+esc(x.c)+'</span>':'')+'</td><td class="r">'+(x.p>0?esc(brl(x.p)):'<span class="vn-pill c">cortesia</span>')+'</td></tr>').join('')+'</table></div>';
+  el.innerHTML=h;
+  lig();
+  function lig(){
+    el.querySelectorAll('.vn-eds button').forEach(b=>b.onclick=()=>{vEv=Number(b.dataset.ev);vBusca='';vendas();});
+    const a=$('#vnAtu');if(a)a.onclick=async()=>{a.disabled=true;a.textContent='Atualizando...';try{await api('/admin/api/vendas/atualizar',{method:'POST'});}catch(e){}vendas();};
+    const bs=$('#vnBusca');if(bs)bs.oninput=()=>{vBusca=bs.value;const pos=bs.selectionStart;vendas().then(()=>{const n=$('#vnBusca');if(n){n.focus();n.setSelectionRange(pos,pos);}});};
+    const cv=$('#vnCsv');if(cv)cv.onclick=()=>{const nl=String.fromCharCode(13,10);const ce=v=>'"'+String(v==null?'':v).split('"').join('""')+'"';const lin=[['Data','Nome','E-mail','Ingresso','Cupom','Valor'].map(ce).join(';')].concat(lista.map(x=>[fdia(x.d),x.n,x.e,x.t,x.c,String(x.p).replace('.',',')].map(ce).join(';')));const bl=new Blob(['\\ufeff'+lin.join(nl)],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(bl);const a2=document.createElement('a');a2.href=u;a2.download='vendas-sympla.csv';a2.click();setTimeout(()=>URL.revokeObjectURL(u),2000);};
+  }
+}
 let filtro='pendente';
 async function comentarios(){
   const j=await api('/admin/api/comentarios?s='+filtro);

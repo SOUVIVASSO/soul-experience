@@ -1755,34 +1755,12 @@
   .cota-fill .cf-bar i{flex:1;height:8px;border-radius:5px;background:var(--panel-lav);border:1px solid rgba(120,60,90,.25);box-sizing:border-box;}
   .cota-fill .cf-bar i.on{background:linear-gradient(90deg,var(--violet),var(--pink));border-color:transparent;}
 
-  /* ---------- KIT ---------- */
-  #kit{background:var(--bg-alt);border-top:1px solid var(--line);}
-  .kit-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 auto 34px;}
-  .kit-tabs button{font:inherit;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;border:1.5px solid var(--violet);background:transparent;color:var(--violet);cursor:pointer;}
-  .kit-tabs button.on{background:var(--violet);color:#fff;}
-  .kit-panel{display:none;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;justify-content:center;}
-  .kit-panel.on{display:grid;}
-  .kit-fig{position:relative;border-radius:22px;box-shadow:0 18px 50px rgba(60,10,30,.22);}
-  .kit-fig>img{display:block;width:100%;height:auto;border-radius:22px;}
-  .kit-pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--violet);color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.35);}
-  .kit-pin b{display:block;line-height:26px;}
-  .kit-pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:kitp 2.2s ease-out infinite;pointer-events:none;}
-  @keyframes kitp{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-  .kit-tip{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#2E0610;color:#fff;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;}
-  .kit-tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#2E0610;}
-  .kit-pin.l .kit-tip{left:0;transform:none}.kit-pin.l .kit-tip::after{left:15px;margin-left:0}
-  .kit-pin.r .kit-tip{left:auto;right:0;transform:none}.kit-pin.r .kit-tip::after{left:auto;right:15px;margin-left:0}
-  .kit-pin:hover .kit-tip,.kit-pin:focus-visible .kit-tip,.kit-pin.act .kit-tip{opacity:1}
-  .kit-pin.act{background:var(--gold);color:#2E0610;z-index:3;}
-  .kit-side h3{font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,24px);margin-bottom:10px;}
-  .kit-side p{color:var(--ink-dim);margin-bottom:18px;}
-  .kit-legend{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0;padding:0;}
-  .kit-legend li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;padding:6px 8px;border-radius:10px;cursor:pointer;}
-  .kit-legend li b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;}
-  .kit-legend li.act{background:rgba(217,164,65,.22);}
-  .kit-hint{font-size:13px;color:var(--ink-dim);margin-top:16px;}
-  @media (max-width:860px){.kit-panel.on{grid-template-columns:1fr;}.kit-fig{max-width:520px;margin-inline:auto;}}
-  @media (max-width:420px){.kit-legend{grid-template-columns:1fr;}}
+  /* ---------- POR QUE PATROCINAR / KIT ---------- */
+  .kits{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);max-width:960px;margin:0 auto;}
+  .kit-item img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 16px 44px rgba(60,10,30,.22);}
+  .kit-marcas{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin-top:16px;}
+  .kit-marcas span{font-size:12px;font-weight:600;color:var(--violet);background:rgba(154,31,69,.08);border-radius:999px;padding:4px 10px;white-space:nowrap;}
+  @media (max-width:700px){.kits{grid-template-columns:1fr;max-width:420px;}}
 </style>
 <!-- Meta Pixel (Soul Experience) -->
 <script>
@@ -1947,54 +1925,12 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
       <span class="eyebrow">Por que patrocinar</span>
       <h2 class="section-title">Sua marca dentro da experiência</h2>
     </div>
-    <div class="part-grid">
-      <div class="part-card"><div class="icon v"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Sua marca viva</h3><p>Integração ativa da sua marca dentro da experiência, não apenas um logo no material.</p></div>
-      <div class="part-card"><div class="icon p"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Collab com o Clube Delas</h3><p>Associação a uma marca de conteúdo e comunicação feminina, que soma mais de 24 mil seguidores no Instagram.</p></div>
-      <div class="part-card"><div class="icon v"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Edição exclusiva</h3><p>Uma edição pocket com apenas 50 convidados: curada, próxima e com atenção a cada marca.</p></div>
-      <div class="part-card"><div class="icon p"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Welcome kit</h3><p>Inserção de produtos, brindes e materiais de boas-vindas no kit entregue a cada convidada.</p></div>
-      <div class="part-card"><div class="icon v"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Presença digital</h3><p>Divulgação nas mídias do Soul Experience, do Clube Delas e das idealizadoras.</p></div>
-      <div class="part-card"><div class="icon p"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.2l5-.7L10 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div><h3>Momento com as marcas</h3><p>Um bloco da programação dedicado a conhecer, experimentar e conversar com as marcas parceiras.</p></div>
+    <div class="kits">
+      <div class="kit-item"><img src="../assets/kit/kit-1a-edicao.webp" alt="Kit das participantes da 1ª edição, Pérola Tropical" width="1100" height="1374" loading="lazy"><div class="kit-marcas"><span>Mundo Verde</span><span>Powerade</span><span>Le Loyn</span><span>Bodytech</span><span>Moura Dubeux</span><span>Francis</span><span>Qvino</span><span>CURC · Colflex</span><span>Shake 2Go</span><span>Love Nuts</span><span>Supplements</span><span>Cherry Glow</span></div></div>
+      <div class="kit-item"><img src="../assets/kit/kit-2a-edicao.webp" alt="Kit das participantes da 2ª edição, Circuito das Estações" width="1100" height="1451" loading="lazy"><div class="kit-marcas"><span>Sport Glue</span><span>Powerade</span><span>Mundo Verde</span><span>Leão Fica de Boa</span><span>Francis</span><span>CURC · Colflex</span><span>Love Nuts</span><span>Monte Carmo</span><span>Bodytech</span><span>MadNutz</span><span>Essential</span><span>Frütbiss</span></div></div>
     </div>
   </div>
 </section>
-
-<section id="kit">
-  <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">O kit</span>
-      <h2 class="section-title">Seu produto na mão de cada convidada</h2>
-      <p class="lede">Toda cota inclui participação no Welcome Kit. Veja os kits das duas primeiras edições e quais marcas estiveram em cada um.</p>
-    </div>
-    <div class="kit-tabs" role="tablist">
-      <button type="button" class="on" role="tab" data-kit="k2">2ª edição · Circuito das Estações</button>
-      <button type="button" role="tab" data-kit="k1">1ª edição · Pérola Tropical</button>
-    </div>
-    <div class="kit-panel on" id="k2">
-      <div class="kit-fig"><img src="../assets/kit/kit-2a-edicao.webp" alt="Kit das participantes da 2ª edição, Circuito das Estações" width="1100" height="1451" loading="lazy"><button type="button" class="kit-pin l" style="left:13.41%;top:51.17%" data-i="1" aria-label="Sport Glue"><b>1</b><span class="kit-tip">Sport Glue</span></button><button type="button" class="kit-pin" style="left:23.37%;top:50.82%" data-i="2" aria-label="Powerade"><b>2</b><span class="kit-tip">Powerade</span></button><button type="button" class="kit-pin" style="left:32.25%;top:51.17%" data-i="3" aria-label="Mundo Verde"><b>3</b><span class="kit-tip">Mundo Verde</span></button><button type="button" class="kit-pin" style="left:40.04%;top:51.17%" data-i="4" aria-label="Leão Fica de Boa"><b>4</b><span class="kit-tip">Leão Fica de Boa</span></button><button type="button" class="kit-pin" style="left:47.55%;top:53.02%" data-i="5" aria-label="Francis"><b>5</b><span class="kit-tip">Francis</span></button><button type="button" class="kit-pin" style="left:38.77%;top:61.13%" data-i="6" aria-label="CURC Colflex"><b>6</b><span class="kit-tip">CURC Colflex</span></button><button type="button" class="kit-pin l" style="left:19.02%;top:72.12%" data-i="7" aria-label="Love Nuts"><b>7</b><span class="kit-tip">Love Nuts</span></button><button type="button" class="kit-pin" style="left:44.11%;top:75.21%" data-i="8" aria-label="Monte Carmo"><b>8</b><span class="kit-tip">Monte Carmo</span></button><button type="button" class="kit-pin" style="left:35.78%;top:81.04%" data-i="9" aria-label="Bodytech"><b>9</b><span class="kit-tip">Bodytech</span></button><button type="button" class="kit-pin" style="left:74.28%;top:53.23%" data-i="10" aria-label="Bolsa Soul × Circuito"><b>10</b><span class="kit-tip">Bolsa Soul × Circuito</span></button><button type="button" class="kit-pin r" style="left:79.71%;top:65.93%" data-i="11" aria-label="Love Nuts (verso da bolsa)"><b>11</b><span class="kit-tip">Love Nuts (verso da bolsa)</span></button></div>
-      <div class="kit-side"><h3>Kit da 2ª edição</h3><p>Produtos de bem-estar, alimentação e cupons das marcas parceiras, entregues numa bolsa personalizada do evento.</p><ul class="kit-legend"><li data-i="1"><b>1</b><span>Sport Glue</span></li><li data-i="2"><b>2</b><span>Powerade</span></li><li data-i="3"><b>3</b><span>Mundo Verde</span></li><li data-i="4"><b>4</b><span>Leão Fica de Boa</span></li><li data-i="5"><b>5</b><span>Francis</span></li><li data-i="6"><b>6</b><span>CURC Colflex</span></li><li data-i="7"><b>7</b><span>Love Nuts</span></li><li data-i="8"><b>8</b><span>Monte Carmo</span></li><li data-i="9"><b>9</b><span>Bodytech</span></li><li data-i="10"><b>10</b><span>Bolsa Soul × Circuito</span></li><li data-i="11"><b>11</b><span>Love Nuts (verso da bolsa)</span></li></ul><p class="kit-hint">Toque nos números para ver a marca.</p></div>
-    </div>
-    <div class="kit-panel" id="k1">
-      <div class="kit-fig"><img src="../assets/kit/kit-1a-edicao.webp" alt="Kit das participantes da 1ª edição, Pérola Tropical" width="1100" height="1374" loading="lazy"><button type="button" class="kit-pin" style="left:42.77%;top:50.20%" data-i="1" aria-label="Mundo Verde"><b>1</b><span class="kit-tip">Mundo Verde</span></button><button type="button" class="kit-pin" style="left:53.81%;top:47.35%" data-i="2" aria-label="Powerade"><b>2</b><span class="kit-tip">Powerade</span></button><button type="button" class="kit-pin" style="left:69.49%;top:50.20%" data-i="3" aria-label="Le Loyn"><b>3</b><span class="kit-tip">Le Loyn</span></button><button type="button" class="kit-pin" style="left:53.81%;top:56.47%" data-i="4" aria-label="Bodytech"><b>4</b><span class="kit-tip">Bodytech</span></button><button type="button" class="kit-pin l" style="left:19.96%;top:60.47%" data-i="5" aria-label="Moura Dubeux"><b>5</b><span class="kit-tip">Moura Dubeux</span></button><button type="button" class="kit-pin" style="left:34.21%;top:66.17%" data-i="6" aria-label="Francis"><b>6</b><span class="kit-tip">Francis</span></button><button type="button" class="kit-pin" style="left:39.56%;top:71.88%" data-i="7" aria-label="Qvino"><b>7</b><span class="kit-tip">Qvino</span></button><button type="button" class="kit-pin" style="left:31.36%;top:82.14%" data-i="8" aria-label="Colflex"><b>8</b><span class="kit-tip">Colflex</span></button><button type="button" class="kit-pin" style="left:40.63%;top:82.14%" data-i="9" aria-label="CURC"><b>9</b><span class="kit-tip">CURC</span></button><button type="button" class="kit-pin" style="left:72.70%;top:81.57%" data-i="10" aria-label="Shake 2Go"><b>10</b><span class="kit-tip">Shake 2Go</span></button><button type="button" class="kit-pin r" style="left:81.25%;top:29.66%" data-i="11" aria-label="Bolsa Soul Sunrise"><b>11</b><span class="kit-tip">Bolsa Soul Sunrise</span></button></div>
-      <div class="kit-side"><h3>Kit da 1ª edição</h3><p>Brindes, amostras e vouchers das marcas, na bolsa do Soul Sunrise Experience.</p><ul class="kit-legend"><li data-i="1"><b>1</b><span>Mundo Verde</span></li><li data-i="2"><b>2</b><span>Powerade</span></li><li data-i="3"><b>3</b><span>Le Loyn</span></li><li data-i="4"><b>4</b><span>Bodytech</span></li><li data-i="5"><b>5</b><span>Moura Dubeux</span></li><li data-i="6"><b>6</b><span>Francis</span></li><li data-i="7"><b>7</b><span>Qvino</span></li><li data-i="8"><b>8</b><span>Colflex</span></li><li data-i="9"><b>9</b><span>CURC</span></li><li data-i="10"><b>10</b><span>Shake 2Go</span></li><li data-i="11"><b>11</b><span>Bolsa Soul Sunrise</span></li></ul><p class="kit-hint">Toque nos números para ver a marca.</p></div>
-    </div>
-  </div>
-</section>
-<script>
-(function(){
-  var sec=document.getElementById('kit'); if(!sec) return;
-  function act(panel,i){panel.querySelectorAll('.kit-pin,.kit-legend li').forEach(function(e){e.classList.toggle('act',i!==''&&e.getAttribute('data-i')===i);});}
-  sec.querySelectorAll('.kit-tabs button').forEach(function(b){b.addEventListener('click',function(){
-    sec.querySelectorAll('.kit-tabs button').forEach(function(x){x.classList.toggle('on',x===b);});
-    sec.querySelectorAll('.kit-panel').forEach(function(p){p.classList.toggle('on',p.id===b.getAttribute('data-kit'));});
-  });});
-  sec.querySelectorAll('.kit-panel').forEach(function(p){
-    p.querySelectorAll('.kit-pin,.kit-legend li').forEach(function(e){
-      e.addEventListener('click',function(ev){ev.stopPropagation();var i=e.getAttribute('data-i');act(p,e.classList.contains('act')?'':i);});
-    });
-    p.querySelector('.kit-fig').addEventListener('click',function(){act(p,'');});
-  });
-})();
-</script>
 
 <section id="influenciadoras">
   <div class="wrap">

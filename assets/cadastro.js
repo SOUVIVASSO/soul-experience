@@ -8,7 +8,7 @@
   var PATRO = location.pathname.indexOf('/patrocinio') > -1;
   function parte() { return PATRO ? 'comercial' : 'participante'; }
   function ga(nome, p) {
-    if (window.__semmedir || !window.gtag) return;
+    if (window.__semmedir || !window.gtag || !window.__consent) return;
     p = p || {}; p.edition_id = EDICAO; p.dispositivo = disp;
     try { gtag('event', nome, p); } catch (e) {}
   }
@@ -39,7 +39,7 @@
     function falha(msg, campo) {
       ga('form_error', { campo: campo || 'envio', tipo: tipo });
       ev('form', tipo === 'espera' ? 'lista_erro' : tipo + '_erro');
-      return { ok: false, erro: msg || 'Não foi possível enviar agora. Tente de novo em instantes.' };
+      return { ok: false, erro: msg || 'Não foi possível enviar agora. Tente de novo em instantes.', campo: campo || '' };
     }
     return fetch(API + '/api/cadastro', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(corpo), keepalive: true })
       .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })

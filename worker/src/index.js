@@ -62,6 +62,31 @@ async function colsCom(env) {
 function limpa(s, max) {
   return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
 }
+// WhatsApp brasileiro: DDD valido + celular de 9 digitos (aceita +55)
+const DDDS = new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
+function whatsValido(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2);
+  if (d.length !== 11 || !DDDS.has(d.slice(0, 2)) || d[2] !== '9') return '';
+  return d;
+}
+// CNPJ: 14 digitos com os dois digitos verificadores corretos
+function cnpjValido(v) {
+  const d = String(v || '').replace(/\D/g, '');
+  if (d.length !== 14 || /^(\d)\1+$/.test(d)) return '';
+  const dv = (n) => { let soma = 0, pos = n - 7; for (let i = n; i >= 1; i--) { soma += Number(d[n - i]) * pos--; if (pos < 2) pos = 9; } const r = soma % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === Number(d[12]) && dv(13) === Number(d[13]) ? d : '';
+}
+// confere na Receita (BrasilAPI, dado publico de empresa). Se o servico estiver fora do ar, nao bloqueia.
+async function consultaCnpj(d) {
+  try {
+    const r = await fetch('https://brasilapi.com.br/api/cnpj/v1/' + d, { signal: AbortSignal.timeout(4500), headers: { Accept: 'application/json' } });
+    if (r.status === 404) return { existe: false };
+    if (!r.ok) return { existe: null };
+    const j = await r.json();
+    return { existe: true, razao: String(j.razao_social || '').slice(0, 100), situacao: String(j.descricao_situacao_cadastral || '').slice(0, 30) };
+  } catch (e) { return { existe: null }; }
+}
 function ipDe(req) { return req.headers.get('CF-Connecting-IP') || '0'; }
 
 async function limite(env, chave, max, janelaMs) {
@@ -344,12 +369,23 @@ export default {
         if (nome.length < 2) return json(req, { erro: 'Digite seu nome.' }, 400);
         if (!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(email)) return json(req, { erro: 'Confira o e-mail.', campo: 'email' }, 400);
         if (whats && whats.replace(/[^0-9]/g, '').length < 10) return json(req, { erro: 'Confira o WhatsApp (com DDD).', campo: 'whats' }, 400);
+        let cnpjInfo = null, cnpjNum = '';
+        if (tipo === 'marca') {
+          if (!whatsValido(whats)) return json(req, { erro: 'Confira o WhatsApp: DDD + número de celular com 9 dígitos.', campo: 'whats' }, 400);
+          cnpjNum = cnpjValido(b.extra && b.extra.cnpj);
+          if (!cnpjNum) return json(req, { erro: 'Confira o CNPJ: ele precisa ter 14 números válidos.', campo: 'cnpj' }, 400);
+        }
         if (!(await limite(env, 'w:' + (await sha(ipDe(req))), 8, 3600000))) return json(req, { erro: 'Muitos envios. Tente de novo mais tarde.' }, 429);
+        if (tipo === 'marca') {
+          cnpjInfo = await consultaCnpj(cnpjNum);
+          if (cnpjInfo.existe === false) return json(req, { erro: 'Não encontramos esse CNPJ na Receita Federal. Confira o número.', campo: 'cnpj' }, 400);
+          if (cnpjInfo.existe && cnpjInfo.situacao && cnpjInfo.situacao.toUpperCase() !== 'ATIVA') return json(req, { erro: 'Esse CNPJ consta como ' + cnpjInfo.situacao.toLowerCase() + ' na Receita. Confira o número ou fale com a gente pelo WhatsApp.', campo: 'cnpj' }, 400);
+        }
         await tabelasCad(env);
         const u = b.utm || {};
         const origem = limpa(u.s || b.ref, 60).toLowerCase();
         const utm = [limpa(u.s, 40), limpa(u.m, 40), limpa(u.c, 60), limpa(u.t, 60)].join('|');
-        const extra = b.extra && typeof b.extra === 'object' ? JSON.stringify({ marca: limpa(b.extra.marca, 80), cnpj: limpa(b.extra.cnpj, 30), cota: limpa(b.extra.cota, 40) }) : '';
+        const extra = b.extra && typeof b.extra === 'object' ? JSON.stringify({ marca: limpa(b.extra.marca, 80), cnpj: cnpjNum || limpa(b.extra.cnpj, 30), cota: limpa(b.extra.cota, 40), razao: cnpjInfo && cnpjInfo.razao || '', situacao: cnpjInfo && cnpjInfo.situacao || '', verificado: cnpjInfo ? (cnpjInfo.existe ? 'sim' : 'nao') : '' }) : '';
         const disp = limpa(b.d, 10), caminho = limpa(b.c, 80);
         const pais = (req.cf && req.cf.country) || '', cidade = (req.cf && req.cf.city) || '';
         if (tipo !== 'marca') {
@@ -1054,7 +1090,7 @@ async function cadastros(){
   const itens=j.itens.filter(x=>!cadBusca||(x.nome+' '+x.email+' '+x.whats).toLowerCase().includes(cadBusca.toLowerCase()));
   h+='<div class="pfil" style="margin-top:12px"><input id="cdB" placeholder="Buscar por nome, e-mail ou WhatsApp" value="'+esc(cadBusca)+'" style="padding:8px;border:1px solid #d9c4bd;border-radius:8px;min-width:260px"><button class="cl-btn" id="cdE">Copiar e-mails</button><button class="cl-btn pri" id="cdC">Baixar planilha (CSV)</button></div>';
   if(!itens.length)h+='<div class="vazio">Nenhum cadastro aqui ainda.</div>';
-  else h+='<div class="card" style="padding:0;overflow:auto"><table class="gr-t"><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th>'+(cadTipo==='marca'?'<th>Marca / cota</th>':'')+'<th>Origem</th><th>Aparelho</th><th></th></tr>'+itens.map(x=>{let ex={};try{ex=x.extra?JSON.parse(x.extra):{};}catch(e){}return '<tr><td>'+esc(new Date(x.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+esc(x.nome)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.whats)+'</td>'+(cadTipo==='marca'?'<td>'+esc((ex.marca||'(sem marca)')+(ex.cota?' · '+ex.cota:''))+'</td>':'')+'<td>'+esc(x.origem||'direto')+'</td><td>'+esc(x.disp)+'</td><td><button class="btn ruim" data-id="'+x.id+'" style="padding:5px 10px">Apagar</button></td></tr>';}).join('')+'</table></div>';
+  else h+='<div class="card" style="padding:0;overflow:auto"><table class="gr-t"><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th>'+(cadTipo==='marca'?'<th>Marca / cota</th>':'')+'<th>Origem</th><th>Aparelho</th><th></th></tr>'+itens.map(x=>{let ex={};try{ex=x.extra?JSON.parse(x.extra):{};}catch(e){}return '<tr><td>'+esc(new Date(x.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+esc(x.nome)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.whats)+'</td>'+(cadTipo==='marca'?'<td>'+esc((ex.marca||'(sem marca)')+(ex.cota?' · '+ex.cota:''))+'<br><small style="color:#605e5c">'+esc((ex.razao?ex.razao+' · ':'')+(ex.cnpj?'CNPJ '+ex.cnpj:'')+(ex.situacao?' · '+ex.situacao:'')+(ex.verificado==='nao'?' · não conferido na Receita':''))+'</small></td>':'')+'<td>'+esc(x.origem||'direto')+'</td><td>'+esc(x.disp)+'</td><td><button class="btn ruim" data-id="'+x.id+'" style="padding:5px 10px">Apagar</button></td></tr>';}).join('')+'</table></div>';
   $('#t-cad').innerHTML=h;
   $('#cdT').querySelectorAll('button').forEach(b=>b.onclick=()=>{cadTipo=b.dataset.t;cadBusca='';cadastros();});
   $('#cdB').onchange=e=>{cadBusca=e.target.value;cadastros();};

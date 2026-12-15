@@ -992,3 +992,14 @@ h1,h2,h3,h4,p,li,a,span,label,small,figcaption,summary,td,th,blockquote{overflow
   .btn{padding-inline:18px;}
   .section-title,h2{overflow-wrap:anywhere;hyphens:auto;}
 }
+
+/* acessibilidade: pular para o conteudo, botao de tamanho do texto e toques maiores */
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#fff;color:#2A0C14;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;}
+.skip-link:focus{left:12px;}
+main:focus{outline:none;}
+.a11y-fab{position:fixed;left:16px;bottom:16px;z-index:390;width:44px;height:44px;border-radius:50%;border:1px solid rgba(42,12,20,.22);background:#fff;color:#6B1230;font:800 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 8px 22px -8px rgba(42,12,20,.45);cursor:pointer;}
+.a11y-fab:hover{transform:scale(1.06);}
+.a11y-fab:focus-visible{outline:3px solid #9B1F46;outline-offset:2px;}
+@media (max-width:760px){
+  footer nav a,footer nav button{display:inline-block;padding-block:9px;}
+}

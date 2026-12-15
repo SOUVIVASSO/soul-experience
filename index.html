@@ -3,6 +3,7 @@
 <head>
 <script>/* BF: tema Black Friday ENCERRADO em 19/11/2026 (era ate 19/11 23:59, Fortaleza). Para estender, mude a data abaixo. */(function(){try{if(Date.now()<Date.parse("2026-11-19T00:00:00-03:00")){document.documentElement.classList.add("bf");}}catch(e){}})();</script>
 <script>(function(){try{var q=location.search;if(/[?&]semmedir/.test(q))localStorage.setItem('soul_semmedir','1');if(/[?&]commedir/.test(q))localStorage.removeItem('soul_semmedir');if(localStorage.getItem('soul_semmedir')){window.__semmedir=1;window['ga-disable-G-2EFNE0SLZ2']=true;window.fbq=function(){};window._fbq=window.fbq;}}catch(e){}})();</script>
+<script>/* Consentimento de cookies: Analytics, Clarity, Pixel da Meta e gravacao de sessao so rodam depois do "Concordo" */(function(){var c=false;try{c=localStorage.getItem('se_cookie_ok')==='1';}catch(e){}window.__consent=c;var f=[];window.__onConsent=function(fn){if(window.__consent)fn();else f.push(fn);};window.__giveConsent=function(){if(window.__consent)return;window.__consent=true;try{localStorage.setItem('se_cookie_ok','1');}catch(e){}f.splice(0).forEach(function(fn){try{fn();}catch(e){}});};})();</script>
 <!-- Google tag (gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -10,9 +11,7 @@
   gtag('js', new Date());
   gtag('config', 'G-2EFNE0SLZ2');
   (function(){var d=0;function go(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2EFNE0SLZ2';document.head.appendChild(s);}
-  function after(){setTimeout(go,4000);}
-  if(document.readyState==='complete')after();else window.addEventListener('load',after);
-  ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,function(){setTimeout(go,300)},{once:true,passive:true});});})();
+  window.__onConsent(function(){var after=function(){setTimeout(go,1500);};if(document.readyState==='complete')after();else window.addEventListener('load',after);});})();
 </script>
 <script>(function(){if('scrollRestoration' in history){history.scrollRestoration='manual';}if(location.hash){history.replaceState(null,'',location.pathname+location.search);}window.scrollTo(0,0);function toTop(){window.scrollTo(0,0);}window.addEventListener('load',toTop);window.addEventListener('pageshow',toTop);})();</script>
 <meta charset="utf-8">
@@ -20,6 +19,8 @@
 <meta name="description" content="Soul Experience × Clube Delas, 20/02/2027 em Fortaleza: atividade física, roda de conversa e bem-estar. Ingressos a partir de R$ 119,90.">
 <link rel="canonical" href="https://soulexperience.vivasso.com.br/">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=8">
+<link rel="apple-touch-icon" href="assets/favicon.png?v=8">
+<meta name="theme-color" content="#2E0610">
 <title>Soul Experience × Clube Delas · 3ª edição | Fortaleza</title>
 
 <meta property="og:type" content="website">
@@ -49,11 +50,12 @@
   "parentOrganization": {"@type": "Organization", "name": "Vivasso", "url": "https://vivasso.com.br/"}
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Soul Experience × Clube Delas · 3ª edição", "description": "Edição pocket do Soul Experience em collab com o Clube Delas: uma manhã para mulheres se moverem, conversarem de verdade e cuidarem de si, com aula de WolfFit, roda de conversa, ativações de marcas e sorteios.", "startDate": "2027-02-20T06:00:00-03:00", "endDate": "2027-02-20T09:30:00-03:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "AllWell Studio", "address": {"@type": "PostalAddress", "streetAddress": "Av. Virgílio Távora, 1677, Meireles", "addressLocality": "Fortaleza", "addressRegion": "CE", "addressCountry": "BR"}}, "image": ["https://soulexperience.vivasso.com.br/assets/og-3a-clube-delas.png"], "organizer": {"@type": "Organization", "name": "Vivasso", "url": "https://vivasso.com.br/"}, "offers": {"@type": "Offer", "name": "Ingresso 1º lote", "price": "119.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": "https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287", "validFrom": "2026-12-01T00:00:00-03:00"}}</script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-novo-m.webp?v=5" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/novo.css?v=178">
+<link rel="stylesheet" href="assets/novo.css?v=179">
 <script type="text/javascript">
     /* Clarity entra 3s depois da pagina abrir, para nao competir com o carregamento */
     window.__clarityGo=function(){(function(c,l,a,r,i,t,y){
@@ -62,7 +64,7 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ylof0bpew7");};
-    (function(){var d=function(){setTimeout(window.__clarityGo,3000);};if(document.readyState==="complete")d();else addEventListener("load",d);})();
+    window.__onConsent(function(){var d=function(){setTimeout(window.__clarityGo,1500);};if(document.readyState==="complete")d();else addEventListener("load",d);});
 </script>
 <style>
   @font-face{
@@ -1707,9 +1709,13 @@
   .canal-info li{position:relative;padding-left:20px;font-size:13.5px;line-height:1.5;}
   .canal-info li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:#25D366;}
   @media (max-width:640px){.canal-card{padding:32px 28px;}.canal-card .eyebrow{font-size:11px;letter-spacing:.1em;}.canal-info{padding:16px 18px;}}
+  .cookie-acoes{display:flex;align-items:center;gap:14px;margin-top:10px;}
+  .cookie-acoes button{margin-top:0 !important;}
+  .cookie-notice .cookie-no{background:none !important;color:var(--ink-dim) !important;padding:6px 2px !important;font-weight:600 !important;text-decoration:underline;text-underline-offset:2px;border:none;cursor:pointer;font-size:12.5px;}
 </style>
 <!-- Meta Pixel (Soul Experience) -->
 <script>
+window.__pixelGo=function(){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -1718,6 +1724,8 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','950125834809504');
 fbq('track','PageView');
 fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:'product',content_name:'Ingresso Soul Experience',currency:'BRL',value:119.90});
+};
+window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 (function(){
   function track(ev, params){ try{ window.fbq && fbq('track', ev, params || {}); }catch(e){} }
   // Cliques em "Quero meu ingresso" (Sympla) e no WhatsApp
@@ -1793,6 +1801,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
 
 <!-- ================= NAV ================= -->
 <div class="sticky-head">
@@ -1831,7 +1840,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
 </header>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- ================= HERO ================= -->
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
@@ -2616,6 +2625,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <nav aria-label="Informações legais">
       <h3>Legal</h3>
       <button type="button" class="footer-privacy-btn" id="footerPrivacyBtn">Política de Privacidade</button>
+      <button type="button" class="footer-privacy-btn" id="cookiePrefs">Preferências de cookies</button>
       <a href="termos/">Termos de Uso</a>
       <a href="https://vivasso.com.br/cookies/" target="_blank" rel="noopener">Política de Cookies</a>
     </nav>
@@ -2631,14 +2641,13 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   <div class="wrap footer-bottom">
     <small>© <span id="anoAtual">2026</span> Soul Experience, produzido por Vivasso. CNPJ 67.631.274/0001-50. Todos os direitos reservados.</small><script>(function(){var e=document.getElementById('anoAtual');if(e)e.textContent=new Date().getFullYear();})();</script>
     <small>Desenvolvido por <a href="https://provecto.app" target="_blank" rel="noopener">Provecto</a>. Marcas e imagens de terceiros pertencem aos seus respectivos titulares.</small>
-    <small class="footer-admin"><a href="https://soul-comentarios.souvivasso.workers.dev/admin" target="_blank" rel="noopener nofollow">Área do administrador</a></small>
   </div>
-  <p class="footer-privacy-text" id="footerPrivacyText">Este site usa cookies de analytics (Microsoft Clarity) para entender como as pessoas navegam pela página, como tempo de visita e cliques, e assim melhorar a experiência. Também usamos o Pixel da Meta para medir os resultados dos nossos anúncios no Instagram e no Facebook. Os campos do formulário são mascarados e não ficam visíveis nessas gravações. Ao continuar navegando, você concorda com o uso desses cookies.</p>
+  <p class="footer-privacy-text" id="footerPrivacyText">Este site usa cookies de analytics (Microsoft Clarity) para entender como as pessoas navegam pela página, como tempo de visita e cliques, e assim melhorar a experiência. Também usamos o Pixel da Meta para medir os resultados dos nossos anúncios no Instagram e no Facebook. Os campos do formulário são mascarados e não ficam visíveis nessas gravações. Esses cookies só são ativados se você clicar em “Concordo” no aviso. Você pode mudar de ideia a qualquer momento em “Preferências de cookies”.</p>
 </footer>
 
-<div class="cookie-notice" id="cookie-notice">
-  <p>Este site usa cookies de analytics pra entender como você navega e melhorar sua experiência. Ao continuar, você concorda com nossa <a href="#" id="cookiePrivacyLink">Política de Privacidade</a>.</p>
-  <button type="button" id="cookie-ok">Entendi</button>
+<div class="cookie-notice" id="cookie-notice" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos cookies de análise (Google Analytics, Microsoft Clarity e Pixel da Meta) para entender como você navega e medir nossos anúncios. Eles só são ativados se você concordar. Saiba mais na <a href="#" id="cookiePrivacyLink">Política de Privacidade</a>.</p>
+  <div class="cookie-acoes"><button type="button" id="cookie-ok">Concordo</button><button type="button" id="cookie-no" class="cookie-no">Não concordo</button></div>
 </div>
 
 <script>
@@ -3056,7 +3065,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   var CHAT_CONTEXTO = '[AVISO ATUAL DO SITE, obrigatório: a 2ª edição do Soul Experience (Circuito das Estações, 28/11/2026) já aconteceu. As vendas da 3ª edição estão ABERTAS: edição pocket em collab com o Clube Delas, sábado, 20 de fevereiro de 2027, das 6h às 9h30, na AllWell Studio (Av. Virgílio Távora, 1677, Meireles), em Fortaleza, só 50 vagas, 1º lote por R$ 119,90 até 10 de janeiro. Os ingressos são vendidos somente no Sympla, pelo botão do card de ingresso do site; ao indicar a compra, envie este link: https://soulexperience.vivasso.com.br/#terceira-edicao . Cancelamento e reembolso são feitos pelo Sympla, conforme as regras dela. O ingresso inclui: participação na aula coletiva de WolfFit com apoio da Bodytech; participação no evento e na roda de conversa do Clube Delas com Natacha Fraga e Lívia Nádia (psicólogas e idealizadoras do Clube Delas); kit de boas-vindas com produtos e mimos das marcas parceiras; ativações, brindes e sorteios das marcas. Programação: 06:00 abertura e acolhimento, 06:30 momento com as marcas, 06:50 bate-papo (cerca de 40 minutos), 07:30 pausa, 07:50 WolfFit, 08:30 sorteios e brindes, 09:30 encerramento. Dress code: vinho (roupa de treino em tons de vinho). A abertura é às 6h, então chegue no horário. Meia-entrada segue a Lei nº 12.933/2013, limitada a 40% dos ingressos e com comprovação; para solicitar, a pessoa fala com a equipe pelo WhatsApp (85) 99771-2114. Para ir em grupo de amigas, falar com a equipe pelo WhatsApp. O Soul Experience é produzido pela Vivasso, com direção de João Victor Prado, parcerias e produção de Carmen Prado, hostess e supervisão de Rayana Silveira e storymaker de Max Vieira. Canal oficial da Vivasso no WhatsApp, só com novidades (ninguém vê o número de ninguém): https://whatsapp.com/channel/0029VbDVjf6Ae5VmvTkMB60t . Marcas que querem patrocinar: página https://soulexperience.vivasso.com.br/patrocinio/ ; nunca informe valores de cotas, pois a equipe da Vivasso envia a proposta pelo WhatsApp. Nunca invente local, preço, horário, nome ou disponibilidade além disso; se não souber, indique o WhatsApp. Responda de forma simples e acolhedora, sem prometer nada além do que está aqui. Convide a pessoa a comprar o ingresso quando fizer sentido e, nesse caso, termine a resposta com [[BOTAO:ingresso]]. Pergunta da pessoa:] ';
   var chatHistory = [];
   // Uso do chat no Google Analytics: so contagens, nunca o texto digitado.
-  function chatTrack(name, params){ try{ if(window.gtag) gtag('event', name, params || {}); }catch(e){} }
+  function chatTrack(name, params){ try{ if(window.gtag && window.__consent) gtag('event', name, params || {}); }catch(e){} }
 
   var CHAT_ACTIONS = {
     ingresso: { label: 'Comprar ingresso', href: '#ingressos' },
@@ -3144,13 +3153,22 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
   var cookieNotice = document.getElementById('cookie-notice');
   if(cookieNotice){
     var cookieOk = document.getElementById('cookie-ok');
-    var alreadyOk = false;
-    try { alreadyOk = localStorage.getItem('se_cookie_ok') === '1'; } catch(e){}
-    if(alreadyOk){ cookieNotice.style.display = 'none'; }
+    var cookieNo = document.getElementById('cookie-no');
+    var escolha = null;
+    try { escolha = localStorage.getItem('se_cookie_ok'); } catch(e){}
+    if(escolha === '1' || escolha === '0'){ cookieNotice.style.display = 'none'; }
     cookieOk.addEventListener('click', function(){
       cookieNotice.style.display = 'none';
-      try { localStorage.setItem('se_cookie_ok', '1'); } catch(e){}
+      if(window.__giveConsent) window.__giveConsent();
     });
+    cookieNo.addEventListener('click', function(){
+      cookieNotice.style.display = 'none';
+      var tinha = window.__consent;
+      try { localStorage.setItem('se_cookie_ok', '0'); } catch(e){}
+      if(tinha) location.reload();
+    });
+    var prefs = document.getElementById('cookiePrefs');
+    if(prefs){ prefs.addEventListener('click', function(){ cookieNotice.style.display = ''; cookieNotice.scrollIntoView({block:'nearest'}); }); }
   }
 
   var footerPrivacyBtn = document.getElementById('footerPrivacyBtn');
@@ -3682,9 +3700,10 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 <script src="assets/protege.js?v=3"></script>
 
 <script src="assets/api.js?v=2"></script>
-<script src="assets/cadastro.js?v=2"></script>
+<script src="assets/cadastro.js?v=4"></script>
+<script src="assets/acessib.js?v=1" defer></script>
 <script src="assets/comentarios.js?v=3"></script>
 <script src="assets/medir.js?v=2"></script>
-<script src="assets/gravar.js?v=2" defer></script>
+<script src="assets/gravar.js?v=3" defer></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* Gravacao de sessoes propria (estilo Clarity): grava uma parte das visitas, com campos de texto mascarados.
    So roda em ~30% das sessoes, respeita "semmedir"/Do Not Track e para depois de 4 minutos. */
 (function () {
+  function iniciarGravacao() {
   var API = window.SOUL_API;
   if (!API) return;
   try {
@@ -99,4 +100,7 @@
   function arranca() { carrega(base + 'rr/record.min.js?v=1', inicia); }
   if (document.readyState === 'complete') setTimeout(arranca, 4000);
   else addEventListener('load', function () { setTimeout(arranca, 4000); });
+  }
+  // so grava depois do "Concordo" do aviso de cookies
+  if (window.__onConsent) window.__onConsent(iniciarGravacao);
 })();

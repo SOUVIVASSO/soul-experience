@@ -16,7 +16,12 @@
       card.innerHTML = SVG;
       var p = document.createElement('p'); p.className = 'testi-text'; p.textContent = c.texto;
       var a = document.createElement('div'); a.className = 'testi-author'; a.textContent = c.nome;
-      var s = document.createElement('span'); s.className = 'testi-cargo'; s.textContent = c.edicao; a.appendChild(s);
+      if (c.marca || c.cargo) {
+        // comentario de marca patrocinadora: cargo, marca (empresa) e edicao
+        var l1 = [c.cargo, c.marca].filter(Boolean).join(' · ') + (c.empresa && c.empresa !== c.marca ? ' (' + c.empresa + ')' : '');
+        var s1 = document.createElement('span'); s1.className = 'testi-cargo'; s1.textContent = l1; a.appendChild(s1);
+      }
+      var s = document.createElement('span'); s.className = 'testi-cargo'; s.textContent = (c.marca || c.cargo) ? 'Patrocinador · ' + c.edicao : c.edicao; a.appendChild(s);
       if (c.instagram && /^[A-Za-z0-9._]{1,30}$/.test(c.instagram)) {
         var ig = document.createElement('a'); ig.className = 'testi-cargo'; ig.href = 'https://www.instagram.com/' + c.instagram + '/'; ig.target = '_blank'; ig.rel = 'noopener nofollow'; ig.textContent = '@' + c.instagram; a.appendChild(ig);
       }
@@ -34,7 +39,9 @@
     e.preventDefault();
     if (enviando) return;
     erro.textContent = '';
-    var d = { nome: form.nome.value, instagram: form.instagram.value, edicao: form.edicao.value, texto: form.texto.value, site: form.site.value };
+    var val = function (n) { return form[n] ? form[n].value : ''; };
+    var d = { nome: val('nome'), instagram: val('instagram'), edicao: val('edicao'), texto: val('texto'), site: val('site'), cargo: val('cargo'), marca: val('marca'), empresa: val('empresa') };
+    if (form.getAttribute('data-tipo') === 'marca') d.tipo = 'marca';
     enviando = true; form.querySelector('button[type=submit]').disabled = true;
     fetch(API + '/api/comentario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })

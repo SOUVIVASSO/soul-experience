@@ -2280,16 +2280,19 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     </div><button type="button" class="testi-seta testi-prox" aria-label="Próximo depoimento">›</button></div>
     <div class="comentar" id="comentarFaca" hidden>
       <button type="button" class="btn btn-ghost cm-abrir">Deixe seu comentário</button>
-      <form class="cm-form" hidden novalidate>
+      <form class="cm-form" data-tipo="marca" hidden novalidate>
         <label>Seu nome<input type="text" name="nome" maxlength="60" autocomplete="name" required></label>
-        <label>Qual edição você participou?
+        <label>Seu cargo na empresa<input type="text" name="cargo" maxlength="60" autocomplete="organization-title" required placeholder="Ex.: Diretora de marketing, Proprietário"></label>
+        <label>Marca<input type="text" name="marca" maxlength="60" required placeholder="Qual marca você representa?"></label>
+        <label>Empresa <small>(opcional, se for diferente da marca)</small><input type="text" name="empresa" maxlength="60" autocomplete="organization"></label>
+        <label>Em qual edição a sua marca participou?
           <select name="edicao" required>
             <option value="1ª edição · Pérola Tropical">1ª edição · Pérola Tropical</option>
             <option value="2ª edição · Circuito das Estações">2ª edição · Circuito das Estações</option>
-            <option value="Ainda não participei">Ainda não participei</option>
+            <option value="Nas duas edições">Nas duas edições</option>
           </select>
         </label>
-        <label>Seu comentário<textarea name="texto" rows="4" maxlength="600" required placeholder="Conte como foi a sua experiência"></textarea></label>
+        <label>Seu comentário<textarea name="texto" rows="4" maxlength="600" required placeholder="Conte como foi a experiência da sua marca no evento"></textarea></label>
         <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="cm-isca">
         <p class="cm-nota">Seu comentário passa por uma aprovação antes de aparecer no site.</p>
         <div class="cm-erro" role="alert"></div>
@@ -3441,7 +3444,7 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 <script src="../assets/protege.js?v=3"></script>
 <script src="../assets/api.js?v=2"></script>
 <script src="../assets/cadastro.js?v=2"></script>
-<script src="../assets/comentarios.js?v=1"></script>
+<script src="../assets/comentarios.js?v=3"></script>
 <script src="../assets/medir.js?v=2"></script>
 <script src="../assets/gravar.js?v=2" defer></script>
 <script>

@@ -950,6 +950,13 @@
   .inf-seg-num{font-size:24px;}
   .inf-seta{position:absolute;top:50%;transform:translateY(-60%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--pink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(42,12,20,.14);}
   .inf-ant{left:-8px;}.inf-prox{right:-8px;}
+
+  .inf-grid{-webkit-mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);}
+  .inf-grid.mid{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);}
+  .inf-grid.fim{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 100%);}
+  .inf-dots{display:flex;justify-content:center;gap:8px;margin-top:6px;}
+  .inf-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(122,26,56,.25);cursor:pointer;transition:background .2s,transform .2s;}
+  .inf-dots button.on{background:var(--pink);transform:scale(1.35);}
   @media (max-width:760px){.inf-seta{display:none;}.inf-grid{max-width:none !important;}}
 
   .cond-cta{display:flex;justify-content:center;margin-top:26px;}
@@ -2027,6 +2034,7 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
         <a class="inf-ig" href="https://www.instagram.com/lianasouto/" target="_blank" rel="noopener">@lianasouto</a>
       </article>
     </div><button type="button" class="inf-seta inf-prox" aria-label="Próximo">›</button></div>
+    <div class="inf-dots" id="infDots" aria-hidden="true"></div>
     <p class="inf-nota">Seguidores conforme o perfil público do Instagram em 14 de dezembro de 2026.</p>
   </div>
 </section>
@@ -3379,8 +3387,15 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 })();
 </script>
 <script>
-(function(){var g=document.getElementById('infTrilho');if(!g)return;var a=document.querySelector('.inf-ant'),n=document.querySelector('.inf-prox');function st(){return (g.firstElementChild?g.firstElementChild.offsetWidth:250)+16;}
-a&&a.addEventListener('click',function(){g.scrollBy({left:-st()*2,behavior:'smooth'});});n&&n.addEventListener('click',function(){g.scrollBy({left:st()*2,behavior:'smooth'});});})();
+(function(){var g=document.getElementById('infTrilho'),d=document.getElementById('infDots');if(!g)return;var a=document.querySelector('.inf-ant'),n=document.querySelector('.inf-prox');
+function st(){return (g.firstElementChild?g.firstElementChild.offsetWidth:250)+16;}
+a&&a.addEventListener('click',function(){g.scrollBy({left:-st()*2,behavior:'smooth'});});n&&n.addEventListener('click',function(){g.scrollBy({left:st()*2,behavior:'smooth'});});
+var c=g.children,dots=[];
+if(d){for(var i=0;i<c.length;i++){(function(i){var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',function(){g.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:'smooth'});});d.appendChild(b);dots.push(b);})(i);}}
+function up(){var x=g.scrollLeft,max=g.scrollWidth-g.clientWidth,idx=Math.min(c.length-1,Math.round(x/st()));
+for(var i=0;i<dots.length;i++)dots[i].className=(i===idx?'on':'');
+var fim=x>=max-3,ini=x<=3;g.classList.toggle('mid',!ini&&!fim);g.classList.toggle('fim',fim&&!ini);}
+g.addEventListener('scroll',up,{passive:true});up();})();
 </script>
 </body>
 </html>

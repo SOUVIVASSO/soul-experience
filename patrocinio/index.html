@@ -1760,6 +1760,24 @@
   .kit-item img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 8px 24px rgba(60,10,30,.18);}
   .kit-marcas{margin-top:10px;font-size:11.5px;line-height:1.45;color:var(--ink-dim);text-align:center;}
   @media (max-width:520px){.kits{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}.kit-marcas{font-size:10.5px;}}
+
+  .pk-video{margin:44px auto 0;max-width:300px;}
+  .pk-video video{width:100%;display:block;border-radius:18px;box-shadow:0 14px 40px rgba(42,12,20,.22);background:#000;}
+  .pk-video p{margin-top:10px;text-align:center;font-size:12px;color:var(--ink-dim);}
+  .pk-metricas{margin:56px auto 0;max-width:860px;text-align:center;}
+  .pk-metricas h3{font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.6vw,24px);margin:6px 0 4px;color:var(--ink);}
+  .pk-metricas .sub{font-size:14px;color:var(--ink-dim);margin:0 0 22px;}
+  .pk-pessoas{display:flex;justify-content:center;gap:14px;margin-bottom:22px;}
+  .pk-pessoas figure{margin:0;text-align:center;font-size:12px;color:var(--ink-dim);}
+  .pk-pessoas img{width:68px;height:68px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;border:3px solid #fff;box-shadow:0 4px 14px rgba(42,12,20,.18);}
+  .pk-num{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .pk-num div{background:var(--panel-pink);border-radius:16px;padding:18px 10px;}
+  .pk-num b{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(22px,3.4vw,34px);color:var(--pink);line-height:1.1;}
+  .pk-num span{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-dim);line-height:1.35;}
+  .pk-num .destaque{background:var(--pink);}
+  .pk-num .destaque b,.pk-num .destaque span{color:#fff;}
+  .pk-nota{margin-top:14px;font-size:11.5px;color:var(--ink-dim);}
+  @media (max-width:640px){.pk-num{grid-template-columns:repeat(2,1fr);}}
 </style>
 <!-- Meta Pixel (Soul Experience) -->
 <script>
@@ -1927,6 +1945,23 @@ fbq('track','ViewContent',{content_ids:['soul-2a-edicao-ingresso'],content_type:
     <div class="kits">
       <div class="kit-item"><img src="../assets/kit/kit-1a-edicao.webp" alt="Kit das participantes da 1ª edição, Pérola Tropical" width="1100" height="1374" loading="lazy"><p class="kit-marcas">Mundo Verde, Powerade, Le Loyn, Bodytech, Moura Dubeux, Francis, Qvino, CURC · Colflex, Shake 2Go, Love Nuts, Supplements, Cherry Glow</p></div>
       <div class="kit-item"><img src="../assets/kit/kit-2a-edicao.webp" alt="Kit das participantes da 2ª edição, Circuito das Estações" width="1100" height="1451" loading="lazy"><p class="kit-marcas">Sport Glue, Powerade, Mundo Verde, Leão Fica de Boa, Francis, CURC · Colflex, Love Nuts, Monte Carmo, Bodytech, MadNutz, Essential, Frütbiss</p></div>
+    </div>
+    <div class="pk-video">
+      <video controls playsinline preload="none" poster="../assets/video/press-kit-poster.jpg" aria-label="Influenciadoras abrindo o kit da Soul Experience"><source src="../assets/video/press-kit-influenciadoras.mp4" type="video/mp4"></video>
+      <p>Influenciadoras abrindo o kit e falando de cada marca</p>
+    </div>
+    <div class="pk-metricas">
+      <span class="eyebrow">Alcance dos vídeos do Press Kit</span>
+      <h3>Quanta gente viu o kit nos stories</h3>
+      <p class="sub">Somando os stories das influenciadoras que já enviaram os números.</p>
+      <div class="pk-pessoas"><figure><img src="../assets/influenciadora-luana.webp" alt="Luana, influenciadora" width="68" height="68" loading="lazy">Luana</figure></div>
+      <div class="pk-num">
+        <div class="destaque"><b>1.704</b><span>visualizações nos stories</span></div>
+        <div><b>5</b><span>stories publicados</span></div>
+        <div><b>31</b><span>interações</span></div>
+        <div><b>393</b><span>visualizações no melhor story</span></div>
+      </div>
+      <p class="pk-nota">Números do Instagram Insights, enviados pelas próprias influenciadoras. O painel cresce a cada envio.</p>
     </div>
   </div>
 </section>

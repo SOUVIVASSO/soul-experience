@@ -100,7 +100,7 @@ async function limite(env, chave, max, janelaMs) {
 
 
 /* ---------- convite por e-mail (Resend) ---------- */
-const ROTULO_ABAS = { pai: 'Painel', ven: 'Vendas', acc: 'Acessos', gra: 'Gravações' };
+const ROTULO_ABAS = { pai: 'Painel', ven: 'Vendas', acc: 'Acessos', gra: 'Gravações', utm: 'Links (UTM)' };
 const ROTULO_PAPEL = {
   admin: 'Administrador: acesso a tudo, inclusive criar outros acessos',
   gestor: 'Gestor: pode ver e alterar o que estiver liberado para você',
@@ -190,7 +190,7 @@ async function usuarioDe(req, env) {
   const esperado = await hmac(env.ADMIN_PASSWORD + '|sessao', exp + '.' + u.id + '.' + String(u.hash).slice(0, 16));
   return igual(esperado, sig) ? u : null;
 }
-const ABAS_OK = ['pai', 'ven', 'acc', 'gra'];
+const ABAS_OK = ['pai', 'ven', 'acc', 'gra', 'utm'];
 function abasDe(txt) { return String(txt || '').split(',').filter((x) => ABAS_OK.includes(x)); }
 function abaDoCaminho(p) {
   if (p === '/admin/api/painel') return ['pai'];
@@ -1085,7 +1085,7 @@ $('#agora').onclick=()=>document.querySelector('#mtabs button[data-t="acc"]').cl
 $('#sair').onclick=async()=>{await fetch('/admin/sair',{method:'POST'});location.reload();};
 
 let EU=null;
-const AREAS_OPC=[['pai','Painel'],['ven','Vendas'],['acc','Acessos'],['gra','Gravações']];
+const AREAS_OPC=[['pai','Painel'],['ven','Vendas'],['acc','Acessos'],['gra','Gravações'],['utm','Links (UTM)']];
 const PAPEL_NOME={admin:'Administrador (tudo)',gestor:'Gestor (vê e edita, sem usuários)',leitor:'Leitor (só vê números)'};
 function fotoDe(u){return (u&&u.foto)||(u&&u.papel==='admin'?'https://soulexperience.vivasso.com.br/assets/admin/joao.webp?v=1':'');}
 function pintaCabecalho(){
@@ -1121,7 +1121,7 @@ async function usuarios(){
   const j=await api('/admin/api/usuarios');
   const f=t=>t?new Date(t).toLocaleDateString('pt-BR'):'-';
   let h='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Usuários do admin</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">Cada pessoa entra com o próprio e-mail e senha. Ao criar o acesso, a pessoa recebe um convite por e-mail com um botão para criar a própria senha. Se o e-mail não puder ser enviado, o painel mostra uma senha temporária para você repassar.</p>';
-  h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div id="nuAreas" style="margin-top:10px"><b style="font-size:13px">O que a pessoa pode ver:</b><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">'+AREAS_OPC.map(a=>'<label style="font-size:14px;cursor:pointer"><input type="checkbox" class="nuA" value="'+a[0]+'" checked> '+a[1]+'</label>').join('')+'</div></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só olha, sem mudar nada. Gestor: olha e pode alterar o que enxerga. Administrador: tudo, inclusive criar acessos (as áreas marcadas não valem para ele). Cadastros, links e dicas ficam só com o administrador.</div><div style="margin-top:12px;padding-top:10px;border-top:1px dashed #e1dfdd"><b style="font-size:13px">Ver como o convite chega</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="teEmail" type="email" placeholder="Seu e-mail" style="min-width:240px"><button class="ub" id="teGo" type="button">Enviar e-mail de teste</button><span id="teMsg" style="font-size:13px;align-self:center"></span></div></div><div id="nuMsg"></div></div>';
+  h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div id="nuAreas" style="margin-top:10px"><b style="font-size:13px">O que a pessoa pode ver:</b><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">'+AREAS_OPC.map(a=>'<label style="font-size:14px;cursor:pointer"><input type="checkbox" class="nuA" value="'+a[0]+'"'+(a[0]==='utm'?'':' checked')+'> '+a[1]+'</label>').join('')+'</div></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só olha, sem mudar nada. Gestor: olha e pode alterar o que enxerga. Administrador: tudo, inclusive criar acessos (as áreas marcadas não valem para ele). Cadastros, links e dicas ficam só com o administrador.</div><div style="margin-top:12px;padding-top:10px;border-top:1px dashed #e1dfdd"><b style="font-size:13px">Ver como o convite chega</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="teEmail" type="email" placeholder="Seu e-mail" style="min-width:240px"><button class="ub" id="teGo" type="button">Enviar e-mail de teste</button><span id="teMsg" style="font-size:13px;align-self:center"></span></div></div><div id="nuMsg"></div></div>';
   h+='<table><tr><th>Pessoa</th><th>Acesso</th><th>Áreas</th><th>Último login</th><th></th></tr>';
   (j.itens||[]).forEach(u=>{
     const eu=u.id===j.eu;
@@ -1133,7 +1133,7 @@ async function usuarios(){
   $('#nuGo').onclick=async()=>{const r=await api('/admin/api/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('#nuNome').value,email:$('#nuEmail').value,papel:$('#nuPapel').value,abas:[...document.querySelectorAll('.nuA:checked')].map(x=>x.value)})});if(r.ok){await usuarios();$('#nuMsg').innerHTML=r.convite==='enviado'?'<div class="umsg">Convite enviado para <b>'+esc(r.email)+'</b>. A pessoa recebe um e-mail com o botão para criar a senha (vale 7 dias).</div>':'<div class="umsg">Acesso criado'+(r.erro_envio?', mas o e-mail não saiu ('+esc(r.erro_envio)+')':'')+'. Senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';}else $('#nuMsg').innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';};
   $('#teGo').onclick=async()=>{const m=$('#teMsg');m.style.color='#605e5c';m.textContent='Enviando...';try{const r=await api('/admin/api/usuarios/teste',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({para:$('#teEmail').value})});if(r.ok){m.style.color='#107c10';m.textContent='Enviado! Confira a caixa de entrada e o spam.';}else{m.style.color='#a1262b';m.textContent=r.erro||'Não foi possível enviar.';}}catch(e){m.style.color='#a1262b';m.textContent='Erro ao enviar.';}};
   const pa=()=>{$('#nuAreas').style.opacity=$('#nuPapel').value==='admin'?'.4':'1';};$('#nuPapel').onchange=pa;pa();
-  el.querySelectorAll('.ar-edit').forEach(sp=>sp.onclick=async()=>{const atual=(sp.dataset.abas||'').split(',');const lista=AREAS_OPC.map(a=>a[1]+' ('+(atual.includes(a[0])?'marcada':'desmarcada')+')').join(', ');const t=prompt('Digite as áreas separadas por vírgula entre: Painel, Vendas, Acessos, Gravações.\\nAtual: '+lista,AREAS_OPC.filter(a=>atual.includes(a[0])).map(a=>a[1]).join(', '));if(t===null)return;const ab=AREAS_OPC.filter(a=>t.toLowerCase().split(',').map(x=>x.trim()).includes(a[1].toLowerCase())).map(a=>a[0]);const r=await post(sp.dataset.id,{acao:'abas',abas:ab});if(!r.ok)alert(r.erro||'Erro');usuarios();});
+  el.querySelectorAll('.ar-edit').forEach(sp=>sp.onclick=()=>{const td=sp.parentElement;const atual=(sp.dataset.abas||'').split(',');const id=sp.dataset.id;td.innerHTML='<div style="display:grid;gap:4px">'+AREAS_OPC.map(a=>'<label style="font-size:13.5px;cursor:pointer"><input type="checkbox" class="arC" value="'+a[0]+'"'+(atual.includes(a[0])?' checked':'')+'> '+a[1]+'</label>').join('')+'</div><div style="margin-top:6px;display:flex;gap:6px"><button class="ub pri arS" type="button">Salvar</button><button class="ub arX" type="button">Cancelar</button></div>';td.querySelector('.arX').onclick=()=>usuarios();td.querySelector('.arS').onclick=async()=>{const ab=[...td.querySelectorAll('.arC:checked')].map(x=>x.value);if(!ab.length){alert('Marque pelo menos uma área.');return;}const r=await post(id,{acao:'abas',abas:ab});if(!r.ok)alert(r.erro||'Erro');usuarios();};});
   el.querySelectorAll('select[data-pp]').forEach(sl=>sl.onchange=async()=>{const r=await post(sl.dataset.pp,{acao:'papel',papel:sl.value});if(!r.ok)alert(r.erro||'Erro');usuarios();});
   el.querySelectorAll('button[data-ac]').forEach(b=>b.onclick=async()=>{const ac=b.dataset.ac;if(ac==='apagar'&&!confirm('Apagar este acesso de vez?'))return;if(ac==='desativar'&&!confirm('Desativar este acesso?'))return;const r=await post(b.dataset.id,{acao:ac});if(!r.ok){alert(r.erro||'Erro');return;}await usuarios();if(ac==='convite')$('#nuMsg').innerHTML='<div class="umsg">Convite reenviado.</div>';if(ac==='resetar')$('#nuMsg').innerHTML='<div class="umsg">Nova senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';});
 }
@@ -1142,7 +1142,7 @@ async function iniciaUsuario(){
   const L=EU.papel==='leitor';
   if(EU.papel==='admin')$('#abaUsu').hidden=false;
   pintaCabecalho();
-  if(EU.papel!=='admin'&&Array.isArray(EU.abas)){['pai','ven','acc','gra'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=!EU.abas.includes(k);});['cad','utm','dic'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
+  if(EU.papel!=='admin'&&Array.isArray(EU.abas)){['pai','ven','acc','gra','utm'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=!EU.abas.includes(k);});['cad','dic'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
   else if(L){['ven','cad','utm','com','dic','gra','bal'].forEach(k=>{const b=document.querySelector('#mtabs button[data-t="'+k+'"]');if(b)b.hidden=true;});}
   if(EU.deve_trocar){document.querySelector('#mtabs button[data-t="eu"]').click();return false;}
   return true;

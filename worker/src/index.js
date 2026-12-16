@@ -134,7 +134,7 @@ async function enviaConvite(env, u, token) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + env.RESEND_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'Soul Experience <painel@vivasso.com.br>', to: [u.email], subject: 'Convite para o painel do Soul Experience', html, text: texto }),
+      body: JSON.stringify({ from: 'Soul Experience <painel@vivasso.com.br>', to: [u.email], subject: (u.teste ? '[TESTE] ' : '') + 'Convite para o painel do Soul Experience', html, text: texto }),
       signal: AbortSignal.timeout(15000),
     });
     if (!r.ok) { const j = await r.json().catch(() => ({})); return { ok: false, erro: 'O serviço de e-mail respondeu ' + r.status + (j && j.message ? ': ' + String(j.message).slice(0, 140) : '') }; }
@@ -642,6 +642,14 @@ export default {
           }
           return json(req, { ok: true, senha_temporaria: temp });
         }
+        if (p === '/admin/api/usuarios/teste' && req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const para = limpa(b.para, 120).toLowerCase();
+          if (!EMAIL_OK.test(para)) return json(req, { erro: 'Confira o e-mail.' }, 400);
+          if (!(await limite(env, 'tm:' + usr.id, 10, 3600000))) return json(req, { erro: 'Muitos testes seguidos. Tente mais tarde.' }, 429);
+          const r = await enviaConvite(env, { email: para, nome: usr.nome || 'você', papel: 'gestor', abas: 'pai,ven,acc', teste: true }, 'convite-de-teste');
+          return json(req, r.ok ? { ok: true } : { erro: r.erro }, r.ok ? 200 : 502);
+        }
         const mu = p.match(/^\/admin\/api\/usuarios\/(\d+)$/);
         if (mu && req.method === 'POST') {
           const id = Number(mu[1]);
@@ -1113,7 +1121,7 @@ async function usuarios(){
   const j=await api('/admin/api/usuarios');
   const f=t=>t?new Date(t).toLocaleDateString('pt-BR'):'-';
   let h='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Usuários do admin</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">Cada pessoa entra com o próprio e-mail e senha. Ao criar o acesso, a pessoa recebe um convite por e-mail com um botão para criar a própria senha. Se o e-mail não puder ser enviado, o painel mostra uma senha temporária para você repassar.</p>';
-  h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div id="nuAreas" style="margin-top:10px"><b style="font-size:13px">O que a pessoa pode ver:</b><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">'+AREAS_OPC.map(a=>'<label style="font-size:14px;cursor:pointer"><input type="checkbox" class="nuA" value="'+a[0]+'" checked> '+a[1]+'</label>').join('')+'</div></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só olha, sem mudar nada. Gestor: olha e pode alterar o que enxerga. Administrador: tudo, inclusive criar acessos (as áreas marcadas não valem para ele). Cadastros, links e dicas ficam só com o administrador.</div><div id="nuMsg"></div></div>';
+  h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div id="nuAreas" style="margin-top:10px"><b style="font-size:13px">O que a pessoa pode ver:</b><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">'+AREAS_OPC.map(a=>'<label style="font-size:14px;cursor:pointer"><input type="checkbox" class="nuA" value="'+a[0]+'" checked> '+a[1]+'</label>').join('')+'</div></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só olha, sem mudar nada. Gestor: olha e pode alterar o que enxerga. Administrador: tudo, inclusive criar acessos (as áreas marcadas não valem para ele). Cadastros, links e dicas ficam só com o administrador.</div><div style="margin-top:12px;padding-top:10px;border-top:1px dashed #e1dfdd"><b style="font-size:13px">Ver como o convite chega</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="teEmail" type="email" placeholder="Seu e-mail" style="min-width:240px"><button class="ub" id="teGo" type="button">Enviar e-mail de teste</button><span id="teMsg" style="font-size:13px;align-self:center"></span></div></div><div id="nuMsg"></div></div>';
   h+='<table><tr><th>Pessoa</th><th>Acesso</th><th>Áreas</th><th>Último login</th><th></th></tr>';
   (j.itens||[]).forEach(u=>{
     const eu=u.id===j.eu;
@@ -1123,6 +1131,7 @@ async function usuarios(){
   el.innerHTML=h;
   const post=(id,b)=>api('/admin/api/usuarios/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
   $('#nuGo').onclick=async()=>{const r=await api('/admin/api/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('#nuNome').value,email:$('#nuEmail').value,papel:$('#nuPapel').value,abas:[...document.querySelectorAll('.nuA:checked')].map(x=>x.value)})});if(r.ok){await usuarios();$('#nuMsg').innerHTML=r.convite==='enviado'?'<div class="umsg">Convite enviado para <b>'+esc(r.email)+'</b>. A pessoa recebe um e-mail com o botão para criar a senha (vale 7 dias).</div>':'<div class="umsg">Acesso criado'+(r.erro_envio?', mas o e-mail não saiu ('+esc(r.erro_envio)+')':'')+'. Senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';}else $('#nuMsg').innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';};
+  $('#teGo').onclick=async()=>{const m=$('#teMsg');m.style.color='#605e5c';m.textContent='Enviando...';try{const r=await api('/admin/api/usuarios/teste',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({para:$('#teEmail').value})});if(r.ok){m.style.color='#107c10';m.textContent='Enviado! Confira a caixa de entrada e o spam.';}else{m.style.color='#a1262b';m.textContent=r.erro||'Não foi possível enviar.';}}catch(e){m.style.color='#a1262b';m.textContent='Erro ao enviar.';}};
   const pa=()=>{$('#nuAreas').style.opacity=$('#nuPapel').value==='admin'?'.4':'1';};$('#nuPapel').onchange=pa;pa();
   el.querySelectorAll('.ar-edit').forEach(sp=>sp.onclick=async()=>{const atual=(sp.dataset.abas||'').split(',');const lista=AREAS_OPC.map(a=>a[1]+' ('+(atual.includes(a[0])?'marcada':'desmarcada')+')').join(', ');const t=prompt('Digite as áreas separadas por vírgula entre: Painel, Vendas, Acessos, Gravações.\\nAtual: '+lista,AREAS_OPC.filter(a=>atual.includes(a[0])).map(a=>a[1]).join(', '));if(t===null)return;const ab=AREAS_OPC.filter(a=>t.toLowerCase().split(',').map(x=>x.trim()).includes(a[1].toLowerCase())).map(a=>a[0]);const r=await post(sp.dataset.id,{acao:'abas',abas:ab});if(!r.ok)alert(r.erro||'Erro');usuarios();});
   el.querySelectorAll('select[data-pp]').forEach(sl=>sl.onchange=async()=>{const r=await post(sl.dataset.pp,{acao:'papel',papel:sl.value});if(!r.ok)alert(r.erro||'Erro');usuarios();});

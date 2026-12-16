@@ -240,6 +240,10 @@
   .collab-clube{height:clamp(84px,22vw,168px);width:auto;display:block;}
 
   /* ---------- COUNTDOWN BAR ---------- */
+  /* barra do cronometro + menu ficam num unico bloco fixo: coladas, sem depender de calculo em JS */
+  .sticky-head{position:fixed;top:0;left:0;right:0;z-index:501;}
+  .sticky-head .countdown-bar{position:relative !important;top:auto !important;left:auto;right:auto;z-index:auto;}
+  .sticky-head header.nav{position:relative !important;top:auto !important;left:auto;right:auto;z-index:auto;}
   .countdown-bar{
     position:fixed;top:0;left:0;right:0;z-index:501;
     background:var(--grad);color:#fff;
@@ -2695,7 +2699,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
   function syncBarHeight(){
     if(countdownBarEl && nav && !countdownBarEl.hidden){
       var h = countdownBarEl.getBoundingClientRect().height;
-      nav.style.top = Math.max(0, h - 1) + 'px';
+      nav.style.top = '';
     }
   }
   syncBarHeight();

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Marque os 4 perfis · Soul Experience</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=8">
+<meta name="theme-color" content="#2E0610">
+<style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url('/assets/fonts/plus-jakarta-sans.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Unbounded';font-weight:200 900;src:url('/assets/fonts/unbounded.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(160deg,#2E0610,#5C0B20);font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#2A0C14}
+.c{background:#FCF4EB;border-radius:22px;padding:28px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.e{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9A1F45}
+h1{font-family:'Unbounded',system-ui,sans-serif;font-size:21px;line-height:1.2;color:#7A1A38;margin:8px 0 6px}
+p{margin:0 0 16px;font-size:14.5px;line-height:1.5;color:#5a3a42}
+.l{background:#fff;border:1px solid rgba(42,12,20,.12);border-radius:14px;padding:14px;margin:0 0 16px;font-weight:700;font-size:18px;line-height:1.7;color:#7A1A38}
+button{width:100%;border:0;border-radius:999px;padding:15px;font:inherit;font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:13px;background:#9A1F45;color:#fff;cursor:pointer}
+button:active{transform:scale(.98)}
+#m{min-height:22px;margin-top:12px;font-size:14px;font-weight:600;color:#1F7A4D}
+small{display:block;margin-top:10px;font-size:12.5px;color:#7A5A60}
+</style>
+</head>
+<body>
+<main class="c">
+  <div class="e">Soul Experience × Clube Delas</div>
+  <h1>Marque os 4 perfis</h1>
+  <p>Toque no botão, depois cole no seu story, post ou vídeo. Deixe as marcações visíveis.</p>
+  <div class="l" id="p">@souvivasso<br>@wellnessoulexp<br>@natachafraga.psi<br>@nomundopsi</div>
+  <button id="b" type="button">COPIAR OS 4 DE UMA VEZ</button>
+  <div id="m" role="status"></div>
+  <small>Se o botão não copiar, segure o dedo sobre os perfis acima e toque em copiar.</small>
+</main>
+<script>
+var T='@souvivasso @wellnessoulexp @natachafraga.psi @nomundopsi';
+document.getElementById('b').onclick=function(){
+  var m=document.getElementById('m');
+  function ok(){m.style.color='#1F7A4D';m.textContent='Copiado! Agora é só colar.';}
+  function no(){var r=document.createRange();r.selectNodeContents(document.getElementById('p'));var s=getSelection();s.removeAllRanges();s.addRange(r);m.style.color='#a1262b';m.textContent='Selecionei para você: toque em copiar.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(T).then(ok,no);}
+  else{try{var t=document.createElement('textarea');t.value=T;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();ok();}catch(e){no();}}
+};
+</script>
+</body>
+</html>

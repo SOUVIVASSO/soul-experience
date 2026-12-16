@@ -27,14 +27,14 @@
 <body>
 <p>Abrindo o Soul Experience… <a href="/">toque aqui se não abrir</a></p>
 <script>
-/* Link curto: leva para o site com os parametros de campanha (UTM). Formato: ?pat.detalhe  (pat = pagina de patrocinio; c_nome = campanha) */
+/* Link curto: leva para o site com os parametros de campanha (UTM). Formato: ?nome.tipo  (nome = quem divulga; tipo = marca, influenciador ou vivasso) */
 (function(){
   var SRC='instagram', MED='cpc', PARCEIRO=false;
   var limpa=function(x){try{x=decodeURIComponent(x);}catch(e){}return String(x).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,60);};
   var t=location.search.replace(/^\?/,'').split('.').map(limpa).filter(Boolean);
   var pat=false,camp='soul-clube-delas-2027-02',rest=[];
   t.forEach(function(x){if(x==='pat')pat=true;else if(x.indexOf('c_')===0&&x.length>2)camp=x.slice(2);else rest.push(x);});
-  var src=SRC;if(PARCEIRO)src=rest.shift()||'parceiro';
+  var src=rest.shift()||SRC;
   var det=rest.shift()||'';
   var q='utm_source='+src+'&utm_medium='+MED+'&utm_campaign='+camp+(det?'&utm_content='+det:'');
   location.replace((pat?'/patrocinio/':'/')+'?'+q+location.hash);

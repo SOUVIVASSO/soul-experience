@@ -98,6 +98,55 @@ async function limite(env, chave, max, janelaMs) {
   return true;
 }
 
+
+/* ---------- convite por e-mail (Resend) ---------- */
+const ROTULO_ABAS = { pai: 'Painel', ven: 'Vendas', acc: 'Acessos', gra: 'Gravações' };
+const ROTULO_PAPEL = {
+  admin: 'Administrador: acesso a tudo, inclusive criar outros acessos',
+  gestor: 'Gestor: pode ver e alterar o que estiver liberado para você',
+  leitor: 'Leitor: pode apenas consultar, sem alterar nada',
+};
+const BASE_ADMIN = 'https://soul-comentarios.souvivasso.workers.dev';
+const escH = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function emiteConvite(env, id) {
+  const token = aleatorioHex(32);
+  await env.DB.prepare('UPDATE usuarios SET convite=?, convite_exp=? WHERE id=?').bind(await sha(token), Date.now() + 7 * 86400000, id).run();
+  return token;
+}
+async function enviaConvite(env, u, token) {
+  if (!env.RESEND_KEY) return { ok: false, erro: 'O envio de e-mail ainda não está ligado.' };
+  const link = BASE_ADMIN + '/admin/convite?t=' + token;
+  const nome = String(u.nome || '').split(' ')[0] || 'olá';
+  const areas = u.papel === 'admin' ? 'todas as áreas' : (abasDe(u.abas).map((a) => ROTULO_ABAS[a]).join(', ') || 'as áreas liberadas');
+  const papelTxt = ROTULO_PAPEL[u.papel] || u.papel;
+  const texto = 'Olá, ' + nome + '!\n\nVocê foi convidado pela Vivasso para fazer parte do painel de administração do site do Soul Experience.\n\nSeu acesso: ' + papelTxt + '.\nÁreas que você poderá ver: ' + areas + '.\n\nPara aceitar o convite e criar a sua senha, abra o link abaixo (vale por 7 dias e só pode ser usado uma vez):\n' + link + '\n\nSe você não esperava este convite, pode ignorar este e-mail.\n\nVivasso';
+  const html = '<div style="font-family:Segoe UI,Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#2A0C14">' +
+    '<div style="background:linear-gradient(120deg,#2E0610,#7A1A38);color:#fff;border-radius:16px 16px 0 0;padding:22px 24px"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8">Vivasso · Soul Experience</div><div style="font-size:21px;font-weight:700;margin-top:6px">Você foi convidado para o painel</div></div>' +
+    '<div style="background:#fff;border:1px solid #ecdcd5;border-top:0;border-radius:0 0 16px 16px;padding:24px;line-height:1.55;font-size:15px">' +
+    '<p style="margin:0 0 12px">Olá, ' + escH(nome) + '!</p>' +
+    '<p style="margin:0 0 12px">A <b>Vivasso</b> convidou você para fazer parte do painel de administração do site do <b>Soul Experience</b>.</p>' +
+    '<p style="margin:0 0 6px"><b>Seu acesso:</b> ' + escH(papelTxt) + '.</p>' +
+    '<p style="margin:0 0 18px"><b>Você poderá ver:</b> ' + escH(areas) + '.</p>' +
+    '<p style="margin:0 0 20px"><a href="' + link + '" style="background:#7A1A38;color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;display:inline-block">Aceitar convite</a></p>' +
+    '<p style="margin:0 0 6px;font-size:13px;color:#7A5A60">O botão leva você a uma página para criar a sua senha. O link vale por 7 dias e só pode ser usado uma vez.</p>' +
+    '<p style="margin:0;font-size:13px;color:#7A5A60">Se você não esperava este convite, pode ignorar este e-mail.</p></div></div>';
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.RESEND_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: 'Soul Experience <painel@vivasso.com.br>', to: [u.email], subject: 'Convite para o painel do Soul Experience', html, text: texto }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); return { ok: false, erro: 'O serviço de e-mail respondeu ' + r.status + (j && j.message ? ': ' + String(j.message).slice(0, 140) : '') }; }
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, erro: 'Não consegui falar com o serviço de e-mail.' };
+  }
+}
+const PAGINA_CONVITE = (msg, token) => '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Convite · Soul Experience</title><link rel="icon" type="image/png" href="https://soulexperience.vivasso.com.br/assets/favicon.png?v=8"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#7A1A38,#2E0610);font-family:Segoe UI,system-ui,Arial,sans-serif;color:#2A0C14}.c{background:#fff;border-radius:20px;padding:28px 26px;max-width:420px;width:100%;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}h1{font-size:21px;margin:0 0 6px}p{margin:0 0 14px;color:#5a3a42;font-size:14.5px;line-height:1.5}input{width:100%;font:inherit;padding:12px;border:1px solid #d9c4bd;border-radius:10px;margin:0 0 10px}button{width:100%;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:700;background:#7A1A38;color:#fff;cursor:pointer}#m{color:#a1262b;font-size:13.5px;min-height:20px;margin-top:10px}</style></head><body><div class="c"><h1>Bem-vinda(o) ao painel</h1>' +
+  (token ? '<p>Crie a sua senha para entrar. Use pelo menos 10 caracteres.</p><input id="s1" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="s2" type="password" placeholder="Repita a senha" autocomplete="new-password"><button id="go">Criar senha e entrar</button><div id="m"></div><script>var T=' + JSON.stringify(token) + ';document.getElementById("go").onclick=async function(){var a=document.getElementById("s1").value,b=document.getElementById("s2").value,m=document.getElementById("m");if(a.length<10){m.textContent="A senha precisa ter pelo menos 10 caracteres.";return;}if(a!==b){m.textContent="As duas senhas não são iguais.";return;}m.textContent="Salvando...";try{var r=await fetch("/admin/convite",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:T,senha:a})});var j=await r.json();if(j.ok){location.href="/admin";}else m.textContent=j.erro||"Erro";}catch(e){m.textContent="Erro de conexão. Tente de novo.";}};</script>' : '<p>' + escH(msg) + '</p>') +
+  '</div></body></html>';
+
 /* ---------- usuarios do admin (e-mail + senha, com papeis) ---------- */
 let tabUsu = false;
 async function tabelasUsu(env) {
@@ -105,6 +154,8 @@ async function tabelasUsu(env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, nome TEXT, papel TEXT NOT NULL, hash TEXT NOT NULL, salt TEXT NOT NULL, ativo INTEGER NOT NULL DEFAULT 1, deve_trocar INTEGER NOT NULL DEFAULT 0, criado INTEGER NOT NULL, ultimo INTEGER)').run();
   try { await env.DB.prepare('ALTER TABLE usuarios ADD COLUMN abas TEXT').run(); } catch (e) {}
   try { await env.DB.prepare('ALTER TABLE usuarios ADD COLUMN foto TEXT').run(); } catch (e) {}
+  try { await env.DB.prepare('ALTER TABLE usuarios ADD COLUMN convite TEXT').run(); } catch (e) {}
+  try { await env.DB.prepare('ALTER TABLE usuarios ADD COLUMN convite_exp INTEGER').run(); } catch (e) {}
   tabUsu = true;
 }
 const PAPEIS = ['admin', 'gestor', 'leitor'];
@@ -470,6 +521,27 @@ export default {
         return json(req, { ok: true });
       }
 
+      /* ======== convite (publico, com link de uso unico) ======== */
+      if (p === '/admin/convite' && req.method === 'GET') {
+        const t = String(url.searchParams.get('t') || '').replace(/[^a-f0-9]/g, '').slice(0, 80);
+        await tabelasUsu(env);
+        const ok = t ? await env.DB.prepare('SELECT id FROM usuarios WHERE convite=? AND convite_exp>? AND ativo=1').bind(await sha(t), Date.now()).first() : null;
+        return new Response(ok ? PAGINA_CONVITE('', t) : PAGINA_CONVITE('Este convite não é mais válido. Ele pode ter expirado ou já ter sido usado. Peça um novo convite a quem administra o painel.', ''), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+      }
+      if (p === '/admin/convite' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!(await limite(env, 'cv:' + (await sha(ipDe(req))), 15, 900000))) return json(req, { erro: 'Muitas tentativas. Espere alguns minutos.' }, 429);
+        const t = String(b.t || '').replace(/[^a-f0-9]/g, '').slice(0, 80);
+        const senha = String(b.senha || '');
+        if (senha.length < 10) return json(req, { erro: 'A senha precisa ter pelo menos 10 caracteres.' }, 400);
+        await tabelasUsu(env);
+        const u = t ? await env.DB.prepare('SELECT id, email, papel FROM usuarios WHERE convite=? AND convite_exp>? AND ativo=1').bind(await sha(t), Date.now()).first() : null;
+        if (!u) return json(req, { erro: 'Este convite não é mais válido. Peça um novo.' }, 400);
+        const salt = aleatorioHex(16), hash = await hashSenha(senha, salt);
+        await env.DB.prepare('UPDATE usuarios SET hash=?, salt=?, deve_trocar=0, convite=NULL, convite_exp=NULL, ultimo=? WHERE id=?').bind(hash, salt, Date.now(), u.id).run();
+        return json(req, { ok: true }, 200, { 'Set-Cookie': cookieSessao(await criaTokenUsuario(env, { id: u.id, hash })) });
+      }
+
       /* ======== admin ======== */
       if (p === '/admin' || p === '/admin/') {
         return new Response(PAINEL, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } });
@@ -562,6 +634,12 @@ export default {
           if (papel !== 'admin' && !abasNovo) return json(req, { erro: 'Marque pelo menos uma área que a pessoa pode ver.' }, 400);
           const temp = senhaTemporaria(), salt = aleatorioHex(16);
           await env.DB.prepare('INSERT INTO usuarios (email, nome, papel, hash, salt, ativo, deve_trocar, criado, abas) VALUES (?,?,?,?,?,1,1,?,?)').bind(email, nome || email.split('@')[0], papel, await hashSenha(temp, salt), salt, Date.now(), abasNovo).run();
+          const novo = await env.DB.prepare('SELECT id, email, nome, papel, abas FROM usuarios WHERE email=?').bind(email).first();
+          if (env.RESEND_KEY && novo && b.convidar !== false) {
+            const env1 = await enviaConvite(env, novo, await emiteConvite(env, novo.id));
+            if (env1.ok) return json(req, { ok: true, convite: 'enviado', email });
+            return json(req, { ok: true, convite: 'falhou', erro_envio: env1.erro, senha_temporaria: temp });
+          }
           return json(req, { ok: true, senha_temporaria: temp });
         }
         const mu = p.match(/^\/admin\/api\/usuarios\/(\d+)$/);
@@ -583,6 +661,11 @@ export default {
             if (!PAPEIS.includes(b.papel)) return json(req, { erro: 'Tipo de acesso inválido.' }, 400);
             if (alvo.papel === 'admin' && b.papel !== 'admin' && ultimoAdmin) return json(req, { erro: 'Precisa sobrar pelo menos um administrador ativo.' }, 400);
             await env.DB.prepare('UPDATE usuarios SET papel=? WHERE id=?').bind(b.papel, id).run();
+          } else if (b.acao === 'convite') {
+            const alvo2 = await env.DB.prepare('SELECT id, email, nome, papel, abas, deve_trocar FROM usuarios WHERE id=?').bind(id).first();
+            if (!alvo2 || !alvo2.deve_trocar) return json(req, { erro: 'Esta pessoa já criou a senha. Use "Nova senha" se ela esqueceu.' }, 400);
+            const e2 = await enviaConvite(env, alvo2, await emiteConvite(env, id));
+            if (!e2.ok) return json(req, { erro: e2.erro }, 502);
           } else if (b.acao === 'abas') {
             const ab = abasDe(Array.isArray(b.abas) ? b.abas.join(',') : '').join(',');
             if (!ab) return json(req, { erro: 'Marque pelo menos uma área.' }, 400);
@@ -1029,21 +1112,21 @@ async function usuarios(){
   const el=$('#t-usu');
   const j=await api('/admin/api/usuarios');
   const f=t=>t?new Date(t).toLocaleDateString('pt-BR'):'-';
-  let h='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Usuários do admin</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">Cada pessoa entra com o próprio e-mail e senha. Ao criar, o painel mostra uma senha temporária uma única vez: envie para a pessoa, que troca no primeiro acesso.</p>';
+  let h='<h2 style="font-size:20px;font-weight:600;margin:0 0 6px">Usuários do admin</h2><p style="color:#605e5c;font-size:13px;margin:0 0 14px">Cada pessoa entra com o próprio e-mail e senha. Ao criar o acesso, a pessoa recebe um convite por e-mail com um botão para criar a própria senha. Se o e-mail não puder ser enviado, o painel mostra uma senha temporária para você repassar.</p>';
   h+='<div style="background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px;margin-bottom:14px"><b>Adicionar pessoa</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="nuNome" placeholder="Nome"><input id="nuEmail" type="email" placeholder="E-mail"><select id="nuPapel"><option value="leitor">Leitor</option><option value="gestor">Gestor</option><option value="admin">Administrador</option></select><button class="ub pri" id="nuGo">Criar acesso</button></div><div id="nuAreas" style="margin-top:10px"><b style="font-size:13px">O que a pessoa pode ver:</b><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">'+AREAS_OPC.map(a=>'<label style="font-size:14px;cursor:pointer"><input type="checkbox" class="nuA" value="'+a[0]+'" checked> '+a[1]+'</label>').join('')+'</div></div><div style="font-size:12px;color:#605e5c;margin-top:8px">Leitor: só olha, sem mudar nada. Gestor: olha e pode alterar o que enxerga. Administrador: tudo, inclusive criar acessos (as áreas marcadas não valem para ele). Cadastros, links e dicas ficam só com o administrador.</div><div id="nuMsg"></div></div>';
   h+='<table><tr><th>Pessoa</th><th>Acesso</th><th>Áreas</th><th>Último login</th><th></th></tr>';
   (j.itens||[]).forEach(u=>{
     const eu=u.id===j.eu;
-    h+='<tr><td><b>'+esc(u.nome||'')+'</b><br><span style="color:#605e5c;font-size:12.5px">'+esc(u.email)+(u.ativo?'':' · desativado')+(u.deve_trocar?' · aguardando 1º acesso':'')+'</span></td><td>'+(eu?esc(PAPEL_NOME[u.papel]):'<select data-pp="'+u.id+'"><option value="leitor"'+(u.papel==='leitor'?' selected':'')+'>Leitor</option><option value="gestor"'+(u.papel==='gestor'?' selected':'')+'>Gestor</option><option value="admin"'+(u.papel==='admin'?' selected':'')+'>Administrador</option></select>')+'</td><td>'+(u.papel==='admin'?'<span style="color:#605e5c;font-size:12.5px">tudo</span>':(u.abas?'<span class="ar-edit" data-id="'+u.id+'" data-abas="'+esc(u.abas)+'" style="cursor:pointer;font-size:12.5px">'+u.abas.split(',').map(x=>(AREAS_OPC.find(a=>a[0]===x)||[0,x])[1]).join(', ')+' ✎</span>':'<span class="ar-edit" data-id="'+u.id+'" data-abas="" style="cursor:pointer;font-size:12.5px;color:#a1262b">sem área definida ✎</span>'))+'</td><td>'+f(u.ultimo)+'</td><td>'+(eu?'<i style="color:#605e5c">você</i>':'<button class="ub" data-ac="resetar" data-id="'+u.id+'">Nova senha</button><button class="ub" data-ac="'+(u.ativo?'desativar':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Desativar':'Reativar')+'</button><button class="ub pe" data-ac="apagar" data-id="'+u.id+'">Apagar</button>')+'</td></tr>';
+    h+='<tr><td><b>'+esc(u.nome||'')+'</b><br><span style="color:#605e5c;font-size:12.5px">'+esc(u.email)+(u.ativo?'':' · desativado')+(u.deve_trocar?' · aguardando 1º acesso':'')+'</span></td><td>'+(eu?esc(PAPEL_NOME[u.papel]):'<select data-pp="'+u.id+'"><option value="leitor"'+(u.papel==='leitor'?' selected':'')+'>Leitor</option><option value="gestor"'+(u.papel==='gestor'?' selected':'')+'>Gestor</option><option value="admin"'+(u.papel==='admin'?' selected':'')+'>Administrador</option></select>')+'</td><td>'+(u.papel==='admin'?'<span style="color:#605e5c;font-size:12.5px">tudo</span>':(u.abas?'<span class="ar-edit" data-id="'+u.id+'" data-abas="'+esc(u.abas)+'" style="cursor:pointer;font-size:12.5px">'+u.abas.split(',').map(x=>(AREAS_OPC.find(a=>a[0]===x)||[0,x])[1]).join(', ')+' ✎</span>':'<span class="ar-edit" data-id="'+u.id+'" data-abas="" style="cursor:pointer;font-size:12.5px;color:#a1262b">sem área definida ✎</span>'))+'</td><td>'+f(u.ultimo)+'</td><td>'+(eu?'<i style="color:#605e5c">você</i>':(u.deve_trocar?'<button class="ub" data-ac="convite" data-id="'+u.id+'">Reenviar convite</button>':'')+'<button class="ub" data-ac="resetar" data-id="'+u.id+'">Nova senha</button><button class="ub" data-ac="'+(u.ativo?'desativar':'ativar')+'" data-id="'+u.id+'">'+(u.ativo?'Desativar':'Reativar')+'</button><button class="ub pe" data-ac="apagar" data-id="'+u.id+'">Apagar</button>')+'</td></tr>';
   });
   h+='</table>';
   el.innerHTML=h;
   const post=(id,b)=>api('/admin/api/usuarios/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-  $('#nuGo').onclick=async()=>{const r=await api('/admin/api/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('#nuNome').value,email:$('#nuEmail').value,papel:$('#nuPapel').value,abas:[...document.querySelectorAll('.nuA:checked')].map(x=>x.value)})});if(r.ok){await usuarios();$('#nuMsg').innerHTML='<div class="umsg">Acesso criado. Senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';}else $('#nuMsg').innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';};
+  $('#nuGo').onclick=async()=>{const r=await api('/admin/api/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('#nuNome').value,email:$('#nuEmail').value,papel:$('#nuPapel').value,abas:[...document.querySelectorAll('.nuA:checked')].map(x=>x.value)})});if(r.ok){await usuarios();$('#nuMsg').innerHTML=r.convite==='enviado'?'<div class="umsg">Convite enviado para <b>'+esc(r.email)+'</b>. A pessoa recebe um e-mail com o botão para criar a senha (vale 7 dias).</div>':'<div class="umsg">Acesso criado'+(r.erro_envio?', mas o e-mail não saiu ('+esc(r.erro_envio)+')':'')+'. Senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';}else $('#nuMsg').innerHTML='<div class="umsg" style="background:#fde7e9;border-color:#f1b8bd">'+esc(r.erro||'Erro')+'</div>';};
   const pa=()=>{$('#nuAreas').style.opacity=$('#nuPapel').value==='admin'?'.4':'1';};$('#nuPapel').onchange=pa;pa();
   el.querySelectorAll('.ar-edit').forEach(sp=>sp.onclick=async()=>{const atual=(sp.dataset.abas||'').split(',');const lista=AREAS_OPC.map(a=>a[1]+' ('+(atual.includes(a[0])?'marcada':'desmarcada')+')').join(', ');const t=prompt('Digite as áreas separadas por vírgula entre: Painel, Vendas, Acessos, Gravações.\\nAtual: '+lista,AREAS_OPC.filter(a=>atual.includes(a[0])).map(a=>a[1]).join(', '));if(t===null)return;const ab=AREAS_OPC.filter(a=>t.toLowerCase().split(',').map(x=>x.trim()).includes(a[1].toLowerCase())).map(a=>a[0]);const r=await post(sp.dataset.id,{acao:'abas',abas:ab});if(!r.ok)alert(r.erro||'Erro');usuarios();});
   el.querySelectorAll('select[data-pp]').forEach(sl=>sl.onchange=async()=>{const r=await post(sl.dataset.pp,{acao:'papel',papel:sl.value});if(!r.ok)alert(r.erro||'Erro');usuarios();});
-  el.querySelectorAll('button[data-ac]').forEach(b=>b.onclick=async()=>{const ac=b.dataset.ac;if(ac==='apagar'&&!confirm('Apagar este acesso de vez?'))return;if(ac==='desativar'&&!confirm('Desativar este acesso?'))return;const r=await post(b.dataset.id,{acao:ac});if(!r.ok){alert(r.erro||'Erro');return;}await usuarios();if(ac==='resetar')$('#nuMsg').innerHTML='<div class="umsg">Nova senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';});
+  el.querySelectorAll('button[data-ac]').forEach(b=>b.onclick=async()=>{const ac=b.dataset.ac;if(ac==='apagar'&&!confirm('Apagar este acesso de vez?'))return;if(ac==='desativar'&&!confirm('Desativar este acesso?'))return;const r=await post(b.dataset.id,{acao:ac});if(!r.ok){alert(r.erro||'Erro');return;}await usuarios();if(ac==='convite')$('#nuMsg').innerHTML='<div class="umsg">Convite reenviado.</div>';if(ac==='resetar')$('#nuMsg').innerHTML='<div class="umsg">Nova senha temporária (aparece só agora): <b>'+esc(r.senha_temporaria)+'</b></div>';});
 }
 async function iniciaUsuario(){
   EU=await api('/admin/api/eu');

@@ -1,0 +1,336 @@
+/* Painel do evento (so administrador): visao geral, receitas, despesas e equipe, com anexos. */
+(function () {
+  var NOME_EVENTO = 'Soul × Clube Delas · 3ª edição';
+  var DATA_EVENTO = '2027-02-20';
+  var EV = null, evSub = 'geral', evStatus = '', evBusca = '';
+  var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  var CATS = ['Local', 'Alimentação e bebidas', 'Som, luz e estrutura', 'Divulgação e conteúdo', 'Brindes e kits', 'Equipe e cachês', 'Impostos e taxas', 'Outros'];
+  var SPEC = {
+    receitas: {
+      sing: 'receita', novo: 'Nova receita', docs: ['Nota fiscal', 'Comprovante de pagamento', 'Contrato', 'Outro'],
+      campos: [
+        ['nome', 'Marca ou pessoa', 'text'],
+        ['tipo', 'Tipo', 'sel', ['Patrocínio em dinheiro', 'Permuta (troca por produto ou serviço)', 'Apoio', 'Outro']],
+        ['cota', 'Cota', 'text'],
+        ['descricao', 'Descrição ou parcela (ex.: 1 de 2)', 'text'],
+        ['valor', 'Valor (R$)', 'money'],
+        ['venc', 'Quando vai pagar (vencimento)', 'date'],
+        ['status', 'Situação', 'sel', [['negociando', 'Em negociação'], ['confirmado', 'Confirmado, a receber'], ['recebido', 'Recebido'], ['cancelado', 'Cancelado']]],
+        ['recebido_em', 'Recebido em', 'date'],
+        ['forma', 'Forma de pagamento', 'text'],
+        ['contato', 'Contato (nome, WhatsApp ou e-mail)', 'text'],
+        ['obs', 'Observações', 'area']
+      ]
+    },
+    despesas: {
+      sing: 'despesa', novo: 'Nova despesa', docs: ['Nota fiscal', 'Comprovante de pagamento', 'Contrato', 'Orçamento', 'Outro'],
+      campos: [
+        ['descricao', 'O que é', 'text'],
+        ['fornecedor', 'Fornecedor', 'text'],
+        ['categoria', 'Categoria', 'cat'],
+        ['valor', 'Valor (R$)', 'money'],
+        ['venc', 'Vencimento', 'date'],
+        ['status', 'Situação', 'sel', [['a pagar', 'A pagar'], ['pago', 'Pago'], ['cancelado', 'Cancelado']]],
+        ['pago_em', 'Pago em', 'date'],
+        ['forma', 'Forma de pagamento', 'text'],
+        ['obs', 'Observações', 'area']
+      ]
+    },
+    equipe: {
+      sing: 'pessoa', novo: 'Nova pessoa', docs: ['Contrato', 'Nota fiscal', 'Comprovante de pagamento', 'Outro'],
+      campos: [
+        ['nome', 'Nome', 'text'],
+        ['funcao', 'Função', 'text'],
+        ['tipo', 'Tipo', 'sel', ['Equipe interna', 'Professor', 'Nutricionista', 'Influenciador', 'Fornecedor', 'Voluntário']],
+        ['contato', 'Contato (WhatsApp ou e-mail)', 'text'],
+        ['valor', 'Cachê ou valor combinado (R$)', 'money'],
+        ['venc', 'Vencimento do pagamento', 'date'],
+        ['status', 'Situação', 'sel', [['a pagar', 'A pagar'], ['pago', 'Pago'], ['sem custo', 'Sem custo']]],
+        ['pago_em', 'Pago em', 'date'],
+        ['obs', 'Observações', 'area']
+      ]
+    }
+  };
+  var R = function (c) { return brl((Number(c) || 0) / 100); };
+  function hoje() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function fd(d) { if (!d) return '—'; var a = String(d).split('-'); return a[2] + '/' + a[1] + '/' + a[0].slice(2); }
+  function mesDe(d) { return String(d || '').slice(0, 7); }
+  function mesNome(k) { var a = k.split('-'); return MESES[Number(a[1]) - 1] + '/' + a[0].slice(2); }
+  function dias(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
+  function pm(s) {
+    s = String(s || '').replace(/[^0-9,.\-]/g, '');
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    return parseFloat(s) || 0;
+  }
+  function mf(c) { return c ? (c / 100).toFixed(2).replace('.', ',') : ''; }
+  function compacto(c) { var n = c / 100; if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',') + ' mil'; return String(Math.round(n)); }
+
+  /* ---- cálculos ---- */
+  function conta() {
+    var h = hoje(), t = { recPrev: 0, recRec: 0, recAber: 0, recNeg: 0, despPrev: 0, despPaga: 0, despAPagar: 0, atrasos: [], prox: [], porMes: {}, porCat: {}, semNF: 0, semComp: 0 };
+    var anex = {}; EV.anexos.forEach(function (a) { (anex[a.ref + a.ref_id] = anex[a.ref + a.ref_id] || []).push(a); });
+    t.anex = anex;
+    function mes(d, k, v) { if (!d) return; var m = mesDe(d); t.porMes[m] = t.porMes[m] || { e: 0, s: 0 }; t.porMes[m][k] += v; }
+    EV.receitas.forEach(function (r) {
+      if (r.status === 'cancelado') return;
+      if (r.status === 'negociando') { t.recNeg += r.valor; return; }
+      t.recPrev += r.valor;
+      if (r.status === 'recebido') t.recRec += r.valor; else t.recAber += r.valor;
+      mes(r.venc, 'e', r.valor);
+      if (r.status === 'confirmado' && r.venc) { var it = { t: 'receitas', id: r.id, quem: r.nome || 'Receita', valor: r.valor, venc: r.venc, tipo: 'receber' }; if (r.venc < h) t.atrasos.push(it); t.prox.push(it); }
+      if (!(anex['receitas' + r.id] || []).some(function (a) { return a.doc === 'Nota fiscal'; })) t.semNF++;
+    });
+    function saida(tipo, x, quem) {
+      if (x.status === 'cancelado' || x.status === 'sem custo') return;
+      t.despPrev += x.valor;
+      var cat = tipo === 'equipe' ? 'Equipe e cachês' : (x.categoria || 'Outros');
+      t.porCat[cat] = (t.porCat[cat] || 0) + x.valor;
+      if (x.status === 'pago') t.despPaga += x.valor; else t.despAPagar += x.valor;
+      mes(x.venc, 's', x.valor);
+      if (x.status === 'a pagar' && x.venc) { var it = { t: tipo, id: x.id, quem: quem, valor: x.valor, venc: x.venc, tipo: 'pagar' }; if (x.venc < h) t.atrasos.push(it); t.prox.push(it); }
+      if (x.status === 'pago' && x.valor > 0 && !(anex[tipo + x.id] || []).some(function (a) { return a.doc === 'Comprovante de pagamento' || a.doc === 'Nota fiscal'; })) t.semComp++;
+    }
+    EV.despesas.forEach(function (d) { saida('despesas', d, d.descricao || d.fornecedor || 'Despesa'); });
+    EV.equipe.forEach(function (e) { saida('equipe', e, (e.nome || 'Equipe') + (e.funcao ? ' · ' + e.funcao : '')); });
+    t.prox.sort(function (a, b) { return a.venc < b.venc ? -1 : 1; });
+    t.ingr = EV.ingressos.receita;
+    t.recTotal = t.recPrev + t.ingr;
+    t.resultado = t.recTotal - t.despPrev;
+    t.caixa = t.recRec - t.despPaga;
+    return t;
+  }
+
+  /* ---- interface ---- */
+  function css() {
+    if (document.getElementById('evCss')) return;
+    var s = document.createElement('style'); s.id = 'evCss';
+    s.textContent = '#t-pai .ev-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}#t-pai .ev-tabs button{border:1px solid #e1cdc6;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;color:#5a3a42}#t-pai .ev-tabs button.on{background:#7A1A38;color:#fff;border-color:#7A1A38;font-weight:600}' +
+      '.ev-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 4px}.ev-top h1{font-size:22px;margin:0;flex:1;color:#2A0C14}.ev-sub{font-size:13px;color:#7A5A60;margin:0 0 16px}' +
+      '.ev-hero{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}@media(max-width:760px){.ev-hero{grid-template-columns:1fr}}' +
+      '.ev-big{font-size:clamp(32px,6vw,46px);font-weight:700;line-height:1.05;color:#2A0C14}.ev-big.neg{color:#a1262b}.ev-big.pos{color:#1F7A4D}.ev-lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7A5A60;font-weight:600;margin-bottom:6px}' +
+      '.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}.ev-k{background:#fff;border:1px solid #ecdcd5;border-radius:14px;padding:14px 16px}.ev-k .l{font-size:12.5px;color:#7A5A60}.ev-k .v{font-size:24px;font-weight:700;color:#2A0C14;margin-top:2px}.ev-k .s{font-size:12px;color:#7A5A60;margin-top:3px}' +
+      '.ev-bar{height:9px;background:#f0e6e1;border-radius:6px;overflow:hidden;margin-top:8px}.ev-bar i{display:block;height:100%;background:linear-gradient(90deg,#7A1A38,#D6478F);border-radius:6px}' +
+      '.ev-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}@media(max-width:860px){.ev-2{grid-template-columns:1fr}}.ev-card{background:#fff;border:1px solid #ecdcd5;border-radius:14px;padding:16px 18px}.ev-card h3{margin:0 0 10px;font-size:15px;color:#2A0C14}' +
+      '.ev-l{list-style:none;margin:0;padding:0;font-size:14px}.ev-l li{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #f3e9e4}.ev-l li:first-child{border-top:0}.ev-l small{color:#7A5A60}' +
+      '.ev-pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.p-ok{background:#DDF1E5;color:#1F7A4D}.p-wait{background:#F6E7C8;color:#8a5a00}.p-bad{background:#F8DCD9;color:#B3302A}.p-neu{background:#EAE4DE;color:#6B5B50}.p-blue{background:#E1ECF8;color:#1f4f8a}' +
+      '.ev-al{border-left:4px solid #D6478F;background:#fff7f3;border-radius:8px;padding:10px 14px;margin:0 0 8px;font-size:14px}.ev-al.r{border-color:#B3302A;background:#fdf0ee}' +
+      '.ev-t{width:100%;border-collapse:collapse;font-size:14px;background:#fff}.ev-t th{text-align:left;font-size:12px;color:#7A5A60;padding:9px 10px;border-bottom:1px solid #ecdcd5;white-space:nowrap}.ev-t td{padding:9px 10px;border-top:1px solid #f3e9e4;vertical-align:top}.ev-t tr.lin{cursor:pointer}.ev-t tr.lin:hover td{background:#fff7f3}.ev-t td.n,.ev-t th.n{text-align:right;white-space:nowrap}' +
+      '.ev-bt{border:1px solid #d9c4bd;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}.ev-bt.pri{background:#7A1A38;color:#fff;border-color:#7A1A38;font-weight:600}.ev-bt.red{color:#a1262b;border-color:#e6b9b4}' +
+      '.ev-f{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.ev-f input,.ev-f select{padding:8px 10px;border:1px solid #d9c4bd;border-radius:8px;font:inherit;font-size:14px}' +
+      '.ev-ov{position:fixed;inset:0;background:rgba(30,6,14,.55);z-index:900;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}.ev-md{background:#fff;border-radius:18px;width:100%;max-width:560px;padding:20px 22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}.ev-md h2{margin:0 0 14px;font-size:19px;color:#2A0C14}' +
+      '.ev-fr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}@media(max-width:560px){.ev-fr{grid-template-columns:1fr}}.ev-fr label{font-size:12.5px;color:#7A5A60;display:block}.ev-fr .w{grid-column:1/-1}.ev-fr input,.ev-fr select,.ev-fr textarea{width:100%;margin-top:3px;padding:9px 10px;border:1px solid #d9c4bd;border-radius:8px;font:inherit;font-size:14.5px;color:#2A0C14;background:#fff}' +
+      '.ev-an{margin-top:16px;padding-top:12px;border-top:1px dashed #e1cdc6}.ev-an h4{margin:0 0 8px;font-size:14px}.ev-an li a{color:#7A1A38;font-weight:600;text-decoration:none}.ev-ft{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:16px}.ev-ok{color:#1F7A4D;font-size:13px}.ev-er{color:#a1262b;font-size:13px}';
+    document.head.appendChild(s);
+  }
+  function tabs() {
+    var T = [['geral', 'Visão geral'], ['receitas', 'Receitas'], ['despesas', 'Despesas'], ['equipe', 'Equipe'], ['site', 'Site e cadastros']];
+    return '<div class="ev-tabs">' + T.map(function (x) { return '<button data-ev="' + x[0] + '" class="' + (x[0] === evSub ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  }
+  function pill(st) {
+    var m = { recebido: ['p-ok', 'Recebido'], confirmado: ['p-wait', 'A receber'], negociando: ['p-blue', 'Em negociação'], cancelado: ['p-neu', 'Cancelado'], pago: ['p-ok', 'Pago'], 'a pagar': ['p-wait', 'A pagar'], 'sem custo': ['p-neu', 'Sem custo'] }[st] || ['p-neu', st];
+    return '<span class="ev-pill ' + m[0] + '">' + m[1] + '</span>';
+  }
+  function atrasoPill(x, venc, pendente) { return pendente && venc && venc < hoje() ? ' <span class="ev-pill p-bad">atrasado</span>' : ''; }
+  function clipe(t, ref, id) { var n = (t.anex[ref + id] || []).length; return n ? '<span title="' + n + ' anexo(s)">📎 ' + n + '</span>' : '<span style="color:#c9b6ad">—</span>'; }
+
+  window.eventoAbre = async function () {
+    css();
+    var el = document.getElementById('t-pai');
+    if (!document.getElementById('evC')) el.innerHTML = '<div id="evT"></div><div id="evC"><p class="vazio">Carregando...</p></div>';
+    try { EV = await api('/admin/api/evento'); } catch (e) { if (String(e.message) !== '401') document.getElementById('evC').innerHTML = '<p class="vazio">Não foi possível carregar agora.</p>'; return; }
+    desenha();
+  };
+  function desenha() {
+    document.getElementById('evT').innerHTML = tabs();
+    document.querySelectorAll('#evT button').forEach(function (b) { b.onclick = function () { evSub = b.dataset.ev; evStatus = ''; evBusca = ''; if (evSub === 'site') document.getElementById('evC').innerHTML = '<p class="vazio">Carregando...</p>'; desenha(); }; });
+    if (evSub === 'site') { painel(); return; }
+    var t = conta(), c = document.getElementById('evC');
+    c.innerHTML = evSub === 'geral' ? geral(t) : lista(evSub, t);
+    liga(t);
+  }
+
+  function geral(t) {
+    var h = '', dd = dias(hoje(), DATA_EVENTO);
+    h += '<div class="ev-top"><h1>Painel do evento</h1></div><p class="ev-sub">' + esc(NOME_EVENTO) + ' · 20/02/2027 · ' + (dd > 0 ? 'faltam ' + dd + ' dias' : dd === 0 ? 'é hoje' : 'já aconteceu') + '. Os valores vêm do que você cadastra nas abas Receitas, Despesas e Equipe, mais os ingressos do Sympla.</p>';
+    var orc = Number(EV.config.orcamento) || 0, meta = Number(EV.config.meta_receita) || 0;
+    h += '<div class="ev-hero"><div class="ev-card"><div class="ev-lab">Resultado previsto</div><div class="ev-big ' + (t.resultado < 0 ? 'neg' : 'pos') + '">' + R(t.resultado) + '</div>' +
+      '<div class="ev-sub" style="margin:8px 0 0">Receitas ' + R(t.recTotal) + ' menos despesas ' + R(t.despPrev) + '. Ingressos entram pelo valor bruto, antes das taxas do Sympla.</div>' +
+      (t.recNeg ? '<div class="ev-sub" style="margin:6px 0 0">Se as marcas em negociação fecharem (' + R(t.recNeg) + '): ' + R(t.resultado + t.recNeg) + '.</div>' : '') + '</div>' +
+      '<div class="ev-card"><div class="ev-lab">Caixa hoje</div><div class="ev-big ' + (t.caixa < 0 ? 'neg' : '') + '">' + R(t.caixa) + '</div><div class="ev-sub" style="margin:8px 0 0">Recebido ' + R(t.recRec) + ' menos pago ' + R(t.despPaga) + '.</div></div></div>';
+    h += '<div class="ev-grid">' +
+      kx('Receita contratada', R(t.recPrev), 'patrocínios e apoios confirmados') + kx('Já recebido', R(t.recRec), t.recPrev ? Math.round(t.recRec / t.recPrev * 100) + '% do contratado' : 'nada contratado ainda') + kx('A receber', R(t.recAber), 'confirmado e ainda não pago') + kx('Em negociação', R(t.recNeg), 'não entra no resultado') +
+      kx('Ingressos (Sympla)', R(t.ingr), EV.ingressos.pagos + ' pagos' + (EV.ingressos.vagas ? ' de ' + EV.ingressos.vagas + ' vagas' : '') + (EV.ingressos.cortesias ? ' · ' + EV.ingressos.cortesias + ' cortesias' : '')) +
+      kx('Despesas previstas', R(t.despPrev), orc ? Math.round(t.despPrev / orc * 100) + '% do orçamento' : 'inclui equipe e cachês') + kx('Já pagas', R(t.despPaga), t.despPrev ? Math.round(t.despPaga / t.despPrev * 100) + '% do previsto' : '') + kx('A pagar', R(t.despAPagar), 'o que ainda vai sair') +
+      kx('Equipe', EV.equipe.length + ' pessoas', R(EV.equipe.reduce(function (a, e) { return a + (e.status === 'sem custo' ? 0 : e.valor); }, 0)) + ' em cachês') + '</div>';
+    // alertas
+    var al = '';
+    if (t.atrasos.length) al += '<div class="ev-al r"><b>' + t.atrasos.length + ' vencimento(s) atrasado(s):</b> ' + t.atrasos.slice(0, 4).map(function (x) { return esc(x.quem) + ' (' + (x.tipo === 'receber' ? 'receber' : 'pagar') + ' ' + R(x.valor) + ', venceu em ' + fd(x.venc) + ')'; }).join('; ') + (t.atrasos.length > 4 ? '...' : '') + '</div>';
+    if (t.semNF) al += '<div class="ev-al">' + t.semNF + ' receita(s) confirmada(s) sem nota fiscal anexada.</div>';
+    if (t.semComp) al += '<div class="ev-al">' + t.semComp + ' pagamento(s) feito(s) sem comprovante ou nota fiscal anexados.</div>';
+    h += al;
+    // gráfico por mês + próximos
+    h += '<div class="ev-2"><div class="ev-card"><h3>Entradas e saídas por mês</h3>' + grafico(t) + '</div><div class="ev-card"><h3>Próximos vencimentos</h3>' + prox(t) + '</div></div>';
+    h += '<div class="ev-2"><div class="ev-card"><h3>Despesas por categoria</h3>' + cats(t) + '</div><div class="ev-card"><h3>Metas</h3>' + metas(t, orc, meta) + '</div></div>';
+    return h;
+  }
+  function kx(l, v, s) { return '<div class="ev-k"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div>'; }
+  function grafico(t) {
+    var ms = Object.keys(t.porMes).sort();
+    if (!ms.length) return '<p class="vazio">Cadastre vencimentos nas receitas e despesas para ver o gráfico.</p>';
+    var max = 1; ms.forEach(function (m) { max = Math.max(max, t.porMes[m].e, t.porMes[m].s); });
+    var W = 560, H = 190, base = 150, gw = W / ms.length, bw = Math.min(34, gw / 2 - 6), o = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto" role="img" aria-label="Entradas e saídas por mês"><line x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '" stroke="#e3d8d2"/>';
+    ms.forEach(function (m, i) {
+      var cx = gw * i + gw / 2, e = t.porMes[m].e, s = t.porMes[m].s, he = e / max * 120, hs = s / max * 120;
+      o += '<rect x="' + (cx - bw - 2) + '" y="' + (base - he) + '" width="' + bw + '" height="' + he + '" rx="3" fill="#1F7A4D"/><rect x="' + (cx + 2) + '" y="' + (base - hs) + '" width="' + bw + '" height="' + hs + '" rx="3" fill="#B3302A"/>' +
+        (e ? '<text x="' + (cx - bw / 2 - 2) + '" y="' + (base - he - 5) + '" text-anchor="middle" font-size="11" fill="#1F7A4D">' + compacto(e) + '</text>' : '') + (s ? '<text x="' + (cx + bw / 2 + 2) + '" y="' + (base - hs - 5) + '" text-anchor="middle" font-size="11" fill="#B3302A">' + compacto(s) + '</text>' : '') +
+        '<text x="' + cx + '" y="' + (base + 18) + '" text-anchor="middle" font-size="12" fill="#7A5A60">' + mesNome(m) + '</text>';
+    });
+    return o + '</svg><div class="ev-sub" style="margin:6px 0 0"><span style="color:#1F7A4D">■</span> entradas (receitas) &nbsp; <span style="color:#B3302A">■</span> saídas (despesas e equipe), pelo mês do vencimento. Valores em reais.</div>';
+  }
+  function prox(t) {
+    if (!t.prox.length) return '<p class="vazio">Nada a vencer. Cadastre vencimentos para acompanhar aqui.</p>';
+    return '<ul class="ev-l">' + t.prox.slice(0, 8).map(function (x) { var at = x.venc < hoje(); return '<li><span>' + esc(x.quem) + '<br><small>' + (x.tipo === 'receber' ? 'receber' : 'pagar') + ' · ' + fd(x.venc) + '</small></span><span><b style="color:' + (x.tipo === 'receber' ? '#1F7A4D' : '#B3302A') + '">' + (x.tipo === 'receber' ? '+' : '−') + ' ' + R(x.valor) + '</b>' + (at ? ' <span class="ev-pill p-bad">atrasado</span>' : '') + '</span></li>'; }).join('') + '</ul>';
+  }
+  function cats(t) {
+    var k = Object.keys(t.porCat).sort(function (a, b) { return t.porCat[b] - t.porCat[a]; });
+    if (!k.length) return '<p class="vazio">Sem despesas cadastradas ainda.</p>';
+    var max = t.porCat[k[0]] || 1;
+    return '<ul class="ev-l">' + k.map(function (c) { return '<li style="display:block"><div style="display:flex;justify-content:space-between"><span>' + esc(c) + '</span><b>' + R(t.porCat[c]) + '</b></div><div class="ev-bar"><i style="width:' + Math.round(t.porCat[c] / max * 100) + '%"></i></div></li>'; }).join('') + '</ul>';
+  }
+  function metas(t, orc, meta) {
+    var h = '<div class="ev-fr"><label>Meta de receita (R$)<input id="mtR" inputmode="decimal" value="' + esc(mf(meta)) + '"></label><label>Orçamento de despesas (R$)<input id="mtO" inputmode="decimal" value="' + esc(mf(orc)) + '"></label></div><div class="ev-ft" style="margin-top:10px"><span id="mtM" class="ev-ok"></span><button class="ev-bt pri" id="mtS">Salvar metas</button></div>';
+    if (meta) h += '<div class="ev-sub" style="margin:12px 0 0">Receita: ' + R(t.recTotal) + ' de ' + R(meta) + ' (' + Math.round(t.recTotal / meta * 100) + '%)</div><div class="ev-bar"><i style="width:' + Math.min(100, Math.round(t.recTotal / meta * 100)) + '%"></i></div>';
+    if (orc) h += '<div class="ev-sub" style="margin:12px 0 0">Despesas: ' + R(t.despPrev) + ' de ' + R(orc) + ' (' + Math.round(t.despPrev / orc * 100) + '%)</div><div class="ev-bar"><i style="width:' + Math.min(100, Math.round(t.despPrev / orc * 100)) + '%;' + (t.despPrev > orc ? 'background:#B3302A' : '') + '"></i></div>';
+    return h;
+  }
+
+  function lista(tipo, t) {
+    var S = SPEC[tipo], arr = EV[tipo].slice();
+    var q = evBusca.toLowerCase();
+    arr = arr.filter(function (x) { return (!evStatus || x.status === evStatus) && (!q || JSON.stringify(x).toLowerCase().indexOf(q) >= 0); });
+    var titulo = { receitas: 'Receitas', despesas: 'Despesas', equipe: 'Equipe' }[tipo];
+    var sub = { receitas: 'Marcas que vão pagar: quanto, quando, e a nota fiscal. Cada pagamento é uma linha (parcelas ficam em linhas separadas).', despesas: 'Tudo o que o evento vai custar: quanto, quando pagar e o comprovante.', equipe: 'Quem faz o evento acontecer e quanto cada pessoa recebe. Os cachês já entram nas despesas do painel geral.' }[tipo];
+    var h = '<div class="ev-top"><h1>' + titulo + '</h1><button class="ev-bt" id="evCsv">Baixar planilha</button><button class="ev-bt pri" id="evNovo">+ ' + S.novo + '</button></div><p class="ev-sub">' + sub + '</p>';
+    // resumo
+    var tot = EV[tipo].filter(function (x) { return x.status !== 'cancelado' && x.status !== 'sem custo' && x.status !== 'negociando'; }).reduce(function (a, x) { return a + x.valor; }, 0);
+    if (tipo === 'receitas') h += '<div class="ev-grid">' + kx('Contratado', R(t.recPrev)) + kx('Recebido', R(t.recRec)) + kx('A receber', R(t.recAber)) + kx('Em negociação', R(t.recNeg)) + '</div>' + porMarca();
+    else h += '<div class="ev-grid">' + kx('Previsto', R(tot)) + kx('Pago', R(EV[tipo].filter(function (x) { return x.status === 'pago'; }).reduce(function (a, x) { return a + x.valor; }, 0))) + kx('A pagar', R(EV[tipo].filter(function (x) { return x.status === 'a pagar'; }).reduce(function (a, x) { return a + x.valor; }, 0))) + '</div>';
+    var sts = { receitas: [['negociando', 'Em negociação'], ['confirmado', 'A receber'], ['recebido', 'Recebido'], ['cancelado', 'Cancelado']], despesas: [['a pagar', 'A pagar'], ['pago', 'Pago'], ['cancelado', 'Cancelado']], equipe: [['a pagar', 'A pagar'], ['pago', 'Pago'], ['sem custo', 'Sem custo']] }[tipo];
+    h += '<div class="ev-f"><input id="evB" placeholder="Buscar" value="' + esc(evBusca) + '"><select id="evS"><option value="">Todas as situações</option>' + sts.map(function (x) { return '<option value="' + x[0] + '"' + (evStatus === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>';
+    if (!arr.length) return h + '<div class="vazio">' + (EV[tipo].length ? 'Nada com esse filtro.' : 'Nada cadastrado ainda. Toque em "+ ' + S.novo + '" para começar.') + '</div>';
+    var cols = { receitas: ['Marca', 'Cota', 'Valor', 'Vencimento', 'Situação', 'Anexos'], despesas: ['O que é', 'Categoria', 'Valor', 'Vencimento', 'Situação', 'Anexos'], equipe: ['Nome', 'Função', 'Valor', 'Vencimento', 'Situação', 'Anexos'] }[tipo];
+    h += '<div class="ev-card" style="padding:0;overflow:auto"><table class="ev-t"><tr>' + cols.map(function (c, i) { return '<th class="' + (i === 2 ? 'n' : '') + '">' + c + '</th>'; }).join('') + '</tr>';
+    arr.forEach(function (x) {
+      var a, b;
+      if (tipo === 'receitas') { a = '<b>' + esc(x.nome || '—') + '</b>' + (x.descricao ? '<br><small style="color:#7A5A60">' + esc(x.descricao) + '</small>' : ''); b = esc(x.cota || '—'); }
+      else if (tipo === 'despesas') { a = '<b>' + esc(x.descricao || '—') + '</b>' + (x.fornecedor ? '<br><small style="color:#7A5A60">' + esc(x.fornecedor) + '</small>' : ''); b = esc(x.categoria || '—'); }
+      else { a = '<b>' + esc(x.nome || '—') + '</b>' + (x.tipo ? '<br><small style="color:#7A5A60">' + esc(x.tipo) + '</small>' : ''); b = esc(x.funcao || '—'); }
+      var pend = x.status === 'confirmado' || x.status === 'a pagar';
+      h += '<tr class="lin" data-id="' + x.id + '"><td>' + a + '</td><td>' + b + '</td><td class="n">' + R(x.valor) + '</td><td>' + fd(x.venc) + atrasoPill(x, x.venc, pend) + '</td><td>' + pill(x.status) + '</td><td>' + clipe(t, tipo, x.id) + '</td></tr>';
+    });
+    return h + '</table></div>';
+  }
+  function porMarca() {
+    var m = {};
+    EV.receitas.forEach(function (r) { if (r.status === 'cancelado') return; var k = (r.nome || '—').trim(); m[k] = m[k] || { total: 0, rec: 0, neg: 0 }; if (r.status === 'negociando') m[k].neg += r.valor; else { m[k].total += r.valor; if (r.status === 'recebido') m[k].rec += r.valor; } });
+    var k = Object.keys(m).sort(function (a, b) { return (m[b].total + m[b].neg) - (m[a].total + m[a].neg); });
+    if (!k.length) return '';
+    return '<div class="ev-card" style="margin-bottom:14px"><h3>Por marca</h3><ul class="ev-l">' + k.map(function (n) { var x = m[n]; return '<li><span><b>' + esc(n) + '</b><br><small>' + (x.total ? 'recebido ' + R(x.rec) + ' de ' + R(x.total) : 'ainda em negociação') + '</small></span><span><b>' + R(x.total || x.neg) + '</b></span></li>'; }).join('') + '</ul></div>';
+  }
+
+  function liga(t) {
+    var c = document.getElementById('evC');
+    var s = c.querySelector('#mtS');
+    if (s) s.onclick = async function () { var r = await api('/admin/api/evento/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ meta_receita: pm(c.querySelector('#mtR').value), orcamento: pm(c.querySelector('#mtO').value) }) }); if (r.ok) { await recarrega(); } };
+    if (evSub === 'geral') return;
+    c.querySelector('#evNovo').onclick = function () { editor(evSub, null); };
+    c.querySelector('#evCsv').onclick = function () { csv(evSub); };
+    var b = c.querySelector('#evB'); if (b) b.onchange = function (e) { evBusca = e.target.value; desenha(); };
+    var st = c.querySelector('#evS'); if (st) st.onchange = function (e) { evStatus = e.target.value; desenha(); };
+    c.querySelectorAll('tr.lin').forEach(function (tr) { tr.onclick = function () { editor(evSub, EV[evSub].find(function (x) { return x.id === Number(tr.dataset.id); })); }; });
+  }
+  async function recarrega() { EV = await api('/admin/api/evento'); desenha(); }
+  function csv(tipo) {
+    var S = SPEC[tipo], nl = String.fromCharCode(13, 10);
+    var cab = S.campos.map(function (c) { return c[1]; });
+    var lin = [cab.map(csvEsc).join(';')].concat(EV[tipo].map(function (x) { return S.campos.map(function (c) { return csvEsc(c[2] === 'money' ? mf(x[c[0]]) : (x[c[0]] || '')); }).join(';'); }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lin.join(nl)], { type: 'text/csv;charset=utf-8' })); a.download = 'evento-' + tipo + '.csv'; a.click();
+  }
+
+  /* ---- editor com anexos ---- */
+  function editor(tipo, item) {
+    var S = SPEC[tipo], novo = !item, it = item ? Object.assign({}, item) : { status: S.campos.filter(function (c) { return c[0] === 'status'; })[0][3][0][0] };
+    var ov = document.createElement('div'); ov.className = 'ev-ov';
+    function campo(c) {
+      var k = c[0], v = it[k] == null ? '' : it[k], w = (c[2] === 'area' ? ' class="w"' : '');
+      if (c[2] === 'sel') return '<label' + w + '>' + c[1] + '<select data-k="' + k + '">' + c[3].map(function (o) { var val = Array.isArray(o) ? o[0] : o, lb = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(val) + '"' + (v === val ? ' selected' : '') + '>' + esc(lb) + '</option>'; }).join('') + (v && !c[3].some(function (o) { return (Array.isArray(o) ? o[0] : o) === v; }) ? '<option selected>' + esc(v) + '</option>' : '') + '</select></label>';
+      if (c[2] === 'cat') return '<label>' + c[1] + '<input data-k="' + k + '" list="evCats" value="' + esc(v) + '"><datalist id="evCats">' + CATS.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist></label>';
+      if (c[2] === 'money') return '<label>' + c[1] + '<input data-k="' + k + '" data-m="1" inputmode="decimal" value="' + esc(mf(v)) + '" placeholder="0,00"></label>';
+      if (c[2] === 'date') return '<label>' + c[1] + '<input type="date" data-k="' + k + '" value="' + esc(v) + '"></label>';
+      if (c[2] === 'area') return '<label class="w">' + c[1] + '<textarea data-k="' + k + '" rows="3">' + esc(v) + '</textarea></label>';
+      return '<label>' + c[1] + '<input data-k="' + k + '" value="' + esc(v) + '"></label>';
+    }
+    function anexos() {
+      if (!it.id) return '<div class="ev-an"><h4>Anexos</h4><p class="ev-sub" style="margin:0">Salve primeiro. Depois você poderá anexar a nota fiscal, o comprovante ou o contrato aqui mesmo.</p></div>';
+      var l = EV.anexos.filter(function (a) { return a.ref === tipo && a.ref_id === it.id; });
+      return '<div class="ev-an"><h4>Anexos (nota fiscal, comprovante, contrato)</h4>' + (l.length ? '<ul class="ev-l">' + l.map(function (a) { return '<li><span>📎 <a href="/admin/api/evento/anexo/' + a.id + '" target="_blank" rel="noopener">' + esc(a.nome) + '</a><br><small>' + esc(a.doc) + ' · ' + Math.round(a.tam / 1024) + ' KB · ' + new Date(a.ts).toLocaleDateString('pt-BR') + '</small></span><button class="ev-bt red" data-an="' + a.id + '" type="button">Remover</button></li>'; }).join('') + '</ul>' : '<p class="ev-sub" style="margin:0 0 8px">Nenhum arquivo anexado ainda.</p>') +
+        '<div class="ev-f" style="margin-top:10px"><select id="anDoc">' + S.docs.map(function (d) { return '<option>' + d + '</option>'; }).join('') + '</select><input type="file" id="anFile" accept="application/pdf,image/png,image/jpeg,image/webp"><button class="ev-bt" id="anGo" type="button">Anexar</button></div><div id="anMsg" class="ev-er"></div><div class="ev-sub" style="margin:4px 0 0">PDF ou imagem de até 1 MB. Fotos grandes são reduzidas sozinhas.</div></div>';
+    }
+    function pinta() {
+      ov.innerHTML = '<div class="ev-md"><h2>' + (novo && !it.id ? S.novo : 'Editar ' + S.sing) + '</h2><div class="ev-fr">' + S.campos.map(campo).join('') + '</div>' + anexos() +
+        '<div class="ev-ft"><span>' + (it.id ? '<button class="ev-bt red" id="edDel" type="button">Apagar</button>' : '') + '</span><span id="edMsg"></span><span><button class="ev-bt" id="edFecha" type="button">Fechar</button> <button class="ev-bt pri" id="edSalva" type="button">Salvar</button></span></div></div>';
+      var st = ov.querySelector('[data-k="status"]'), dt = ov.querySelector('[data-k="recebido_em"]') || ov.querySelector('[data-k="pago_em"]');
+      if (st && dt) st.onchange = function () { if ((st.value === 'recebido' || st.value === 'pago') && !dt.value) dt.value = hoje(); };
+      ov.querySelector('#edFecha').onclick = function () { ov.remove(); };
+      ov.querySelector('#edSalva').onclick = salva;
+      var del = ov.querySelector('#edDel'); if (del) del.onclick = async function () { if (!confirm('Apagar este item e os anexos dele? Não dá para desfazer.')) return; await api('/admin/api/evento/apagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: tipo, id: it.id }) }); ov.remove(); recarrega(); };
+      ov.querySelectorAll('[data-an]').forEach(function (b) { b.onclick = async function () { if (!confirm('Remover este anexo?')) return; await api('/admin/api/evento/anexo/apagar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: Number(b.dataset.an) }) }); EV = await api('/admin/api/evento'); pinta(); desenha(); }; });
+      var go = ov.querySelector('#anGo'); if (go) go.onclick = anexa;
+    }
+    function le() {
+      var o = {}; if (it.id) o.id = it.id;
+      ov.querySelectorAll('[data-k]').forEach(function (e) { o[e.dataset.k] = e.dataset.m ? pm(e.value) : e.value; });
+      return o;
+    }
+    async function salva() {
+      var msg = ov.querySelector('#edMsg'), o = le();
+      var nm = o.nome || o.descricao || '';
+      if (!String(nm).trim()) { msg.className = 'ev-er'; msg.textContent = 'Preencha o nome ou a descrição.'; return; }
+      msg.className = 'ev-sub'; msg.textContent = 'Salvando...';
+      var r = await api('/admin/api/evento/salvar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: tipo, item: o }) });
+      if (!r.ok) { msg.className = 'ev-er'; msg.textContent = r.erro || 'Não foi possível salvar.'; return; }
+      EV = await api('/admin/api/evento'); desenha();
+      it = Object.assign({}, EV[tipo].find(function (x) { return x.id === r.id; })); novo = false; pinta();
+      var m2 = ov.querySelector('#edMsg'); m2.className = 'ev-ok'; m2.textContent = 'Salvo ✓';
+    }
+    async function anexa() {
+      var f = ov.querySelector('#anFile').files[0], msg = ov.querySelector('#anMsg');
+      if (!f) { msg.textContent = 'Escolha um arquivo.'; return; }
+      msg.className = 'ev-sub'; msg.textContent = 'Enviando...';
+      try {
+        var d = await preparaArquivo(f);
+        var r = await api('/admin/api/evento/anexo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: tipo, ref_id: it.id, doc: ov.querySelector('#anDoc').value, nome: d.nome, mime: d.mime, dados: d.dados }) });
+        if (!r.ok) { msg.className = 'ev-er'; msg.textContent = r.erro || 'Não foi possível anexar.'; return; }
+        EV = await api('/admin/api/evento'); pinta(); desenha();
+      } catch (e) { msg.className = 'ev-er'; msg.textContent = String(e.message || e); }
+    }
+    ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov); pinta();
+  }
+  function lerB64(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = function () { no(new Error('Não consegui ler o arquivo.')); }; r.readAsDataURL(blob); }); }
+  async function preparaArquivo(f) {
+    var ok = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+    if (ok.indexOf(f.type) < 0) throw new Error('Envie um PDF ou uma imagem (PNG, JPG ou WebP).');
+    if (f.size <= 1000000) return { nome: f.name, mime: f.type, dados: await lerB64(f) };
+    if (f.type === 'application/pdf') throw new Error('Este PDF tem mais de 1 MB. Comprima o arquivo ou envie uma foto do documento.');
+    var img = await new Promise(function (res, rej) { var i = new Image(), u = URL.createObjectURL(f); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('Imagem inválida.')); }; i.src = u; });
+    var L = 1600, k = Math.min(1, L / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    for (var q = 0.8; q >= 0.4; q -= 0.2) {
+      var b = await new Promise(function (res) { cv.toBlob(res, 'image/jpeg', q); });
+      if (b && b.size <= 1000000) return { nome: f.name.replace(/\.\w+$/, '') + '.jpg', mime: 'image/jpeg', dados: await lerB64(b) };
+    }
+    throw new Error('Não consegui reduzir a imagem para 1 MB.');
+  }
+})();

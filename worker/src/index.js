@@ -1,3 +1,4 @@
+import EVENTO_JS from './evento-client.txt';
 /* Soul Experience: comentarios com aprovacao + medicao de acessos + painel de admin.
    Cloudflare Worker + D1. Segredo: ADMIN_PASSWORD (wrangler secret put ADMIN_PASSWORD). */
 
@@ -147,6 +148,117 @@ const PAGINA_CONVITE = (msg, token) => '<!doctype html><html lang="pt-BR"><head>
   (token ? '<p>Crie a sua senha para entrar. Use pelo menos 10 caracteres.</p><input id="s1" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="s2" type="password" placeholder="Repita a senha" autocomplete="new-password"><button id="go">Criar senha e entrar</button><div id="m"></div><script>var T=' + JSON.stringify(token) + ';document.getElementById("go").onclick=async function(){var a=document.getElementById("s1").value,b=document.getElementById("s2").value,m=document.getElementById("m");if(a.length<10){m.textContent="A senha precisa ter pelo menos 10 caracteres.";return;}if(a!==b){m.textContent="As duas senhas não são iguais.";return;}m.textContent="Salvando...";try{var r=await fetch("/admin/convite",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:T,senha:a})});var j=await r.json();if(j.ok){location.href="/admin";}else m.textContent=j.erro||"Erro";}catch(e){m.textContent="Erro de conexão. Tente de novo.";}};</script>' : '<p>' + escH(msg) + '</p>') +
   '</div></body></html>';
 
+/* ---------- painel do evento: receitas, despesas, equipe e anexos (so administrador) ---------- */
+let tabEv = false;
+async function tabelasEvento(env) {
+  if (tabEv) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ev_receitas (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, tipo TEXT, cota TEXT, descricao TEXT, valor INTEGER NOT NULL DEFAULT 0, venc TEXT, status TEXT NOT NULL DEFAULT 'negociando', recebido_em TEXT, forma TEXT, contato TEXT, obs TEXT, criado INTEGER, atualizado INTEGER)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ev_despesas (id INTEGER PRIMARY KEY AUTOINCREMENT, descricao TEXT, fornecedor TEXT, categoria TEXT, valor INTEGER NOT NULL DEFAULT 0, venc TEXT, status TEXT NOT NULL DEFAULT 'a pagar', pago_em TEXT, forma TEXT, obs TEXT, criado INTEGER, atualizado INTEGER)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ev_equipe (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, funcao TEXT, tipo TEXT, contato TEXT, valor INTEGER NOT NULL DEFAULT 0, venc TEXT, status TEXT NOT NULL DEFAULT 'a pagar', pago_em TEXT, obs TEXT, criado INTEGER, atualizado INTEGER)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ev_anexos (id INTEGER PRIMARY KEY AUTOINCREMENT, ref TEXT NOT NULL, ref_id INTEGER NOT NULL, doc TEXT, nome TEXT, mime TEXT, tam INTEGER, dados TEXT NOT NULL, ts INTEGER)"),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_ev_anexos ON ev_anexos(ref, ref_id)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS ev_config (k TEXT PRIMARY KEY, v TEXT)'),
+  ]);
+  tabEv = true;
+}
+const EV_TAB = {
+  receitas: { tabela: 'ev_receitas', txt: ['nome', 'tipo', 'cota', 'descricao', 'forma', 'contato', 'obs'], dat: ['venc', 'recebido_em'], status: ['negociando', 'confirmado', 'recebido', 'cancelado'] },
+  despesas: { tabela: 'ev_despesas', txt: ['descricao', 'fornecedor', 'categoria', 'forma', 'obs'], dat: ['venc', 'pago_em'], status: ['a pagar', 'pago', 'cancelado'] },
+  equipe: { tabela: 'ev_equipe', txt: ['nome', 'funcao', 'tipo', 'contato', 'obs'], dat: ['venc', 'pago_em'], status: ['a pagar', 'pago', 'sem custo'] },
+};
+const EV_MIME = { 'application/pdf': 'JVBERi', 'image/png': 'iVBORw', 'image/jpeg': '/9j/', 'image/webp': 'UklGR' };
+const DATA_OK = /^\d{4}-\d{2}-\d{2}$/;
+async function resumoIngressos(env) {
+  const ev = (await lerSympla(env)).find((e) => e.atual) || {};
+  const it = (ev.itens || []).filter((x) => !/cancel/i.test(x.s || ''));
+  const pagos = it.filter((x) => x.p > 0);
+  return { pagos: pagos.length, cortesias: it.length - pagos.length, receita: Math.round(pagos.reduce((a, x) => a + x.p, 0) * 100), vagas: ev.vagas || 0, atualizado: ev.criado || 0 };
+}
+async function rotasEvento(req, env, p) {
+  await tabelasEvento(env);
+  const m = req.method;
+  if (p === '/admin/api/evento' && m === 'GET') {
+    const [r, d, e, a, c] = await Promise.all([
+      env.DB.prepare("SELECT * FROM ev_receitas ORDER BY COALESCE(venc, '9999') ASC, id ASC").all(),
+      env.DB.prepare("SELECT * FROM ev_despesas ORDER BY COALESCE(venc, '9999') ASC, id ASC").all(),
+      env.DB.prepare('SELECT * FROM ev_equipe ORDER BY nome ASC').all(),
+      env.DB.prepare('SELECT id, ref, ref_id, doc, nome, mime, tam, ts FROM ev_anexos ORDER BY id ASC').all(),
+      env.DB.prepare('SELECT k, v FROM ev_config').all(),
+    ]);
+    const cfg = {}; (c.results || []).forEach((x) => { cfg[x.k] = x.v; });
+    return json(req, { receitas: r.results || [], despesas: d.results || [], equipe: e.results || [], anexos: a.results || [], config: cfg, ingressos: await resumoIngressos(env) });
+  }
+  if (p === '/admin/api/evento/salvar' && m === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const def = EV_TAB[b.t];
+    if (!def) return json(req, { erro: 'Tipo inválido.' }, 400);
+    const it = b.item || {};
+    const campos = [], vals = [];
+    for (const k of def.txt) { campos.push(k); vals.push(limpa(it[k], k === 'obs' ? 1000 : 160)); }
+    for (const k of def.dat) { const v = String(it[k] || '').slice(0, 10); campos.push(k); vals.push(DATA_OK.test(v) ? v : null); }
+    campos.push('valor'); vals.push(Math.max(0, Math.min(1e11, Math.round((Number(it.valor) || 0) * 100))));
+    campos.push('status'); vals.push(def.status.includes(it.status) ? it.status : def.status[0]);
+    const agora = Date.now();
+    const id = Number(it.id) || 0;
+    if (id) {
+      const ex = await env.DB.prepare('SELECT id FROM ' + def.tabela + ' WHERE id=?').bind(id).first();
+      if (!ex) return json(req, { erro: 'Item não encontrado.' }, 404);
+      await env.DB.prepare('UPDATE ' + def.tabela + ' SET ' + campos.map((k) => k + '=?').join(',') + ', atualizado=? WHERE id=?').bind(...vals, agora, id).run();
+      return json(req, { ok: true, id });
+    }
+    const r = await env.DB.prepare('INSERT INTO ' + def.tabela + ' (' + campos.join(',') + ',criado,atualizado) VALUES (' + campos.map(() => '?').join(',') + ',?,?)').bind(...vals, agora, agora).run();
+    return json(req, { ok: true, id: r.meta.last_row_id });
+  }
+  if (p === '/admin/api/evento/apagar' && m === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const def = EV_TAB[b.t]; const id = Number(b.id) || 0;
+    if (!def || !id) return json(req, { erro: 'Pedido inválido.' }, 400);
+    await env.DB.batch([env.DB.prepare('DELETE FROM ' + def.tabela + ' WHERE id=?').bind(id), env.DB.prepare('DELETE FROM ev_anexos WHERE ref=? AND ref_id=?').bind(b.t, id)]);
+    return json(req, { ok: true });
+  }
+  if (p === '/admin/api/evento/config' && m === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    for (const k of ['orcamento', 'meta_receita']) {
+      if (b[k] === undefined) continue;
+      const v = Math.max(0, Math.min(1e11, Math.round((Number(b[k]) || 0) * 100)));
+      await env.DB.prepare('INSERT INTO ev_config (k, v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(k, String(v)).run();
+    }
+    return json(req, { ok: true });
+  }
+  if (p === '/admin/api/evento/anexo' && m === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    const def = EV_TAB[b.ref]; const rid = Number(b.ref_id) || 0;
+    if (!def || !rid) return json(req, { erro: 'Pedido inválido.' }, 400);
+    const mime = String(b.mime || '');
+    const dados = String(b.dados || '');
+    if (!EV_MIME[mime] || !dados.startsWith(EV_MIME[mime]) || !/^[A-Za-z0-9+/=]+$/.test(dados)) return json(req, { erro: 'Envie um PDF ou uma imagem (PNG, JPG ou WebP).' }, 400);
+    const bytes = Math.floor(dados.length * 3 / 4);
+    if (bytes > 1000000) return json(req, { erro: 'Arquivo grande demais. O limite é 1 MB: comprima o PDF ou envie uma foto.' }, 413);
+    const ex = await env.DB.prepare('SELECT id FROM ' + def.tabela + ' WHERE id=?').bind(rid).first();
+    if (!ex) return json(req, { erro: 'Item não encontrado.' }, 404);
+    const n = await env.DB.prepare('SELECT COUNT(*) n FROM ev_anexos WHERE ref=? AND ref_id=?').bind(b.ref, rid).first();
+    if (n && n.n >= 10) return json(req, { erro: 'Máximo de 10 anexos por item.' }, 400);
+    const nome = limpa(b.nome, 120).replace(/[^\w .()\-À-ÿ]/g, '_') || 'arquivo';
+    const r = await env.DB.prepare('INSERT INTO ev_anexos (ref, ref_id, doc, nome, mime, tam, dados, ts) VALUES (?,?,?,?,?,?,?,?)').bind(b.ref, rid, limpa(b.doc, 40) || 'Outro', nome, mime, bytes, dados, Date.now()).run();
+    return json(req, { ok: true, id: r.meta.last_row_id });
+  }
+  const ma = p.match(/^\/admin\/api\/evento\/anexo\/(\d+)$/);
+  if (ma && m === 'GET') {
+    const x = await env.DB.prepare('SELECT nome, mime, dados FROM ev_anexos WHERE id=?').bind(Number(ma[1])).first();
+    if (!x) return new Response('Não encontrado', { status: 404 });
+    const bin = atob(x.dados); const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new Response(u, { headers: { 'Content-Type': x.mime, 'Content-Disposition': 'inline; filename="' + encodeURIComponent(x.nome) + '"', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': 'sandbox', 'Cache-Control': 'private, no-store' } });
+  }
+  if (p === '/admin/api/evento/anexo/apagar' && m === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    await env.DB.prepare('DELETE FROM ev_anexos WHERE id=?').bind(Number(b.id) || 0).run();
+    return json(req, { ok: true });
+  }
+  return null;
+}
+
 /* ---------- usuarios do admin (e-mail + senha, com papeis) ---------- */
 let tabUsu = false;
 async function tabelasUsu(env) {
@@ -202,6 +314,7 @@ function abaDoCaminho(p) {
 function permite(usr, method, p) {
   const papel = usr.papel;
   if (p === '/admin/api/eu' || p === '/admin/api/senha' || p === '/admin/api/perfil') return true;
+  if (p.indexOf('/admin/api/evento') === 0) return papel === 'admin';
   if (papel === 'admin') return true;
   if (p.indexOf('/admin/api/usuarios') === 0) return false;
   if (usr.abas !== null && usr.abas !== undefined && usr.abas !== '') {
@@ -544,7 +657,7 @@ export default {
 
       /* ======== admin ======== */
       if (p === '/admin' || p === '/admin/') {
-        return new Response(PAINEL, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } });
+        return new Response(PAINEL.replace('/*EVENTO_JS*/', () => EVENTO_JS), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } });
       }
 
       if (p === '/admin/estado' && req.method === 'GET') {
@@ -804,6 +917,10 @@ export default {
           }
           const ativos = lista.filter((v) => agoraTs - v.fim <= 5 * 60000).length;
           return json(req, { agora: agoraTs, ativos, visitantes: lista });
+        }
+        if (p.indexOf('/admin/api/evento') === 0) {
+          const re = await rotasEvento(req, env, p);
+          if (re) return re;
         }
         if (p === '/admin/api/vendas' && req.method === 'GET') {
           let aviso = '';
@@ -1148,7 +1265,7 @@ async function iniciaUsuario(){
   return true;
 }
 const ABAS=['pai','ven','cad','utm','vivo','acc','cla','dic','gra','bal','usu','eu'];
-const ABRE={pai:()=>painel(),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),acc:()=>{aoVivo();acessos();clarity();if(EU.papel!=='leitor')balanco();},cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
+const ABRE={pai:()=>(EU.papel==='admin'&&window.eventoAbre?window.eventoAbre():painel()),ven:()=>vendas(),cad:()=>cadastros(),utm:()=>utmPage(),acc:()=>{aoVivo();acessos();clarity();if(EU.papel!=='leitor')balanco();},cla:()=>clarity(),dic:()=>dicas(),gra:()=>gravacoes(),bal:()=>balanco(),usu:()=>usuarios(),eu:()=>minhaConta()};
 document.querySelectorAll('#mtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));ABAS.forEach(k=>{const e=$('#t-'+k);const t=b.dataset.t;if(e)e.hidden=!(k===t||(t==='acc'&&(k==='vivo'||k==='cla'||(k==='bal'&&EU.papel!=='leitor'))));});ABRE[b.dataset.t]();});
 
 
@@ -1535,7 +1652,7 @@ async function painel(){
   // bloco 5 patrocinio
   h+='<h3>Patrocínio (marcas, separado dos participantes)</h3><div class="cl-grid">'+kp(a.patVisitas,'Visitas à página de patrocínio',varp(a.patVisitas,b.patVisitas))+kp(a.patPropostas,'Pedidos de proposta enviados',varp(a.patPropostas,b.patPropostas))+kp(a.patWhats,'Cliques no WhatsApp comercial',varp(a.patWhats,b.patWhats))+kp(tot.marca||0,'Marcas cadastradas (desde o início)')+'</div>';
   if((j.patOrig||[]).length)h+='<div class="cl-card" style="margin-top:12px"><h4>Origem das visitas de marcas</h4>'+j.patOrig.map(x=>'<div class="cl-row"><span class="n">'+esc(x.r)+'</span><div class="b"><i style="width:'+Math.round(x.n/j.patOrig[0].n*100)+'%"></i></div><b>'+x.n+'</b></div>').join('')+'</div>';
-  $('#t-pai').innerHTML=h;
+  (document.getElementById('evC')||$('#t-pai')).innerHTML=h;
   $('#pD').onchange=e=>{pDias=Number(e.target.value);painel();};$('#pP').onchange=e=>{pDisp=e.target.value;painel();};
   $('#pGr').onclick=()=>document.querySelector('.tabs button[data-t="gra"]').click();
 }
@@ -1581,5 +1698,5 @@ function utmPage(){
   ['uP','uQ','uS'].forEach(i=>{$('#'+i).oninput=gera;$('#'+i).onchange=gera;});gera();
   $('#uCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#uR').value);$('#uCp').textContent='Copiado!';}catch(e){$('#uR').select();}};$('#uR').onclick=()=>$('#uR').select();
 }
-(async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');window.__pendCom=pc.pend||{};const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';const pb=[...document.querySelectorAll('#mtabs button')].find(b=>!b.hidden&&b.dataset.t!=='eu');if(Array.isArray(EU.abas)&&EU.papel!=='admin'&&pb)pb.click();else painel();}catch(e){mostraLogin();}})();
-</script></body></html>`;
+(async()=>{try{$('#app').hidden=false;if(!(await iniciaUsuario()))return;const pc=EU.papel==='leitor'?{}:await api('/admin/api/comentarios?s=pendente');window.__pendCom=pc.pend||{};const np=((pc.contagem||[]).find(x=>x.status==='pendente')||{}).n;if(np)$('#nPend').textContent='('+np+')';const pb=[...document.querySelectorAll('#mtabs button')].find(b=>!b.hidden&&b.dataset.t!=='eu');if(Array.isArray(EU.abas)&&EU.papel!=='admin'&&pb)pb.click();else ABRE.pai();}catch(e){mostraLogin();}})();
+</script><script>/*EVENTO_JS*/</script></body></html>`;

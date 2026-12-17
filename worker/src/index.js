@@ -460,6 +460,8 @@ async function tabelasCad(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS cadastros (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, tipo TEXT NOT NULL, nome TEXT, email TEXT, whats TEXT, extra TEXT, origem TEXT, utm TEXT, disp TEXT, pais TEXT, cidade TEXT, caminho TEXT)"),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_cad ON cadastros(tipo, ts)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS proposta_tokens (token TEXT PRIMARY KEY, exp INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS proposta_arq (ordem INTEGER PRIMARY KEY, dados TEXT NOT NULL)'),
   ]);
   tabCad = true;
 }
@@ -516,6 +518,19 @@ export default {
 
     try {
       /* ======== publico ======== */
+      if (p === '/api/proposta' && req.method === 'GET') {
+        await tabelasCad(env);
+        const t = (url.searchParams.get('t') || '').replace(/[^a-f0-9]/g, '').slice(0, 64);
+        const ok = t && (await env.DB.prepare('SELECT token FROM proposta_tokens WHERE token=? AND exp>?').bind(t, Date.now()).first());
+        if (!ok) return new Response('Link expirado. Preencha o formulário em soulexperience.vivasso.com.br/patrocinio/ para receber a proposta.', { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+        const r = await env.DB.prepare('SELECT dados FROM proposta_arq ORDER BY ordem').all();
+        const b64 = (r.results || []).map((x) => x.dados).join('');
+        if (!b64) return new Response('Proposta indisponível no momento.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+        const bin = atob(b64); const buf = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        return new Response(buf, { headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="Proposta-patrocinio-Soul-Experience-com-valores.pdf"', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });
+      }
+
       if (p === '/api/comentarios' && req.method === 'GET') {
         await colsCom(env);
         const r = await env.DB.prepare("SELECT nome, edicao, texto, instagram, cargo, marca, empresa FROM comentarios WHERE status='aprovado' ORDER BY criado DESC LIMIT 60").all();
@@ -633,7 +648,15 @@ export default {
           }
         }
         await env.DB.prepare('INSERT INTO cadastros (ts, tipo, nome, email, whats, extra, origem, utm, disp, pais, cidade, caminho) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(Date.now(), tipo, nome, email, whats, extra, origem, utm, disp, pais, cidade, caminho).run();
-        return json(req, tipo === 'marca' && b.extra && b.extra.preco === true ? { ok: true, precos: PRECOS_COTAS } : { ok: true });
+        if (tipo === 'marca' && b.extra && b.extra.preco === true) {
+          // link do PDF com valores: token aleatorio, vale 30 dias, so existe depois do cadastro
+          const bytes = crypto.getRandomValues(new Uint8Array(24));
+          const token = Array.from(bytes, (x) => x.toString(16).padStart(2, '0')).join('');
+          await env.DB.prepare('DELETE FROM proposta_tokens WHERE exp < ?').bind(Date.now()).run();
+          await env.DB.prepare('INSERT INTO proposta_tokens (token, exp) VALUES (?,?)').bind(token, Date.now() + 30 * 86400000).run();
+          return json(req, { ok: true, precos: PRECOS_COTAS, pdf: token });
+        }
+        return json(req, { ok: true });
       }
 
       /* ======== convite (publico, com link de uso unico) ======== */

@@ -2060,6 +2060,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     <p class="hero-sub">Menos pessoas, mais afinidade. Uma comunidade mais fechada, com um público qualificado e de nicho: mulheres, empreendedoras e psicólogas.</p>
     <div class="hero-cta">
       <a href="#cotas" class="btn btn-primary" id="heroCtaBtn">Quero patrocinar</a>
+      <a href="../assets/proposta/Proposta-patrocinio-Soul-Experience.pdf" class="btn btn-ghost" id="heroPdfBtn" download>Baixar proposta (PDF)</a>
     </div>
     <div class="hero-support">
       <div class="hero-support-group">
@@ -2757,7 +2758,7 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
           leadSuccess.classList.add('show');
           botao.disabled = true; botao.textContent = 'Interesse enviado';
           if(r.precos){
-            try { localStorage.setItem('soul_precos', JSON.stringify(r.precos)); } catch(x){}
+            try { localStorage.setItem('soul_precos', JSON.stringify(r.precos)); if(r.pdf) localStorage.setItem('soul_pdf', JSON.stringify({t:r.pdf,ts:Date.now()})); } catch(x){}
             if(window.soulMostraPrecos) window.soulMostraPrecos(r.precos);
             var alvo = document.getElementById('cotas');
             if(alvo) setTimeout(function(){ alvo.scrollIntoView({behavior:'smooth', block:'start'}); }, 400);
@@ -3767,7 +3768,7 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 })();
 </script>
 <script src="../assets/api.js?v=2"></script>
-<script src="../assets/cadastro.js?v=5"></script>
+<script src="../assets/cadastro.js?v=6"></script>
 <script src="../assets/acessib.js?v=1" defer></script>
 <script src="../assets/comentarios.js?v=3"></script>
 <script src="../assets/medir.js?v=2"></script>
@@ -3833,6 +3834,12 @@ v.addEventListener('play',liga);v.addEventListener('pause',desliga);v.addEventLi
     var r=document.getElementById('pvOk');
     if(!r){r=document.createElement('p');r.id='pvOk';r.className='pv-ok';var c=document.querySelector('#cotas .cond-cta');c.parentNode.insertBefore(r,c);}
     r.textContent='Valores liberados. A cota inclui, além do valor, itens da sua marca para o kit.';
+    try{var q=JSON.parse(localStorage.getItem('soul_pdf')||'null');
+      if(q&&q.t&&Date.now()-q.ts<29*86400000&&!document.getElementById('pvPdf')){
+        var a=document.createElement('a');a.id='pvPdf';a.className='btn btn-primary';a.style.cssText='display:inline-flex;margin-top:12px';a.textContent='Baixar proposta com valores (PDF)';
+        a.href=(window.SOUL_API||'').replace(/\/$/,'')+'/api/proposta?t='+encodeURIComponent(q.t);
+        r.appendChild(document.createElement('br'));r.appendChild(a);}
+    }catch(e){}
     var b=document.getElementById('pvAbrir');if(b&&b.parentNode)b.parentNode.style.display='none';
   };
   try{var g=localStorage.getItem('soul_precos');if(g){var o=JSON.parse(g);if(o&&o.Apoio&&o.Master)window.soulMostraPrecos(o);}}catch(e){}

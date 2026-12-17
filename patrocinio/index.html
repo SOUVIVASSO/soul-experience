@@ -1028,6 +1028,10 @@
   .mc-perfil span{display:block;font-size:12.5px;color:#666;}
   .mc-leg{font-size:13.5px;line-height:1.5;white-space:pre-line;}
   .mc-leg .l{color:#3b3bd6;}
+  .cota-info{list-style:none;margin:18px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:860px;text-align:left;}
+  @media (max-width:760px){.cota-info{grid-template-columns:1fr;}}
+  .cota-info li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:rgba(250,240,225,.92);}
+  .cota-info li span{display:block;margin-bottom:3px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F4C9D3;}
   .cond-cta{display:flex;justify-content:center;margin-top:26px;}
   .cond-cta .btn{width:auto;}
   .cond-modal{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:2600;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;overflow-y:auto;background:rgba(20,12,8,.62);backdrop-filter:blur(3px);}
@@ -2051,8 +2055,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
   <div class="wrap hero-inner">
     <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="../assets/logo-soul-novo-m.webp?v=5" alt="Soul Experience: uma pausa, um respiro, um encontro" width="600" height="365" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="../assets/clube-delas-escuro-m.webp?v=5" alt="Clube Delas: voz, corpo e prazer" width="480" height="270"></div>
     <h1 class="hero-tagline">Seja patrocinador da 3ª edição</h1>
-    <p class="hero-sub">Uma proposta de parceria para marcas que querem estar numa manhã pocket pensada para mulheres, em collab com o Clube Delas.</p>
-    <p class="hero-data"><strong>20 de fevereiro de 2027</strong></p>
+    <p class="hero-sub">Menos pessoas, mais afinidade. Uma comunidade mais fechada, com um público qualificado e de nicho: mulheres, empreendedoras e psicólogas.</p>
     <div class="hero-cta">
       <a href="#cotas" class="btn btn-primary" id="heroCtaBtn">Quero patrocinar</a>
     </div>
@@ -2440,7 +2443,11 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
       <span class="eyebrow">Modelo de patrocínio</span>
       <h2 class="section-title">Duas formas de fazer parte da 3ª edição</h2>
       <p class="lede">Cotas limitadas, preenchidas por ordem de confirmação.</p>
-      <p class="lede">Menos pessoas, mais afinidade. A 3ª edição é uma comunidade mais fechada e de nicho: mulheres, empreendedoras e psicólogas, que é o público das idealizadoras e da maioria das influenciadoras convidadas. Em vez de um evento aberto a todos, a sua marca conversa de perto com quem acompanha esse universo.</p>
+      <ul class="cota-info">
+        <li><span>Quando</span>Sábado, 20 de fevereiro de 2027, das 6h às 9h30</li>
+        <li><span>Onde</span>AllWell Studio, Av. Virgílio Távora, 1677, Meireles, Fortaleza</li>
+        <li><span>Formato</span>Edição pocket, com 50 vagas, em collab com o Clube Delas</li>
+      </ul>
     </div>
     <div class="pricing">
       <div class="price-card">

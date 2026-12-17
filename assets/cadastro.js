@@ -48,7 +48,7 @@
           if (tipo === 'espera') { ga('waitlist_submit', { origem: 'formulario' }); ga('generate_lead', { context: 'participante' }); ev('form', 'lista_envio'); }
           else if (tipo === 'newsletter') { ga('generate_lead', { context: 'newsletter' }); ev('form', 'news_envio'); }
           else if (tipo === 'marca') { ga('generate_lead', { context: 'marca', cota: (extra && extra.cota) || '' }); ev('form', 'proposta_envio'); }
-          return { ok: true };
+          return x.j.precos ? { ok: true, precos: x.j.precos } : { ok: true };
         }
         return falha(x.j && x.j.erro, x.j && x.j.campo);
       })

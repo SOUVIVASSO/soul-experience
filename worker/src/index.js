@@ -464,6 +464,8 @@ async function tabelasCad(env) {
   tabCad = true;
 }
 const TIPOS_CAD = ['espera', 'newsletter', 'marca'];
+// Valores das cotas: só são enviados à marca depois que ela deixa os dados (CNPJ validado na Receita). Não ficam no HTML do site.
+const PRECOS_COTAS = { Apoio: 'R$ 1.650,00', Master: 'R$ 3.300,00' };
 
 /* ---------- gravacoes de sessao (replay) ---------- */
 let tabGrav = false;
@@ -631,7 +633,7 @@ export default {
           }
         }
         await env.DB.prepare('INSERT INTO cadastros (ts, tipo, nome, email, whats, extra, origem, utm, disp, pais, cidade, caminho) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(Date.now(), tipo, nome, email, whats, extra, origem, utm, disp, pais, cidade, caminho).run();
-        return json(req, { ok: true });
+        return json(req, tipo === 'marca' && b.extra && b.extra.preco === true ? { ok: true, precos: PRECOS_COTAS } : { ok: true });
       }
 
       /* ======== convite (publico, com link de uso unico) ======== */

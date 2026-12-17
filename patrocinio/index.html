@@ -2374,23 +2374,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
         <div class="cota-fill"><div class="cf-top"><span>1 de 3 já confirmadas</span><span>2 disponíveis</span></div><div class="cf-bar"><i class="on"></i><i></i><i></i></div></div>
       </div>
     </div>
-    <div class="cond-cta pv-cta"><button type="button" class="btn btn-primary" id="pvAbrir" aria-expanded="false" aria-controls="pvPainel">Liberar preço</button></div>
-    <div class="pv-painel" id="pvPainel" hidden>
-      <form id="pvForm" class="pv-form" novalidate>
-        <h3>Preencha para ver os valores das duas cotas</h3>
-        <p class="pv-sub">Os valores são liberados para empresas. Todos os campos são obrigatórios, e a gente usa os dados só para falar com você sobre o patrocínio.</p>
-        <div class="pv-grid">
-          <div class="field"><label for="pv-nome">Nome</label><input id="pv-nome" name="nome" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="pv-marca">Marca / empresa</label><input id="pv-marca" name="marca" type="text" autocomplete="organization" required></div>
-          <div class="field"><label for="pv-cnpj">CNPJ</label><input id="pv-cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required></div>
-          <div class="field"><label for="pv-whats">WhatsApp</label><input id="pv-whats" name="whats" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(85) 99999-9999" maxlength="16" required></div>
-          <div class="field"><label for="pv-email">E-mail</label><input id="pv-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="pv-cota">Cota de interesse</label><select id="pv-cota" name="cota"><option value="Apoio">Apoio</option><option value="Master">Master</option></select></div>
-        </div>
-        <button type="submit" class="btn btn-primary pv-enviar">Liberar preço</button>
-        <div class="lead-erro" id="pvErro" role="alert"></div>
-      </form>
-    </div>
+    <div class="cond-cta pv-cta"><button type="button" class="btn btn-primary" id="pvAbrir">Ver preço</button></div>
     <div class="cond-cta"><button type="button" class="btn btn-ghost" id="condAbrir" aria-haspopup="dialog" aria-controls="condModal">Ler as condições de patrocínio</button></div>
   </div>
 </section>
@@ -2400,7 +2384,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     <div>
       <span class="eyebrow">Fale com a gente</span>
       <h2 class="section-title">Quero fazer parte</h2>
-      <p class="lede">Preencha os dados da sua marca. Ao enviar, você é direcionado ao WhatsApp da Vivasso com tudo já preenchido.</p>
+      <p class="lede">Preencha os dados da sua marca para ver os valores das cotas. Ao enviar, os valores aparecem e a gente entra em contato com você.</p>
     </div>
     <form id="leadForm" class="lead-form" novalidate>
       <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" required></div>
@@ -2415,9 +2399,9 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
         </select>
       </div>
       <div class="field full">
-        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse pelo WhatsApp</button>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse e ver preço</button>
         <div class="lead-erro" id="leadErro" role="alert"></div>
-        <div class="lead-success" id="leadSuccess"><b>Recebemos o seu contato!</b> Para agilizar a conversa, toque abaixo e envie a mensagem pelo WhatsApp da Vivasso.<a class="btn btn-primary lead-wa" id="leadWa" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>
+        <div class="lead-success" id="leadSuccess"><b>Recebemos o seu contato!</b> Os valores das cotas já estão liberados lá em cima. Se quiser agilizar a conversa, fale com a gente pelo WhatsApp.<a class="btn btn-primary lead-wa" id="leadWa" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>
       </div>
     </form>
   </div>
@@ -2624,16 +2608,20 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       var botao = leadForm.querySelector('button[type=submit]'), rotulo = botao.textContent;
       enviando = true; botao.disabled = true; botao.textContent = 'Enviando...';
       var salvo;
-      try { salvo = soulCadastro('marca', {nome: fd.get('nome'), email: fd.get('email'), whats: fd.get('whats')}, {marca: fd.get('marca'), cnpj: fd.get('cnpj'), cota: fd.get('cota')}); }
+      try { salvo = soulCadastro('marca', {nome: fd.get('nome'), email: fd.get('email'), whats: fd.get('whats')}, {marca: fd.get('marca'), cnpj: fd.get('cnpj'), cota: fd.get('cota'), preco: true}); }
       catch(x){ salvo = Promise.resolve({ok:false}); }
       Promise.resolve(salvo).then(function(r){
         enviando = false; botao.disabled = false; botao.textContent = rotulo;
         if(r && r.ok){
           leadWa.href = linkWa;
           leadSuccess.classList.add('show');
-          botao.disabled = true; botao.textContent = 'Contato enviado';
-          var w = null; try { w = window.open(linkWa, '_blank'); } catch(x){}
-          leadSuccess.scrollIntoView({block:'nearest', behavior:'smooth'});
+          botao.disabled = true; botao.textContent = 'Interesse enviado';
+          if(r.precos){
+            try { localStorage.setItem('soul_precos', JSON.stringify(r.precos)); } catch(x){}
+            if(window.soulMostraPrecos) window.soulMostraPrecos(r.precos);
+            var alvo = document.getElementById('cotas');
+            if(alvo) setTimeout(function(){ alvo.scrollIntoView({behavior:'smooth', block:'start'}); }, 400);
+          } else { leadSuccess.scrollIntoView({block:'nearest', behavior:'smooth'}); }
           return;
         }
         var msg = (r && r.erro) || 'Não foi possível enviar agora.';
@@ -3696,52 +3684,19 @@ v.addEventListener('play',liga);v.addEventListener('pause',desliga);v.addEventLi
 </script>
 <script>
 (function(){
-  var btn=document.getElementById('pvAbrir'),painel=document.getElementById('pvPainel'),form=document.getElementById('pvForm');
-  if(!btn||!painel||!form)return;
-  var erroBox=document.getElementById('pvErro');
-  var DDDS='11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
-  function dig(v){return String(v||'').replace(/\D/g,'');}
-  function whatsOk(v){var d=dig(v);if((d.length===12||d.length===13)&&d.indexOf('55')===0)d=d.slice(2);return d.length===11&&DDDS.indexOf(d.slice(0,2))>-1&&d.charAt(2)==='9';}
-  function cnpjOk(v){var d=dig(v);if(d.length!==14||/^(\d)\1+$/.test(d))return false;function dv(n){var s=0,p=n-7;for(var i=n;i>=1;i--){s+=Number(d.charAt(n-i))*p--;if(p<2)p=9;}var r=s%11;return r<2?0:11-r;}return dv(12)===Number(d.charAt(12))&&dv(13)===Number(d.charAt(13));}
-  var cn=document.getElementById('pv-cnpj'),wa=document.getElementById('pv-whats');
-  cn.addEventListener('input',function(){var d=dig(cn.value).slice(0,14),o=d;if(d.length>12)o=d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8,12)+'-'+d.slice(12);else if(d.length>8)o=d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'/'+d.slice(8);else if(d.length>5)o=d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5);else if(d.length>2)o=d.slice(0,2)+'.'+d.slice(2);cn.value=o;});
-  wa.addEventListener('input',function(){var d=dig(wa.value);if(d.indexOf('55')===0&&d.length>11)d=d.slice(2);d=d.slice(0,11);var o=d;if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);else if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);else if(d.length>0)o='('+d;wa.value=o;});
-  function erroCampo(c,m){var b=c.closest('.field');b.classList.add('invalido');var x=b.querySelector('.field-msg');if(!x){x=document.createElement('small');x.className='field-msg';b.appendChild(x);}x.textContent=m;}
-  function limpa(){form.querySelectorAll('.field.invalido').forEach(function(f){f.classList.remove('invalido');var m=f.querySelector('.field-msg');if(m)m.remove();});erroBox.classList.remove('show');erroBox.textContent='';}
-  form.addEventListener('input',function(e){var f=e.target.closest&&e.target.closest('.field');if(f&&f.classList.contains('invalido')){f.classList.remove('invalido');var m=f.querySelector('.field-msg');if(m)m.remove();}});
-  function mostra(pr){
+  var btn=document.getElementById('pvAbrir');
+  window.soulMostraPrecos=function(pr){
     document.querySelectorAll('.price-card').forEach(function(card){
       var nome=(card.querySelector('.tier-name')||{}).textContent||'';var slot=card.querySelector('[data-preco-slot]');
       if(slot&&pr[nome]){slot.textContent=pr[nome];slot.classList.add('liberado');var sm=document.createElement('small');sm.textContent=' + itens para o kit';slot.appendChild(sm);}
     });
     var r=document.getElementById('pvOk');
-    if(!r){r=document.createElement('p');r.id='pvOk';r.className='pv-ok';painel.parentNode.insertBefore(r,painel);}
-    r.textContent='Valores liberados. A cota inclui, além do valor, itens da sua marca para o kit. Já anotamos o seu contato e falamos com você em breve.';
-    painel.hidden=true;btn.parentNode.style.display='none';
-  }
-  try{var g=localStorage.getItem('soul_precos');if(g){var o=JSON.parse(g);if(o&&o.Apoio&&o.Master){mostra(o);var r0=document.getElementById('pvOk');if(r0)r0.textContent='Valores liberados. A cota inclui, além do valor, itens da sua marca para o kit.';}}}catch(e){}
-  btn.addEventListener('click',function(){var abre=painel.hidden;painel.hidden=!abre;btn.setAttribute('aria-expanded',abre?'true':'false');if(abre){painel.scrollIntoView({behavior:'smooth',block:'center'});var n=document.getElementById('pv-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},350);}});
-  var envio=false;
-  form.addEventListener('submit',function(e){
-    e.preventDefault();if(envio)return;limpa();
-    var fd=new FormData(form),el=function(i){return document.getElementById(i);},primeiro=null;
-    function falta(c,m){erroCampo(c,m);if(!primeiro)primeiro=c;}
-    if(String(fd.get('nome')).trim().length<2)falta(el('pv-nome'),'Digite o seu nome.');
-    if(String(fd.get('marca')).trim().length<2)falta(el('pv-marca'),'Digite o nome da marca ou empresa.');
-    if(!cnpjOk(fd.get('cnpj')))falta(cn,'Confira o CNPJ: são 14 números válidos.');
-    if(!whatsOk(fd.get('whats')))falta(wa,'Confira o WhatsApp: DDD + celular com 9 dígitos.');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(fd.get('email')).trim()))falta(el('pv-email'),'Confira o e-mail.');
-    if(primeiro){primeiro.focus();return;}
-    var b=form.querySelector('button[type=submit]'),rot=b.textContent;envio=true;b.disabled=true;b.textContent='Liberando...';
-    var p;try{p=soulCadastro('marca',{nome:fd.get('nome'),email:fd.get('email'),whats:fd.get('whats')},{marca:fd.get('marca'),cnpj:fd.get('cnpj'),cota:fd.get('cota'),preco:true});}catch(x){p=Promise.resolve({ok:false});}
-    Promise.resolve(p).then(function(r){
-      envio=false;b.disabled=false;b.textContent=rot;
-      if(r&&r.ok&&r.precos){try{localStorage.setItem('soul_precos',JSON.stringify(r.precos));}catch(x){}mostra(r.precos);var cc=document.querySelector('.price-card');if(cc)cc.scrollIntoView({behavior:'smooth',block:'center'});return;}
-      var mapa={nome:'pv-nome',email:'pv-email',whats:'pv-whats',cnpj:'pv-cnpj'};var c=r&&r.campo&&mapa[r.campo]?el(mapa[r.campo]):null;
-      if(c){erroCampo(c,(r&&r.erro)||'Confira este campo.');c.focus();return;}
-      erroBox.textContent=(r&&r.erro)||'Não foi possível liberar agora. Tente de novo em instantes ou fale com a gente pelo WhatsApp.';erroBox.classList.add('show');
-    });
-  });
+    if(!r){r=document.createElement('p');r.id='pvOk';r.className='pv-ok';var c=document.querySelector('#cotas .cond-cta');c.parentNode.insertBefore(r,c);}
+    r.textContent='Valores liberados. A cota inclui, além do valor, itens da sua marca para o kit.';
+    var b=document.getElementById('pvAbrir');if(b&&b.parentNode)b.parentNode.style.display='none';
+  };
+  try{var g=localStorage.getItem('soul_precos');if(g){var o=JSON.parse(g);if(o&&o.Apoio&&o.Master)window.soulMostraPrecos(o);}}catch(e){}
+  if(btn)btn.addEventListener('click',function(){var t=document.getElementById('interesse');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});var n=document.getElementById('f-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},500);});
 })();
 </script>
 </body>

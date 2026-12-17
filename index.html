@@ -1805,7 +1805,13 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 #loteBar[hidden],#loteAviso[hidden]{display:none !important}
 </style>
 <style>
-.saimos-car{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 4px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+.saimos-car{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:10px 6px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);}
+.saimos-car::-webkit-scrollbar{display:none;}
+.saimos-car.mid{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);}
+.saimos-car.fim{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 100%);}
+.saimos-dots{display:flex;justify-content:center;gap:8px;margin:2px 0 6px;}
+.saimos-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(122,26,56,.25);cursor:pointer;transition:background .2s,transform .2s;}
+.saimos-dots button.on{background:#9A1F45;transform:scale(1.35);}
 .saimos-car .saimos-card{flex:0 0 min(250px,74%);scroll-snap-align:start;}
 .saimos-dica{margin:6px 0 0;text-align:center;font-size:12.5px;opacity:.7;}
 .aw-foto{margin:0;}
@@ -2246,7 +2252,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
           </div>
         </div>
       </div>
-      <p class="saimos-dica">Arraste para o lado para ver todos.</p>
+      <div class="saimos-dots" id="saimosDots" aria-hidden="true"></div>
       <div class="imp-contato">
         <div class="imp-texto">
           <h3><span class="imp-cheio">Quer escrever uma matéria sobre nosso evento?</span><span class="imp-curto">Quer escrever sobre nosso evento?</span></h3>
@@ -3649,5 +3655,17 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 <script src="assets/comentarios.js?v=3"></script>
 <script src="assets/medir.js?v=2"></script>
 <script src="assets/gravar.js?v=4" defer></script>
+<script>
+(function(){var g=document.getElementById('saimosCar'),d=document.getElementById('saimosDots');if(!g||!d)return;
+var c=g.querySelectorAll('.saimos-card'),n=c.length,dots=[];
+function st(){return (c[0]?c[0].offsetWidth:250)+14;}
+function vis(){return Math.max(1,Math.floor(g.clientWidth/st()));}
+var pags=Math.max(1,Math.ceil(n/vis()));
+for(var i=0;i<pags;i++){(function(i){var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',function(){g.scrollTo({left:i*vis()*st(),behavior:'smooth'});});d.appendChild(b);dots.push(b);})(i);}
+function up(){var x=g.scrollLeft,max=g.scrollWidth-g.clientWidth,idx=max>0?Math.min(pags-1,Math.round(x/max*(pags-1))):0;
+for(var i=0;i<dots.length;i++)dots[i].className=(i===idx?'on':'');
+var fim=x>=max-3,ini=x<=3;g.classList.toggle('mid',!ini&&!fim);g.classList.toggle('fim',fim&&!ini);}
+g.addEventListener('scroll',up,{passive:true});up();})();
+</script>
 </body>
 </html>

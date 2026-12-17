@@ -1804,6 +1804,16 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 #ingressos .countdown{margin-top:40px}
 #loteBar[hidden],#loteAviso[hidden]{display:none !important}
 </style>
+<style>
+.saimos-car{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 4px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+.saimos-car .saimos-card{flex:0 0 min(250px,74%);scroll-snap-align:start;}
+.saimos-dica{margin:6px 0 0;text-align:center;font-size:12.5px;opacity:.7;}
+.aw-foto{margin:0;}
+#local .aw-card{grid-template-columns:minmax(0,6fr) minmax(0,5fr) !important;}
+#local .aw-foto img{width:100%;height:100%;max-height:520px;object-fit:cover;object-position:50% 60%;border-radius:18px;display:block;}
+@media (max-width:760px){#local .aw-card{grid-template-columns:1fr !important;}#local .aw-foto img{max-height:340px;}}
+.wf-resumo{margin:18px auto 0;max-width:640px;font-size:15px;line-height:1.6;text-align:center;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -1821,7 +1831,10 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <a href="#top">Início</a>
       <a href="#clube-delas">Clube Delas</a>
       <a href="#edicoes">Edições</a>
+      <a href="#depoimentos">Feedback</a>
+      <a href="#midia">Imprensa</a>
       <a href="#faq">Dúvidas</a>
+      <a href="sobre/">Sobre nós</a>
       <a href="patrocinio/">Patrocínio</a>
     </nav>
     <div class="nav-right">
@@ -1836,7 +1849,10 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     <a href="#top">Início</a>
     <a href="#clube-delas">Clube Delas</a>
     <a href="#edicoes">Edições</a>
+    <a href="#depoimentos">Feedback</a>
+    <a href="#midia">Imprensa</a>
     <a href="#faq">Dúvidas</a>
+    <a href="sobre/">Sobre nós</a>
     <a href="patrocinio/">Patrocínio</a>
     <a href="#ingressos">Comprar ingresso</a>
   </div>
@@ -1915,13 +1931,6 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
         <a class="cd-ig" href="https://www.instagram.com/nomundopsi/" target="_blank" rel="noopener">@nomundopsi</a>
       </article>
     </div>
-    <div class="cd-alcance" id="cdAlcance">
-      <p class="cd-alcance-top">Juntas, elas reúnem no Instagram mais de</p>
-      <p class="cd-alcance-num"><span id="cdAlcanceNum" data-alvo="24873">24 mil</span> <small>seguidores</small></p>
-      <div class="cd-barra" role="img" aria-label="Natacha Fraga: 12 mil seguidores. Lívia Nádia: 12,9 mil seguidores."><span class="a" style="flex:12002"></span><span class="b" style="flex:12871"></span></div>
-      <div class="cd-legenda"><span><i class="a"></i>@natachafraga.psi <b>12 mil</b></span><span><i class="b"></i>@nomundopsi <b>12,9 mil</b></span></div>
-      <div class="cd-extra"><span><b>+500 mil</b> contas alcançadas por mês</span><span><b>86%</b> mulheres</span><span><b>75%</b> de 25 a 44 anos</span></div>
-    </div>
   </div>
 </section>
 
@@ -1976,37 +1985,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
         <video controls preload="none" playsinline poster="assets/wolffit/wolffit-poster.jpg" aria-label="Vídeo da Bodytech mostrando como é uma aula de WolfFit"><source src="assets/wolffit/wolffit-bodytech.mp4" type="video/mp4"></video>
         <figcaption>Veja como é uma aula de WolfFit. <a class="wolf-full" href="https://www.youtube.com/watch?v=YzU6jn9aDWU" target="_blank" rel="noopener">Ver o vídeo completo no YouTube</a></figcaption>
       </figure>
-      <div class="wf-steps">
-        <h3 class="wf-h">Como funciona a aula, passo a passo</h3>
-        <p class="wf-dica">Clique em um card para ver os detalhes.</p>
-        <div class="wf-cards">
-          <button type="button" class="wf-card" data-wf="01" aria-expanded="false" aria-controls="wf-p01"><img src="assets/wolffit/passo1.jpg" alt="Mulher fazendo avanço dinâmico sobre o colchonete" loading="lazy" decoding="async"><span class="wf-n">Passo 01</span><span class="wf-t">Ativação e cardio</span><span class="wf-mais">ver detalhes +</span></button>
-          <button type="button" class="wf-card" data-wf="02" aria-expanded="false" aria-controls="wf-p02"><img src="assets/wolffit/passo2.jpg" alt="Mulher fazendo agachamento com halteres sobre o colchonete" loading="lazy" decoding="async"><span class="wf-n">Passo 02</span><span class="wf-t">Força e resistência</span><span class="wf-mais">ver detalhes +</span></button>
-          <button type="button" class="wf-card" data-wf="03" aria-expanded="false" aria-controls="wf-p03"><img src="assets/wolffit/passo3.jpg?v=3" alt="Mulher fazendo escalador em posição de prancha" loading="lazy" decoding="async"><span class="wf-n">Passo 03</span><span class="wf-t">Condicio&shy;namento e core</span><span class="wf-mais">ver detalhes +</span></button>
-          <div class="wf-painel" id="wf-p01" hidden>
-            <span class="wf-n">Passo 01</span>
-            <h4>Ativação e cardio</h4>
-            <p>A aula começa com um aquecimento dinâmico: movimentos amplos e contínuos que despertam as articulações, soltam o corpo e fazem o coração acelerar aos poucos, com segurança. É a hora de preparar o corpo para o que vem depois.</p>
-            <p class="wf-linha"><b>Quem trabalha:</b> pernas, glúteos e o centro do corpo.</p>
-            <p class="wf-linha"><b>Alguns exemplos de materiais:</b> colchonete, faixa elástica e o próprio peso do corpo. Os equipamentos podem variar de acordo com a aula.</p>
-          </div>
-          <div class="wf-painel" id="wf-p02" hidden>
-            <span class="wf-n">Passo 02</span>
-            <h4>Força e resistência</h4>
-            <p>Aqui entra o fortalecimento do corpo todo, com carga controlada. São movimentos que trabalham vários músculos ao mesmo tempo e ajudam a ganhar força, firmeza na postura e definição, sem perder a agilidade.</p>
-            <p class="wf-linha"><b>Quem trabalha:</b> pernas, glúteos, ombros, costas e abdômen.</p>
-            <p class="wf-linha"><b>Alguns exemplos de materiais:</b> halteres, kettlebell e colchonete. Os equipamentos podem variar de acordo com a aula.</p>
-          </div>
-          <div class="wf-painel" id="wf-p03" hidden>
-            <span class="wf-n">Passo 03</span>
-            <h4>Condicionamento e core</h4>
-            <p>Para fechar, um circuito de alta intensidade que une ritmo e firmeza no tronco. Ele acelera o metabolismo, melhora o fôlego e deixa o abdômen trabalhando de verdade, no pique de quem termina a manhã com energia.</p>
-            <p class="wf-linha"><b>Quem trabalha:</b> abdômen, ombros, peito, lombar e quadril.</p>
-            <p class="wf-linha"><b>Alguns exemplos de materiais:</b> medicine ball, kettlebell, colchonete e o peso do corpo. Os equipamentos podem variar de acordo com a aula.</p>
-          </div>
-        </div>
-        <p class="wf-nota">Imagens ilustrativas.</p>
-      </div>
+      <p class="wf-resumo">A aula passa por três momentos: aquecimento e cardio, força e resistência, e um circuito final de condicionamento e core. Ela trabalha o corpo todo, com materiais como colchonete, faixa elástica, halteres, kettlebell e medicine ball. Os equipamentos podem variar de acordo com a aula.</p>
     </div>
   </div>
 </section>
@@ -2040,22 +2019,52 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
           <a class="btn btn-primary" href="https://maps.app.goo.gl/CEfc8e7Qw8MFoyAX7" target="_blank" rel="noopener">Como chegar</a>
           <a class="btn btn-ghost" href="https://www.allwellstudio.com.br/" target="_blank" rel="noopener">Conhecer a AllWell</a>
         </div>
-      </div>    </div>
+      </div>
+      <figure class="aw-foto"><img decoding="async" src="assets/allwell-fachada.webp" alt="Fachada da AllWell Studio, na Av. Virgílio Távora, Meireles" width="1000" height="1251" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
-<!-- ================= MAQUETE 3D DO ESPACO ================= -->
-<section id="maquete" class="aw-maq">
+<section id="ingressos" style="border-top:1px solid var(--line);">
   <div class="wrap">
     <div class="section-head center">
-      <span class="eyebrow">Explore o espaço</span>
-      <h2 class="section-title">Passeie pela AllWell em 3D</h2>
-      <p class="lede">Gire, aproxime e conheça o espaço onde a 3ª edição acontece, do terraço até a fachada.</p>
+      <span class="eyebrow">Terceira edição · Clube Delas</span>
+      <h2 class="section-title">O ingresso</h2>
+      <p class="lede">Uma edição pocket, com poucas vagas. Garanta o valor do 1º lote até 10 de janeiro. Ingressos à venda no Sympla.</p>
     </div>
-    <div class="maq-frame" id="maqFrame"><iframe data-src="assets/maquete/?v=4" title="Maquete 3D do espaço do Soul Experience" allowfullscreen></iframe></div>
+
+    <div class="pricing single">
+      <div class="price-card featured">
+        <div class="quota">1º lote</div>
+        <div class="tier-name">Ingresso<br><span class="tn-2">Soul Experience × Clube Delas</span></div>
+        <div class="price">R$ 119,90</div>
+        <div class="price-list">
+          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Edição pocket: só 50 vagas, para uma manhã intimista</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Participação na atividade física (WolfFit), com apoio da Bodytech</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Participação no evento e na roda de conversa do Clube Delas, com Natacha Fraga e Lívia Nádia</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kit de boas-vindas com produtos e mimos das marcas parceiras</div>
+          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ativações, brindes e sorteios das marcas parceiras</div>
+        </div>
+        <a href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener" class="btn btn-primary" id="ingComprar" style="display:flex;justify-content:center;width:100%;margin-top:6px;">Comprar ingresso</a>
+        <div class="ticket-info" style="margin-top:22px;">
+          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sábado, 20 de fevereiro de 2027 · 6h às 9h30</div>
+          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> AllWell Studio · Av. Virgílio Távora, 1677, Meireles · Fortaleza</div>
+          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.2a3.2 3.2 0 0 1 0 6.2M20.5 20c0-3-1.9-5.5-4.5-6.3"/></svg> Edição pocket · só 50 vagas</div>
+        </div>
+        <span class="ticket-note" style="display:block;margin-top:10px;">Valor do 1º lote, até 10 de janeiro. Ingressos à venda no Sympla.</span>
+        <p class="espera-regra">Cancelamento e reembolso são feitos pela Sympla, conforme as regras dela. <a href="https://ajuda.sympla.com.br/hc/pt-br/articles/6484108930580-Como-cancelar-ingressos-e-solicitar-reembolso" target="_blank" rel="noopener">Veja como funciona</a>.</p>
+      </div>
+    </div>
+
+    <div class="countdown" id="eventCountdown">
+      <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">dias</span></div>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">horas</span></div>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">min</span></div>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">seg</span></div>
+    </div>
+    <p class="countdown-caption">até a 3ª edição do Soul Experience, 20 de fevereiro</p>
   </div>
 </section>
-
 
 <!-- ================= EDICOES ================= -->
 <section id="edicoes" class="sec-dark">
@@ -2158,7 +2167,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <span class="eyebrow">Imprensa</span>
       <h2 class="section-title" style="font-size:clamp(24px,3vw,32px);margin-top:8px;">Saímos em</h2>
       <p class="saimos-sub">Sites, colunas e perfis de Fortaleza que já falaram do Soul Experience, de todas as edições.</p>
-      <div class="saimos-grid">
+      <div class="saimos-grid saimos-car" id="saimosCar" tabindex="0" aria-label="Veículos que falaram do Soul Experience. Arraste para o lado.">
         <div class="saimos-card">
           <a class="saimos-main" href="https://karolbang.com.br/soul-experience-leva-circuito-de-wellness-ao-iguatemi-fortaleza/" target="_blank" rel="noopener">
           <span class="saimos-logo"><img decoding="async" src="assets/midia/karol-bang.svg" alt="Karol Bang" loading="lazy"></span>
@@ -2237,6 +2246,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
           </div>
         </div>
       </div>
+      <p class="saimos-dica">Arraste para o lado para ver todos.</p>
       <div class="imp-contato">
         <div class="imp-texto">
           <h3><span class="imp-cheio">Quer escrever uma matéria sobre nosso evento?</span><span class="imp-curto">Quer escrever sobre nosso evento?</span></h3>
@@ -2456,70 +2466,10 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 
 
 <!-- ================= EVENTO / GRAO ================= -->
-<section id="evento" class="evento-claro">
-  <div class="wrap">
-    <div class="grao-head">
-      <div>
-        <span class="eyebrow">O evento</span>
-        <h2 class="section-title">Soul Experience</h2>
-        <p class="lede">Um encontro de bem-estar que reúne movimento, marcas e pessoas em experiências pensadas para a gente se cuidar junto. Nasceu para celebrar o bem-estar em todas as suas dimensões.</p>
-        <div class="eq-mini" id="equipe">
-          <h3 class="eq-mini-titulo">Quem faz o Soul Experience acontecer</h3>
-          <ul class="eq-bolas">
-          <li><span class="eq-bola eq-marca"><img decoding="async" src="assets/team/vivasso-simbolo.png" alt="Vivasso" width="72" height="72" loading="lazy"></span><b>Vivasso</b><span>Idealizadora</span><a class="eq-ig-mini" href="https://www.instagram.com/souvivasso/" target="_blank" rel="noopener">@souvivasso</a></li>
-          <li><span class="eq-bola"><img decoding="async" src="assets/team/joao-victor-prado.webp" alt="João Victor Prado" loading="lazy"></span><b>João Victor Prado</b><span>Diretor e CEO</span></li>
-          <li><span class="eq-bola"><img decoding="async" src="assets/team/carmen-prado-photo.webp" alt="Carmen Prado" loading="lazy"></span><b>Carmen Prado</b><span>Parcerias e produção</span><a class="eq-ig-mini" href="https://www.instagram.com/carmenpradoeventos/" target="_blank" rel="noopener">@carmenpradoeventos</a></li>
-          <li><span class="eq-bola"><img decoding="async" src="assets/team/rayana-silveira.webp" alt="Rayana Silveira" loading="lazy"></span><b>Rayana Silveira</b><span>Hostess e supervisão</span><a class="eq-ig-mini" href="https://www.instagram.com/rayanasg/" target="_blank" rel="noopener">@rayanasg</a></li>
-          <li><span class="eq-bola"><img decoding="async" src="assets/team/max-vieira.webp" alt="Max Vieira" loading="lazy"></span><b>Max Vieira</b><span>Storymaker</span><a class="eq-ig-mini" href="https://www.instagram.com/vieira.maxwella/" target="_blank" rel="noopener">@vieira.maxwella</a></li>
-          </ul>
-          <p class="eq-dica">Arraste para o lado e confira a equipe completa.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= INGRESSOS (3a edicao) ================= -->
-<section id="ingressos" style="border-top:1px solid var(--line);">
-  <div class="wrap">
-    <div class="section-head center">
-      <span class="eyebrow">Terceira edição · Clube Delas</span>
-      <h2 class="section-title">O ingresso</h2>
-      <p class="lede">Uma edição pocket, com poucas vagas. Garanta o valor do 1º lote até 10 de janeiro. Ingressos à venda no Sympla.</p>
-    </div>
 
-    <div class="pricing single">
-      <div class="price-card featured">
-        <div class="quota">1º lote</div>
-        <div class="tier-name">Ingresso<br><span class="tn-2">Soul Experience × Clube Delas</span></div>
-        <div class="price">R$ 119,90</div>
-        <div class="price-list">
-          <div class="row on highlight"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.4 2.9 3.2.5-2.3 2.2.5 3.2L7 8.3 4.2 9.8l.5-3.2L2.4 4.4l3.2-.5L7 1z" fill="currentColor"/></svg>Edição pocket: só 50 vagas, para uma manhã intimista</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Participação na atividade física (WolfFit), com apoio da Bodytech</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Participação no evento e na roda de conversa do Clube Delas, com Natacha Fraga e Lívia Nádia</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kit de boas-vindas com produtos e mimos das marcas parceiras</div>
-          <div class="row on"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ativações, brindes e sorteios das marcas parceiras</div>
-        </div>
-        <a href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener" class="btn btn-primary" id="ingComprar" style="display:flex;justify-content:center;width:100%;margin-top:6px;">Comprar ingresso</a>
-        <div class="ticket-info" style="margin-top:22px;">
-          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sábado, 20 de fevereiro de 2027 · 6h às 9h30</div>
-          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> AllWell Studio · Av. Virgílio Távora, 1677, Meireles · Fortaleza</div>
-          <div class="ticket-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.2a3.2 3.2 0 0 1 0 6.2M20.5 20c0-3-1.9-5.5-4.5-6.3"/></svg> Edição pocket · só 50 vagas</div>
-        </div>
-        <span class="ticket-note" style="display:block;margin-top:10px;">Valor do 1º lote, até 10 de janeiro. Ingressos à venda no Sympla.</span>
-        <p class="espera-regra">Cancelamento e reembolso são feitos pela Sympla, conforme as regras dela. <a href="https://ajuda.sympla.com.br/hc/pt-br/articles/6484108930580-Como-cancelar-ingressos-e-solicitar-reembolso" target="_blank" rel="noopener">Veja como funciona</a>.</p>
-      </div>
-    </div>
-
-    <div class="countdown" id="eventCountdown">
-      <div class="countdown-unit"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">dias</span></div>
-      <div class="countdown-unit"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">horas</span></div>
-      <div class="countdown-unit"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">min</span></div>
-      <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">seg</span></div>
-    </div>
-    <p class="countdown-caption">até a 3ª edição do Soul Experience, 20 de fevereiro</p>
-  </div>
-</section>
 
 <!-- ================= CANAL DO WHATSAPP ================= -->
 <section id="canal" class="canal">
@@ -2528,17 +2478,8 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <div class="canal-ico"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.1" d="M12 2.6a8.4 8.4 0 1 1-4.2 15.7l-4.3 1.3 1.4-4A8.4 8.4 0 0 1 12 2.6z"/><g stroke-width="2.1"><path d="M16.11 9.02A4.4 4.4 0 0 0 13.58 6.49"/><path d="M10.42 6.49A4.4 4.4 0 0 0 7.89 9.02"/><path d="M7.89 12.18A4.4 4.4 0 0 0 10.42 14.71"/><path d="M13.58 14.71A4.4 4.4 0 0 0 16.11 12.18"/></g></svg></div>
       <span class="eyebrow">Canal oficial da Vivasso no WhatsApp</span>
       <h2>Entre no nosso canal e fique por dentro de tudo</h2>
-      <p class="canal-txt">Novos eventos, ingressos em primeira mão, ofertas e benefícios exclusivos para quem participa do nosso canal no WhatsApp.</p>
+      <p class="canal-txt">Novos eventos, ingressos em primeira mão e ofertas. É um canal só de avisos: ninguém conversa lá e o seu número não aparece para ninguém.</p>
       <a class="canal-btn" id="canalBtn" href="https://whatsapp.com/channel/0029VbDVjf6Ae5VmvTkMB60t" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.1" d="M12 2.6a8.4 8.4 0 1 1-4.2 15.7l-4.3 1.3 1.4-4A8.4 8.4 0 0 1 12 2.6z"/><g stroke-width="2.1"><path d="M16.11 9.02A4.4 4.4 0 0 0 13.58 6.49"/><path d="M10.42 6.49A4.4 4.4 0 0 0 7.89 9.02"/><path d="M7.89 12.18A4.4 4.4 0 0 0 10.42 14.71"/><path d="M13.58 14.71A4.4 4.4 0 0 0 16.11 12.18"/></g></svg>Entrar no canal</a>
-      <div class="canal-info">
-        <h3>Como funciona o canal</h3>
-        <p>Um canal <b>não é um grupo de WhatsApp</b>. É um espaço só de informações: a Vivasso publica e você acompanha as novidades.</p>
-        <ul>
-          <li><b>Ninguém conversa lá.</b> Só a Vivasso envia mensagens, então não tem bagunça nem notificação de conversa.</li>
-          <li><b>Seu contato fica protegido.</b> Ninguém vê o seu número, nem as outras pessoas do canal, nem nós.</li>
-          <li><b>É só tocar em Seguir.</b> E você pode deixar de seguir quando quiser.</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
@@ -2621,6 +2562,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <a href="#programacao">Programação</a>
       <a href="#edicoes">Edições</a>
       <a href="#faq">Dúvidas</a>
+      <a href="sobre/">Sobre nós</a>
       <a href="patrocinio/">Patrocínio</a>
       <a href="https://vivasso.com.br" target="_blank" rel="noopener">Vivasso</a>
     </nav>

@@ -13,6 +13,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://soulexperience.vivasso.com.br/sobre/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://soulexperience.vivasso.com.br/termos/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>

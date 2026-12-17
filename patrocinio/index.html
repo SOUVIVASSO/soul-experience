@@ -1003,10 +1003,10 @@
   .nm-volta b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(22px,4.6vw,32px);line-height:1.15;color:#F7E3B5;}
   .nm-volta span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:rgba(250,240,225,.88);}
   .mc-sec{border-top:1px solid rgba(42,12,20,.1);}
-  .mc-pontos{list-style:none;margin:18px auto 0;padding:0;display:flex;justify-content:center;gap:10px 34px;flex-wrap:wrap;}
-  .mc-pontos li{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;color:#7A1A38;white-space:nowrap;}
-  .mc-pontos li span{font-size:19px;line-height:1;}
-  @media (max-width:560px){.mc-pontos{flex-direction:column;align-items:center;gap:8px;}.mc-pontos li{font-size:15px;}}
+  .mc-pontos{list-style:none;margin:18px auto 0;padding:0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;}
+  .mc-pontos li{font-size:15.5px;font-weight:400;color:#7A1A38;white-space:nowrap;padding:0 18px;}
+  .mc-pontos li+li{border-left:1px solid rgba(122,26,56,.4);}
+  @media (max-width:760px){.mc-pontos{flex-direction:column;gap:8px;}.mc-pontos li{font-size:15px;padding:0;}.mc-pontos li+li{border-left:0;}}
   .mc-wrap{position:relative;max-width:820px;margin:0 auto;}
   .mc-track{list-style:none;margin:0;padding:10px 8px 26px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);}
   .mc-track.mid{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);}
@@ -2435,9 +2435,9 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <span class="eyebrow">Divulgação</span>
       <h2 class="section-title">Como a sua marca aparece nas redes</h2>
       <ul class="mc-pontos">
-        <li><span aria-hidden="true">📱</span>Uma postagem para cada marca</li>
-        <li><span aria-hidden="true">✍️</span>Texto sobre o que você entrega</li>
-        <li><span aria-hidden="true">🏷️</span>Todos os envolvidos marcados</li>
+        <li>Uma postagem para cada marca</li>
+        <li>Texto sobre o que você entrega</li>
+        <li>Todos os envolvidos marcados</li>
       </ul>
     </div>
     <div class="mc-wrap">

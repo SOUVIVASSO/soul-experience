@@ -1002,6 +1002,32 @@
   .nm-medalha{flex:none;width:64px;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));}
   .nm-volta b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(22px,4.6vw,32px);line-height:1.15;color:#F7E3B5;}
   .nm-volta span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:rgba(250,240,225,.88);}
+  .mc-sec{border-top:1px solid rgba(42,12,20,.1);}
+  .mc-wrap{position:relative;max-width:1000px;margin:0 auto;}
+  .mc-track{list-style:none;margin:0;padding:6px 2px 14px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .mc-track::-webkit-scrollbar{display:none;}
+  .mc-s{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start;}
+  @media (max-width:760px){.mc-s{flex-basis:62%;}}
+  .mc-s img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 12px 30px -14px rgba(42,12,20,.45);}
+  .mc-btn{position:absolute;top:44%;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#7A1A38;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(42,12,20,.3);display:flex;align-items:center;justify-content:center;}
+  .mc-prev{left:-10px;}.mc-next{right:-10px;}
+  @media (max-width:760px){.mc-btn{display:none;}}
+  .mc-dica{margin:6px 0 0;text-align:center;font-size:13px;color:#5a3a42;}
+  .mc-post{max-width:880px;margin:34px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid rgba(42,12,20,.14);border-radius:20px;overflow:hidden;box-shadow:0 18px 44px -22px rgba(42,12,20,.4);}
+  @media (max-width:760px){.mc-post{grid-template-columns:1fr;}}
+  .mc-post img.mc-arte{display:block;width:100%;height:100%;object-fit:cover;}
+  .mc-lado{padding:18px 20px;display:flex;flex-direction:column;gap:14px;color:#1d1d1f;}
+  .mc-perfil{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,.08);}
+  .mc-perfil img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+  .mc-perfil b{display:block;font-size:14px;}
+  .mc-perfil span{display:block;font-size:12.5px;color:#666;}
+  .mc-leg{font-size:14.5px;line-height:1.55;white-space:pre-line;}
+  .mc-leg .l{color:#3b3bd6;}
+  .mc-sel{align-self:flex-start;margin-top:auto;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7A1A38;background:#F5E4DF;border-radius:99px;padding:6px 12px;}
+  .mc-pts{max-width:880px;margin:26px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  @media (max-width:760px){.mc-pts{grid-template-columns:1fr;}}
+  .mc-pt{background:#F5E4DF;border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.45;color:#2A0C14;}
+  .mc-pt b{display:block;margin-bottom:4px;color:#7A1A38;}
   .cond-cta{display:flex;justify-content:center;margin-top:26px;}
   .cond-cta .btn{width:auto;}
   .cond-modal{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:2600;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;overflow-y:auto;background:rgba(20,12,8,.62);backdrop-filter:blur(3px);}
@@ -2403,6 +2429,43 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
   </div>
 </section>
 
+<section id="midia" class="mc-sec">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Divulgação</span>
+      <h2 class="section-title">Como a sua marca aparece nas redes</h2>
+      <p class="lede">Cada patrocinador ganha uma postagem só dele no Instagram do Soul Experience. Veja as da 2ª edição.</p>
+    </div>
+    <div class="mc-wrap">
+      <button type="button" class="mc-btn mc-prev" id="mcPrev" aria-label="Postagens anteriores">‹</button>
+      <ul class="mc-track" id="mcTrack"><li class="mc-s"><img src="../assets/midia/marca-01.webp" alt="Postagem de patrocinador confirmado: Power Ade" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-02.webp" alt="Postagem de patrocinador confirmado: BrigaZero" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-03.webp" alt="Postagem de patrocinador confirmado: Bufo Snacks" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-04.webp" alt="Postagem de patrocinador confirmado: Leão Fica de Boa" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-05.webp" alt="Postagem de patrocinador confirmado: Love Nuts" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-06.webp" alt="Postagem de patrocinador confirmado: Rowa" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-07.webp" alt="Postagem de patrocinador confirmado: Bodytech" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-08.webp" alt="Postagem de patrocinador confirmado: J. Simões" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-09.webp" alt="Postagem de patrocinador confirmado: Labshoes" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-10.webp" alt="Postagem de patrocinador confirmado: Complexo Vivaz" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-11.webp" alt="Postagem de patrocinador confirmado: Vision" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-12.webp" alt="Postagem de patrocinador confirmado: Opção Wine" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-13.webp" alt="Postagem de patrocinador confirmado: doTERRA" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-14.webp" alt="Postagem de patrocinador confirmado: Frütbiss" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-15.webp" alt="Postagem de patrocinador confirmado: Imua Ceará Vaca" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-16.webp" alt="Postagem de patrocinador confirmado: Jatobá Estofados" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-17.webp" alt="Postagem de patrocinador confirmado: Speciale Pães Artesanais" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-18.webp" alt="Postagem de patrocinador confirmado: Viva Fruit" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-19.webp" alt="Postagem de patrocinador confirmado: Gleysão Fotógrafo" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-20.webp" alt="Postagem de patrocinador confirmado: Speed Films" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-21.webp" alt="Postagem de patrocinador confirmado: TS Health Center" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-22.webp" alt="Postagem de patrocinador confirmado: Marca patrocinadora" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-23.webp" alt="Postagem de patrocinador confirmado: Luiza Barcelos" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-24.webp" alt="Postagem de patrocinador confirmado: Subli Mídia" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-25.webp" alt="Postagem de patrocinador confirmado: Soo Deli" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-26.webp" alt="Postagem de patrocinador confirmado: Mandala Spa" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-27.webp" alt="Postagem de patrocinador confirmado: MadNutz" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-28.webp" alt="Postagem de patrocinador confirmado: Monte Carmo Cafés Especiais" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-29.webp" alt="Postagem de patrocinador confirmado: União Vegetal" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-30.webp" alt="Postagem de patrocinador confirmado: Rovee" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-31.webp" alt="Postagem de patrocinador confirmado: Vovó Branca" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-32.webp" alt="Postagem de patrocinador confirmado: Sport Glue" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-33.webp" alt="Postagem de patrocinador confirmado: Spresh" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-34.webp" alt="Postagem de patrocinador confirmado: Essential" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-35.webp" alt="Postagem de patrocinador confirmado: Emape" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-36.webp" alt="Postagem de patrocinador confirmado: Beija-flor Livre" width="480" height="599" loading="lazy" decoding="async"></li><li class="mc-s"><img src="../assets/midia/marca-37.webp" alt="Postagem de patrocinador confirmado: Soul Dreams" width="480" height="599" loading="lazy" decoding="async"></li></ul>
+      <button type="button" class="mc-btn mc-next" id="mcNext" aria-label="Próximas postagens">›</button>
+    </div>
+    <p class="mc-dica">Arraste para o lado para ver as postagens.</p>
+    <div class="mc-post">
+      <img class="mc-arte" src="../assets/midia/exemplo-lovenuts.webp" alt="Arte da postagem de apresentação da marca Love Nuts como patrocinadora do Soul Experience" width="720" height="900" loading="lazy" decoding="async">
+      <div class="mc-lado">
+        <div class="mc-perfil"><img src="../assets/instagram/profile.jpg" alt="" width="38" height="38" loading="lazy"><div><b>wellnessoulexp</b><span>Shopping Iguatemi Bosque</span></div></div>
+        <div class="mc-leg">Comer bem sem complicar. É isso que o <span class="l">@lovenuts</span> entrega, e ele é marca assinante do Soul Experience.
+
+Barras, granolas, mixes e pastas feitos com snacks naturais para o seu dia a dia ficar mais leve e com mais energia.
+
+Venha viver o Circuito das Estações.
+
+Ainda não garantiu seu ingresso? Corre lá no nosso site (link na bio), as vagas são limitadas e você não vai querer ficar de fora dessa!
+
+<span class="l">#SoulExperience #CircuitoDasEstações #Wellness</span></div>
+        <span class="mc-sel">Exemplo de legenda da 2ª edição</span>
+      </div>
+    </div>
+    <div class="mc-pts">
+      <div class="mc-pt"><b>Uma postagem para cada marca</b>Sua marca é apresentada sozinha, com arte própria.</div>
+      <div class="mc-pt"><b>Texto sobre o que você entrega</b>Uma apresentação breve da marca e do que ela oferece ao público.</div>
+      <div class="mc-pt"><b>Todos os envolvidos marcados</b>Marcamos a marca, as influenciadoras e os demais participantes.</div>
+    </div>
+  </div>
+</section>
+
 <section id="cotas" class="sec-dark">
   <div class="wrap">
     <div class="section-head center">
@@ -3764,6 +3827,11 @@ v.addEventListener('play',liga);v.addEventListener('pause',desliga);v.addEventLi
   try{var g=localStorage.getItem('soul_precos');if(g){var o=JSON.parse(g);if(o&&o.Apoio&&o.Master)window.soulMostraPrecos(o);}}catch(e){}
   if(btn)btn.addEventListener('click',function(){var t=document.getElementById('interesse');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});var n=document.getElementById('f-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},500);});
 })();
+</script>
+<script>
+(function(){var t=document.getElementById('mcTrack'),a=document.getElementById('mcPrev'),b=document.getElementById('mcNext');if(!t)return;
+function passo(d){var s=t.querySelector('.mc-s');var w=s?s.getBoundingClientRect().width+14:300;t.scrollBy({left:d*w*(window.innerWidth>760?3:1),behavior:'smooth'});}
+if(a)a.addEventListener('click',function(){passo(-1);});if(b)b.addEventListener('click',function(){passo(1);});})();
 </script>
 </body>
 </html>

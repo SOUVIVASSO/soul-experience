@@ -977,8 +977,8 @@
   @media (max-width:700px){.nm-grid{grid-template-columns:1fr;}}
   .nm-card{background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);color:#fff;border-radius:24px;padding:26px 24px;box-shadow:0 18px 44px rgba(42,12,20,.2);}
   .nm-card .nm-ed{margin:0 0 16px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F4C9D3;}
-  .nm-e1{background:linear-gradient(rgba(74,22,22,.28),rgba(74,22,22,.28)),url('../assets/edicoes/bg-perola-m.webp') center/cover no-repeat;}
-  .nm-e2{background:url('../assets/edicoes/bg-circuito-m.webp') center top/cover no-repeat;color:#0b2a5b;}
+  .nm-e1{background:linear-gradient(rgba(58,16,16,.68),rgba(58,16,16,.68)),url('../assets/edicoes/bg-perola-m.webp') center/cover no-repeat;}
+  .nm-e2{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),url('../assets/edicoes/bg-circuito-m.webp') center top/cover no-repeat;color:#0b2a5b;}
   .nm-e2 .nm-ed{color:#0b2a5b;}
   .nm-e2 .nm-stat b{color:#0b2a5b;}
   .nm-e2 .nm-stat span{color:rgba(11,42,91,.88);}
@@ -998,9 +998,10 @@
   .nm-b2 i{background:#7A1A38;}
   .nm-b1 i{background:#E7A9B7;}
   .nm-nota{max-width:900px;margin:14px auto 0;text-align:center;font-size:13px;line-height:1.5;color:#5a3a42;}
-  .nm-volta{max-width:900px;margin:18px auto 0;display:flex;gap:16px;align-items:center;background:#F5E4DF;border-radius:24px;padding:22px 24px;}
-  .nm-volta b{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(26px,5vw,36px);color:#7A1A38;white-space:nowrap;}
-  .nm-volta span{font-size:15px;line-height:1.5;color:#2A0C14;}
+  .nm-volta{max-width:900px;margin:18px auto 0;display:flex;gap:18px;align-items:center;background:linear-gradient(160deg,#2E0610 0%,#5C0B20 100%);border:1px solid rgba(217,164,65,.55);border-radius:24px;padding:22px 24px;box-shadow:0 18px 44px rgba(42,12,20,.22);}
+  .nm-medalha{flex:none;width:64px;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));}
+  .nm-volta b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(22px,4.6vw,32px);line-height:1.15;color:#F7E3B5;}
+  .nm-volta span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:rgba(250,240,225,.88);}
   .cond-cta{display:flex;justify-content:center;margin-top:26px;}
   .cond-cta .btn{width:auto;}
   .cond-modal{position:fixed;top:0;left:0;right:0;bottom:0;height:100vh;height:100dvh;z-index:2600;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;overflow-y:auto;background:rgba(20,12,8,.62);backdrop-filter:blur(3px);}
@@ -2178,7 +2179,10 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <h3>Um público adulto</h3>
       <p class="nm-sub">Somando as duas edições, a maior parte do público tem de <b>35 a 44 anos</b> (41%). Em seguida vêm as pessoas de <b>45 a 59 anos</b> (30%) e de <b>25 a 34 anos</b> (21%). Também recebemos participantes com 60 anos ou mais (5%) e de 18 a 24 anos (3%).</p>
     </div>
-    <div class="nm-volta"><b>1 a cada 3</b><span>participantes pagantes da 1ª edição continuaram com a gente na 2ª.</span></div>
+    <div class="nm-volta">
+      <svg class="nm-medalha" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 2h10l4 16-9 5z" fill="#9A1F45"/><path d="M44 2H34l-4 16 9 5z" fill="#7A1A38"/><circle cx="32" cy="38" r="22" fill="#D9A441"/><circle cx="32" cy="38" r="17" fill="#F7E3B5"/><path d="M32 26l3.4 7 7.6 1.1-5.5 5.4 1.3 7.6L32 43.4l-6.8 3.7 1.3-7.6-5.5-5.4 7.6-1.1z" fill="#B8801F"/></svg>
+      <div><b>1 em cada 3</b><span>participantes da primeira edição voltaram para a segunda.</span></div>
+    </div>
   </div>
 </section>
 

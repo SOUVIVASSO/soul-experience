@@ -466,8 +466,13 @@ async function tabelasCad(env) {
   tabCad = true;
 }
 const TIPOS_CAD = ['espera', 'newsletter', 'marca'];
-// Valores das cotas: só são enviados à marca depois que ela deixa os dados (CNPJ validado na Receita). Não ficam no HTML do site.
-const PRECOS_COTAS = { Apoio: 'R$ 1.650,00', Master: 'R$ 3.300,00' };
+// Valores das cotas: só são enviados à marca depois que ela deixa os dados (CNPJ validado na Receita).
+// Ficam no banco (tabela ev_config, chave precos_cotas), nunca no HTML do site nem no código.
+async function precosCotas(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS ev_config (k TEXT PRIMARY KEY, v TEXT)').run();
+  const r = await env.DB.prepare("SELECT v FROM ev_config WHERE k='precos_cotas'").first();
+  try { const o = r && JSON.parse(r.v); return o && o.Apoio && o.Master ? o : null; } catch (e) { return null; }
+}
 
 /* ---------- gravacoes de sessao (replay) ---------- */
 let tabGrav = false;
@@ -654,7 +659,9 @@ export default {
           const token = Array.from(bytes, (x) => x.toString(16).padStart(2, '0')).join('');
           await env.DB.prepare('DELETE FROM proposta_tokens WHERE exp < ?').bind(Date.now()).run();
           await env.DB.prepare('INSERT INTO proposta_tokens (token, exp) VALUES (?,?)').bind(token, Date.now() + 30 * 86400000).run();
-          return json(req, { ok: true, precos: PRECOS_COTAS, pdf: token });
+          const precos = await precosCotas(env);
+          if (!precos) return json(req, { ok: true });
+          return json(req, { ok: true, precos, pdf: token });
         }
         return json(req, { ok: true });
       }

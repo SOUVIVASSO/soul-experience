@@ -1805,6 +1805,27 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 #loteBar[hidden],#loteAviso[hidden]{display:none !important}
 </style>
 <style>
+.pricing.single.com-grupo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,330px);gap:22px;max-width:760px;margin:0 auto;align-items:start;}
+.grupo-col{display:grid;gap:10px;}
+.gr-tag{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F4C9D3;}
+.gr-tit{margin:0 0 4px;font-size:19px;line-height:1.25;color:#fff;}
+.gr-mini{display:flex;align-items:center;gap:14px;padding:13px 15px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;color:#2A0C14;text-decoration:none;transition:transform .2s,box-shadow .2s;}
+.gr-mini:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(42,12,20,.5);}
+.gr-off{flex-shrink:0;width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F5E4DF;color:#7A1A38;font-weight:800;font-size:18px;line-height:1;}
+.gr-off small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.gr-txt{display:flex;flex-direction:column;font-size:13px;line-height:1.4;}
+.gr-txt b{font-size:15px;}
+.gr-mini.gr-top{background:linear-gradient(135deg,#FFF3D6,#F7E3B5);border-color:#D9A441;}
+.gr-top .gr-off{background:#D9A441;color:#2A0C14;}
+.gr-nota{margin:2px 2px 0;font-size:11.5px;line-height:1.5;color:rgba(250,240,225,.75);}
+@media (max-width:860px){.pricing.single.com-grupo{grid-template-columns:minmax(0,1fr);max-width:400px;}}
+.grupo-selo{position:absolute;z-index:6;top:184px;right:8px;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#2A0C14;background:radial-gradient(circle at 30% 25%,#FFF3D6,#F7E3B5 40%,#D9A441 100%);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.55);transform:rotate(9deg);animation:selo 4s ease-in-out infinite;}
+.grupo-selo::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(92,11,32,.55);}
+.grupo-selo span{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;}
+.grupo-selo b{font-size:21px;line-height:1;margin:2px 0 1px;color:#7A1A38;}
+@keyframes selo{0%,100%{transform:rotate(9deg) translateY(0);}50%{transform:rotate(5deg) translateY(-5px);}}
+@media (prefers-reduced-motion:reduce){.grupo-selo{animation:none;}}
+@media (min-width:900px){.grupo-selo{width:122px;height:122px;top:18px;right:max(20px,calc(50% - 520px));}.grupo-selo span{font-size:11px;}.grupo-selo b{font-size:27px;}}
 #heroSection .hero-support{margin-bottom:104px !important;}
 #clube-delas.cd-quem{padding-bottom:30px !important;}
 #clube-delas .section-head{margin-bottom:0 !important;}
@@ -1871,6 +1892,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
   <div class="wrap hero-inner">
+    <a class="grupo-selo" href="#ingressos" aria-label="Vantagens para ingresso em grupo, até 20% off"><span>Venha em grupo</span><b>até 20%</b><span>off</span></a>
     <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="assets/logo-soul-novo-m.webp?v=5" alt="Soul Experience: uma pausa, um respiro, um encontro" width="600" height="365" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="assets/clube-delas-escuro-m.webp?v=5" alt="Clube Delas: voz, corpo e prazer" width="480" height="270"></div>
     <h1 class="hero-tagline">Vem aí a 3ª edição</h1>
     <p class="hero-sub">Uma edição pocket do Soul Experience em collab com o Clube Delas: uma manhã para mulheres se moverem, conversarem de verdade e cuidarem de si.</p>
@@ -2040,7 +2062,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <p class="lede">Uma edição pocket, com poucas vagas. Garanta o valor do 1º lote até 10 de janeiro. Ingressos à venda no Sympla.</p>
     </div>
 
-    <div class="pricing single">
+    <div class="pricing single com-grupo">
       <div class="price-card featured">
         <div class="quota">1º lote</div>
         <div class="tier-name">Ingresso<br><span class="tn-2">Soul Experience × Clube Delas</span></div>
@@ -2060,6 +2082,15 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
         </div>
         <span class="ticket-note" style="display:block;margin-top:10px;">Valor do 1º lote, até 10 de janeiro. Ingressos à venda no Sympla.</span>
         <p class="espera-regra">Cancelamento e reembolso são feitos pela Sympla, conforme as regras dela. <a href="https://ajuda.sympla.com.br/hc/pt-br/articles/6484108930580-Como-cancelar-ingressos-e-solicitar-reembolso" target="_blank" rel="noopener">Veja como funciona</a>.</p>
+      </div>
+      <div class="grupo-col">
+        <span class="gr-tag">Venha em grupo</span>
+        <h3 class="gr-tit">Traga suas amigas e saia ganhando</h3>
+        <a class="gr-mini" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">5%<small>off</small></span><span class="gr-txt"><b>Grupo de 2 pessoas</b>R$ 113,90 por pessoa</span></a>
+        <a class="gr-mini" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">10%<small>off</small></span><span class="gr-txt"><b>Grupo de 3 pessoas</b>R$ 107,90 por pessoa</span></a>
+        <a class="gr-mini" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">15%<small>off</small></span><span class="gr-txt"><b>Grupo de 4 pessoas</b>R$ 101,90 por pessoa</span></a>
+        <a class="gr-mini gr-top" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">20%<small>off</small></span><span class="gr-txt"><b>Grupo de 5 pessoas</b>R$ 95,90 por pessoa</span></a>
+        <p class="gr-nota">Os valores por pessoa já consideram o % off do grupo. Compra no Sympla, no ingresso do 1º lote.</p>
       </div>
     </div>
 
@@ -2445,12 +2476,24 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     </button>
     <div class="faq-list faq-more" id="faqMore">
       <details class="faq-item">
+        <summary>Que horas devo chegar?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">A abertura e o acolhimento começam às 6h, com chegada, kits, recepção e as ativações das marcas abertas. O evento termina às 9h30.</p>
+      </details>
+      <details class="faq-item">
+        <summary>O que devo vestir?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Roupa e tênis confortáveis para o treino, porque o evento tem aula de WolfFit.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso ir sozinha?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="a">Pode sim. O ingresso é individual, e a manhã tem roda de conversa, atividade em grupo e momentos para conhecer outras mulheres.</p>
+      </details>
+      <details class="faq-item">
         <summary>Tem meia-entrada?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p class="a">Seguimos a Lei nº 12.933/2013. Têm direito à meia-entrada estudantes, pessoas com deficiência (e acompanhante, quando necessário) e jovens de 15 a 29 anos de baixa renda. Pessoas idosas também têm desconto, conforme o Estatuto da Pessoa Idosa. A lei limita a meia-entrada a 40% dos ingressos e exige comprovação do direito. Para solicitar, fale com a gente no <a href="https://wa.me/558597712114?text=Oi%21%20Quero%20solicitar%20meia-entrada%20para%20o%20Soul%20Experience." target="_blank" rel="noopener">WhatsApp</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Quero ir com um grupo de amigas. Como faço?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Fale com a nossa equipe pelo <a href="https://wa.me/558597712114?text=Oi%21%20Quero%20organizar%20a%20ida%20de%20um%20grupo%20ao%20Soul%20Experience." target="_blank" rel="noopener">WhatsApp</a> que a gente te ajuda a organizar a ida do grupo.</p>
+        <p class="a">Venha em grupo e saia ganhando: grupos de 2 a 5 pessoas têm de 5% a 20% off por pessoa, no ingresso do 1º lote. Veja os valores na seção do ingresso e compre pelo Sympla. Se tiver dúvida ou for um grupo maior, fale com a nossa equipe pelo <a href="https://wa.me/558597712114?text=Oi%21%20Quero%20organizar%20a%20ida%20de%20um%20grupo%20ao%20Soul%20Experience." target="_blank" rel="noopener">WhatsApp</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Sou marca e quero fazer parte. Como faço?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>

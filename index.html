@@ -1819,11 +1819,12 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 .gr-top .gr-off{background:#D9A441;color:#2A0C14;}
 .gr-nota{margin:2px 2px 0;font-size:11.5px;line-height:1.5;color:rgba(250,240,225,.75);}
 @media (max-width:860px){.pricing.single.com-grupo{grid-template-columns:minmax(0,1fr);max-width:400px;}}
-.grupo-selo{position:absolute;z-index:6;top:-2px;right:16px;width:86px;height:86px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#2A0C14;background:radial-gradient(circle at 30% 25%,#FFF3D6,#F7E3B5 40%,#D9A441 100%);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.55);padding:0 10px;transform:rotate(-10deg);}
-.grupo-selo::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(92,11,32,.5);}
-.grupo-selo span{font-size:9px;position:relative;font-weight:700;line-height:1.2;white-space:nowrap;}
-.grupo-selo b{font-size:16px;line-height:1.1;margin-top:2px;color:#7A1A38;font-weight:800;white-space:nowrap;}
-@media (min-width:900px){.grupo-selo{width:112px;height:112px;top:6px;right:max(30px,calc(50% - 290px));padding:0 12px;}.grupo-selo span{font-size:11.5px;}.grupo-selo b{font-size:21px;}}
+#heroLogo{position:relative;}
+.grupo-selo{position:absolute;z-index:6;top:-4%;right:-6%;width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#2A0C14;background:radial-gradient(circle at 30% 25%,#FFF3D6,#F7E3B5 40%,#D9A441 100%);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.55);transform:rotate(-10deg);}
+.grupo-selo::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(92,11,32,.5);}
+.grupo-selo span{font-size:9.5px;font-weight:700;line-height:1.05;}
+.grupo-selo b{font-size:19px;line-height:1;color:#7A1A38;font-weight:800;}
+@media (min-width:900px){.grupo-selo{width:92px;height:92px;top:-2%;right:-10%;}.grupo-selo span{font-size:11px;}.grupo-selo b{font-size:23px;}}
 #heroSection .hero-support{margin-bottom:104px !important;}
 #clube-delas.cd-quem{padding-bottom:30px !important;}
 #clube-delas .section-head{margin-bottom:0 !important;}
@@ -1890,8 +1891,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
   <div class="wrap hero-inner">
-    <a class="grupo-selo" href="#ingressos" aria-label="Vantagens para ingresso em grupo, até 20% off"><span>ganhe até</span><b>20% off</b></a>
-    <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="assets/logo-soul-novo-m.webp?v=5" alt="Soul Experience: uma pausa, um respiro, um encontro" width="600" height="365" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="assets/clube-delas-escuro-m.webp?v=5" alt="Clube Delas: voz, corpo e prazer" width="480" height="270"></div>
+    <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><a class="grupo-selo" href="#ingressos" aria-label="Vantagens para ingresso em grupo, ganhe até 20% off"><span>ganhe</span><span>até</span><b>20%</b><span>off</span></a><img decoding="async" src="assets/logo-soul-novo-m.webp?v=5" alt="Soul Experience: uma pausa, um respiro, um encontro" width="600" height="365" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="assets/clube-delas-escuro-m.webp?v=5" alt="Clube Delas: voz, corpo e prazer" width="480" height="270"></div>
     <h1 class="hero-tagline">Vem aí a 3ª edição</h1>
     <p class="hero-sub">Uma edição pocket do Soul Experience em collab com o Clube Delas: uma manhã para mulheres se moverem, conversarem de verdade e cuidarem de si.</p>
     <p class="hero-data"><strong>Sábado, 20 de fevereiro de 2027</strong></p>

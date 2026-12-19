@@ -1827,11 +1827,10 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 .gr-top .gr-off{background:#D9A441;color:#2A0C14;}
 .gr-nota{margin:2px 2px 0;font-size:11.5px;line-height:1.5;color:rgba(250,240,225,.75);}
 @media (max-width:860px){.pricing.single.com-grupo{grid-template-columns:minmax(0,1fr);max-width:400px;}.pricing.single.com-grupo .grupo-col{order:-1;}}
-.clube-wrap{position:relative;display:block;flex:none;}
-.grupo-selo{position:absolute;z-index:6;left:calc(100% - 6px);top:46%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 12px 9px;border:1.5px dashed rgba(247,227,181,.8);border-radius:12px;background:rgba(46,6,16,.55);text-decoration:none;text-align:center;transform:translateY(-50%) rotate(-4deg);white-space:nowrap;}
-.grupo-selo small{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,227,181,.88);}
-.grupo-selo b{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;color:#F7E3B5;line-height:1.15;}
-@media (min-width:900px){.grupo-selo{left:calc(100% + 8px);padding:10px 16px 11px;}.grupo-selo small{font-size:10.5px;}.grupo-selo b{font-size:20px;}}
+.grupo-selo-wrap{display:flex;justify-content:center;margin-top:20px;}
+.grupo-selo{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:9px 20px 10px;border:1.5px dashed rgba(247,227,181,.8);border-radius:12px;background:rgba(46,6,16,.45);text-decoration:none;text-align:center;transform:rotate(-2deg);white-space:nowrap;}
+.grupo-selo small{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,227,181,.88);}
+.grupo-selo b{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#F7E3B5;line-height:1.15;}
 #heroSection .hero-support{margin-bottom:104px !important;}
 #clube-delas.cd-quem{padding-bottom:30px !important;}
 #clube-delas .section-head{margin-bottom:0 !important;}
@@ -1898,7 +1897,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 <div id="top"></div>
 <section class="hero on-dark" id="heroSection">
   <div class="wrap hero-inner">
-    <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="assets/logo-soul-novo-m.webp?v=5" alt="Soul Experience: uma pausa, um respiro, um encontro" width="600" height="365" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span class="clube-wrap"><img decoding="async" class="collab-clube" src="assets/clube-delas-escuro-m.webp?v=5" alt="Clube Delas: voz, corpo e prazer" width="480" height="270"><a class="grupo-selo" href="#ingressos" aria-label="Vantagens para ingresso em grupo, ganhe até 20% off"><small>Ganhe até</small><b>20% off</b></a></span></div>
+    <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="assets/logo-soul-novo-m.webp?v=5" alt="Soul Experience: uma pausa, um respiro, um encontro" width="600" height="365" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="assets/clube-delas-escuro-m.webp?v=5" alt="Clube Delas: voz, corpo e prazer" width="480" height="270"></div>
     <h1 class="hero-tagline">Vem aí a 3ª edição</h1>
     <p class="hero-sub">Uma edição pocket do Soul Experience em collab com o Clube Delas: uma manhã para mulheres se moverem, conversarem de verdade e cuidarem de si.</p>
     <p class="hero-data"><strong>Sábado, 20 de fevereiro de 2027</strong></p>
@@ -1907,6 +1906,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <a href="#ingressos" class="btn btn-primary" id="heroCtaBtn">Comprar ingresso</a>
       <a href="patrocinio/" class="btn btn-ghost" id="heroSponsorBtn">Seja um patrocinador</a>
     </div>
+    <div class="grupo-selo-wrap"><a class="grupo-selo" href="#ingressos" aria-label="Vantagens para ingresso em grupo, ganhe até 20% off"><small>Ganhe até</small><b>20% off</b></a></div>
     <div class="hero-support">
       <div class="hero-support-group">
         <span>Realização</span>

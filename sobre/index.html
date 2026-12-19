@@ -13,7 +13,7 @@
   (function(){var d=0;function go(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2EFNE0SLZ2';document.head.appendChild(s);}
   window.__onConsent(function(){var after=function(){setTimeout(go,1500);};if(document.readyState==='complete')after();else window.addEventListener('load',after);});})();
 </script>
-<script>(function(){if('scrollRestoration' in history){history.scrollRestoration='manual';}if(location.hash){history.replaceState(null,'',location.pathname+location.search);}window.scrollTo(0,0);function toTop(){window.scrollTo(0,0);}window.addEventListener('load',toTop);window.addEventListener('pageshow',toTop);})();</script>
+<script>(function(){if('scrollRestoration' in history){history.scrollRestoration='manual';}var rod=location.hash==='#rodape';if(location.hash){history.replaceState(null,'',location.pathname+location.search);}function irRodape(){var f=document.getElementById('rodape');if(f){f.scrollIntoView({block:'end'});}}function toTop(){if(rod){irRodape();}else{window.scrollTo(0,0);}}if(!rod)window.scrollTo(0,0);window.addEventListener('load',toTop);window.addEventListener('pageshow',toTop);if(rod){document.addEventListener('DOMContentLoaded',irRodape);setTimeout(irRodape,400);setTimeout(irRodape,1200);}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="description" content="Conheça o Soul Experience e quem faz o evento acontecer: um encontro de bem-estar que reúne movimento, marcas e pessoas em Fortaleza.">
@@ -1908,7 +1908,7 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
 </section>
 </main>
 
-<footer class="sec-dark">
+<footer class="sec-dark" id="rodape">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <strong class="footer-name">Soul Experience</strong>

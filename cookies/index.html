@@ -33,7 +33,7 @@
 </style>
 </head>
 <body>
-<header><div class="in"><a class="marca" href="../">SOUL EXPERIENCE</a><a class="volta" href="../">Voltar ao site</a></div></header>
+<header><div class="in"><a class="marca" href="../">SOUL EXPERIENCE</a><a class="volta" href="../#rodape">Voltar ao site</a></div></header>
 <main>
   <h1>Política de Cookies</h1>
   <p class="atualizado">Soul Experience × Clube Delas · 3ª edição. Última atualização: 19 de dezembro de 2026.</p>
@@ -82,5 +82,11 @@
 
   <footer>© Soul Experience, produzido por Vivasso. CNPJ 67.631.274/0001-50. Marcas e imagens de terceiros pertencem aos seus respectivos titulares.</footer>
 </main>
+<script>
+(function(){var v=document.querySelector('a.volta');if(!v)return;v.setAttribute('href','../#rodape');
+v.addEventListener('click',function(e){var r=document.referrer||'',ok=false;
+try{var u=new URL(r);ok=u.origin===location.origin&&!/\/(termos|privacidade|cookies)\/?$/.test(u.pathname);}catch(x){}
+if(ok&&history.length>1){e.preventDefault();history.back();}});})();
+</script>
 </body>
 </html>

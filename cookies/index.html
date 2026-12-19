@@ -24,6 +24,7 @@
   h2{font-family:'Unbounded',sans-serif;font-size:16px;margin:34px 0 8px;color:#2A0C14;}
   p,li{font-size:15.5px;overflow-wrap:break-word;}
   p{margin:0 0 12px;}
+  .btn-cookies{font:inherit;font-weight:700;font-size:14px;color:#fff;background:#7A1A38;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;}
   h3{font-size:14.5px;margin:20px 0 6px;color:#6B1230;}
   ul{margin:0 0 12px;padding-left:22px;}
   li{margin-bottom:6px;}
@@ -40,31 +41,44 @@
   <p>Cookies são pequenos arquivos que o navegador guarda no seu aparelho. Esta política explica quais usamos no <strong>Soul Experience</strong> (soulexperience.vivasso.com.br), produzido pela Vivasso, e como você controla cada um. Ela vale só para este site.</p>
 
   <h2>1. Como funciona o consentimento</h2>
-  <p>Ao abrir o site, aparece um aviso de cookies. Os cookies de análise e de anúncios <strong>só são ativados se você clicar em “Concordo”</strong>. Se clicar em “Não concordo”, eles não são usados. A sua escolha fica guardada no seu navegador.</p>
+  <p>Ao abrir o site, aparece um aviso de cookies com duas opções de mesmo destaque: <strong>“Concordo”</strong> e <strong>“Não concordo”</strong>. Os cookies de análise e de anúncios <strong>ficam desligados por padrão</strong> e só são ativados se você clicar em “Concordo”. Se clicar em “Não concordo”, eles não são usados. Os cookies necessários não dependem de consentimento, porque sem eles o site não lembra a sua escolha. A base legal para os demais é o seu consentimento (LGPD, art. 7º, I).</p>
 
   <h2>2. Cookies e armazenamentos que usamos</h2>
-  <h3>Necessários para o site funcionar (sem eles o site não lembra suas escolhas)</h3>
+  <h3>Necessários (sempre ativos)</h3>
   <ul>
-    <li><strong>Sua escolha no aviso de cookies</strong> (concordo ou não concordo).</li>
-    <li><strong>Tamanho do texto</strong>, se você usar o botão de acessibilidade “Aa”.</li>
-    <li><strong>Valores e proposta de patrocínio</strong>, no navegador de marcas que já preencheram o cadastro, para não pedir os dados de novo.</li>
+    <li><strong>Sua escolha no aviso de cookies</strong>: guarda se você concordou ou não, para não perguntar de novo. Fica no seu navegador até você apagar ou mudar a escolha.</li>
+    <li><strong>Tamanho do texto</strong>, se você usar o botão de acessibilidade “Aa”. Fica no navegador até você apagar.</li>
+    <li><strong>Dados da proposta de patrocínio</strong>, no navegador de marcas que já preencheram o cadastro, para não pedir tudo de novo. Fica no navegador até você apagar.</li>
   </ul>
   <h3>De análise (só com o seu “Concordo”)</h3>
   <ul>
-    <li><strong>Google Analytics:</strong> mede visitas, páginas vistas e origem do acesso, de forma agregada.</li>
-    <li><strong>Microsoft Clarity:</strong> mostra como as pessoas navegam (cliques e rolagem) para melhorarmos o site. Os campos de texto são escondidos.</li>
-    <li><strong>Medição própria do Soul Experience:</strong> registra eventos de uso (como cliques em botões) e gravação de tela, com os campos de texto escondidos, e identifica a sua visita só por um código temporário que vale enquanto a aba está aberta.</li>
+    <li><strong>Google Analytics</strong> (Google): mede visitas, páginas vistas e origem do acesso. Dados processados pela Google, que pode usar servidores fora do Brasil.</li>
+    <li><strong>Microsoft Clarity</strong> (Microsoft): mostra como as pessoas navegam (cliques e rolagem), com os campos de texto escondidos. Dados processados pela Microsoft, que pode usar servidores fora do Brasil.</li>
+    <li><strong>Medição própria do Soul Experience</strong>: registra eventos de uso (como cliques em botões) e gravação de tela, com os campos de texto escondidos. Identifica a visita só por um código temporário, que vale enquanto a aba está aberta. As gravações são apagadas automaticamente após 15 dias.</li>
   </ul>
   <h3>De anúncios (só com o seu “Concordo”)</h3>
   <ul>
-    <li><strong>Pixel da Meta:</strong> mede o resultado dos nossos anúncios no Instagram e no Facebook.</li>
+    <li><strong>Pixel da Meta</strong> (Meta): mede o resultado dos nossos anúncios no Instagram e no Facebook. Dados processados pela Meta, que pode usar servidores fora do Brasil.</li>
   </ul>
+  <p>O prazo de guarda dos dados nos serviços de terceiros segue as configurações e as políticas de cada um deles. Quando você recusa, nenhum desses serviços é carregado.</p>
 
-  <h2>3. Como mudar de ideia ou apagar</h2>
-  <p>Você pode apagar os cookies e os dados do site nas configurações do navegador (procure por “limpar dados de navegação” ou “cookies e dados do site”). Depois de apagar, o aviso de cookies aparece de novo e você escolhe outra vez. Também é possível bloquear cookies pelo próprio navegador, mas algumas funções do site podem deixar de lembrar as suas escolhas.</p>
+  <h2>3. Mudar de ideia (revogar o consentimento)</h2>
+  <p>Você pode mudar a sua escolha quando quiser, de graça e sem justificativa. É só clicar no botão abaixo: a sua escolha é apagada e o aviso de cookies aparece de novo na página inicial.</p>
+  <p><button type="button" id="mudarCookies" class="btn-cookies">Mudar minha escolha de cookies</button></p>
+  <p id="mudarOk" hidden><strong>Pronto.</strong> Sua escolha foi apagada. <a href="../">Voltar ao site</a> para escolher de novo.</p>
 
-  <h2>4. Mais informações</h2>
-  <p>Para saber como tratamos os seus dados em geral, veja a <a href="../privacidade/">Política de Privacidade</a>. Dúvidas: <a href="mailto:souvivasso@gmail.com">souvivasso@gmail.com</a>.</p>
+  <h2>4. Bloquear ou apagar pelo navegador</h2>
+  <p>Você também pode bloquear ou apagar cookies pelas configurações do navegador (procure por “cookies e dados do site”). Isso pode fazer o site esquecer suas escolhas, como o tamanho do texto.</p>
+
+  <h2>5. Mais informações</h2>
+  <p>Para saber como tratamos os seus dados em geral, veja a <a href="../privacidade/">Política de Privacidade</a>. Dúvidas ou pedidos: <a href="mailto:souvivasso@gmail.com">souvivasso@gmail.com</a>.</p>
+
+  <script>
+  document.getElementById('mudarCookies').addEventListener('click',function(){
+    try{localStorage.removeItem('se_cookie_ok');}catch(e){}
+    document.getElementById('mudarOk').hidden=false; this.hidden=true;
+  });
+  </script>
 
   <footer>© Soul Experience, produzido por Vivasso. CNPJ 67.631.274/0001-50. Marcas e imagens de terceiros pertencem aos seus respectivos titulares.</footer>
 </main>

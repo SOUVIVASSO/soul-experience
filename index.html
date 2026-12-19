@@ -1859,6 +1859,15 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 #local .aw-btns{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;}
 #local .aw-btns .btn{flex:0 0 auto;width:auto;white-space:nowrap;padding:12px 18px;font-size:14px;}
 @media (max-width:420px){#local .aw-btns .btn{padding:11px 14px;font-size:13px;}}
+.perola-actions{display:flex !important;justify-content:center !important;text-align:center;width:100%;align-self:stretch;}
+footer.sec-dark{padding-block:30px 14px !important;}
+.footer-grid{grid-template-columns:repeat(3,auto) !important;justify-content:center;gap:12px 64px !important;padding:0 0 14px !important;}
+.footer-grid h3{margin:0 0 6px !important;font-size:12px;}
+.footer-grid nav{gap:3px !important;}
+.footer-grid nav a,.footer-grid nav .footer-privacy-btn{padding:3px 0 !important;min-height:0 !important;}
+.footer-grid a,.footer-grid .footer-privacy-btn{font-size:13px !important;line-height:1.4;}
+.footer-bottom{padding-top:12px !important;margin-top:4px !important;gap:2px !important;}
+@media (max-width:700px){.footer-grid{grid-template-columns:1fr 1fr !important;gap:12px 20px !important;}.footer-grid nav[aria-label="Navegue"]{grid-column:1/-1;display:grid !important;grid-template-columns:1fr 1fr;column-gap:20px;}.footer-grid nav[aria-label="Navegue"] h3{grid-column:1/-1;}.footer-grid a,.footer-grid .footer-privacy-btn{font-size:12.5px !important;}}
 #heroSection .hero-support{margin-bottom:104px !important;}
 #clube-delas.cd-quem{padding-bottom:30px !important;}
 #clube-delas .section-head{margin-bottom:0 !important;}
@@ -2165,7 +2174,7 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
           <span class="edicoes-badge atual">3ª edição · 20 fev 2027</span>
           <h3>Soul Experience × Clube Delas</h3>
           <div class="meta">AllWell Studio · Fortaleza</div>
-          <p>Uma manhã feita para mulheres: roda de conversa sobre psicologia, sexualidade, bem-estar e empreendedorismo feminino, atividade física, ativações de marcas e sorteios. Um encontro pequeno, para ficar de verdade.</p>
+          <p>Uma manhã feita para mulheres: roda de conversa sobre psicologia, sexualidade, bem-estar e empreendedorismo feminino, atividade física, ativações de marcas e sorteios.</p>
           <span class="link"><a href="#ingressos">Comprar ingresso →</a></span>
         </div>
       </div>
@@ -2175,7 +2184,7 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
           <span class="edicoes-badge realizada">2ª edição · 28 nov 2026</span>
           <h3>Circuito das Estações</h3>
           <div class="meta">Iguatemi Bosque, Fortaleza</div>
-          <p>Um circuito de 5 estações de atividade física, cada uma com um momento LoveNuts, terminando com uma atividade surpresa e premiação especial. Veja as atividades, o cronograma e o local.</p>
+          <p>Um circuito de 5 estações de atividade física, cada uma com um momento LoveNuts, terminando com uma atividade surpresa e premiação especial.</p>
           <span class="link">Clique e veja como foi ↓</span>
         </div>
       </div>
@@ -2185,7 +2194,7 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
           <span class="edicoes-badge realizada">1ª edição · 21 ago 2026</span>
           <h3>Pérola Tropical</h3>
           <div class="meta">Sunrise Beach Club, Fortaleza</div>
-          <p>Uma noite à beira-mar com moda praia boho chic, que celebrou a beleza que emerge do cuidado e da transformação. Reuniu 120 convidados.</p>
+          <p>Um pôr do sol à beira-mar com moda praia boho chic, roda de conversa, fogueira e meditação guiada, que celebrou a beleza que emerge do cuidado e da transformação.</p>
           <span class="link" id="edicoesPerolaLink">Clique e veja como foi ↓</span>
         </div>
       </div>
@@ -2222,7 +2231,7 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
       <span class="eyebrow">Como foi a 1ª edição</span>
       <img decoding="async" class="perola-logo" src="assets/perola/perola-logo.webp" alt="Pérola Tropical - 1ª edição" loading="lazy">
       <p class="lede">A edição Pérola Tropical nasceu da fusão entre a delicadeza da pérola e a força do trópico: assim como a pérola surge do mar, lenta, preciosa e única, essa edição celebrou a beleza que emerge do cuidado, da transformação e do que há de mais genuíno em cada mulher.</p>
-      <p class="lede">Uma noite ao pôr do sol, à beira-mar de Fortaleza, no Sunrise Beach Club, em 21 de agosto de 2026, reunindo 120 convidados presenciais.</p>
+      <p class="lede">Um pôr do sol à beira-mar de Fortaleza, no Sunrise Beach Club, em 21 de agosto de 2026, com roda de conversa, fogueira e meditação guiada.</p>
     </div>
     <div class="perola-gallery">
       <div class="pg-fone-wrap">
@@ -2652,10 +2661,6 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
 
 <footer class="sec-dark">
   <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <strong class="footer-name">Soul Experience</strong>
-      <p>Experiências de wellness em Fortaleza: movimento, conexão e bem-estar para o corpo, a mente e a cidade.</p>
-    </div>
     <nav aria-label="Navegue">
       <h3>Navegue</h3>
       <a href="#top">Início</a>

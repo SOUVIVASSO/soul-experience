@@ -2673,10 +2673,9 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
     </nav>
     <nav aria-label="Informações legais">
       <h3>Legal</h3>
-      <button type="button" class="footer-privacy-btn" id="footerPrivacyBtn">Política de Privacidade</button>
-      <button type="button" class="footer-privacy-btn" id="cookiePrefs">Preferências de cookies</button>
+      <a href="privacidade/">Política de Privacidade</a>
       <a href="termos/">Termos de Uso</a>
-      <a href="https://vivasso.com.br/cookies/" target="_blank" rel="noopener">Política de Cookies</a>
+      <a href="cookies/">Política de Cookies</a>
     </nav>
     <nav aria-label="Contato" id="contato">
       <h3>Fale com a gente</h3>
@@ -2689,11 +2688,10 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
     <small>© <span id="anoAtual">2026</span> Soul Experience, produzido por Vivasso. CNPJ 67.631.274/0001-50. Todos os direitos reservados.</small><script>(function(){var e=document.getElementById('anoAtual');if(e)e.textContent=new Date().getFullYear();})();</script>
     <small>Desenvolvido por <a href="https://provecto.app" target="_blank" rel="noopener">Provecto</a>. Marcas e imagens de terceiros pertencem aos seus respectivos titulares.</small>
   </div>
-  <p class="footer-privacy-text" id="footerPrivacyText">Este site usa cookies de analytics (Microsoft Clarity) para entender como as pessoas navegam pela página, como tempo de visita e cliques, e assim melhorar a experiência. Também usamos o Pixel da Meta para medir os resultados dos nossos anúncios no Instagram e no Facebook. Os campos do formulário são mascarados e não ficam visíveis nessas gravações. Esses cookies só são ativados se você clicar em “Concordo” no aviso. Você pode mudar de ideia a qualquer momento em “Preferências de cookies”.</p>
 </footer>
 
 <div class="cookie-notice" id="cookie-notice" role="dialog" aria-label="Aviso de cookies">
-  <p>Usamos cookies de análise (Google Analytics, Microsoft Clarity e Pixel da Meta) e uma medição própria, que inclui gravação da tela com os campos de texto escondidos, para entender como você navega e medir nossos anúncios. Tudo só é ativado se você concordar. Saiba mais na <a href="#" id="cookiePrivacyLink">Política de Privacidade</a>.</p>
+  <p>Usamos cookies de análise (Google Analytics, Microsoft Clarity e Pixel da Meta) e uma medição própria, que inclui gravação da tela com os campos de texto escondidos, para entender como você navega e medir nossos anúncios. Tudo só é ativado se você concordar. Saiba mais na <a href="privacidade/" id="cookiePrivacyLink">Política de Privacidade</a>.</p>
   <div class="cookie-acoes"><button type="button" id="cookie-ok">Concordo</button><button type="button" id="cookie-no" class="cookie-no">Não concordo</button></div>
 </div>
 
@@ -3214,25 +3212,8 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
       try { localStorage.setItem('se_cookie_ok', '0'); } catch(e){}
       if(tinha) location.reload();
     });
-    var prefs = document.getElementById('cookiePrefs');
-    if(prefs){ prefs.addEventListener('click', function(){ cookieNotice.style.display = ''; cookieNotice.scrollIntoView({block:'nearest'}); }); }
   }
 
-  var footerPrivacyBtn = document.getElementById('footerPrivacyBtn');
-  var footerPrivacyText = document.getElementById('footerPrivacyText');
-  if(footerPrivacyBtn && footerPrivacyText){
-    footerPrivacyBtn.addEventListener('click', function(){
-      footerPrivacyText.classList.toggle('open');
-    });
-  }
-  var cookiePrivacyLink = document.getElementById('cookiePrivacyLink');
-  if(cookiePrivacyLink && footerPrivacyText){
-    cookiePrivacyLink.addEventListener('click', function(e){
-      e.preventDefault();
-      footerPrivacyText.classList.add('open');
-      footerPrivacyText.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
-    });
-  }
 
   var shareFab = document.getElementById('shareFab');
   var shareToast = document.getElementById('shareToast');

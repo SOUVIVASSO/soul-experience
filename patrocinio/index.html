@@ -759,15 +759,11 @@
   .prazo-selo small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,227,181,.85);}
   .prazo-selo b{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#F7E3B5;line-height:1.2;}
   .hero-prazo{display:flex;justify-content:center;margin-top:18px;}
-  .testi-destaque{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;}
-  .testi-destaque .testi-card{margin:0;}
-  .testi-destaque .testi-text{font-size:16.5px;}
-  .testi-mais{margin:26px 0 0;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A5A60;}
-  .testi-mais + .testi-carrossel{margin-top:12px;}
-  .testi-mais + .testi-carrossel .testi-grid .testi-card{flex:0 0 min(300px,78vw);}
-  .testi-mais + .testi-carrossel .testi-text{font-size:13.5px;margin-top:10px;}
-  @media (max-width:860px){.testi-destaque{grid-template-columns:minmax(0,1fr);}.testi-destaque .testi-card:nth-child(3){display:none !important;}}
   .testi-carrossel{position:relative;margin-top:36px;}
+  .testi-grid{-webkit-mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);}
+  .testi-grid.mid{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);}
+  .testi-grid.fim{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 100%);}
+
   .testi-grid{margin-top:0;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .testi-grid::-webkit-scrollbar{display:none;}
   .testi-grid .testi-card{flex:0 0 min(380px,82vw);scroll-snap-align:start;}
@@ -1018,7 +1014,7 @@
   .mc-pontos{list-style:none;margin:18px auto 0;padding:0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;}
   .mc-pontos li{font-size:15.5px;font-weight:400;color:#7A1A38;white-space:nowrap;padding:0 18px;}
   .mc-pontos li+li{border-left:1px solid rgba(122,26,56,.4);}
-  @media (max-width:760px){.mc-pontos{flex-direction:column;gap:8px;}.mc-pontos li{font-size:15px;padding:0;}.mc-pontos li+li{border-left:0;}}
+  @media (max-width:760px){.mc-pontos{flex-direction:column;align-items:flex-start;gap:10px;width:max-content;max-width:100%;}.mc-pontos li{display:flex;align-items:flex-start;gap:10px;font-size:15px;padding:0;white-space:normal;text-align:left;}.mc-pontos li+li{border-left:0;}.mc-pontos li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:#7A1A38 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7E3B5' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;}}
   .mc-wrap{position:relative;max-width:820px;margin:0 auto;}
   .mc-track{list-style:none;margin:0;padding:10px 8px 26px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 88%,transparent 100%);}
   .mc-track.mid{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);}
@@ -2360,7 +2356,7 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
       <h2 class="section-title">O que dizem as marcas parceiras</h2>
       <p class="lede">Feedbacks de marcas que participaram das edições anteriores do Soul Experience.</p>
     </div>
-    <div class="testi-destaque">
+    <div class="testi-carrossel"><button type="button" class="testi-seta testi-ant" aria-label="Depoimento anterior">‹</button><div class="testi-grid" id="testiTrilho">
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
         <p class="testi-text">Nem todo evento tem esse carinho: ter alguém ali ativando a marca e entregando o kit. A gente ficou muito feliz. Fizemos o stand com muito carinho, e foi sucesso mesmo. O que a gente viveu ali foi muito bacana. Pode contar com a gente em todas as edições.</p>
@@ -2376,9 +2372,6 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
         <p class="testi-text">Tenho certeza de que foi um evento muito bem executado, como sempre, pela sua equipe. Afinal, já estamos juntos há alguns eventos e sempre colhi bons feedbacks. Parabéns pelo seu trabalho e profissionalismo.</p>
         <div class="testi-foot"><div class="testi-author">Subli Mídia</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands-navy/subli-midia.webp" alt="Subli Mídia" style="height:46px"></span></div>
       </div>
-    </div>
-    <p class="testi-mais">Mais feedbacks</p>
-    <div class="testi-carrossel"><button type="button" class="testi-seta testi-ant" aria-label="Depoimento anterior">‹</button><div class="testi-grid" id="testiTrilho">
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
         <p class="testi-text">Gratidão pela oportunidade de participar! Que Deus abençoe, que seja o primeiro de muitos e que, se Deus quiser, seja uma carreira de sucesso.</p>
@@ -3729,6 +3722,7 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
     for(var k=0;k<cards.length;k++){var d=Math.abs(cards[k].offsetLeft-tr.offsetLeft-tr.scrollLeft-2); if(d<melhor){melhor=d;n=k;}}
     if(max>0&&tr.scrollLeft>=max-4) n=cards.length-1;
     for(var j=0;j<pontos.children.length;j++) pontos.children[j].className=j===n?'on':'';
+    tr.classList.toggle('mid',tr.scrollLeft>4); tr.classList.toggle('fim',max>0&&tr.scrollLeft>=max-4);
   }
   tr.addEventListener('scroll',atualiza,{passive:true}); window.addEventListener('resize',atualiza); window.addEventListener('load',atualiza); atualiza();
 })();

@@ -755,6 +755,18 @@
   #programacao .cronograma-note .icon{background:#F4C9D3;color:#5C0B20;}
   #programacao .cronograma-note .note-title{color:#2E0610;}
   #programacao .cronograma-note .note-text{color:#5b4a4f;}
+  .prazo-selo{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto 4px;padding:11px 22px 12px;border:1.5px dashed rgba(247,227,181,.75);border-radius:14px;background:rgba(247,227,181,.08);transform:rotate(-2deg);text-align:center;}
+  .prazo-selo small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,227,181,.85);}
+  .prazo-selo b{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#F7E3B5;line-height:1.2;}
+  .hero-prazo{display:flex;justify-content:center;margin-top:18px;}
+  .testi-destaque{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;}
+  .testi-destaque .testi-card{margin:0;}
+  .testi-destaque .testi-text{font-size:16.5px;}
+  .testi-mais{margin:26px 0 0;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A5A60;}
+  .testi-mais + .testi-carrossel{margin-top:12px;}
+  .testi-mais + .testi-carrossel .testi-grid .testi-card{flex:0 0 min(300px,78vw);}
+  .testi-mais + .testi-carrossel .testi-text{font-size:13.5px;margin-top:10px;}
+  @media (max-width:860px){.testi-destaque{grid-template-columns:minmax(0,1fr);}.testi-destaque .testi-card:nth-child(3){display:none !important;}}
   .testi-carrossel{position:relative;margin-top:36px;}
   .testi-grid{margin-top:0;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
   .testi-grid::-webkit-scrollbar{display:none;}
@@ -1613,6 +1625,14 @@
   }
   .share-toast.show{opacity:1;transform:translateY(0);}
   @media (max-width:480px){.share-toast{bottom:198px;right:16px;}}
+  .more-fab,.more-menu{display:none;}
+  @media (max-width:480px){
+    .ig-fab,.share-fab{display:none !important;}
+    .more-fab{display:grid;position:fixed;bottom:78px;right:16px;z-index:400;width:50px;height:50px;border-radius:50%;place-items:center;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7A1A38,#9A1F45);box-shadow:0 10px 24px -8px rgba(42,12,20,.55);}
+    .more-menu{position:fixed;bottom:136px;right:16px;z-index:401;background:var(--bg-alt,#FCF4EB);border:1px solid rgba(42,12,20,.12);border-radius:16px;padding:8px;box-shadow:0 20px 45px -18px rgba(42,12,20,.4);flex-direction:column;gap:2px;min-width:190px;}
+    .more-menu.open{display:flex;}
+    .more-menu a,.more-menu button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;color:#2A0C14;background:none;border:0;cursor:pointer;text-decoration:none;text-align:left;width:100%;}
+  }
   .share-menu{
     position:fixed;bottom:158px;right:88px;z-index:401;
     background:var(--bg-alt);border:1px solid var(--line);border-radius:16px;
@@ -2026,7 +2046,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <a href="../">Início</a>
       <a href="#audiencia">Audiência</a>
       <a href="#numeros">Resultados</a>
-      <a href="#porque">Kits</a>
+      <a href="#kits">Kits</a>
       <a href="#midia">Divulgação</a>
       <a href="#depoimentos">Recomendação</a>
     </nav>
@@ -2042,7 +2062,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     <a href="../">Início</a>
     <a href="#audiencia">Audiência</a>
     <a href="#numeros">Resultados</a>
-    <a href="#porque">Kits</a>
+    <a href="#kits">Kits</a>
     <a href="#midia">Divulgação</a>
     <a href="#depoimentos">Recomendação</a>
     <a href="#cotas">Quero patrocinar</a>
@@ -2057,6 +2077,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     <div class="collab" id="heroCollab"><span class="logo-mark" id="heroLogo"><img decoding="async" src="../assets/logo-soul-novo-m.webp?v=5" alt="Soul Experience: uma pausa, um respiro, um encontro" width="600" height="365" fetchpriority="high"></span><span class="collab-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><img decoding="async" class="collab-clube" src="../assets/clube-delas-escuro-m.webp?v=5" alt="Clube Delas: voz, corpo e prazer" width="480" height="270"></div>
     <h1 class="hero-tagline">Seja patrocinador da 3ª edição</h1>
     <p class="hero-sub">Menos pessoas, mais afinidade. Uma comunidade mais fechada, com um público qualificado e de nicho: mulheres, empreendedoras e psicólogas.</p>
+    <div class="hero-prazo"><div class="prazo-selo"><small>Confirme a sua cota</small><b>até 15 de janeiro</b></div></div>
     <div class="hero-cta">
       <a href="#cotas" class="btn btn-primary" id="heroCtaBtn">Quero patrocinar</a>
       <a href="../assets/proposta/Proposta-patrocinio-Soul-Experience.pdf" class="btn btn-ghost" id="heroPdfBtn" download>Baixar proposta (PDF)</a>
@@ -2222,7 +2243,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <span class="eyebrow">Por que patrocinar</span>
       <h2 class="section-title">Sua marca dentro da experiência</h2>
     </div>
-    <div class="kits">
+    <div class="kits" id="kits" style="scroll-margin-top:90px;">
       <div class="kit-item"><div class="kit-rot"><b>1ª edição</b><span>Pérola Tropical</span></div><img src="../assets/kit/kit-1a-edicao.webp" alt="Kit das participantes da 1ª edição, Pérola Tropical" width="1100" height="1374" loading="lazy"></div>
       <div class="kit-item"><div class="kit-rot"><b>2ª edição</b><span>Circuito das Estações</span></div><img src="../assets/kit/kit-2a-edicao.webp" alt="Kit das participantes da 2ª edição, Circuito das Estações" width="1100" height="1451" loading="lazy"></div>
     </div>
@@ -2327,6 +2348,24 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
       <h2 class="section-title">O que dizem as marcas parceiras</h2>
       <p class="lede">Feedbacks de marcas que participaram das edições anteriores do Soul Experience.</p>
     </div>
+    <div class="testi-destaque">
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Nem todo evento tem esse carinho: ter alguém ali ativando a marca e entregando o kit. A gente ficou muito feliz. Fizemos o stand com muito carinho, e foi sucesso mesmo. O que a gente viveu ali foi muito bacana. Pode contar com a gente em todas as edições.</p>
+        <div class="testi-foot"><div class="testi-author">Cherry Glow</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands-color/cherry-glow-colorido.webp" alt="Cherry Glow" style="height:38px;max-width:none"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Foi uma honra participar de um evento tão maravilhoso. Vimos a grandeza do evento, com muita conexão com o nosso público-alvo. Muitas das pessoas que conversaram com a gente já consumiam os nossos produtos. Foi muito positivo!</p>
+        <div class="testi-foot"><div class="testi-author">Urbano Alimentos</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands/urbano-alimentos.webp" alt="Urbano Alimentos" loading="lazy" style="height:44px"></span></div>
+      </div>
+      <div class="testi-card">
+        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
+        <p class="testi-text">Tenho certeza de que foi um evento muito bem executado, como sempre, pela sua equipe. Afinal, já estamos juntos há alguns eventos e sempre colhi bons feedbacks. Parabéns pelo seu trabalho e profissionalismo.</p>
+        <div class="testi-foot"><div class="testi-author">Subli Mídia</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands-navy/subli-midia.webp" alt="Subli Mídia" style="height:46px"></span></div>
+      </div>
+    </div>
+    <p class="testi-mais">Mais feedbacks</p>
     <div class="testi-carrossel"><button type="button" class="testi-seta testi-ant" aria-label="Depoimento anterior">‹</button><div class="testi-grid" id="testiTrilho">
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
@@ -2337,11 +2376,6 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
         <p class="testi-text">Parabéns pelo evento! Contem conosco. Obrigado pela oportunidade.</p>
         <div class="testi-foot"><div class="testi-author">Qvino</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands-color/qvino.webp?v=2" alt="Qvino" style="height:44px"></span></div>
-      </div>
-      <div class="testi-card">
-        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
-        <p class="testi-text">Tenho certeza de que foi um evento muito bem executado, como sempre, pela sua equipe. Afinal, já estamos juntos há alguns eventos e sempre colhi bons feedbacks. Parabéns pelo seu trabalho e profissionalismo.</p>
-        <div class="testi-foot"><div class="testi-author">Subli Mídia</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands-navy/subli-midia.webp" alt="Subli Mídia" style="height:46px"></span></div>
       </div>
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
@@ -2357,11 +2391,6 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
         <p class="testi-text">Foi muito bom o evento. Agradeço a atenção de sempre e que venham outras grandes parcerias em 2027.</p>
         <div class="testi-foot"><div class="testi-author">Emape</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands-color/emape.webp" alt="Emape" style="height:38px"></span></div>
-      </div>
-      <div class="testi-card">
-        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
-        <p class="testi-text">Nem todo evento tem esse carinho: ter alguém ali ativando a marca e entregando o kit. A gente ficou muito feliz. Fizemos o stand com muito carinho, e foi sucesso mesmo. O que a gente viveu ali foi muito bacana. Pode contar com a gente em todas as edições.</p>
-        <div class="testi-foot"><div class="testi-author">Cherry Glow</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands-color/cherry-glow-colorido.webp" alt="Cherry Glow" style="height:38px;max-width:none"></span></div>
       </div>
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
@@ -2387,11 +2416,6 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
         <p class="testi-text">Vi que o evento foi incrível. Vocês arrasam muito!!!!</p>
         <div class="testi-foot"><div class="testi-author">Soul Dreams</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands/soul-dreams-original.webp" alt="Soul Dreams" loading="lazy" style="height:36px"></span></div>
-      </div>
-      <div class="testi-card">
-        <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
-        <p class="testi-text">Foi uma honra participar de um evento tão maravilhoso. Vimos a grandeza do evento, com muita conexão com o nosso público-alvo. Muitas das pessoas que conversaram com a gente já consumiam os nossos produtos. Foi muito positivo!</p>
-        <div class="testi-foot"><div class="testi-author">Urbano Alimentos</div><span class="testi-brand"><img decoding="async" loading="lazy" src="../assets/brands/urbano-alimentos.webp" alt="Urbano Alimentos" loading="lazy" style="height:44px"></span></div>
       </div>
       <div class="testi-card">
         <svg class="testi-quote" width="28" height="22" viewBox="0 0 32 24" fill="none"><path d="M0 24V14.4C0 6.4 5.2 1.2 12.8 0L14.4 3.6C9.6 4.8 6.8 7.6 6.4 11.6H12.8V24H0ZM17.6 24V14.4C17.6 6.4 22.8 1.2 30.4 0L32 3.6C27.2 4.8 24.4 7.6 24 11.6H30.4V24H17.6Z" fill="currentColor"/></svg>
@@ -2479,7 +2503,7 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
         <div class="cota-dets"><div class="cota-det"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sábado, 20 de fevereiro de 2027 · 6h às 9h30</div><div class="cota-det"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> AllWell Studio · Av. Virgílio Távora, 1677, Meireles · Fortaleza</div><div class="cota-det"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.2a3.2 3.2 0 0 1 0 6.2M20.5 20c0-3-1.9-5.5-4.5-6.3"/></svg> Edição pocket · vagas limitadas</div><div class="cota-det"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Confirme a sua cota até 15 de janeiro de 2027</div></div>
       </div>
     </div>
-    <div class="cond-cta pv-cta"><button type="button" class="btn btn-primary" id="pvAbrir">Ver preço</button></div>
+    <div class="cond-cta pv-cta"><button type="button" class="btn btn-primary" id="pvAbrir">Ver valores</button></div>
     <div class="cond-cta"><button type="button" class="btn btn-ghost" id="condAbrir" aria-haspopup="dialog" aria-controls="condModal">Ler as condições de patrocínio</button></div>
   </div>
 </section>
@@ -2504,7 +2528,7 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
         </select>
       </div>
       <div class="field full">
-        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse e ver preço</button>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;width:100%;">Enviar interesse e ver valores</button>
         <div class="lead-erro" id="leadErro" role="alert"></div>
         <div class="lead-success" id="leadSuccess"><b>Recebemos o seu contato!</b> Os valores das cotas já estão liberados lá em cima. Se quiser agilizar a conversa, fale com a gente pelo WhatsApp.<a class="btn btn-primary lead-wa" id="leadWa" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>
       </div>
@@ -2524,7 +2548,7 @@ Ainda não garantiu seu ingresso? 🎟️ Corre lá no nosso site (link na bio) 
       </details>
       <details class="faq-item">
         <summary>Quantas pessoas participam?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <p class="a">Em torno de 50 ou mais pessoas, entre participantes e convidados. É uma edição pocket, com vagas limitadas. Um formato próximo, com mais espaço para a marca conversar com o público.</p>
+        <p class="a">Em torno de 50 ou mais pessoas, entre participantes e convidados. A edição é pocket de propósito: um encontro exclusivo e mais próximo, com vagas limitadas, para que cada marca tenha espaço para conversar de verdade com cada pessoa, sem a correria de um evento grande.</p>
       </details>
       <details class="faq-item">
         <summary>Como funciona a ativação da minha marca?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -3737,6 +3761,11 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
     Copiar link
   </button>
 </div>
+<button class="more-fab" id="moreFab" type="button" aria-label="Mais opções" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+<div class="more-menu" id="moreMenu">
+  <a href="https://instagram.com/wellnessoulexp" target="_blank" rel="noopener">Seguir no Instagram</a>
+  <button type="button" id="moreShare">Compartilhar</button>
+</div>
 <button class="share-fab" id="shareFab" type="button" aria-label="Compartilhar">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
 </button>
@@ -3851,6 +3880,15 @@ function up(){var x=g.scrollLeft,max=g.scrollWidth-g.clientWidth,idx=max>0?Math.
 for(var i=0;i<dots.length;i++)dots[i].className=(i===idx?'on':'');
 var fim=x>=max-3,ini=x<=3;g.classList.toggle('mid',!ini&&!fim);g.classList.toggle('fim',fim&&!ini);}
 g.addEventListener('scroll',up,{passive:true});up();})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('moreFab'),m=document.getElementById('moreMenu'),sh=document.getElementById('moreShare'),sf=document.getElementById('shareFab');
+  if(!f||!m)return;
+  f.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');f.setAttribute('aria-expanded',o);});
+  if(sh)sh.addEventListener('click',function(){m.classList.remove('open');if(sf)sf.click();});
+  document.addEventListener('click',function(e){if(!m.contains(e.target)&&e.target!==f)m.classList.remove('open');});
+})();
 </script>
 </body>
 </html>

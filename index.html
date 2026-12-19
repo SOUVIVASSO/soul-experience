@@ -1455,6 +1455,14 @@
   }
   .share-toast.show{opacity:1;transform:translateY(0);}
   @media (max-width:480px){.share-toast{bottom:198px;right:16px;}}
+  .more-fab,.more-menu{display:none;}
+  @media (max-width:480px){
+    .ig-fab,.share-fab{display:none !important;}
+    .more-fab{display:grid;position:fixed;bottom:78px;right:16px;z-index:400;width:50px;height:50px;border-radius:50%;place-items:center;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7A1A38,#9A1F45);box-shadow:0 10px 24px -8px rgba(42,12,20,.55);}
+    .more-menu{position:fixed;bottom:136px;right:16px;z-index:401;background:var(--bg-alt,#FCF4EB);border:1px solid rgba(42,12,20,.12);border-radius:16px;padding:8px;box-shadow:0 20px 45px -18px rgba(42,12,20,.4);flex-direction:column;gap:2px;min-width:190px;}
+    .more-menu.open{display:flex;}
+    .more-menu a,.more-menu button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;color:#2A0C14;background:none;border:0;cursor:pointer;text-decoration:none;text-align:left;width:100%;}
+  }
   .share-menu{
     position:fixed;bottom:158px;right:88px;z-index:401;
     background:var(--bg-alt);border:1px solid var(--line);border-radius:16px;
@@ -1818,7 +1826,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 .gr-mini.gr-top{background:linear-gradient(135deg,#FFF3D6,#F7E3B5);border-color:#D9A441;}
 .gr-top .gr-off{background:#D9A441;color:#2A0C14;}
 .gr-nota{margin:2px 2px 0;font-size:11.5px;line-height:1.5;color:rgba(250,240,225,.75);}
-@media (max-width:860px){.pricing.single.com-grupo{grid-template-columns:minmax(0,1fr);max-width:400px;}}
+@media (max-width:860px){.pricing.single.com-grupo{grid-template-columns:minmax(0,1fr);max-width:400px;}.pricing.single.com-grupo .grupo-col{order:-1;}}
 #heroLogo{position:relative;}
 .grupo-selo{position:absolute;z-index:6;top:-4%;right:-6%;width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#2A0C14;background:radial-gradient(circle at 30% 25%,#FFF3D6,#F7E3B5 40%,#D9A441 100%);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.55);transform:rotate(-10deg);}
 .grupo-selo::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(92,11,32,.5);}
@@ -1975,7 +1983,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
       <div class="tl-item"><span class="dot"></span><div class="time">06:50</div><div class="title">Bate-papo</div><div class="desc">Cerca de 40 minutos com Natacha Fraga e Lívia Nádia</div></div>
       <div class="tl-item"><span class="dot"></span><div class="time">07:30</div><div class="title">Pausa</div><div class="desc">Hidratação, fotos, música e tempo livre</div></div>
       <div class="tl-item"><span class="dot"></span><div class="time">07:50</div><div class="title">Atividade física: WolfFit</div><div class="desc">Aula coletiva de WolfFit com a Bodytech</div></div>
-      <div class="tl-item"><span class="dot"></span><div class="time">08:30</div><div class="title">Sorteios e brindes</div><div class="desc">Sorteios, agradecimentos e premiações</div></div>
+      <div class="tl-item"><span class="dot"></span><div class="time">08:30</div><div class="title">Conexões e tour pelo AllWell Studio</div><div class="desc">Espaço para se conectar, conhecer o AllWell Studio, curtir a música do DJ e aproveitar as ativações das marcas</div></div>
       <div class="tl-item"><span class="dot"></span><div class="time">09:30</div><div class="title">Encerramento</div><div class="desc">Até a próxima!</div></div>
     </div>
     <div class="cronograma-notes">
@@ -2057,7 +2065,7 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     <div class="section-head center">
       <span class="eyebrow">Terceira edição · Clube Delas</span>
       <h2 class="section-title">O ingresso</h2>
-      <p class="lede">Uma edição pocket, com poucas vagas. Garanta o valor do 1º lote até 10 de janeiro. Ingressos à venda no Sympla.</p>
+      <p class="lede">Uma edição pocket, com vagas limitadas. Garanta o valor do 1º lote até 10 de janeiro. Ingressos à venda no Sympla.</p>
     </div>
 
     <div class="pricing single com-grupo">
@@ -2554,6 +2562,11 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
     Copiar link
   </button>
+</div>
+<button class="more-fab" id="moreFab" type="button" aria-label="Mais opções" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+<div class="more-menu" id="moreMenu">
+  <a href="https://instagram.com/wellnessoulexp" target="_blank" rel="noopener">Seguir no Instagram</a>
+  <button type="button" id="moreShare">Compartilhar</button>
 </div>
 <button class="share-fab" id="shareFab" type="button" aria-label="Compartilhar">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -3708,6 +3721,15 @@ function up(){var x=g.scrollLeft,max=g.scrollWidth-g.clientWidth,idx=max>0?Math.
 for(var i=0;i<dots.length;i++)dots[i].className=(i===idx?'on':'');
 var fim=x>=max-3,ini=x<=3;g.classList.toggle('mid',!ini&&!fim);g.classList.toggle('fim',fim&&!ini);}
 g.addEventListener('scroll',up,{passive:true});up();})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('moreFab'),m=document.getElementById('moreMenu'),sh=document.getElementById('moreShare'),sf=document.getElementById('shareFab');
+  if(!f||!m)return;
+  f.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');f.setAttribute('aria-expanded',o);});
+  if(sh)sh.addEventListener('click',function(){m.classList.remove('open');if(sf)sf.click();});
+  document.addEventListener('click',function(e){if(!m.contains(e.target)&&e.target!==f)m.classList.remove('open');});
+})();
 </script>
 </body>
 </html>

@@ -1831,6 +1831,23 @@ window.__onConsent(function(){if(!window.__semmedir)window.__pixelGo();});
 .grupo-selo{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:9px 20px 10px;border:1.5px dashed rgba(247,227,181,.8);border-radius:12px;background:rgba(46,6,16,.45);text-decoration:none;text-align:center;transform:rotate(-2deg);white-space:nowrap;}
 .grupo-selo small{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,227,181,.88);}
 .grupo-selo b{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#F7E3B5;line-height:1.15;}
+@media (max-width:700px){
+  .cd-card{display:grid;grid-template-columns:76px 1fr;column-gap:14px;align-items:center;text-align:left;padding:18px 16px;}
+  .cd-foto{width:76px;height:76px;grid-row:1/3;}
+  .cd-card h3{margin-top:0;font-size:18px;align-self:end;}
+  .cd-papel{margin-top:3px;font-size:11px;align-self:start;}
+  .cd-card p{grid-column:1/-1;margin-top:12px;font-size:13.5px;line-height:1.55;}
+  .cd-ig{grid-column:1/-1;margin-top:10px;font-size:13.5px;}
+  .cd-grid{gap:14px;}
+}
+@media (max-width:860px){
+  #programacao .timeline{gap:14px;}
+  #programacao .tl-item{display:grid;grid-template-columns:54px 1fr;column-gap:12px;padding-left:24px;}
+  #programacao .tl-item .time{font-size:13px;grid-row:1/3;padding-top:1px;}
+  #programacao .tl-item .title{margin-top:0;font-size:14.5px;}
+  #programacao .tl-item .desc{margin-top:2px;font-size:12.5px;line-height:1.45;}
+  #programacao .cronograma-notes{margin-top:24px;}
+}
 #heroSection .hero-support{margin-bottom:104px !important;}
 #clube-delas.cd-quem{padding-bottom:30px !important;}
 #clube-delas .section-head{margin-bottom:0 !important;}

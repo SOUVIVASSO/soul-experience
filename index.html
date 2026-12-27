@@ -55,7 +55,7 @@
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/logo-soul-novo-m.webp?v=5" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/logo-anim.css?v=9">
-<link rel="stylesheet" href="assets/novo.css?v=179">
+<link rel="stylesheet" href="assets/novo.css?v=180">
 <script type="text/javascript">
     /* Clarity entra 3s depois da pagina abrir, para nao competir com o carregamento */
     window.__clarityGo=function(){(function(c,l,a,r,i,t,y){
@@ -1852,6 +1852,7 @@ footer.sec-dark{padding-block:30px 14px !important;}
 #influenciadoras,#cotas,#evento{background:radial-gradient(90% 60% at 100% 0%,rgba(154,31,69,.5),transparent 62%),radial-gradient(80% 60% at 0% 100%,rgba(122,18,48,.5),transparent 62%),linear-gradient(160deg,#2E0610 0%,#4A0A1E 55%,#3A0814 100%);}
 footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),transparent 65%),linear-gradient(180deg,#3A0814 0%,#2E0610 100%);}
 </style>
+<link rel="stylesheet" href="assets/experiencia.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -1966,6 +1967,18 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
         <a class="cd-ig" href="https://www.instagram.com/nomundopsi/" target="_blank" rel="noopener">@nomundopsi</a>
       </article>
     </div>
+    <div class="pa rr-block" id="pergunta" data-clarity-mask="true">
+      <h3>Uma pergunta que você nunca fez a ninguém?</h3>
+      <form id="paForm" novalidate>
+        <p>Mande aqui para a Natacha e a Lívia, sem se identificar. As perguntas escolhidas entram no bate-papo do dia 20 de fevereiro.</p>
+        <textarea name="texto" rows="3" maxlength="600" aria-label="Sua pergunta anônima" placeholder="Escreva a sua pergunta" autocomplete="off"></textarea>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="pa-isca">
+        <div class="pa-erro" role="alert"></div>
+        <button type="submit" class="btn btn-primary">Enviar pergunta anônima</button>
+        <p class="pa-nota">Não pedimos nome, e-mail nem telefone. Evite citar nomes ou dados de alguém. Este espaço não substitui um atendimento psicológico.</p>
+      </form>
+      <p id="paOk" tabindex="-1" hidden>Pergunta recebida. Agradecemos a confiança!</p>
+    </div>
   </div>
 </section>
 
@@ -1977,6 +1990,8 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
       <h2 class="section-title">Uma manhã inteira para você</h2>
       <p class="lede">Sábado, 20 de fevereiro de 2027, das 6h às 9h30, na AllWell Studio, em Fortaleza.</p>
     </div>
+    <div class="manha">
+      <div class="mn-palco" id="mnPalco"><img class="mn-foto on" src="assets/manha/0600.webp" alt="Convidadas se abraçando numa edição anterior" width="960" height="720" decoding="async" loading="lazy"><img class="mn-foto" data-src="assets/manha/0630.webp" alt="Convidada conversando com uma marca parceira" width="960" height="720" decoding="async"><img class="mn-foto" data-src="assets/manha/0650.webp" alt="Convidadas assistindo a uma roda de conversa" width="960" height="720" decoding="async"><img class="mn-foto" data-src="assets/manha/0730.webp" alt="Pausa entre as atividades numa edição anterior" width="960" height="720" decoding="async"><img class="mn-foto" data-src="assets/manha/0750.webp" alt="Aula coletiva com step numa edição anterior" width="960" height="720" decoding="async"><img class="mn-foto" data-src="assets/manha/0830.webp" alt="Fachada da AllWell Studio" width="960" height="720" decoding="async"><img class="mn-foto" data-src="assets/manha/0930.webp" alt="Grupo reunido no fim de uma edição anterior" width="960" height="720" decoding="async"><div class="mn-ceu"></div><div class="mn-sol"></div><div class="mn-base"></div><div class="mn-txt" aria-hidden="true"><span class="mn-hora">06:00</span><span class="mn-tit">Abertura e acolhimento</span></div><div class="mn-barra"></div></div>
     <div class="timeline">
       <div class="tl-item"><span class="dot"></span><div class="time">06:00</div><div class="title">Abertura e acolhimento</div><div class="desc">Chegada, kits e recepção, com as ativações das marcas abertas</div></div>
       <div class="tl-item"><span class="dot"></span><div class="time">06:30</div><div class="title">Momento com as marcas</div><div class="desc">Conheça, experimente e converse com as marcas parceiras</div></div>
@@ -1986,6 +2001,8 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
       <div class="tl-item"><span class="dot"></span><div class="time">08:30</div><div class="title">Conexões e tour pelo AllWell Studio</div><div class="desc">Espaço para se conectar, conhecer o AllWell Studio, curtir a música e aproveitar as ativações das marcas</div></div>
       <div class="tl-item"><span class="dot"></span><div class="time">09:30</div><div class="title">Encerramento</div><div class="desc">Até a próxima!</div></div>
     </div>
+    </div>
+    <p class="mn-cred">Fotos das edições anteriores e da AllWell Studio.</p>
     <div class="cronograma-notes">
       <div class="cronograma-note">
         <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
@@ -2047,7 +2064,7 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
             <div class="aw-txt">
         <span class="eyebrow">O local</span>
         <div class="aw-logo"><img decoding="async" class="aw-logo-img" src="assets/allwell-logo-cream.png" alt="AllWell Studio" width="800" height="335" loading="lazy"></div>
-        <h2 class="section-title">No coração da Meireles</h2>
+        <h2 class="section-title">No coração do Meireles</h2>
         <p class="lede">A 3ª edição acontece na AllWell Studio, espaço de wellness em Fortaleza com diversas modalidades de movimento. Um espaço pensado para cuidar de você por inteiro, perfeito para uma manhã intimista.</p>
         <a class="aw-addr" href="https://maps.app.goo.gl/CEfc8e7Qw8MFoyAX7" target="_blank" rel="noopener" aria-label="Ver Av. Virgílio Távora, 1677 no Google Maps">Av. Virgílio Távora, 1677, Meireles · Fortaleza, CE</a>
         <div class="aw-btns">
@@ -2091,12 +2108,24 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
       </div>
       <div class="grupo-col">
         <span class="gr-tag">Venha em grupo</span>
-        <h3 class="gr-tit">Traga suas amigas e saia ganhando</h3>
-        <a class="gr-mini" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">5%<small>off</small></span><span class="gr-txt"><b>Grupo de 2 pessoas</b>R$ 113,90 por pessoa</span></a>
-        <a class="gr-mini" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">10%<small>off</small></span><span class="gr-txt"><b>Grupo de 3 pessoas</b>R$ 107,90 por pessoa</span></a>
-        <a class="gr-mini" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">15%<small>off</small></span><span class="gr-txt"><b>Grupo de 4 pessoas</b>R$ 101,90 por pessoa</span></a>
-        <a class="gr-mini gr-top" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener"><span class="gr-off">20%<small>off</small></span><span class="gr-txt"><b>Grupo de 5 pessoas</b>R$ 95,90 por pessoa</span></a>
-        <p class="gr-nota">Os valores por pessoa já consideram o % off do grupo. Compra no Sympla, no ingresso do 1º lote. Desconto não acumulável com outras promoções.</p>
+        <h3 class="gr-tit">Monte o seu grupo e pague menos</h3>
+        <div class="mg" id="monteGrupo" data-n="3">
+          <p class="mg-dica">Toque para chamar as amigas. O desconto vai até 20% com 5 pessoas.</p>
+          <div class="mg-gente" role="group" aria-label="Quantas pessoas vão"><button type="button" class="mg-p" aria-label="Só eu"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.4-4.6 3.8-7.4 8.2-7.4s7.8 2.8 8.2 7.4z"/></svg></i>Você</button><button type="button" class="mg-p" aria-label="Grupo de 2 pessoas"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.4-4.6 3.8-7.4 8.2-7.4s7.8 2.8 8.2 7.4z"/></svg></i>+ amiga</button><button type="button" class="mg-p" aria-label="Grupo de 3 pessoas"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.4-4.6 3.8-7.4 8.2-7.4s7.8 2.8 8.2 7.4z"/></svg></i>+ amiga</button><button type="button" class="mg-p" aria-label="Grupo de 4 pessoas"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.4-4.6 3.8-7.4 8.2-7.4s7.8 2.8 8.2 7.4z"/></svg></i>+ amiga</button><button type="button" class="mg-p" aria-label="Grupo de 5 pessoas"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.4-4.6 3.8-7.4 8.2-7.4s7.8 2.8 8.2 7.4z"/></svg></i>+ amiga</button></div>
+          <div class="mg-res">
+            <div aria-live="polite">
+              <div class="mg-topo"><div class="mg-preco"><b class="mg-valor">R$ 107,90</b><span>por pessoa</span></div><span class="mg-off">10% off</span></div>
+              <p class="mg-linha"><span class="mg-qtd">Total para 3 pessoas</span><b class="mg-total">R$ 323,70</b></p>
+              <p class="mg-linha mg-l-eco"><span>Economia do grupo</span><b class="mg-eco">R$ 36,00</b></p>
+            </div>
+          </div>
+          <p class="mg-mais">Com mais 1 amiga, o desconto sobe para 15%.</p>
+          <div class="mg-btns">
+            <a class="btn mg-zap" href="https://wa.me/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Convidar no WhatsApp</span></a>
+            <a class="btn mg-comprar" href="https://www.sympla.com.br/evento/soul-experience--3-ediCAo-x-clube-delas/3676287" target="_blank" rel="noopener">Comprar no Sympla</a>
+          </div>
+        </div>
+        <p class="gr-nota">No Sympla, uma pessoa compra os ingressos do grupo todo de uma vez. A taxa da Sympla é somada na compra, conforme o meio de pagamento. Economia em relação ao 1º lote individual. Desconto não acumulável com outras promoções.</p>
       </div>
     </div>
 
@@ -2107,6 +2136,22 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
       <div class="countdown-unit"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">seg</span></div>
     </div>
     <p class="countdown-caption">até a 3ª edição do Soul Experience, 20 de fevereiro</p>
+  </div>
+</section>
+
+<section id="euvou" class="ev">
+  <div class="wrap ev-grid">
+    <canvas class="ev-arte rr-block" id="evArte" width="1080" height="1920" role="img" aria-label="Prévia da sua arte: Eu vou ao Soul Experience × Clube Delas"></canvas>
+    <div class="ev-form rr-block" data-clarity-mask="true">
+      <span class="eyebrow">Para os seus stories</span>
+      <h2 class="section-title">Você vai? Conte para as amigas</h2>
+      <p class="lede">Coloque o seu nome, escolha uma foto se quiser e poste nos stories.</p>
+      <label>Seu nome<input type="text" id="evNome" maxlength="28" autocomplete="off" placeholder="Como você quer aparecer"></label>
+      <label class="ev-fotobt"><span id="evFotoTxt">Colocar uma foto (opcional)</span><input type="file" id="evFoto" accept="image/*"></label>
+      <button type="button" class="btn btn-primary" id="evBaixar">Salvar minha arte</button>
+      <p class="ev-nota" id="evMsg" role="status"></p>
+      <p class="ev-nota">Seu nome e sua foto não são enviados para nós: a arte é feita no seu aparelho.</p>
+    </div>
   </div>
 </section>
 
@@ -2156,12 +2201,14 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
 <!-- ================= PEROLA TROPICAL GALLERY ================= -->
 <!-- ================= CIRCUITO DAS ESTACOES (2a edicao) ================= -->
 <section id="circuito-galeria" class="perola">
+  <canvas class="cl-tela" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Como foi a 2ª edição</span>
       <img decoding="async" class="perola-logo" src="assets/circuito-logo-navy.webp" alt="Circuito das Estações - 2ª edição" loading="lazy">
       <p class="lede">O Circuito das Estações levou o Soul Experience ao Iguatemi Bosque, em Fortaleza, no dia 28 de novembro de 2026, das 06h às 09h30. Foram cinco estações de movimento, Bike, WolfFit, Yoga, Dance Mix e Aerobox, cada uma com um momento LoveNuts.</p>
       <p class="lede">No fechamento, todo mundo se encontrou numa atividade surpresa, com premiação especial.</p>
+      <ul class="cl-est"><li>Bike</li><li>WolfFit</li><li>Yoga</li><li>Dance Mix</li><li>Aerobox</li></ul>
     </div>
     <div class="perola-gallery">
       <div class="pg-fone-wrap">
@@ -2177,12 +2224,14 @@ footer.sec-dark{background:radial-gradient(90% 90% at 50% 0%,rgba(138,27,58,.4),
 </section>
 
 <section id="perola-galeria" class="perola">
+  <div class="cl-ceu cl-tarde"></div><div class="cl-ceu cl-noite"></div><div class="cl-brasa"></div><canvas class="cl-tela" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Como foi a 1ª edição</span>
       <img decoding="async" class="perola-logo" src="assets/perola/perola-logo.webp" alt="Pérola Tropical - 1ª edição" loading="lazy">
       <p class="lede">A edição Pérola Tropical nasceu da fusão entre a delicadeza da pérola e a força do trópico: assim como a pérola surge do mar, lenta, preciosa e única, essa edição celebrou a beleza que emerge do cuidado, da transformação e do que há de mais genuíno em cada mulher.</p>
       <p class="lede">Um pôr do sol à beira-mar de Fortaleza, no Sunrise Beach Club, em 21 de agosto de 2026, com roda de conversa, fogueira e meditação guiada.</p>
+      <div class="cl-op" role="group" aria-label="Clima da edição"><button type="button" aria-pressed="true">Pôr do sol</button><button type="button" aria-pressed="false">Fogueira</button></div>
     </div>
     <div class="perola-gallery">
       <div class="pg-fone-wrap">
@@ -3416,8 +3465,10 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en)
 <script src="assets/api.js?v=2"></script>
 <script src="assets/cadastro.js?v=4"></script>
 <script src="assets/acessib.js?v=1" defer></script>
-<script src="assets/comentarios.js?v=3"></script>
-<script src="assets/medir.js?v=2"></script>
+<script src="assets/barra.js?v=1" defer></script>
+<script src="assets/experiencia.js?v=1" defer></script>
+<script src="assets/comentarios.js?v=4"></script>
+<script src="assets/medir.js?v=3"></script>
 <script src="assets/gravar.js?v=4" defer></script>
 <script>
 (function(){var g=document.getElementById('saimosCar'),d=document.getElementById('saimosDots');if(!g||!d)return;

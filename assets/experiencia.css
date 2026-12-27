@@ -1,0 +1,113 @@
+/* Experiencias interativas da pagina principal: manha (cronograma), grupo, eu vou, pergunta anonima e clima das edicoes */
+@supports (overflow:clip){body{overflow-x:clip !important;}}
+
+/* ---------- a manha: o sol sobe enquanto a pessoa rola ---------- */
+.manha{display:grid;gap:22px;margin-top:8px;}
+.mn-palco{position:sticky;top:calc(var(--mn-topo,100px) + 10px);z-index:3;height:min(36vh,300px);min-height:230px;border-radius:22px;overflow:hidden;background:#2E0610;color:#fff;box-shadow:0 20px 40px -24px rgba(42,12,20,.7);}
+.mn-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s ease,transform 1.6s ease;}
+.mn-foto.on{opacity:1;transform:none;}
+.mn-ceu,.mn-base{position:absolute;inset:0;pointer-events:none;}
+.mn-base{background:linear-gradient(180deg,rgba(46,6,16,0) 38%,rgba(46,6,16,.88) 100%);}
+.mn-sol{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;left:12%;top:60%;background:radial-gradient(circle,#FFF6DC 0 30%,#FFD98A 52%,rgba(242,184,102,.55) 70%,rgba(242,184,102,0) 72%);box-shadow:0 0 60px 26px rgba(255,205,120,.5);pointer-events:none;}
+.mn-txt{position:absolute;left:20px;right:20px;bottom:16px;}
+.mn-hora{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(34px,9vw,58px);line-height:1;font-variant-numeric:tabular-nums;}
+.mn-tit{display:block;margin-top:6px;font-weight:700;font-size:16px;}
+.mn-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#F2B866;transform-origin:left;transform:scaleX(0);}
+#programacao .manha .timeline{display:block;margin:0;padding:0;}
+#programacao .manha .timeline::before{left:6px;right:auto;top:10px;bottom:60px;width:2px;height:auto;}
+#programacao .manha .tl-item{display:grid;grid-template-columns:64px 1fr;column-gap:12px;align-content:start;min-height:112px;padding:0 0 0 28px;}
+#programacao .manha .tl-item:last-child{min-height:64px;}
+#programacao .manha .tl-item .dot{top:3px;left:0;transition:background .3s,box-shadow .3s;}
+#programacao .manha .tl-item .time{grid-row:1/3;font-size:14px;padding-top:1px;}
+#programacao .manha .tl-item .title{margin:0;font-size:16px;}
+#programacao .manha .tl-item .desc{margin-top:4px;font-size:14px;line-height:1.5;}
+#programacao .manha .tl-item.on .dot{background:#D9A441;border-color:#D9A441;box-shadow:0 0 0 6px rgba(217,164,65,.25);}
+#programacao .manha .tl-item.on .title{color:#9A1F45;}
+.mn-cred{margin:14px 0 0;font-size:12.5px;color:var(--ink-dim);text-align:center;}
+@media (min-width:861px){
+  .manha{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:20px;}
+  .mn-palco{height:min(62vh,500px);top:calc(var(--mn-topo,110px) + 24px);}
+  .mn-sol{width:96px;height:96px;margin:-48px 0 0 -48px;}
+  .mn-txt{left:30px;right:30px;bottom:28px;}
+  .mn-tit{font-size:20px;}
+  #programacao .manha .tl-item{min-height:132px;grid-template-columns:78px 1fr;}
+  #programacao .manha .tl-item .title{font-size:18px;}
+  #programacao .manha .tl-item .desc{font-size:15px;}
+}
+
+/* ---------- monte o seu grupo ---------- */
+.mg{background:#fff;color:#2A0C14;border-radius:22px;padding:22px 20px;}
+.mg-dica{margin:0 0 14px;font-size:14px;line-height:1.5;color:#6d4b53;}
+.mg-gente{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+.mg-p{appearance:none;border:0;background:none;padding:4px 0;cursor:pointer;font:600 12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#7A5A60;display:grid;justify-items:center;gap:6px;min-width:0;}
+.mg-p i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:2px dashed #C9A3AC;color:#9A5A6B;transition:background .25s,color .25s,transform .35s cubic-bezier(.3,1.6,.5,1);}
+.mg-p.on i{background:linear-gradient(140deg,#7A1A38,#C23A5E);border:2px solid transparent;color:#fff;transform:scale(1.08);}
+.mg-p.on{color:#7A1A38;}
+.mg-p:focus-visible{outline:3px solid #D9A441;outline-offset:2px;border-radius:12px;}
+.mg-res{margin-top:18px;padding:18px;border-radius:16px;background:#FBEFE9;transition:background .4s;}
+.mg[data-n="5"] .mg-res{background:linear-gradient(135deg,#FFF3D6,#F7E3B5);}
+.mg-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.mg-preco b{display:block;font-family:'Unbounded',sans-serif;font-size:27px;font-weight:800;color:#7A1A38;line-height:1.15;font-variant-numeric:tabular-nums;}
+.mg-preco span{font-size:14px;}
+.mg-off{flex-shrink:0;padding:8px 14px;border-radius:999px;background:#7A1A38;color:#fff;font-weight:800;font-size:15px;}
+.mg-off[hidden]{display:none;}
+.mg-linha{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(42,12,20,.14);font-size:14.5px;}
+.mg-linha + .mg-linha{margin-top:8px;padding-top:0;border:0;}
+.mg-linha b{font-variant-numeric:tabular-nums;white-space:nowrap;}
+.mg-mais{margin:14px 0 0;font-size:14px;font-weight:700;color:#7A1A38;min-height:42px;line-height:1.5;}
+.mg-btns{display:grid;gap:10px;margin-top:12px;}
+.mg-btns .btn{justify-content:center;text-align:center;display:flex;align-items:center;gap:8px;width:100%;}
+#ingressos .mg-zap{background:#12793F;color:#fff;border-color:#12793F;}
+#ingressos .mg-comprar{background:transparent;color:#7A1A38;border:1.5px solid #7A1A38;}
+
+/* ---------- pergunta anonima ---------- */
+.pa{max-width:680px;margin:28px auto 0;padding:26px 24px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;text-align:center;}
+.pa h3{font-family:'Unbounded',sans-serif;font-size:20px;line-height:1.3;color:#fff;margin:0;}
+.pa p{margin:10px auto 0;font-size:15px;line-height:1.55;color:rgba(250,240,225,.88);max-width:54ch;}
+.pa textarea{width:100%;box-sizing:border-box;margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:#fff;color:#2A0C14;font:500 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;resize:vertical;}
+.pa .btn{margin-top:12px;}
+.pa .pa-nota{font-size:13px;}
+.pa-erro{min-height:0;color:#FFD0D8;font-size:14px;font-weight:700;margin-top:8px;}
+.pa-isca{position:absolute !important;left:-9999px;width:1px;height:1px;opacity:0;}
+
+/* ---------- eu vou ---------- */
+.ev{background:var(--bg);}
+.ev-grid{display:grid;gap:30px;justify-items:center;}
+.ev-arte{width:min(250px,68vw);aspect-ratio:9/16;border-radius:22px;box-shadow:0 30px 60px -28px rgba(42,12,20,.75);background:#2E0610;display:block;}
+.ev-form{width:100%;max-width:440px;display:grid;gap:14px;}
+.ev-form h2{margin:0;}
+.ev-form label{display:grid;gap:6px;font-weight:700;font-size:14.5px;color:var(--ink);}
+.ev-form input[type=text]{padding:14px 16px;border-radius:14px;border:1px solid rgba(42,12,20,.35);font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:#2A0C14;}
+.ev-fotobt{display:flex !important;align-items:center;justify-content:center;gap:10px !important;padding:13px 16px;border:1.5px dashed #9A1F45;border-radius:14px;color:#7A1A38 !important;cursor:pointer;position:relative;}
+.ev-fotobt input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;}
+.ev-fotobt:focus-within{outline:3px solid #D9A441;outline-offset:2px;}
+.ev-form .btn{justify-content:center;width:100%;}
+.ev-nota{margin:0;font-size:13px;line-height:1.5;color:var(--ink-dim);}
+@media (min-width:861px){.ev-grid{grid-template-columns:auto minmax(0,440px);justify-content:center;gap:72px;align-items:center;}.ev-arte{width:290px;}}
+
+/* ---------- clima das edicoes ---------- */
+#perola-galeria,#circuito-galeria{position:relative;isolation:isolate;}
+#perola-galeria>.wrap,#circuito-galeria>.wrap{position:relative;z-index:2;}
+.cl-ceu{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity 1.6s ease;}
+.cl-tarde{background:linear-gradient(180deg,rgba(92,24,52,.62) 0%,rgba(158,58,44,.52) 45%,rgba(120,40,30,.66) 100%);}
+.cl-noite{background:linear-gradient(180deg,rgba(14,7,20,.9) 0%,rgba(30,9,14,.82) 60%,rgba(70,22,8,.8) 100%);opacity:0;}
+.cl-brasa{position:absolute;left:0;right:0;bottom:0;height:420px;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(60% 100% at 50% 100%,rgba(255,140,40,.6),rgba(230,80,20,.25) 45%,transparent 75%);}
+#perola-galeria.noite .cl-tarde{opacity:0;}
+#perola-galeria.noite .cl-noite{opacity:1;}
+#perola-galeria.noite .cl-brasa{opacity:1;animation:clFogo 1.7s ease-in-out infinite alternate;}
+@keyframes clFogo{0%{opacity:.72;transform:scaleY(.94);}40%{opacity:1;transform:scaleY(1.03);}70%{opacity:.8;transform:scaleY(.98);}100%{opacity:1;transform:scaleY(1.06);}}
+.cl-brasa{transform-origin:bottom;}
+.cl-tela{position:sticky;display:block;top:0;height:100vh;width:100%;margin-bottom:-100vh;z-index:1;pointer-events:none;}
+.cl-op{display:inline-flex;gap:4px;padding:5px;margin-top:22px;border-radius:999px;background:rgba(20,6,10,.5);border:1px solid rgba(255,255,255,.3);}
+.cl-op button{border:0;border-radius:999px;padding:11px 18px;background:transparent;color:#fff;font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;}
+.cl-op button[aria-pressed=true]{background:#F7E3B5;color:#3D0816;}
+.cl-est{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none;}
+.cl-est li{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.75);color:#1c2559;font-weight:800;font-size:14px;transition:background .25s,color .25s,transform .25s;}
+.cl-est li.on{background:#4b3fd1;color:#fff;transform:scale(1.08);}
+@media (prefers-reduced-motion:reduce){#perola-galeria.noite .cl-brasa{animation:none;}.mn-foto,.mg-p i{transition:none;}}
+#circuito-galeria,#perola-galeria{overflow:clip !important;}
+.mn-palco{box-shadow:0 -14px 0 14px var(--bg),0 20px 40px -24px rgba(42,12,20,.7);}
+#programacao .manha .tl-item{padding-bottom:22px;}
+.mg-preco b{white-space:nowrap;}
+@media (max-width:480px){.mg-preco b{font-size:23px;}}
+@media (max-width:760px){.tem-barra footer{padding-bottom:28px !important;}}

@@ -1003,3 +1003,19 @@ main:focus{outline:none;}
 @media (max-width:760px){
   footer nav a,footer nav button{display:inline-block;padding-block:9px;}
 }
+
+/* ---------- barra de atalhos no celular (assets/barra.js) ---------- */
+.barra-cel{display:none;}
+@media (max-width:760px){
+  .tem-barra .wa-fab,.tem-barra .ig-fab,.tem-barra .share-fab,.tem-barra .more-fab,.tem-barra .more-menu,.tem-barra .a11y-fab{display:none !important;}
+  .barra-cel{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:390;background:#fff;border-top:1px solid rgba(42,12,20,.14);box-shadow:0 -10px 26px -18px rgba(42,12,20,.5);padding:0 4px env(safe-area-inset-bottom,0);}
+  .barra-cel a,.barra-cel button{appearance:none;border:0;background:none;height:56px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5C0B20;text-decoration:none;font:700 11px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;}
+  .barra-cel svg{width:22px;height:22px;}
+  .barra-cel .bc-wa{color:#12793F;}
+  .barra-cel .bc-wa svg{fill:currentColor;}
+  .barra-cel b{font-size:17px;line-height:22px;}
+  .barra-cel :focus-visible{outline:3px solid #D9A441;outline-offset:-3px;}
+  .tem-barra body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px));}
+  .tem-barra .cookie-notice{bottom:calc(68px + env(safe-area-inset-bottom,0px)) !important;}
+  .tem-barra .share-menu,.tem-barra .share-toast{bottom:calc(68px + env(safe-area-inset-bottom,0px)) !important;}
+}

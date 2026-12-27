@@ -37,7 +37,7 @@
   setTimeout(function () { envia(); }, 1500);
 
   // secoes vistas
-  var NOMES = { heroSection: 'inicio', 'clube-delas': 'clube delas', idealizadoras: 'idealizadoras', programacao: 'programacao', local: 'local', maquete: 'maquete 3d', edicoes: 'edicoes', 'circuito-galeria': 'fotos 2a edicao', 'perola-galeria': 'fotos 1a edicao', midia: 'na midia', marcas: 'marcas', depoimentos: 'depoimentos', faq: 'duvidas', evento: 'evento', ingressos: 'ingressos', contato: 'contato' };
+  var NOMES = { heroSection: 'inicio', 'clube-delas': 'clube delas', idealizadoras: 'idealizadoras', programacao: 'programacao', local: 'local', maquete: 'maquete 3d', edicoes: 'edicoes', 'circuito-galeria': 'fotos 2a edicao', 'perola-galeria': 'fotos 1a edicao', midia: 'na midia', marcas: 'marcas', depoimentos: 'depoimentos', faq: 'duvidas', evento: 'evento', ingressos: 'ingressos', euvou: 'eu vou', contato: 'contato' };
   if ('IntersectionObserver' in window) {
     var vistas = {};
     var io = new IntersectionObserver(function (en) {

@@ -11,6 +11,7 @@
   // aprovados entram no carrossel
   fetch(API + '/api/comentarios').then(function (r) { return r.json(); }).then(function (j) {
     (j.itens || []).forEach(function (c) {
+      if (/^pergunta an/i.test(c.nome || '')) return; // perguntas anonimas nunca aparecem no site
       var card = document.createElement('div');
       card.className = 'testi-card';
       card.innerHTML = SVG;

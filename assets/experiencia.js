@@ -112,31 +112,45 @@
   (function () {
     var cv = $('evArte');
     if (!cv) return;
-    var g = cv.getContext('2d'), W = 1080, H = 1920, nome = $('evNome'), arq = $('evFoto'), bt = $('evBaixar'), foto = null, logo = new Image(), clube = new Image(), iniciou = false;
+    var g = cv.getContext('2d'), W = 1080, H = 1920, nome = $('evNome'), arq = $('evFoto'), bt = $('evBaixar'), env = $('evEnviar'), blob = null, arquivo = null, espera, foto = null, logo = new Image(), clube = new Image(), iniciou = false;
     function cabe(txt, max, tam, peso) { do { g.font = peso + ' ' + tam + 'px Unbounded, sans-serif'; tam -= 4; } while (g.measureText(txt).width > max && tam > 30); }
     function desenha() {
       var d = g.createLinearGradient(0, 0, W * .5, H);
       d.addColorStop(0, '#2E0610'); d.addColorStop(.55, '#7A1230'); d.addColorStop(1, '#2E0610');
       g.globalAlpha = 1; g.fillStyle = d; g.fillRect(0, 0, W, H);
+      function img(i, x, y, w) { if (i.complete && i.naturalWidth) { var h = w * i.naturalHeight / i.naturalWidth; g.drawImage(i, x, y, w, h); } }
       if (foto) {
-        var A = 1240, k = Math.max(W / foto.width, A / foto.height), w = foto.width * k, h = foto.height * k;
-        g.save(); g.beginPath(); g.rect(0, 0, W, A); g.clip(); g.drawImage(foto, (W - w) / 2, (A - h) * .35, w, h); g.restore();
-        d = g.createLinearGradient(0, 0, 0, A); d.addColorStop(0, 'rgba(46,6,16,.6)'); d.addColorStop(.25, 'rgba(46,6,16,0)'); d.addColorStop(.55, 'rgba(92,11,32,.1)'); d.addColorStop(1, '#5C0B20');
-        g.fillStyle = d; g.fillRect(0, 0, W, A + 1);
-        d = g.createLinearGradient(0, A, 0, H); d.addColorStop(0, '#5C0B20'); d.addColorStop(1, '#2E0610'); g.fillStyle = d; g.fillRect(0, A, W, H - A);
+        // a foto fica no meio; em cima, uma faixa vinho so para os logos
+        var T = 460, A = 900, k = Math.max(W / foto.width, A / foto.height), w = foto.width * k, h = foto.height * k;
+        g.save(); g.beginPath(); g.rect(0, T, W, A); g.clip(); g.drawImage(foto, (W - w) / 2, T + (A - h) * .35, w, h); g.restore();
+        d = g.createLinearGradient(0, 0, 0, T + 170); d.addColorStop(0, '#2E0610'); d.addColorStop(T / (T + 170), '#4A0A1C'); d.addColorStop(1, 'rgba(74,10,28,0)');
+        g.fillStyle = d; g.fillRect(0, 0, W, T + 170);
+        d = g.createLinearGradient(0, 1020, 0, T + A); d.addColorStop(0, 'rgba(70,8,28,0)'); d.addColorStop(1, '#4E0A1F');
+        g.fillStyle = d; g.fillRect(0, 1020, W, T + A - 1020 + 1);
+        d = g.createLinearGradient(0, T + A, 0, H); d.addColorStop(0, '#4E0A1F'); d.addColorStop(1, '#2E0610'); g.fillStyle = d; g.fillRect(0, T + A, W, H - T - A);
+        img(logo, 85, 200, 440); img(clube, 605, 225, 390);
+        g.fillStyle = '#F7E3B5'; g.textAlign = 'center'; g.font = '600 46px "Plus Jakarta Sans", sans-serif'; g.fillText('×', 565, 355);
       } else {
         d = g.createRadialGradient(W / 2, 1120, 60, W / 2, 1120, 760); d.addColorStop(0, 'rgba(242,184,102,.62)'); d.addColorStop(.4, 'rgba(194,58,94,.4)'); d.addColorStop(1, 'rgba(194,58,94,0)');
         g.fillStyle = d; g.fillRect(0, 0, W, H);
+        img(logo, 220, 210, 640); img(clube, 330, 660, 420);
       }
       g.textAlign = 'center';
-      function img(i, y, w) { if (i.complete && i.naturalWidth) { var h = w * i.naturalHeight / i.naturalWidth; g.drawImage(i, (W - w) / 2, y, w, h); } }
-      if (foto) { img(logo, 165, 270); } else { img(logo, 270, 640); img(clube, 690, 420); }
       var n = nome.value.trim().replace(/\s+/g, ' ');
-      if (n) { g.fillStyle = '#fff'; cabe(n, 900, 74, 700); g.fillText(n, W / 2, 1165); }
-      g.fillStyle = '#F7E3B5'; cabe('EU VOU!', 940, 190, 900); g.fillText('EU VOU!', W / 2, 1350);
-      g.fillStyle = '#fff'; g.font = '700 44px Unbounded, sans-serif'; g.fillText('Soul Experience × Clube Delas', W / 2, 1450);
-      g.font = '600 42px "Plus Jakarta Sans", sans-serif'; g.fillText('Sábado, 20 de fevereiro · 6h às 9h30', W / 2, 1525); g.fillText('AllWell Studio · Fortaleza', W / 2, 1585);
-      g.fillStyle = '#F7E3B5'; g.font = '700 34px "Plus Jakarta Sans", sans-serif'; g.fillText('soulexperience.vivasso.com.br', W / 2, 1675);
+      var Y = foto ? { nome: 1285, vou: 1455, data: 1560, local: 1620, ig: 1718, site: 1772 } : { nome: 1165, vou: 1345, data: 1525, local: 1585, ig: 1688, site: 1745 };
+      if (n) { g.fillStyle = '#fff'; cabe(n, 900, 74, 700); g.fillText(n, W / 2, Y.nome); }
+      g.fillStyle = '#F7E3B5'; cabe('EU VOU!', 940, 180, 900); g.fillText('EU VOU!', W / 2, Y.vou);
+      g.fillStyle = '#fff';
+      if (!foto) { g.font = '700 44px Unbounded, sans-serif'; g.fillText('Soul Experience × Clube Delas', W / 2, 1445); }
+      g.font = '600 42px "Plus Jakarta Sans", sans-serif'; g.fillText('Sábado, 20 de fevereiro · 6h às 9h30', W / 2, Y.data); g.fillText('AllWell Studio · Fortaleza', W / 2, Y.local);
+      g.fillStyle = '#F7E3B5'; g.font = '800 46px "Plus Jakarta Sans", sans-serif'; g.fillText('@wellnessoulexp', W / 2, Y.ig);
+      g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '600 30px "Plus Jakarta Sans", sans-serif'; g.fillText('soulexperience.vivasso.com.br', W / 2, Y.site);
+      prepara();
+    }
+    // o arquivo fica pronto antes do toque: o celular so abre o compartilhar direto no clique
+    function prepara() {
+      clearTimeout(espera); arquivo = null;
+      espera = setTimeout(function () { cv.toBlob(function (b) { if (!b) return; blob = b; try { arquivo = new File([b], 'eu-vou-soul-experience.png', { type: 'image/png' }); } catch (e) {} }, 'image/png'); }, 200);
     }
     function inicia() {
       if (iniciou) return; iniciou = true;
@@ -154,17 +168,28 @@
       i.onerror = function () { URL.revokeObjectURL(u); $('evMsg').textContent = 'Não consegui abrir essa foto. Tente uma em JPG ou PNG.'; };
       i.src = u;
     });
+    function baixa() {
+      var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = 'eu-vou-soul-experience.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      $('evMsg').textContent = 'Arte salva. Agora é só postar nos stories e marcar @wellnessoulexp.';
+    }
     bt.addEventListener('click', function () {
       inicia(); desenha();
-      cv.toBlob(function (b) {
-        if (!b) return;
-        conta('arte eu vou');
-        var f; try { f = new File([b], 'eu-vou-soul-experience.png', { type: 'image/png' }); } catch (e) {}
-        function baixa() { var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = 'eu-vou-soul-experience.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); $('evMsg').textContent = 'Arte salva. Agora é só postar nos stories e marcar @wellnessoulexp.'; }
-        if (f && innerWidth <= 860 && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function (e) { if (e && e.name !== 'AbortError') baixa(); });
-        else baixa();
-      }, 'image/png');
+      cv.toBlob(function (b) { if (!b) return; blob = b; conta('arte eu vou'); baixa(); }, 'image/png');
     });
+    var pode = false;
+    try { pode = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.png', { type: 'image/png' })] })); } catch (e) {}
+    if (pode && matchMedia('(pointer: coarse)').matches) {
+      env.hidden = false; bt.className = 'btn btn-ghost';
+      $('evMsg').textContent = '';
+    } else bt.className = 'btn btn-primary';
+    env.addEventListener('click', function () {
+      inicia();
+      if (!arquivo) { $('evMsg').textContent = 'Preparando a arte. Toque de novo em um instante.'; prepara(); return; }
+      conta('arte eu vou compartilhar');
+      navigator.share({ files: [arquivo] }).then(function () { $('evMsg').textContent = 'Não esqueça de marcar @wellnessoulexp.'; })
+        .catch(function (e) { if (e && e.name !== 'AbortError') $('evMsg').textContent = 'Não deu para compartilhar por aqui. Use o botão Salvar minha arte.'; });
+    });
+    var dica = $('evDica'); if (dica) dica.hidden = env.hidden;
   })();
 
   /* ===== clima das edicoes passadas ===== */

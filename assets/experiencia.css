@@ -111,3 +111,18 @@
 .mg-preco b{white-space:nowrap;}
 @media (max-width:480px){.mg-preco b{font-size:23px;}}
 @media (max-width:760px){.tem-barra footer{padding-bottom:28px !important;}}
+
+/* ajustes de celular: ingresso centralizado, WolfFit e AllWell mais compactos */
+.ev-form .btn[hidden]{display:none;}
+#ingressos .price-card{text-align:center;}
+#ingressos .price-list .row{display:block;text-align:center;}
+#ingressos .price-list .row svg{display:inline-block;vertical-align:-2px;margin:0 6px 0 0;}
+#ingressos .price-card .ticket-info,#ingressos .price-card .ticket-note,#ingressos .price-card .espera-regra{text-align:left;}
+@media (max-width:640px){
+  #wolffit .section-title{font-size:clamp(18px,5.9vw,28px) !important;white-space:nowrap;}
+  #wolffit .wf-resumo{font-size:13px;line-height:1.6;}
+  #local .aw-card{padding:26px 20px !important;}
+  #local .aw-txt .section-title{font-size:clamp(15px,4.3vw,20px) !important;}
+  #local .aw-txt .lede{font-size:12px !important;padding-inline:6px;}
+  #local a.aw-addr{margin:14px auto 28px !important;font-size:clamp(9px,2.6vw,11.5px) !important;}
+}

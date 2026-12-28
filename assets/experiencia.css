@@ -115,8 +115,7 @@
 /* ajustes de celular: ingresso centralizado, WolfFit e AllWell mais compactos */
 .ev-form .btn[hidden]{display:none;}
 #ingressos .price-card{text-align:center;}
-#ingressos .price-list .row{display:block;text-align:center;}
-#ingressos .price-list .row svg{display:inline-block;vertical-align:-2px;margin:0 6px 0 0;}
+#ingressos .price-card .price-list{text-align:left;}
 #ingressos .price-card .ticket-info,#ingressos .price-card .ticket-note,#ingressos .price-card .espera-regra{text-align:left;}
 @media (max-width:640px){
   #wolffit .section-title{font-size:clamp(18px,5.9vw,28px) !important;white-space:nowrap;}

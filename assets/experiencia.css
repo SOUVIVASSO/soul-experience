@@ -125,3 +125,14 @@
   #local .aw-txt .lede{font-size:12px !important;padding-inline:6px;}
   #local a.aw-addr{margin:14px auto 28px !important;font-size:clamp(9px,2.6vw,11.5px) !important;}
 }
+
+/* arte em tela cheia (navegador do Instagram) */
+.ev-tela{position:fixed;inset:0;z-index:100000;background:#14040a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;box-sizing:border-box;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;}
+.ev-tela img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;-webkit-touch-callout:default !important;-webkit-user-select:auto !important;user-select:auto !important;}
+.ev-tela p{margin:0;max-width:420px;text-align:center;font-size:13.5px;line-height:1.45;}
+.ev-fechar{align-self:flex-end;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;padding:8px 16px;}
+.ev-tela.limpa{padding:0;}
+.ev-tela.limpa p,.ev-tela.limpa .ev-fechar{display:none;}
+.ev-fora{display:grid;gap:10px;padding:16px;border-radius:16px;background:#fff;border:1px solid rgba(42,12,20,.18);text-align:center;}
+.ev-fora p{margin:0;font-size:14px;line-height:1.5;color:#2A0C14;font-weight:600;}
+.ev-fora .ev-fora-dica{font-size:12.5px;font-weight:500;color:var(--ink-dim);}

@@ -154,7 +154,7 @@
     }
     function inicia() {
       if (iniciou) return; iniciou = true;
-      logo.onload = clube.onload = desenha;
+      logo.onload = clube.onload = function () { desenha(); var i = document.querySelector('.ev-tela img'); if (i) i.src = cv.toDataURL('image/jpeg', .92); };
       logo.src = 'assets/logo-soul-novo.webp?v=5'; clube.src = 'assets/clube-delas-escuro.webp?v=5';
       desenha();
       if (document.fonts) Promise.all([document.fonts.load('900 60px Unbounded'), document.fonts.load('600 40px "Plus Jakarta Sans"')]).then(desenha, desenha);
@@ -188,7 +188,36 @@
       navigator.share({ files: [arquivo] }).then(function () { $('evMsg').textContent = 'Não esqueça de marcar @wellnessoulexp.'; })
         .catch(function (e) { if (e && e.name !== 'AbortError') semMenu(); });
     });
+
+    // navegador de dentro do Instagram/Facebook nao baixa nem compartilha arquivo:
+    // a arte abre em tela cheia para a pessoa segurar e salvar, ou tirar um print
+    if (/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent) || /[?&]vista=instagram/.test(location.search)) {
+      bt.hidden = true; env.textContent = 'Ver minha arte';
+      $('evDica').textContent = 'Toque em Ver minha arte para salvar e postar nos stories.';
+      var tela;
+      // atalho para o navegador do celular, antes de a pessoa preencher (a foto nao passa de um para o outro)
+      var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), alvo = 'soulexperience.vivasso.com.br/?abrir=euvou';
+      var fora = document.createElement('div'); fora.className = 'ev-fora';
+      fora.innerHTML = '<p>Você está dentro do Instagram. Para compartilhar direto, abra no navegador antes de preencher.</p><a class="btn btn-primary">Abrir no navegador</a><p class="ev-fora-dica">Se nada acontecer, toque nos três pontinhos no alto da tela e escolha abrir no navegador.</p>';
+      fora.querySelector('a').href = ios ? 'x-safari-https://' + alvo : 'intent://' + alvo + '#Intent;scheme=https;package=com.android.chrome;end';
+      fora.querySelector('a').addEventListener('click', function () { conta('arte eu vou abrir navegador'); });
+      var campo = nome.closest('label'); campo.parentNode.insertBefore(fora, campo);
+      env.addEventListener('click', function (e) {
+        e.stopImmediatePropagation(); inicia(); desenha(); conta('arte eu vou instagram');
+        if (!tela) {
+          tela = document.createElement('div'); tela.className = 'ev-tela'; tela.setAttribute('role', 'dialog'); tela.setAttribute('aria-modal', 'true'); tela.setAttribute('aria-label', 'Sua arte');
+          tela.innerHTML = '<button type="button" class="ev-fechar">Fechar</button><img alt="Sua arte: Eu vou ao Soul Experience"><p><b>Toque e segure na arte para salvar.</b> Se não aparecer a opção, toque uma vez para esconder o texto e tire um print.</p>';
+          tela.querySelector('.ev-fechar').addEventListener('click', function () { tela.remove(); document.documentElement.style.overflow = ''; env.focus(); });
+          tela.querySelector('img').addEventListener('click', function () { tela.classList.toggle('limpa'); });
+        }
+        tela.classList.remove('limpa'); tela.querySelector('img').src = cv.toDataURL('image/jpeg', .92);
+        document.documentElement.appendChild(tela); document.documentElement.style.overflow = 'hidden'; tela.querySelector('.ev-fechar').focus();
+      }, true);
+    }
   })();
+
+  // quem chega pelo atalho cai direto na arte
+  if (/[?&]abrir=euvou/.test(location.search)) addEventListener('load', function () { setTimeout(function () { var s = $('euvou'); if (s) s.scrollIntoView(); }, 300); });
 
   /* ===== clima das edicoes passadas ===== */
   function clima(sec, faz) {

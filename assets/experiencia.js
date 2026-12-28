@@ -176,20 +176,18 @@
       inicia(); desenha();
       cv.toBlob(function (b) { if (!b) return; blob = b; conta('arte eu vou'); baixa(); }, 'image/png');
     });
-    var pode = false;
-    try { pode = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.png', { type: 'image/png' })] })); } catch (e) {}
-    if (pode && matchMedia('(pointer: coarse)').matches) {
-      env.hidden = false; bt.className = 'btn btn-ghost';
-      $('evMsg').textContent = '';
-    } else bt.className = 'btn btn-primary';
+    // o botao aparece sempre; onde o navegador nao deixa compartilhar imagem, a arte e salva e a pessoa e avisada
     env.addEventListener('click', function () {
       inicia();
       if (!arquivo) { $('evMsg').textContent = 'Preparando a arte. Toque de novo em um instante.'; prepara(); return; }
       conta('arte eu vou compartilhar');
+      function semMenu() { baixa(); $('evMsg').textContent = 'Este navegador não abre o menu de compartilhar. A arte foi salva: poste nos stories e marque @wellnessoulexp.'; }
+      var pode = false;
+      try { pode = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [arquivo] })); } catch (e) {}
+      if (!pode) { semMenu(); return; }
       navigator.share({ files: [arquivo] }).then(function () { $('evMsg').textContent = 'Não esqueça de marcar @wellnessoulexp.'; })
-        .catch(function (e) { if (e && e.name !== 'AbortError') $('evMsg').textContent = 'Não deu para compartilhar por aqui. Use o botão Salvar minha arte.'; });
+        .catch(function (e) { if (e && e.name !== 'AbortError') semMenu(); });
     });
-    var dica = $('evDica'); if (dica) dica.hidden = env.hidden;
   })();
 
   /* ===== clima das edicoes passadas ===== */
